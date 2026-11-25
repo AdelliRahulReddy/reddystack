@@ -1,11 +1,13 @@
 import EnquiriesPipeline from '@/components/admin/EnquiriesPipeline';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { listEnquiries } from '@/lib/enquiries';
 
 export const dynamic = 'force-dynamic';
 
 const EnquiriesAdminPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
   const enquiries = await listEnquiries(client);
 
   return (

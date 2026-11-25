@@ -108,7 +108,7 @@ export const trustPages: Record<TrustPageSlug, TrustPageData> = {
         title: "Communication, approvals, and third-party tools",
         body: [
           "Project communication may happen through email, WhatsApp, calls, documents or shared workspaces depending on the agreed scope. Keep approvals and material changes in an identifiable written record. Content, feedback and account access are dependencies to agree before a timeline is confirmed; do not send passwords or private customer records through the public enquiry form.",
-          "Some projects may depend on third-party services such as hosting platforms, analytics, forms, payment providers, email tools, automation tools, AI services, or domain providers. Those services remain subject to their own terms, pricing, limits, outages, and approval rules.",
+          "Some projects may depend on third-party services such as hosting platforms, analytics, forms, payment providers, email tools, automation tools, or domain providers. Those services remain subject to their own terms, pricing, limits, outages, and approval rules.",
         ],
       },
       {

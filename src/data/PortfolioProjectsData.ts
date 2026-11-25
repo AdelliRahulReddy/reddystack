@@ -184,7 +184,7 @@ export const portfolioProjects: PortfolioProject[] = [
     year: 2025,
     client: "Personal / demo project",
     role: 'Workflow Design, Prompt Logic, Bot Setup',
-    services: ['AI Automation', 'Telegram Automation', 'Lead Handling Flow'],
+    services: ['Auto-Reply Bot', 'Telegram Automation', 'Lead Handling Flow'],
     summary:
       "An internal automation experiment exploring common reply paths and when a conversation needs a person.",
     heroDescription:

@@ -2,7 +2,7 @@ import ContactView from '@/components/views/ContactView';
 import { buildBreadcrumbSchema, buildPageMetadata, contactPageSchema } from '@/data/siteConfig';
 import { listEnquiryChoices } from '@/lib/enquiryChoices';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 
 export const metadata = buildPageMetadata("contact");
@@ -10,7 +10,7 @@ export const metadata = buildPageMetadata("contact");
 
 const index = async ({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) => {
   const params = await searchParams;
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const [choices, settings] = await Promise.all([listEnquiryChoices(client), getSettings(client)]);
   const initialService = typeof params.service === 'string' ? params.service : '';
   const sourcePage = typeof params.source === 'string' && params.source.length <= 200 && /^\/(?!\/)[a-z0-9/-]*(?![\s\S])/.test(params.source) ? params.source : '';

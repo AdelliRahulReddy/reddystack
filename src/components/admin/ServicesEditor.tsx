@@ -3,10 +3,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-import type { Service, ServiceOption } from '@/types/database';
-import { formatInr } from '@/lib/money';
-import { saveService, saveServiceOption, setServiceActive } from '@/lib/services';
-import { getBrowserClient } from '@/lib/supabase/client';
+import type { Currency, Service, ServiceOption } from '@/types/database';
+import { formatMoney } from '@/lib/money';
+import { saveService, saveServiceOption, setServiceActive } from '@/lib/adminClient';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,8 +18,6 @@ export default function ServicesEditor({ services, options }: Props) {
   const [saving, setSaving] = useState<string | null>(null);
   const [message, setMessage] = useState('');
 
-  const client = getBrowserClient();
-
   const run = async (key: string, fn: () => Promise<boolean>) => {
     setSaving(key);
     setMessage('');
@@ -31,8 +28,7 @@ export default function ServicesEditor({ services, options }: Props) {
   };
 
   const toggleActive = (service: Service) => {
-    if (!client) return;
-    void run(service.id, () => setServiceActive(client, service.id, !service.is_active));
+    void run(service.id, () => setServiceActive(service.id, !service.is_active));
   };
 
   return (
@@ -46,8 +42,7 @@ export default function ServicesEditor({ services, options }: Props) {
           options={options.filter((o) => o.service_id === service.id)}
           busy={saving === service.id}
           onSave={(input) => {
-            if (!client) return;
-            void run(service.id, () => saveService(client, { ...input, id: service.id }));
+            void run(service.id, () => saveService({ ...input, id: service.id }));
           }}
           onToggle={() => toggleActive(service)}
         />
@@ -63,17 +58,17 @@ function NewServiceForm({ onSaved }: { onSaved: () => void }) {
   const [name, setName] = useState('');
   const [basePrice, setBasePrice] = useState('');
   const [billingType, setBillingType] = useState<'one_time' | 'monthly'>('one_time');
+  const [currency, setCurrency] = useState<Currency>('INR');
   const [saving, setSaving] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveService(client, {
+    await saveService({
       name,
       base_price: Number(basePrice) || 0,
       billing_type: billingType,
+      currency,
     });
     setSaving(false);
     setName('');
@@ -99,9 +94,21 @@ function NewServiceForm({ onSaved }: { onSaved: () => void }) {
           <Input id="new-service-name" required value={name} onChange={(e) => setName(e.target.value)} />
         </div>
         <div>
-          <Label htmlFor="new-service-price">Base price (INR)</Label>
+          <Label htmlFor="new-service-price">Base price ({currency})</Label>
           <Input id="new-service-price" required type="number" min={0} value={basePrice} onChange={(e) => setBasePrice(e.target.value)} />
         </div>
+      </div>
+      <div>
+        <Label htmlFor="new-service-currency">Currency (INR shows on India pages, USD on country pages)</Label>
+        <select
+          id="new-service-currency"
+          value={currency}
+          onChange={(e) => setCurrency(e.target.value as Currency)}
+          className="mt-2 h-12 w-full rounded-2xl border border-input bg-graphite px-4 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          <option value="INR">INR (India)</option>
+          <option value="USD">USD (international)</option>
+        </select>
       </div>
       <div>
         <Label htmlFor="new-service-billing">Billing</Label>
@@ -220,7 +227,7 @@ function ServiceRow({
               <p className="mt-1 font-mono text-xs text-faint">/{service.slug}</p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-display text-[22px] font-semibold">{formatInr(service.base_price)}</span>
+              <span className="font-display text-[22px] font-semibold">{formatMoney(service.base_price, service.currency)}</span>
               <span className="rounded-full border border-line px-3 py-1 text-[12px] text-muted-foreground">
                 {service.billing_type === 'monthly' ? 'Per month' : 'One-time'}
               </span>
@@ -239,7 +246,7 @@ function ServiceRow({
                 {options.map((option) => (
                   <li key={option.id} className="flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
                     <span>{option.option_name}</span>
-                    <span className="font-medium text-ivory">+{formatInr(option.extra_price)}</span>
+                    <span className="font-medium text-ivory">+{formatMoney(option.extra_price, service.currency)}</span>
                   </li>
                 ))}
               </ul>
@@ -259,9 +266,7 @@ function AddOptionForm({ serviceId }: { serviceId: string }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
-    await saveServiceOption(client, {
+    await saveServiceOption({
       service_id: serviceId,
       option_name: name,
       extra_price: Number(price) || 0,

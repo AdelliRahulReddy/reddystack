@@ -1,43 +1,53 @@
 # ReddyStack — ARCHITECTURE
 
-## Stack
-- Next.js (App Router) + TypeScript. One app serves public site + /admin.
-- Supabase (Postgres + Auth) as the only backend. Project ref
-  lclgzoishrlhgocgfyln, https://lclgzoishrlhgocgfyln.supabase.co,
-  region ap-south-1. NEVER the ReddyWatch project (nhhubbhghigtjmhxzqam)
-  or any ReelsXpress project.
-- Hosting: Vercel. The live reddystack.com runs this build (shipped
-  2026-10-25 on the owner's word).
+## Stack (Cloudflare migration, branch cloudflare-migration, 2026-11-25)
+- Next.js 16.4 (App Router) + TypeScript, built for Cloudflare Workers with
+  OpenNext (@opennextjs/cloudflare). One Worker serves public site + /admin.
+- Database: Cloudflare D1 (SQLite) "reddystack", schema in d1/migrations.
+  Binding `DB`. Builds read the real (remote) D1 so prebuilt pages carry live prices.
+- Public pages are prebuilt HTML kept in R2 (bucket reddystack-cache). Every
+  admin save calls revalidatePath('/', 'layout'): pages are marked stale in D1
+  (table revalidations) and rebuilt by a Durable Object queue on the next visit.
+- Admin login: Cloudflare Zero Trust Access in front of /admin and /api/admin/*
+  (owner email only). Every admin page and API call also verifies the
+  Cf-Access-Jwt-Assertion token itself (src/lib/access.ts), so skipping Access fails.
+- Forms: Cloudflare rate limiter binding FORM_LIMITER (5 posts/min per IP).
+- Email: Resend (unchanged). Images: served as uploaded (no resizer).
+- Until DNS is switched, the LIVE reddystack.com is still the old Vercel +
+  Supabase build on main. Supabase project lclgzoishrlhgocgfyln stays as the
+  rollback until the owner says to retire it. Never the ReddyWatch or ReelsXpress projects.
+- Setup and dashboard steps: docs/CLOUDFLARE.md.
 
 ## Data flow (the sync rule)
-Public pages and admin both read/write the same Supabase tables. There is
-no second copy of prices, services, works or content anywhere in code.
-- Public reads: services, service_options, bundles, works, faqs,
-  site_content, settings (public-safe rows only).
-- Public writes: enquiries, quotes, quote_items (insert only).
-- Admin writes: everything above, behind Supabase Auth + admin_users check.
-- RLS (applied 2026-10-25, migration 003_rls.sql, verified): public read
-  on catalogue/content tables; anon insert on enquiries/quotes/quote_items;
-  all other writes require an authenticated owner.
+Public pages and admin both read/write the same D1 tables. There is no second
+copy of prices, services, works or content in code (country page wording lives
+in src/data/ClinicMarkets.ts; their prices come from D1).
+- Public reads: services, service_options, bundles, works, faqs, site_content, settings.
+- Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
+- Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.
 
-## Tables (18, created by migration 001, seeded by 002 — read, don't guess)
-services, service_options, bundles, enquiries, quotes, quote_items, clients,
-orders, client_reports, works, testimonials (EMPTY by design), faqs,
-site_content, pages_seo, keywords, stats_daily, settings, admin_users.
-Money is whole INR integers. Status enums are enforced by CHECK constraints.
+## Tables (10, d1/migrations/0001_init.sql)
+services, service_options, bundles, quotes, enquiries, quote_items, works,
+faqs, site_content, settings. Booleans are 0/1. Money is a whole number in the
+row's currency: `currency` is INR (India pages, calculator) or USD (country
+pages /sg /ae /au /nz /ie /uk). settings.fx_rates holds the approximate local
+currency per 1 USD shown next to USD prices. The 7 unused Supabase tables and
+admin_users were not moved (Access replaces admin_users).
 
 ## Environments
-- .env.local (gitignored, owner pastes keys himself): NEXT_PUBLIC_SUPABASE_URL,
-  NEXT_PUBLIC_SUPABASE_ANON_KEY. Never commit, never print, never chat.
-- Local dev: npm run dev. Production: Vercel env vars, same names.
+- wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).
+- Secrets (wrangler secret put): RESEND_API_KEY, optional CONTACT_TO_EMAIL, RESEND_FROM_EMAIL.
+- Local: npm run dev (uses the remote D1; to work on a local copy, set
+  "remote": false on both D1 bindings and never commit that).
+  npm run preview runs the real Worker locally.
 
 ## Folder map (checked against the real tree 2026-10-25)
 - src/app: routes (public + admin). src/components: reusable UI.
   src/data: legacy hardcoded content for the old pages (new pages read
-  Supabase, not this).
-- src/lib: supabase clients + one query module per table group, with tests
+  the database, not this).
+- src/lib: db.ts (D1 helper), access.ts (Access token check) + one query module per table group, with tests
   next to the code (src/lib/*.test.ts).
 - src/types: shared types. src/styles, src/utils: styles + helpers.
-- supabase/migrations: 001_tables.sql + 002_seed.sql + 003_rls.sql (the
-  live DB is the source of truth; migrations are the record, not a re-run
-  target).
+- d1/migrations: the D1 schema (0001) and the USD clinic packages (0002).
+  supabase/migrations: the old Postgres record, kept until Supabase is retired.
+- scripts/supabase-export.sql + scripts/supabase-to-d1.mjs: the one-time data move.

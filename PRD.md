@@ -3,8 +3,8 @@
 ## What this is
 The rebuilt reddystack.com: a founder-led growth-marketing studio website for
 Indian businesses, plus its admin panel. One product, two faces: the public
-site that sells, and the admin panel that controls it. Both read ONE Supabase
-database — the site never stores its own copy of prices, services or works.
+site that sells, and the admin panel that controls it. Both read ONE database
+(Cloudflare D1) — the site never stores its own copy of prices, services or works.
 
 ## Who it is for
 - Buyer: an Indian local/service business owner who wants enquiries

@@ -16,7 +16,7 @@ export const blogCategories = [
   { key: 'seo-websites', label: 'SEO Websites' },
   { key: 'applications', label: 'Applications' },
   { key: 'mvp-builds', label: 'MVP Builds' },
-  { key: 'ai-automations', label: 'AI Automations' },
+  { key: 'ai-automations', label: 'Automation' },
 ] as const;
 
 export type BlogCategoryKey = (typeof blogCategories)[number]['key'];
@@ -292,7 +292,7 @@ export const blogPosts: BlogPost[] = [
     ],
     sectionParagraphsAfterImage: [
       "Write a release boundary in plain language: who can use it, what they can do and what it does not support yet. A demo for a presentation can have a different boundary from a live product. Do not let a visually convincing prototype be mistaken for a system ready to hold real customer records.",
-      "Use AI-assisted development where it helps, but review the output like any other implementation. Test the actual journey and important failure cases. Generated code can produce a convincing screen while leaving permissions, duplicate submissions or data recovery unresolved.",
+      "Use faster build tools where they help, but review the output like any other implementation. Test the actual journey and important failure cases. Generated code can produce a convincing screen while leaving permissions, duplicate submissions or data recovery unresolved.",
       "Before inviting users, choose a small set of observations. In the catalogue example, record whether the owner completes the input, how much editing the draft needs and whether they export it. Conversations about why someone stopped may be more useful than a total signup count. Keep the interpretation proportionate to the sample."
     ],
     quote:
@@ -355,13 +355,13 @@ export const blogPosts: BlogPost[] = [
     slug: 'ai-automations-small-teams-can-actually-use',
     path: '/blog/ai-automations-small-teams-can-actually-use',
     categoryKey: 'ai-automations',
-    categoryLabel: 'AI Automations',
-    title: 'AI Automations Small Teams Can Actually Use',
+    categoryLabel: 'Automation',
+    title: 'Automations Small Teams Can Actually Use',
     excerpt:
       "Explore enquiry routing, draft preparation and internal summaries, with approval boundaries and checks for duplicates and incorrect output.",
-    metaTitle: 'AI Automations Small Teams Can Actually Use | ReddyStack',
+    metaTitle: 'Automations Small Teams Can Actually Use | ReddyStack',
     metaDescription:
-      'Practical AI automation ideas for lean teams that want to save time, reduce manual steps, and improve operational flow.',
+      'Practical automation ideas for lean teams that want to save time, reduce manual steps, and improve operational flow.',
     displayDate: 'March 14, 2026',
     monthShort: 'Mar',
     day: '14',
@@ -375,12 +375,12 @@ export const blogPosts: BlogPost[] = [
     detailImage: blogCoverSeven,
     sidebarImage: blogCoverSeven,
     leadParagraphs: [
-      "Small teams often repeat the same work across forms, email and spreadsheets: sort a request, find the right facts, draft a response and update a record. Automation can help when the inputs and expected result are clear. Some steps need only a rule; others may benefit from AI.",
+      "Small teams often repeat the same work across forms, email and spreadsheets: sort a request, find the right facts, draft a response and update a record. Automation can help when the inputs and expected result are clear. Some steps need only a rule; others, like a WhatsApp auto-reply, save time by answering first.",
       "Start with one process that happens often enough to inspect. Collect a few normal examples and a few awkward ones. Before choosing a tool, work out what a correct result looks like and who can judge it."
     ],
     sectionTitle: "Three bounded workflows worth considering",
     sectionParagraphsBeforeImage: [
-      "Enquiry routing is a practical example. A form can route a selected service to the right inbox using a fixed rule. AI might summarise a long message or suggest a category when the text is ambiguous. Keep the original message available, check required contact fields and define what happens when no category fits.",
+      "Enquiry routing is a practical example. A form can route a selected service to the right inbox using a fixed rule. An automatic reply can acknowledge the message and ask one clarifying question when the text is ambiguous. Keep the original message available, check required contact fields and define what happens when no category fits.",
       "Draft preparation can help when the answer draws on approved facts. For example, a system could prepare a response explaining the next steps in a quote request. Hold the draft for review before sending, especially where price, availability or commitments are involved. The reviewer should be able to see the source information rather than trust fluent wording alone.",
       "Internal summaries can turn a set of notes into a proposed task list. Ask for owners and dates only when the source supplies them; missing details should remain missing. A generated summary should not silently turn an uncertain discussion into an approved decision or create commitments on behalf of someone who has not agreed."
     ],
@@ -395,20 +395,20 @@ export const blogPosts: BlogPost[] = [
       "Begin with a limited volume, keep a way to pause the workflow and assign a person to maintain it. Changes to a form, provider or business rule can break an otherwise useful setup.",
       "A good automation brief describes the current process, examples, approval boundary, connected tools and expected volume. That makes it possible to choose a small implementation and judge whether it actually reduces work."
     ],
-    tags: ['AI Automations', 'Small Teams', 'Operational Workflows'],
+    tags: ['Automation', 'Small Teams', 'Operational Workflows'],
     sidebarVariant: 'image',
   },
   {
     slug: 'prompt-engineering-for-business-workflows-that-save-time',
     path: '/blog/prompt-engineering-for-business-workflows-that-save-time',
     categoryKey: 'ai-automations',
-    categoryLabel: 'AI Automations',
+    categoryLabel: 'Automation',
     title: 'Prompt Engineering for Business Workflows That Save Time',
     excerpt:
       "Define approved inputs, missing-information rules and a usable output format, then test the prompt within the workflow that relies on it.",
     metaTitle: 'Prompt Engineering for Business Workflows That Save Time | ReddyStack',
     metaDescription:
-      'See how prompt engineering supports better AI workflows for content, operations, support, and internal process execution.',
+      'See how prompt engineering supports better automated workflows for content, operations, support, and internal process execution.',
     displayDate: 'March 8, 2026',
     monthShort: 'Mar',
     day: '08',
@@ -440,9 +440,9 @@ export const blogPosts: BlogPost[] = [
       "A reusable prompt describes what can be concluded from the supplied facts and what must remain unanswered.",
     closingParagraphs: [
       "For customer-facing work, keep an appropriate review step until the workflow's limits are understood. Do not let a prompt authorise payments, account changes or messages that the user or business has not permitted.",
-      "Start with one task and a few meaningful examples. If a fixed rule can do part of the work, use it. Add AI for the interpretation that is actually needed, then check whether the overall process becomes easier to operate."
+      "Start with one task and a few meaningful examples. If a fixed rule can do part of the work, use it. Add automatic replies for the part that is actually needed, then check whether the overall process becomes easier to operate."
     ],
-    tags: ['Prompt Engineering', 'AI Workflows', 'Automation Systems'],
+    tags: ['Prompt Engineering', 'Automated Workflows', 'Automation Systems'],
     sidebarVariant: 'image',
   },
 ];

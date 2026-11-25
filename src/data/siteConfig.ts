@@ -27,11 +27,11 @@ export const siteConfig = {
   "SEO and search visibility",
   "Meta and Google Ads",
   "conversion tracking",
-  "AI-assisted automation",
+  "WhatsApp auto-replies",
   "Rahul Reddy",
   "Hyderabad"
 ],
-  email: "thereddystack@gmail.com",
+  email: "rahul@reddystack.com",
   phoneDisplay: "+91 7207022577",
   phoneHref: "+917207022577",
   location: "Hyderabad, India",
@@ -48,10 +48,10 @@ export const siteConfig = {
   "Meta and Google Ads",
   "Creative and conversion assets",
   "Tracking and analytics",
-  "AI automation"
+  "WhatsApp auto-replies and automation"
 ],
   socialLinks: {
-    email: "mailto:thereddystack@gmail.com",
+    email: "mailto:rahul@reddystack.com",
     whatsapp: "https://wa.me/917207022577",
     google: "https://www.google.com/search?q=reddystack",
     instagram: "https://www.instagram.com/reddy.stack/",
@@ -100,7 +100,7 @@ export const pageSeo = {
   blog: {
     title: "Insights | ReddyStack Proof-First Growth Studio",
     description:
-      "Practical ReddyStack guides about web, search, paid acquisition, creative testing, measurement, AI-assisted delivery, and automation.",
+      "Practical ReddyStack guides about web, search, paid acquisition, creative testing, measurement, and automation.",
     path: "/blog",
   },
   contact: {
@@ -166,7 +166,7 @@ export const pageSeo = {
   blogDetail: {
     title: "Insight Details | ReddyStack",
     description:
-      "Explore practical ReddyStack insights on proof-first digital growth, search, paid acquisition, measurement, product execution, and AI-assisted delivery.",
+      "Explore practical ReddyStack insights on proof-first digital growth, search, paid acquisition, measurement, and product execution.",
     path: "/blog-details",
     ogType: "article",
   },
@@ -390,8 +390,7 @@ export const organizationSchema = {
     ...siteConfig.serviceTypes,
     "Proof-first digital growth",
     "Digital growth diagnostics",
-    "AI-assisted delivery",
-    "AI chatbot development",
+    "WhatsApp auto-replies",
     "Conversion optimization",
     "MVP development",
     "App development",

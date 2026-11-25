@@ -1,4 +1,4 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Db } from './db';
 
 import { listBundles } from './bundles';
 import { listActiveServices } from './services';
@@ -14,7 +14,7 @@ export type EnquiryChoice = { slug: string; title: string };
  * the contact form never offers something the site does not sell. Returns
  * null when the database is unavailable.
  */
-export async function listEnquiryChoices(client: SupabaseClient | null): Promise<EnquiryChoice[] | null> {
+export async function listEnquiryChoices(client: Db | null): Promise<EnquiryChoice[] | null> {
   const [bundles, services] = await Promise.all([listBundles(client), listActiveServices(client)]);
   if (!bundles || !services) return null;
   return [

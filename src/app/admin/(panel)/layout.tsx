@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { headers } from 'next/headers';
 
 import AdminLogout from '@/components/admin/AdminLogout';
 import AdminNav from '@/components/admin/AdminNav';
-import { getAdminEmail, isAdminUser } from '@/lib/admin';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getAdminEmail } from '@/lib/admin';
 
 export const metadata: Metadata = {
   title: 'Admin | ReddyStack',
@@ -13,40 +11,17 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
-  if (!isSupabaseConfigured()) {
-    return (
-      <main className="grid min-h-dvh place-items-center bg-ink px-4 py-16 text-ivory">
-        <div className="max-w-[52ch] rounded-[28px] border border-coral/40 bg-coral/10 p-8">
-          <h1 className="font-display text-[24px] font-semibold tracking-[-0.02em]">Database not connected</h1>
-          <p className="mt-3 text-muted-foreground">
-            Paste NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY into .env.local to use the admin.
-          </p>
-        </div>
-      </main>
-    );
-  }
-
-  const client = await createSupabaseServerClient();
-  if (!client) {
-    redirect('/admin/login');
-  }
-
-  const email = await getAdminEmail(client);
+  // Cloudflare Access blocks strangers before they get here; this re-checks its signed token.
+  const email = await getAdminEmail(await headers());
   if (!email) {
-    redirect('/admin/login');
-  }
-
-  const owner = await isAdminUser(client, email);
-  if (!owner) {
     return (
       <main className="grid min-h-dvh place-items-center bg-ink px-4 py-16 text-ivory">
         <div className="max-w-[52ch] rounded-[28px] border border-line bg-raised p-8">
           <h1 className="font-display text-[24px] font-semibold tracking-[-0.02em]">Not authorised</h1>
           <p className="mt-3 text-muted-foreground">
-            Signed in as <span className="font-mono text-ivory">{email}</span>, but that email is not an owner in
-            admin_users. Ask the owner to add your email there.
+            The admin opens only after the Cloudflare sign in for the owner email. Open reddystack.com/admin again and
+            sign in with the code Cloudflare emails you.
           </p>
-          <div className="mt-6"><AdminLogout /></div>
         </div>
       </main>
     );

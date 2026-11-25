@@ -1,11 +1,13 @@
 import WorksManager from '@/components/admin/WorksManager';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { listAllWorks } from '@/lib/works';
 
 export const dynamic = 'force-dynamic';
 
 const WorksAdminPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
   const works = await listAllWorks(client);
 
   return (

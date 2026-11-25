@@ -1,49 +1,28 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
-
 import type { Enquiry, EnquiryStatus, NewEnquiry } from '@/types/database';
+import { type Db, now, run, selectAll } from './db';
 
-/**
- * Inserts an enquiry and returns its UUID. The id is generated in the app
- * (not via RETURNING) because the public role has INSERT but no SELECT on
- * enquiries, so `.select('id')` is denied.
- */
+/** Inserts an enquiry and returns its UUID (made in the app). */
 export async function insertEnquiry(
-  client: SupabaseClient | null,
+  client: Db | null,
   payload: NewEnquiry & { quote_id?: string | null },
 ): Promise<string | null> {
-  if (!client) return null;
   const id = crypto.randomUUID();
-  const { error } = await client.from('enquiries').insert({
-    id,
-    name: payload.name,
-    business_name: payload.business_name,
-    phone: payload.phone,
-    email: payload.email,
-    service_interest: payload.service_interest,
-    message: payload.message,
-    source: payload.source,
-    quote_id: payload.quote_id ?? null,
-    status: 'new',
-  });
-  if (error) {
-    console.error('enquiry_insert_failed', { reason: error.message });
-    return null;
-  }
-  return id;
+  const changed = await run(
+    client,
+    'enquiry_insert',
+    `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
+    [id, payload.name, payload.business_name, payload.phone, payload.email, payload.service_interest, payload.message, payload.source, payload.quote_id ?? null],
+  );
+  return changed === 1 ? id : null;
 }
 
 export type EnquiryFilter = { status?: EnquiryStatus };
 
-export async function listEnquiries(client: SupabaseClient | null, filter: EnquiryFilter = {}): Promise<Enquiry[] | null> {
-  if (!client) return null;
-  let query = client.from('enquiries').select('*').order('created_at', { ascending: false });
-  if (filter.status) query = query.eq('status', filter.status);
-  const { data, error } = await query.returns<Enquiry[]>();
-  if (error) {
-    console.error('enquiries_list_failed', { reason: error.message });
-    return null;
-  }
-  return data ?? [];
+export async function listEnquiries(client: Db | null, filter: EnquiryFilter = {}): Promise<Enquiry[] | null> {
+  return filter.status
+    ? selectAll<Enquiry>(client, 'enquiries_list', 'SELECT * FROM enquiries WHERE status = ? ORDER BY created_at DESC', [filter.status])
+    : selectAll<Enquiry>(client, 'enquiries_list', 'SELECT * FROM enquiries ORDER BY created_at DESC');
 }
 
 export type EnquiryUpdate = {
@@ -52,12 +31,14 @@ export type EnquiryUpdate = {
   follow_up_date?: string | null;
 };
 
-export async function updateEnquiry(client: SupabaseClient | null, id: string, patch: EnquiryUpdate): Promise<boolean> {
-  if (!client) return false;
-  const { error } = await client.from('enquiries').update(patch).eq('id', id);
-  if (error) {
-    console.error('enquiry_update_failed', { reason: error.message });
-    return false;
-  }
-  return true;
+export async function updateEnquiry(client: Db | null, id: string, patch: EnquiryUpdate): Promise<boolean> {
+  // COALESCE keeps a field unchanged when it is not sent; follow_up_date may be cleared to NULL.
+  const changed = await run(
+    client,
+    'enquiry_update',
+    `UPDATE enquiries SET status = COALESCE(?, status), notes = COALESCE(?, notes),
+     follow_up_date = CASE WHEN ? THEN ? ELSE follow_up_date END, updated_at = ? WHERE id = ?`,
+    [patch.status ?? null, patch.notes ?? null, 'follow_up_date' in patch ? 1 : 0, patch.follow_up_date ?? null, now(), id],
+  );
+  return changed === 1;
 }

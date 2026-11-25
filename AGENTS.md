@@ -7,7 +7,7 @@
 - RULES.md — the 10 non-negotiables.
 - TASKS.md + PROGRESS.md — what is done, what is open.
 - `.agents/skills/SOURCES.md` — the 51 installed skills and where each came from.
-If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices, Supabase backend) overrides any older line anywhere in this repo.
+If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices) overrides any older line anywhere in this repo. Since 2026-11-25 the backend is Cloudflare (Workers + D1 + R2 + Access, branch cloudflare-migration) and the site also sells to aesthetic, skin and cosmetic dental clinics in SG, AE, AU, NZ, IE and UK in USD; the public site never says "AI".
 
 ## Authority
 - Owner: Adelli Rahul Reddy. Agents have full control of this repository: edit any file without asking first — code, design, content, data, config, docs, scripts.
@@ -18,7 +18,7 @@ If this file ever disagrees with one of those, the other file wins for its own t
 ## Mandatory skills rule
 Skills live in `.agents/skills/` (51 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
 - Design / redesign / new page: frontend-design + design-taste-frontend; system choices: ui-ux-pro-max; premium finish: impeccable; shadcn/Tailwind implementation: ui-styling; motion: emil-design-eng; accessibility/UX check: web-design-guidelines; landing page structure, copy and visual system: landing-page-design (DESIGN.md records where the site bends it); work inside Figma: figma-designer.
-- Database / RLS / auth: supabase + supabase-postgres-best-practices.
+- Database / auth: no Cloudflare skill is installed; follow ARCHITECTURE.md and docs/CLOUDFLARE.md (the supabase skills apply only to the old Supabase project).
 - Speed / bloat: next-bundle-optimizer + ponytail (smallest change that fully works; never add a dependency for a few lines).
 - SEO: claude-seo + seo-audit.
 - Ads / creative: meta-ads, google-ads, ad-creative; brand: brandkit, canvas-design.
@@ -28,7 +28,7 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 ## Stack (detail in ARCHITECTURE.md)
 - Next.js 16 App Router, React 19, TypeScript; build uses webpack (`next build --webpack`).
 - Tailwind CSS v4 + shadcn/ui primitives; Phosphor icon paths inline (`LineIcon`); Motion for transitions; GSAP ScrollTrigger + Lenis for scroll scenes.
-- Supabase (Postgres + Auth) as the only backend. Hosting: Vercel, at ship time only, on the owner's word.
+- Cloudflare as the only backend: Workers (OpenNext) + D1 + R2 + Zero Trust Access for /admin. Deploy and DNS changes only on the owner's word. The old Vercel + Supabase build stays live until DNS is switched.
 - The public site is light (owner decision, 2026-10-25): brand palette since 2026-11-15 (website and Instagram): cream background, charcoal ink, lavender tint, one purple fill on actions with white text, a darker purple for accent text, lime as a highlight only (and the button colour inside the charcoal and purple bands; DESIGN.md has the hexes and rules); landing-page-design system since 2026-11-17 (Manrope, named text styles, flat colour with no gradients except the hero H1 text, floating nav, `.card-soft`, `.pill-label`, `.icon-tile`, Phosphor icons inline in `LineIcon`); tokens in `src/styles/globals.css` scoped by `.site-theme`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
 
 ## Quality bar
@@ -43,31 +43,24 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 ```sh
 npm run lint
 node scripts/check-contact.mjs
-npm run build
-npm run start -- --port 3187
-node scripts/check-seo-routes.mjs
+npm test
+npx tsc --noEmit
+npm run preview          # real Worker on http://localhost:8787
+SEO_CHECK_BASE=http://localhost:8787 node scripts/check-seo-routes.mjs
 node scripts/check-ui-contracts.mjs
 node scripts/check-browser.mjs
 npm audit
 ```
-Set `SEO_CHECK_BASE` to check another server. The browser check needs the `agent-browser` CLI. Contact and browser checks do not send email. Also inspect screenshots of changed pages at 1440px and 390px, with motion on and with reduced motion.
+`SEO_CHECK_BASE` points the SEO and UI checks at a server (staging: the workers.dev URL). The browser check needs the `agent-browser` CLI. Contact and browser checks do not send email. Also inspect screenshots of changed pages at 1440px and 390px, with motion on and with reduced motion.
 
 Keep this file current: when a change makes something here wrong, update this file in the same change.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-
-
-# This is NOT the Next.js you know
-
-
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
-
-
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-
 
 <!-- END:nextjs-agent-rules -->

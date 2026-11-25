@@ -8,14 +8,14 @@ import CalculatorView from '@/components/views/CalculatorView';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
 import { listActiveServices, listServiceOptions } from '@/lib/services';
 import { getSettings } from '@/lib/settings';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 export const metadata: Metadata = buildPageMetadata('calculator');
 
 const CalculatorPage = async ({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) => {
   const params = await searchParams;
   const initialPick = typeof params.pick === 'string' && /^[a-z0-9-]{1,80}$/.test(params.pick) ? params.pick : '';
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const [bundles, services, options, settings] = await Promise.all([
     listBundles(client),
     listActiveServices(client),

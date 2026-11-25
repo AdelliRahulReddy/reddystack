@@ -9,12 +9,12 @@ import { listFaqs } from '@/lib/faqs';
 import { defaultFaqs } from '@/content/plainOffer';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 export const metadata: Metadata = buildPageMetadata('faq');
 
 const FaqPage = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const [faqs, settings] = await Promise.all([listFaqs(client), getSettings(client)]);
   const whatsappHref = buildWhatsAppLink((settings ?? DEFAULT_SETTINGS).whatsapp_number, 'Hi, I have a question about ReddyStack.');
 

@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { markets } from '@/data/MarketConfig';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { saveMarketChoice } from '@/utils/marketPreference';
 import { BrandSymbol } from './BrandSymbol';
 import CurrentYear from './CurrentYear';
 import { legalNav, moreNav, primaryNav } from './navigation';
@@ -36,7 +35,7 @@ export default function SiteFooter() {
             <BrandSymbol className="size-9" />ReddyStack
           </Link>
           <p className="mt-6 max-w-[34ch] text-text">
-            More customer enquiries for Indian businesses: a page, Facebook &amp; Instagram ads, and every enquiry tracked. Run by Rahul Reddy from Hyderabad.
+            More customer enquiries for businesses in India and clinics abroad: a page, Facebook &amp; Instagram ads, and every enquiry tracked. Run by Rahul Reddy from Hyderabad.
           </p>
           <ul className="mt-8 grid gap-2 text-sm">
             <li>
@@ -56,8 +55,8 @@ export default function SiteFooter() {
             {moreNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
           </Column>
           <Column title="Countries">
-            <li><Link href="/" onClick={() => saveMarketChoice('global')}>Global</Link></li>
-            {markets.map((m) => <li key={m.code}><Link href={m.href} onClick={() => saveMarketChoice(m.code)}>{m.name}</Link></li>)}
+            <li><Link href="/" hrefLang="en-IN">India and global</Link></li>
+            {markets.map((m) => <li key={m.code}><Link href={m.href} hrefLang={m.hreflang}>{m.name} clinics</Link></li>)}
           </Column>
           <Column title="Policies">
             {legalNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
@@ -65,7 +64,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="site-wrap flex flex-wrap justify-between gap-3 pb-8 text-small text-muted">
-        <p>© <CurrentYear /> ReddyStack. Prices in Indian rupees. Ad spend is paid directly to Meta.</p>
+        <p>© <CurrentYear /> ReddyStack. Prices in Indian rupees on India pages and US dollars on country pages. Ad spend is paid directly to Meta.</p>
         <p>Hyderabad, India</p>
       </div>
       <p aria-hidden="true" className="site-wrap select-none whitespace-nowrap text-6xl lg:text-9xl font-semibold leading-none tracking-tight text-surface-2">

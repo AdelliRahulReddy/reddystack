@@ -4,9 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Bundle } from '@/types/database';
-import { updateBundle } from '@/lib/bundles';
+import { updateBundle } from '@/lib/adminClient';
 import { formatInr } from '@/lib/money';
-import { getBrowserClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,7 +13,7 @@ import { Label } from '@/components/ui/label';
 const textareaClass =
   'mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-[15px] text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
-/** Edits the lead offer (Enquiry Sprint): name, price, what it includes and its guarantee line. */
+/** Edits the lead offer (the 7 day enquiry plan): name, price, what it includes and its guarantee line. */
 export default function BundleEditor({ bundle }: { bundle: Bundle }) {
   const router = useRouter();
   const [name, setName] = useState(bundle.name);
@@ -34,11 +33,9 @@ export default function BundleEditor({ bundle }: { bundle: Bundle }) {
       setMessage({ ok: false, text: 'Enter a name and a whole-rupee price (digits only).' });
       return;
     }
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
     setMessage(null);
-    const ok = await updateBundle(client, bundle.id, {
+    const ok = await updateBundle(bundle.id, {
       name: name.trim(),
       fixed_price: priceValue,
       description: description.trim(),
@@ -67,11 +64,11 @@ export default function BundleEditor({ bundle }: { bundle: Bundle }) {
         </div>
       </div>
       <div>
-        <Label htmlFor={`bundle-desc-${bundle.id}`}>What it includes (shown in the Sprint box and calculator)</Label>
+        <Label htmlFor={`bundle-desc-${bundle.id}`}>What it includes (shown in the offer box and calculator)</Label>
         <textarea id={`bundle-desc-${bundle.id}`} rows={3} value={description} onChange={(e) => setDescription(e.target.value)} className={textareaClass} />
       </div>
       <div>
-        <Label htmlFor={`bundle-guarantee-${bundle.id}`}>Guarantee line in the Sprint box</Label>
+        <Label htmlFor={`bundle-guarantee-${bundle.id}`}>Guarantee line in the offer box</Label>
         <textarea id={`bundle-guarantee-${bundle.id}`} rows={2} value={guarantee} onChange={(e) => setGuarantee(e.target.value)} className={textareaClass} />
         <p className="pt-1.5 text-[13px] text-faint">The homepage guarantee section uses the separate guarantee text in Settings.</p>
       </div>

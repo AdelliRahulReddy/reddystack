@@ -42,3 +42,10 @@ next-env.d.ts
 
 # Design inspector and screenshot output
 .taste-skill/
+
+# Cloudflare / data move (never commit exports: they hold enquiry contact details)
+.wrangler/
+.open-next/
+.dev.vars*
+supabase-export.json
+d1-import.sql

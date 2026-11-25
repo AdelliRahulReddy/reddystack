@@ -5,7 +5,7 @@ const relatedPageByCategory: Record<BlogPost['categoryKey'], { title: string; pa
   'seo-websites': { title: 'website development services', path: '/website-development' },
   applications: { title: 'custom web application development', path: '/custom-web-application-development-services' },
   'mvp-builds': { title: 'MVP development services', path: '/mvp-development-for-startup-founders' },
-  'ai-automations': { title: 'AI automation services', path: '/ai-automation' },
+  'ai-automations': { title: 'Business automation services', path: '/service/ai-automations' },
 };
 
 type Props = { post: BlogPost; previous: BlogPost; next: BlogPost; related: BlogPost | null };

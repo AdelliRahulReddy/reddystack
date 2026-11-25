@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server';
 import * as yup from 'yup';
 
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 import { listBundles } from '@/lib/bundles';
 import { listActiveServices, listServiceOptions } from '@/lib/services';
 import { createQuote } from '@/lib/quotes';
+import { allowFormPost } from '@/lib/rateLimit';
 import { computeQuoteTotals } from '@/lib/quote';
 import { resolveQuoteSelection } from '@/lib/quoteSelection';
 import { planLabel } from '@/content/plainOffer';
-import { isSupabaseConfigured } from '@/lib/supabase/env';
 
 export const runtime = 'nodejs';
 
@@ -28,13 +28,6 @@ const calculatorSchema = yup
   .required();
 
 export async function POST(request: Request) {
-  if (!isSupabaseConfigured()) {
-    return NextResponse.json(
-      { error: 'The calculator is not connected yet. Please email us or use WhatsApp.' },
-      { status: 503 },
-    );
-  }
-
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) {
     return NextResponse.json({ error: 'Please use the calculator on this website.' }, { status: 403 });
@@ -54,8 +47,11 @@ export async function POST(request: Request) {
   if (payload.website) {
     return NextResponse.json({ success: true, quote_id: null });
   }
+  if (!(await allowFormPost(request, 'calculator'))) {
+    return NextResponse.json({ error: 'Too many quotes. Please try again in a minute.' }, { status: 429, headers: { 'Retry-After': '60' } });
+  }
 
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const [bundles, services, options] = await Promise.all([
     listBundles(client),
     listActiveServices(client),

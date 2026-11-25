@@ -1,13 +1,15 @@
 import BundleEditor from '@/components/admin/BundleEditor';
 import ServicesEditor from '@/components/admin/ServicesEditor';
 import { listBundles } from '@/lib/bundles';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { listAllServices, listServiceOptions } from '@/lib/services';
 
 export const dynamic = 'force-dynamic';
 
 const ServicesAdminPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
   const [bundles, services, options] = await Promise.all([listBundles(client), listAllServices(client), listServiceOptions(client)]);
 
   return (
@@ -15,7 +17,7 @@ const ServicesAdminPage = async () => {
       <div>
         <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Lead offer, services & prices</h1>
         <p className="mt-1 text-muted-foreground">
-          Edits here write to Supabase and appear on the public site and calculator immediately — no redeploy.
+          Edits here save to the database and show on the public site within a minute, with no redeploy. INR services show on India pages, USD services on the country pages.
         </p>
       </div>
       {(bundles ?? []).map((bundle) => <BundleEditor key={bundle.id} bundle={bundle} />)}

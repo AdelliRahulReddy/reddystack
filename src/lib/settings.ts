@@ -1,49 +1,31 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
+import { SETTING_KEYS, type AppSettings, type Setting, type SettingKey } from '@/types/database';
+import { type Db, now, run, selectAll } from './db';
 
-import type { AppSettings, Setting, SettingKey } from '@/types/database';
+import { DEFAULT_SETTINGS } from './settingsDefaults';
 
-// Seed values, kept in one named place so the public site has a known fallback
-// while the database remains the source of truth. Do not treat these as the
-// live values once settings are edited in admin.
-export const DEFAULT_SETTINGS: AppSettings = {
-  whatsapp_number: '917207022577',
-  email: 'thereddystack@gmail.com',
-  advance_percent: 50,
-  guarantee_text:
-    'Not live with first enquiries in the agreed window? We work free until it is.',
-};
+export { DEFAULT_SETTINGS };
 
-export async function getSettings(client: SupabaseClient | null): Promise<AppSettings | null> {
-  if (!client) return null;
-  const { data, error } = await client.from('settings').select('*').returns<Setting[]>();
-  if (error || !data) {
-    console.error('settings_fetch_failed', { reason: error?.message });
-    return null;
-  }
-
+export async function getSettings(client: Db | null): Promise<AppSettings | null> {
+  const data = await selectAll<Setting>(client, 'settings_fetch', 'SELECT * FROM settings');
+  if (!data) return null;
   const map = new Map(data.map((row) => [row.key, row.value]));
   return {
     whatsapp_number: map.get('whatsapp_number') ?? DEFAULT_SETTINGS.whatsapp_number,
     email: map.get('email') ?? DEFAULT_SETTINGS.email,
     advance_percent: Number(map.get('advance_percent') ?? DEFAULT_SETTINGS.advance_percent),
     guarantee_text: map.get('guarantee_text') ?? DEFAULT_SETTINGS.guarantee_text,
+    fx_rates: map.get('fx_rates') ?? DEFAULT_SETTINGS.fx_rates,
   };
 }
 
 /** Upserts one settings row (key/value). Admin only. */
-export async function saveSetting(
-  client: SupabaseClient | null,
-  key: SettingKey,
-  value: string,
-): Promise<boolean> {
-  if (!client) return false;
-  const { data: existing } = await client.from('settings').select('id').eq('key', key).maybeSingle();
-  const { error } = existing
-    ? await client.from('settings').update({ value }).eq('id', existing.id)
-    : await client.from('settings').insert({ key, value });
-  if (error) {
-    console.error('setting_save_failed', { key, reason: error.message });
-    return false;
-  }
-  return true;
+export async function saveSetting(client: Db | null, key: SettingKey, value: string): Promise<boolean> {
+  if (!SETTING_KEYS.includes(key)) return false;
+  const changed = await run(
+    client,
+    'setting_save',
+    'INSERT INTO settings (id, key, value) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = ?',
+    [crypto.randomUUID(), key, value, now()],
+  );
+  return changed === 1;
 }

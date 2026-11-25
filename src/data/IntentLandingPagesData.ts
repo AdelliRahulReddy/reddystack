@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { StaticImageData } from "next/image";
 
 import heroWebsite from "@/assets/img/portfolio/port-inner-up-1.jpg";
-import heroAutomation from "@/assets/img/portfolio/port-inner-up-5.jpg";
 import heroMvp from "@/assets/img/portfolio/port-inner-up-2.jpg";
 import shareCard from "@/assets/img/social/reddystack-share-v4.png";
 import {
@@ -1107,7 +1106,7 @@ export const intentLandingPages: IntentLandingPage[] = [
     includedBullets: [
       "Lean feature scoping around the core user journey",
       "Screen and workflow planning for a realistic first release",
-      "Founder-led delivery using AI-assisted build workflows where useful",
+      "Founder-led delivery with every build reviewed before it ships",
       "Post-launch iteration thinking so version one can evolve cleanly",
     ],
     processTitle: "How the MVP stays lean",
@@ -1173,200 +1172,6 @@ export const intentLandingPages: IntentLandingPage[] = [
       primary: "#ff759c",
       secondary: "#121212",
       glow: "rgba(255, 117, 156, 0.24)",
-    },
-  },
-  {
-    slug: "ai-automation-services-for-small-teams",
-    path: "/ai-automation",
-    navLabel: "AI Automation Services",
-    metaTitle: "AI Automation Services for Small Teams | ReddyStack",
-    metaDescription:
-      "AI automation services for small teams that need faster operations, better workflow consistency, and founder-led practical delivery.",
-    eyebrow: "Operations Automation Page",
-    shortTitle: "AI automation services",
-    headline: "AI automation services for small teams that need less manual work and better operational flow.",
-    intro:
-      "ReddyStack helps small teams design practical AI automations for repetitive business work. The focus is operational usefulness: clearer workflows, faster responses, and less time lost to manual follow-up.",
-    heroHighlights: [
-      "Workflow-first automation instead of novelty demos",
-      "Prompt engineering and handoff logic where it matters",
-      "Practical systems for lean teams across India and worldwide",
-    ],
-    fitTitle: "Repeated work with a checkable result",
-    fitIntro:
-      "This page is for founders, operators, and lean teams who want to reduce repetitive work, improve consistency, and create faster internal or client-facing processes without hiring for every repeated task.",
-    fitBullets: [
-      "Teams handling repeated lead, content, or operations workflows",
-      "Businesses that need automations connected to existing tools and forms",
-      "Operators who want better consistency without replacing everything at once",
-    ],
-    includedTitle: "What the automation work usually includes",
-    includedBullets: [
-      "Workflow mapping around repetitive business actions",
-      "Prompt logic and AI-assisted process design for common paths",
-      "Automation setup for lead handling, operations, and content workflows",
-      "Optional lightweight front-end layers when users need a cleaner interaction",
-    ],
-    processTitle: "How the work stays practical",
-    processSteps: [
-      {
-        label: "01. Map",
-        text: "Identify the repeated tasks, handoffs, and delays that actually deserve automation.",
-      },
-      {
-        label: "02. Design",
-        text: "Shape the logic so the automation is useful, trackable, and maintainable instead of brittle.",
-      },
-      {
-        label: "03. Integrate",
-        text: "Connect the workflow into real operations, forms, or customer handling where the time savings matter.",
-      },
-    ],
-    whyTitle: "Choose a repeated task with a clear correct outcome",
-    whyParagraphs: [
-      "Good starting candidates have regular inputs and a result someone can check: sorting enquiries, preparing a draft from approved facts or summarising an internal record. A process with changing rules and no owner usually needs clarification before automation.",
-      "Walk through several recent examples, including one that went wrong. Identify missing information, duplicate messages and decisions requiring judgement. Use fixed rules for predictable steps. Introduce AI where interpretation is useful, with validation before the output changes a record or reaches a customer.",
-      "Agree the approval boundary. A draft response can wait for a person; a simple internal notification may be sent automatically if that is authorised. The system should have limited access, a failure notification and a clear way to pause it. An instruction inside a customer message should not be able to change those permissions.",
-      "Measure the remaining review and correction work, provider costs and failure rate alongside any time saved. Start with a limited volume and expand only after the workflow behaves predictably. Assign an operator who can respond when an integration or business rule changes."
-    ],
-    pricingTitle: "Pricing approach",
-    pricingText:
-      "The estimate depends on connected tools, data, branching, approval steps and failure recovery. Usage charges and subscriptions may recur even when no development is happening. Share expected volume and existing tools so the proposal can explain both implementation and operating costs.",
-    finalCtaTitle: "Turn repeated work into a cleaner system your team can actually use.",
-    finalCtaText:
-      "If your team is losing time to manual follow-up, content handling, or scattered ops, start with a practical automation brief.",
-    faqItems: [
-      {
-        question: "Are AI automations useful for very small teams?",
-        answer:
-          "Yes. Small teams often feel the time cost of repeated manual work most intensely, which makes focused automation especially valuable.",
-        some_features: ["Small Teams", "Time Savings", "Automation"],
-      },
-      {
-        question: "Can automations work with our existing tools?",
-        answer:
-          "Yes. ReddyStack can connect automations to existing forms, workflows, and lightweight interfaces when the goal is to reduce friction rather than rebuild everything.",
-        some_features: ["Existing Tools", "Forms", "Workflows"],
-      },
-      {
-        question: "Do you work only with Hyderabad-based companies?",
-        answer:
-          "No. ReddyStack is based in Hyderabad and works with teams across India and international markets through remote-friendly delivery.",
-        some_features: ["Hyderabad", "India", "International"],
-      },
-    ],
-    relatedServiceSlug: "ai-automations",
-    relatedBlogSlug: "ai-automations-small-teams-can-actually-use",
-    relatedProjectSlug: "telegram-auto-reply-bot",
-    heroImage: heroAutomation,
-    accent: {
-      primary: "#19b3f1",
-      secondary: "#121212",
-      glow: "rgba(25, 179, 241, 0.24)",
-    },
-  },
-  {
-    slug: "ai-chatbot-development",
-    path: "/ai-chatbot-development",
-    navLabel: "AI Chatbot Development Services",
-    metaTitle: "AI Chatbot Development Services | ReddyStack",
-    metaDescription:
-      "AI chatbot development services for websites, lead handling, support flows, and small-team workflows with practical scope and honest limitations.",
-    eyebrow: "AI Chatbot Service Page",
-    shortTitle: "AI chatbot development",
-    headline: "AI chatbot development services for lead handling, support, and practical business workflows.",
-    intro:
-      "Build a website assistant for a defined set of questions, useful enquiry collection and a clear handoff to a person. ReddyStack scopes the knowledge, allowed actions and fallback behaviour before choosing the chatbot setup.",
-    heroHighlights: [
-      "Website chatbots for lead capture and support routing",
-      "Prompt logic, fallback messages, and human handoff paths",
-      "Built for small teams that need practical automation, not novelty demos",
-    ],
-    fitTitle: "Common questions and clear handoffs",
-    fitIntro:
-      "This page is for founders, service businesses, and small teams that want a chatbot to answer common questions, collect useful lead context, or reduce repetitive response work without pretending automation can replace every human conversation.",
-    fitBullets: [
-      "You need a website chatbot connected to contact, WhatsApp, or inquiry flow",
-      "You want clearer response logic for repeated questions and lead qualification",
-      "You need honest fallback handling when the bot should send the user to a person",
-    ],
-    includedTitle: "What AI chatbot development can include",
-    includedBullets: [
-      "Conversation mapping around common buyer questions and support intents",
-      "Prompt design, response rules, fallback logic, and escalation paths",
-      "Lead qualification questions and contact handoff to form, email, or WhatsApp",
-      "Website integration planning and testing for mobile-first visitors",
-      "Analytics-ready events where the chatbot is part of a lead generation flow",
-    ],
-    processTitle: "How the chatbot build stays useful",
-    processSteps: [
-      {
-        label: "01. Map questions",
-        text: "List the real questions users ask and decide which answers should be automated.",
-      },
-      {
-        label: "02. Design flow",
-        text: "Shape the conversation, lead fields, fallbacks, and handoff points around useful outcomes.",
-      },
-      {
-        label: "03. Test and refine",
-        text: "Check the chatbot on mobile and desktop so answers stay clear and escalation is easy.",
-      },
-    ],
-    whyTitle: "Make the bot's limits useful to the visitor",
-    whyParagraphs: [
-      "Begin with questions people actually ask and approved answers about the business. Service eligibility, coverage, opening hours and the quoting process are useful candidates. Identify who keeps those answers current. A chatbot cannot reliably explain a changing offer when its source material is outdated.",
-      "Decide what happens when the answer is missing or uncertain. The assistant can say it cannot confirm a detail and offer a contact route, rather than inventing a price or availability. Keep that human contact route easy to find even when the bot is working normally.",
-      "For enquiry collection, ask only for information needed for the agreed handoff and explain what happens next. A visitor entering an email address is not permission for unrelated actions. If the bot connects to account data or tools, permissions and validation need to be enforced by the application, not merely requested in the prompt.",
-      "Test conflicting requests, unsupported questions, long messages and mobile use. Review transcripts only within the agreed data-handling arrangements. Track whether people reach a useful answer or handoff, not just how many messages they exchange. Repeated confusion is a reason to improve the source content or flow."
-    ],
-    pricingTitle: "AI chatbot pricing approach",
-    pricingText:
-      "Scope depends on knowledge sources, conversation paths, integrations, permitted actions and monitoring needs. A question-answering assistant is different from a bot that changes bookings or accesses private accounts. Hosting, model usage, provider subscriptions and ongoing content updates should be stated separately where applicable.",
-    finalCtaTitle: "Build a chatbot that helps users reach the next step faster.",
-    finalCtaText:
-      "If you need AI chatbot development for lead handling or support, start with the questions users ask most often and ReddyStack will shape the right first version.",
-    faqItems: [
-      {
-        question: "What can an AI chatbot do for a small business website?",
-        answer:
-          "An AI chatbot can answer common questions, collect lead context, guide users to the right service, and hand conversations to a form, email, or WhatsApp when human follow-up is needed.",
-        some_features: ["Lead Capture", "Common Questions", "Human Handoff"],
-      },
-      {
-        question: "Can a chatbot replace support completely?",
-        answer:
-          "No. A chatbot should handle repeated questions and simple routing, but important sales, support, or exception cases still need a clear human handoff.",
-        some_features: ["Honest Limits", "Support Routing", "Fallbacks"],
-      },
-      {
-        question: "Can the chatbot connect with existing contact flows?",
-        answer:
-          "Yes. The chatbot can be planned around contact forms, email, WhatsApp, or other lightweight handoff paths when the goal is to reduce friction for users.",
-        some_features: ["Forms", "WhatsApp", "Email Handoff"],
-      },
-      {
-        question: "Do you build chatbot content and prompt logic?",
-        answer:
-          "Yes. Conversation structure, answer guidelines, prompt logic, fallback handling, and testing are part of the work when they are needed for the chatbot to be useful.",
-        some_features: ["Prompt Logic", "Conversation Design", "Testing"],
-      },
-    ],
-    relatedServiceSlug: "ai-automations",
-    relatedBlogSlug: "ai-automations-small-teams-can-actually-use",
-    relatedProjectSlug: "telegram-auto-reply-bot",
-    keywords: [
-      "AI chatbot development",
-      "website chatbot development",
-      "AI chatbot for small business",
-      "lead generation chatbot",
-      "customer support chatbot",
-    ],
-    heroImage: heroAutomation,
-    accent: {
-      primary: "#19b3f1",
-      secondary: "#121212",
-      glow: "rgba(25, 179, 241, 0.24)",
     },
   },
   {

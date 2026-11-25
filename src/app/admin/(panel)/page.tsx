@@ -1,4 +1,5 @@
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { listEnquiries } from '@/lib/enquiries';
 import { countEnquiriesByStatus, countEnquiriesSince, listMostPickedServices } from '@/lib/stats';
 import { startOfTodayIso, startOfWeekIso } from '@/lib/dates';
@@ -18,7 +19,8 @@ function formatIst(iso: string): string {
 }
 
 const DashboardPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
 
   const [today, week, byStatus, mostPicked, latest] = await Promise.all([
     countEnquiriesSince(client, startOfTodayIso()),

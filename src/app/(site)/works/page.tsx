@@ -5,13 +5,13 @@ import PageHero from '@/components/blocks/PageHero';
 import ContentUnavailable from '@/components/blocks/ContentUnavailable';
 import WorkShowcase from '@/components/work/WorkShowcase';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 
 export const metadata: Metadata = buildPageMetadata('works');
 
 const WorksPage = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const works = await listVisibleWorks(client);
 
   const breadcrumbSchema = buildBreadcrumbSchema([

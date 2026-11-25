@@ -4,12 +4,12 @@ import { listBundles } from '@/lib/bundles';
 import { listFaqs } from '@/lib/faqs';
 import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 export const metadata = buildPageMetadata('pricing');
 
 const PricingRoute = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const [bundles, services, faqs, settings] = await Promise.all([
     listBundles(client),
     listActiveServices(client),

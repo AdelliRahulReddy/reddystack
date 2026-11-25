@@ -4,9 +4,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Faq, SiteContent } from '@/types/database';
-import { deleteFaq, saveFaq } from '@/lib/faqs';
-import { saveSiteContent, type SiteContentSection } from '@/lib/siteContent';
-import { getBrowserClient } from '@/lib/supabase/client';
+import { deleteFaq, saveFaq, saveSiteContent } from '@/lib/adminClient';
+import type { SiteContentSection } from '@/lib/siteContent';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -50,10 +49,8 @@ function SectionRow({ section, onSaved }: { section: SiteContent; onSaved: () =>
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveSiteContent(client, section.section as SiteContentSection, { title, body, is_shown: isShown });
+    await saveSiteContent(section.section as SiteContentSection, { title, body, is_shown: isShown });
     setSaving(false);
     setEditing(false);
     onSaved();
@@ -112,19 +109,15 @@ function FaqRow({ faq, onSaved }: { faq: Faq; onSaved: () => void }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveFaq(client, { id: faq.id, question, answer, is_shown: isShown, sort_order: faq.sort_order });
+    await saveFaq({ id: faq.id, question, answer, is_shown: isShown, sort_order: faq.sort_order });
     setSaving(false);
     setEditing(false);
     onSaved();
   };
 
   const remove = async () => {
-    const client = getBrowserClient();
-    if (!client) return;
-    await deleteFaq(client, faq.id);
+    await deleteFaq(faq.id);
     onSaved();
   };
 
@@ -182,10 +175,8 @@ function NewFaqForm({ onSaved }: { onSaved: () => void }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveFaq(client, { question, answer });
+    await saveFaq({ question, answer });
     setSaving(false);
     setQuestion('');
     setAnswer('');

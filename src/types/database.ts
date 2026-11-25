@@ -1,10 +1,12 @@
-// Shared Supabase row/insert types.
+// Shared database row/insert types.
 //
-// Column shapes mirror supabase/migrations/001_tables.sql (the live schema,
-// verified 2026-10-25). Every table id is a UUID (string). Money is whole INR
-// integers. Keep this file in sync with 001_tables.sql when columns change.
+// Column shapes mirror d1/migrations (Cloudflare D1). Every id is a UUID
+// string. Money is a whole number in the row's currency. Keep in sync with
+// the migrations when columns change.
 
 export type BillingType = 'one_time' | 'monthly';
+
+export type Currency = 'INR' | 'USD';
 
 export type EnquiryStatus = 'new' | 'contacted' | 'quoted' | 'won' | 'lost';
 
@@ -23,6 +25,7 @@ export interface Service {
   delivery_time: string;
   billing_type: BillingType;
   base_price: number;
+  currency: Currency;
   is_active: boolean;
   sort_order: number;
 }
@@ -41,6 +44,7 @@ export interface Bundle {
   slug: string;
   description: string;
   fixed_price: number;
+  currency: Currency;
   guarantee_text: string;
   is_active: boolean;
 }
@@ -136,6 +140,7 @@ export const SETTING_KEYS = [
   'email',
   'advance_percent',
   'guarantee_text',
+  'fx_rates',
 ] as const;
 
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -145,6 +150,8 @@ export interface AppSettings {
   email: string;
   advance_percent: number;
   guarantee_text: string;
+  /** Approximate local currency per 1 USD, e.g. "SGD=1.30,AED=3.67". */
+  fx_rates: string;
 }
 
 // Insert payloads (columns the public site is allowed to write).

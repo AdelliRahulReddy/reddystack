@@ -5,12 +5,12 @@ import PageHero from '@/components/blocks/PageHero';
 import ProcessView from '@/components/views/ProcessView';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 export const metadata: Metadata = buildPageMetadata('process');
 
 const ProcessPage = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const settings = await getSettings(client);
   const advancePercent = settings?.advance_percent ?? DEFAULT_SETTINGS.advance_percent;
 

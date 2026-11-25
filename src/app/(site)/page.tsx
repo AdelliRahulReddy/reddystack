@@ -11,7 +11,7 @@ import { listBundles } from '@/lib/bundles';
 import { listFaqs } from '@/lib/faqs';
 import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 import { defaultFaqs } from '@/content/plainOffer';
 
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const MainHome = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
 
   const [bundles, services, works, faqs, settings] = await Promise.all([
     listBundles(client),

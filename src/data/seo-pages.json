@@ -2246,7 +2246,7 @@
           "Website service: “Give customers a clearer way to request a quote. Explore a landing page built around your offer, contact flow and mobile experience.”",
           "Ad creative service: “Need a clearer campaign message? Plan ad images, video edits and copy around one offer and an agreed creative brief.”",
           "Local SEO service: “Help customers understand where you work and what you offer. Review your website and eligible Google Business Profile information.”",
-          "AI presenter service: “Explain a product or service with an AI-presenter video. Start with an approved script, accurate assets and a clear next step.”"
+          "digital presenter service: “Explain a product or service with a digital-presenter video. Start with an approved script, accurate assets and a clear next step.”"
         ]
       },
       {
@@ -2334,7 +2334,7 @@
       {
         "title": "Approve before production",
         "body": [
-          "Check that every shot has an available asset or a defined creation task. Confirm captions, safe areas and crop requirements for each placement. Record which elements may be AI generated and which must reproduce the real product accurately. Review the script, storyboard and claim evidence together so the editor does not have to invent proof or change the offer to fill a missing shot."
+          "Check that every shot has an available asset or a defined creation task. Confirm captions, safe areas and crop requirements for each placement. Record which elements may be generated and which must reproduce the real product accurately. Review the script, storyboard and claim evidence together so the editor does not have to invent proof or change the offer to fill a missing shot."
         ]
       },
       {
@@ -2459,19 +2459,19 @@
     "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI UGC vs Human UGC: Choosing the Right Format",
-    "description": "Compare AI UGC-style video and human UGC by use case, authenticity, cost, and production needs. Choose a format without misrepresenting real experience.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "AI UGC-style video uses a synthetic presenter or generated production elements to resemble familiar social-video formats. Human UGC comes from a real person; the two should not be presented as interchangeable evidence.",
+    "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
+    "description": "Compare UGC-style video and human UGC by use case, authenticity, cost, and production needs. Choose a format without misrepresenting real experience.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "UGC-style video uses a synthetic presenter or generated production elements to resemble familiar social-video formats. Human UGC comes from a real person; the two should not be presented as interchangeable evidence.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
         "title": "Compare what the viewer is being shown",
         "body": [
-          "A synthetic presenter can deliver an approved explanation. A real customer can describe an experience they actually had. An AI-presented script should not be framed as a customer testimonial or personal experience that never occurred."
+          "A synthetic presenter can deliver an approved explanation. A real customer can describe an experience they actually had. A script read by a digital presenter should not be framed as a customer testimonial or personal experience that never occurred."
         ],
         "bullets": [
-          "AI presenter: useful for controlled scripts, explainers and planned versioning.",
+          "digital presenter: useful for controlled scripts, explainers and planned versioning.",
           "Human creator: useful when authentic use, personality or lived experience is central.",
           "Product footage: valuable when viewers need to see the real item or workflow.",
           "Hybrid: combine an accurately labelled presenter with genuine product demonstrations."
@@ -2506,7 +2506,7 @@
       {
         "title": "Review what the viewer will reasonably believe",
         "body": [
-          "Watch the full video with its caption and landing page. Does the framing imply an independent review, a customer endorsement or a real event? If so, the underlying evidence and permissions need to support that interpretation. A small AI label cannot repair an invented success story.",
+          "Watch the full video with its caption and landing page. Does the framing imply an independent review, a customer endorsement or a real event? If so, the underlying evidence and permissions need to support that interpretation. A small \"generated\" label cannot repair an invented success story.",
           "Choose the route that communicates the offer accurately and can be maintained as the product changes. Measure suitable enquiries or purchases when the asset is used in a campaign. A lifelike presenter is a production characteristic, not proof that the message will persuade the right audience."
         ]
       },
@@ -2515,15 +2515,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI Product Demo Video Concepts and Briefs",
+            "title": "Product Demo Video Concepts and Briefs",
             "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2535,10 +2535,10 @@
     "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Presenter Video Workflow",
-    "description": "A reliable AI-presenter workflow starts with the message and ends with a human review of the exported video. Generating a talking avatar is only one production step.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "A reliable AI-presenter workflow starts with the message and ends with a human review of the exported video. Generating a talking avatar is only one production step.",
+    "title": "Digital Presenter Video Workflow",
+    "description": "A reliable digital-presenter workflow starts with the message and ends with a human review of the exported video. Generating a talking avatar is only one production step.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "A reliable digital-presenter workflow starts with the message and ends with a human review of the exported video. Generating a talking avatar is only one production step.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -2591,15 +2591,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Product Demo Video Examples and Briefs",
+            "title": "Product Demo Video Examples and Briefs",
             "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2611,16 +2611,16 @@
     "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Product Demo Video Examples and Briefs",
-    "description": "Explore original AI-assisted product demo concepts and briefs. Plan clear scripts and visuals without presenting unverified footage as a live product demonstration.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "An AI-assisted product demo should make the real product easier to understand. The concepts below are original script and shot-list ideas to adapt, not published videos, client results or verified product demonstrations.",
+    "title": "Product Demo Video Examples and Briefs",
+    "description": "Explore original tool-assisted product demo concepts and briefs. Plan clear scripts and visuals without presenting unverified footage as a live product demonstration.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "A product demo should make the real product easier to understand. The concepts below are original script and shot-list ideas to adapt, not published videos, client results or verified product demonstrations.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
         "title": "Three illustrative demo concepts",
         "body": [
-          "Software: an AI presenter introduces a scheduling task, then a real screen recording shows the available booking flow. Use a test account and blur or replace personal details.",
+          "Software: a digital presenter introduces a scheduling task, then a real screen recording shows the available booking flow. Use a test account and blur or replace personal details.",
           "Physical product: a presenter explains one feature while actual footage shows the item in use. Keep dimensions, labels, colours and included accessories accurate.",
           "Digital service: a presenter outlines the delivery steps while approved diagrams or screen captures show the agreed process. Do not invent a dashboard or result that the service does not provide."
         ]
@@ -2663,15 +2663,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2683,10 +2683,10 @@
     "path": "/blog/ai-ugc-videos/ai-video-ad-script-template",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Video Ad Script Template",
-    "description": "Use an AI video ad script template to structure the hook, offer, evidence, and call to action. Review spoken copy before generating your video.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "An AI video script should be written for spoken delivery and checked against real evidence. Approve the wording before generation so the presenter does not become the first place an unclear offer is discovered.",
+    "title": "Video Ad Script Template",
+    "description": "Use a digital-presenter video ad script template to structure the hook, offer, evidence, and call to action. Review spoken copy before generating your video.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "A digital-presenter video script should be written for spoken delivery and checked against real evidence. Approve the wording before generation so the presenter does not become the first place an unclear offer is discovered.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -2740,15 +2740,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2760,10 +2760,10 @@
     "path": "/blog/ai-ugc-videos/ai-ugc-video-cost",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI UGC-Style Video Cost: Scope the Quote",
-    "description": "Scope AI UGC-style video costs across concepts, generation, editing, revisions, and formats. Compare quotes against the deliverables you need.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "AI UGC-style video pricing depends on the production scope, not only the final video length. A useful quote separates concept work, generation, editing and the versions you need to publish.",
+    "title": "UGC-Style Video Cost: Scope the Quote",
+    "description": "Scope UGC-style video costs across concepts, generation, editing, revisions, and formats. Compare quotes against the deliverables you need.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "UGC-style video pricing depends on the production scope, not only the final video length. A useful quote separates concept work, generation, editing and the versions you need to publish.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -2817,15 +2817,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2837,10 +2837,10 @@
     "path": "/blog/ai-ugc-videos/ai-video-brand-consistency",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Video Brand Consistency Checklist",
-    "description": "Consistent AI video production needs a shared reference for what must stay the same. Create a small brand and production checklist before generating a series of clips.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "Consistent AI video production needs a shared reference for what must stay the same. Create a small brand and production checklist before generating a series of clips.",
+    "title": "Digital Presenter Video Brand Consistency Checklist",
+    "description": "Consistent digital-presenter video production needs a shared reference for what must stay the same. Create a small brand and production checklist before generating a series of clips.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "Consistent digital-presenter video production needs a shared reference for what must stay the same. Create a small brand and production checklist before generating a series of clips.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -2894,15 +2894,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -2914,9 +2914,9 @@
     "path": "/blog/ai-ugc-videos/ai-ugc-video-disclosure",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI UGC-Style Video Disclosure: A Review Checklist",
-    "description": "Review AI UGC-style video disclosures, synthetic presenters, and commercial relationships. Use this checklist alongside current platform and local rules.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "title": "UGC-Style Video Disclosure: A Review Checklist",
+    "description": "Review UGC-style video disclosures, synthetic presenters, and commercial relationships. Use this checklist alongside current platform and local rules.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
     "intro": "Disclosure should help viewers understand synthetic presentation and commercial relationships. The right treatment depends on the content, platform and target jurisdiction, so review current rules before publishing.",
     "publishedAt": "2026-09-12",
     "sections": [
@@ -2935,7 +2935,7 @@
       {
         "title": "Review what an ordinary viewer would infer",
         "body": [
-          "An illustrative AI presenter explaining a website service can be described as an AI presenter. A script saying “I bought this and doubled my sales” creates a purported personal experience and result that need real evidence; labelling the speaker AI does not make a fabricated claim true. Check the complete video, caption, landing page and visual context together."
+          "An illustrative digital presenter explaining a website service can be described as a digital presenter. A script saying “I bought this and doubled my sales” creates a purported personal experience and result that need real evidence; labelling the speaker as generated does not make a fabricated claim true. Check the complete video, caption, landing page and visual context together."
         ]
       },
       {
@@ -2947,8 +2947,8 @@
       {
         "title": "Describe the content plainly",
         "body": [
-          "Use wording the viewer can understand, such as ‘AI presenter’ when that accurately describes the speaker. Keep the explanation connected to the part of the video that could be misunderstood. A vague production credit may not explain that a realistic speaker is synthetic.",
-          "Separate a presenter from an endorsement. A scripted explanation of a product is different from a customer saying it solved a personal problem. If the story did not happen, remove the testimonial framing. Changing the face or adding an AI label does not turn a fictional experience into evidence."
+          "Use wording the viewer can understand, such as ‘digital presenter’ when that accurately describes the speaker. Keep the explanation connected to the part of the video that could be misunderstood. A vague production credit may not explain that a realistic speaker is synthetic.",
+          "Separate a presenter from an endorsement. A scripted explanation of a product is different from a customer saying it solved a personal problem. If the story did not happen, remove the testimonial framing. Changing the face or adding a \"generated\" label does not turn a fictional experience into evidence."
         ]
       },
       {
@@ -2986,15 +2986,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -3006,10 +3006,10 @@
     "path": "/blog/ai-ugc-videos/ai-video-localization-checklist",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Video Localization Checklist",
-    "description": "Localize AI videos with checks for translation, pronunciation, visuals, pricing, and offers. Review the final result with the intended audience in mind.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "Localizing an AI video means adapting its meaning and offer for the intended audience. Translation alone does not resolve differences in pronunciation, pricing, delivery or customer expectations.",
+    "title": "Digital Presenter Video Localization Checklist",
+    "description": "Localize digital-presenter videos with checks for translation, pronunciation, visuals, pricing, and offers. Review the final result with the intended audience in mind.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "Localizing a digital-presenter video means adapting its meaning and offer for the intended audience. Translation alone does not resolve differences in pronunciation, pricing, delivery or customer expectations.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -3063,15 +3063,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -3083,10 +3083,10 @@
     "path": "/blog/ai-ugc-videos/ai-video-quality-checklist",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI Video Quality Checklist Before Publishing",
-    "description": "Review the final AI-assisted video as an advertisement a customer will see. Technical export success is not the same as an accurate, understandable and publishable asset.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "Review the final AI-assisted video as an advertisement a customer will see. Technical export success is not the same as an accurate, understandable and publishable asset.",
+    "title": "Digital Presenter Video Quality Checklist Before Publishing",
+    "description": "Review the final tool-assisted video as an advertisement a customer will see. Technical export success is not the same as an accurate, understandable and publishable asset.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "Review the final tool-assisted video as an advertisement a customer will see. Technical export success is not the same as an accurate, understandable and publishable asset.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -3147,15 +3147,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -3167,10 +3167,10 @@
     "path": "/blog/ai-ugc-videos/ai-ugc-ad-examples",
     "parent": "/blog/ai-ugc-videos",
     "kind": "guide",
-    "title": "AI UGC-Style Ad Concepts and Scripts",
-    "description": "Explore original AI UGC-style ad concepts and scripts for synthetic presenters. Adapt clear offer explanations without presenting them as published campaigns or customer testimonials.",
-    "subtitle": "AI UGC-style video guides · ReddyStack · Updated 22 September 2026",
-    "intro": "These original AI UGC-style ad concepts show how a synthetic presenter can explain an offer without pretending to be a customer. They are script and production starting points, not published client campaigns or performance evidence.",
+    "title": "UGC-Style Ad Concepts and Scripts",
+    "description": "Explore original UGC-style ad concepts and scripts for synthetic presenters. Adapt clear offer explanations without presenting them as published campaigns or customer testimonials.",
+    "subtitle": "UGC-style video guides · ReddyStack · Updated 22 September 2026",
+    "intro": "These original UGC-style ad concepts show how a synthetic presenter can explain an offer without pretending to be a customer. They are script and production starting points, not published client campaigns or performance evidence.",
     "publishedAt": "2026-09-12",
     "sections": [
       {
@@ -3223,15 +3223,15 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           }
         ]
@@ -4900,15 +4900,15 @@
     "path": "/blog/ai-ugc-videos",
     "parent": "/blog",
     "kind": "hub",
-    "title": "AI UGC-style video guides",
+    "title": "UGC-style video guides",
     "description": "Practical ai ugc-style video guides from ReddyStack: checklists, planning examples and templates to help make better decisions.",
     "subtitle": "ReddyStack Insights",
-    "intro": "AI UGC-style videos use generated presenters or voices in a creator-style format. They can explain an offer, but they do not establish a real person's experience with a product. These guides cover where the format fits, how to brief it and what to check before publishing.",
+    "intro": "UGC-style videos use generated presenters or voices in a creator-style format. They can explain an offer, but they do not establish a real person's experience with a product. These guides cover where the format fits, how to brief it and what to check before publishing.",
     "sections": [
       {
         "title": "Decide what must be real",
         "body": [
-          "Start with the comparison between AI and human UGC. If the message depends on a customer's experience, a physical product test or an expert's personal judgement, generated presentation cannot supply that evidence. Choose real footage and authorised contributors for those parts.",
+          "Start with the comparison between digital-presenter and human UGC. If the message depends on a customer's experience, a physical product test or an expert's personal judgement, generated presentation cannot supply that evidence. Choose real footage and authorised contributors for those parts.",
           "For an explanation or demonstration, collect approved product images, screen recordings and factual notes. Use the workflow and script guides to decide what the presenter says and what viewers actually see. Do not leave the generator to invent a product feature or a result."
         ]
       },
@@ -4924,43 +4924,43 @@
         "body": [],
         "links": [
           {
-            "title": "AI UGC vs Human UGC: Choosing the Right Format",
+            "title": "Digital Presenter vs Human UGC: Choosing the Right Format",
             "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
           },
           {
-            "title": "AI Presenter Video Workflow",
+            "title": "Digital Presenter Video Workflow",
             "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
           },
           {
-            "title": "AI Product Demo Video Examples and Briefs",
+            "title": "Product Demo Video Examples and Briefs",
             "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
           },
           {
-            "title": "AI Video Ad Script Template",
+            "title": "Video Ad Script Template",
             "path": "/blog/ai-ugc-videos/ai-video-ad-script-template"
           },
           {
-            "title": "AI UGC-Style Video Cost: Scope the Quote",
+            "title": "UGC-Style Video Cost: Scope the Quote",
             "path": "/blog/ai-ugc-videos/ai-ugc-video-cost"
           },
           {
-            "title": "AI Video Brand Consistency Checklist",
+            "title": "Digital Presenter Video Brand Consistency Checklist",
             "path": "/blog/ai-ugc-videos/ai-video-brand-consistency"
           },
           {
-            "title": "AI UGC-Style Video Disclosure: A Review Checklist",
+            "title": "UGC-Style Video Disclosure: A Review Checklist",
             "path": "/blog/ai-ugc-videos/ai-ugc-video-disclosure"
           },
           {
-            "title": "AI Video Localization Checklist",
+            "title": "Digital Presenter Video Localization Checklist",
             "path": "/blog/ai-ugc-videos/ai-video-localization-checklist"
           },
           {
-            "title": "AI Video Quality Checklist Before Publishing",
+            "title": "Digital Presenter Video Quality Checklist Before Publishing",
             "path": "/blog/ai-ugc-videos/ai-video-quality-checklist"
           },
           {
-            "title": "AI UGC-Style Ad Examples and Concepts",
+            "title": "UGC-Style Ad Examples and Concepts",
             "path": "/blog/ai-ugc-videos/ai-ugc-ad-examples"
           }
         ]
@@ -4972,7 +4972,7 @@
         ],
         "links": [
           {
-            "title": "AI UGC-style video production",
+            "title": "UGC-style video production",
             "path": "/service/ai-ugc-videos"
           },
           {
@@ -5167,7 +5167,7 @@
     "title": "Rahul Reddy Adelli",
     "description": "Meet Rahul Reddy Adelli, founder of ReddyStack, a proof-first digital growth studio based in Hyderabad and working worldwide.",
     "subtitle": "Built by Rahul Reddy",
-    "intro": "I am Rahul Reddy Adelli, the founder of ReddyStack in Hyderabad, India. I started ReddyStack in April 2026 and lead every engagement directly. ReddyStack connects web, search, paid acquisition, creative, tracking, and automation around one defined growth problem, with transparent AI use and clear evidence before scale.",
+    "intro": "I am Rahul Reddy Adelli, the founder of ReddyStack in Hyderabad, India. I started ReddyStack in April 2026 and lead every engagement directly. ReddyStack connects web, search, paid acquisition, creative, tracking, and automation around one defined growth problem, with transparent delivery and clear evidence before scale.",
     "sections": [
       {
         "title": "How ReddyStack works",

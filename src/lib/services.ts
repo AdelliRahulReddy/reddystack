@@ -1,112 +1,86 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Currency, Service, ServiceOption } from '@/types/database';
+import { type Db, now, run, selectAll } from './db';
 
-import type { Service, ServiceOption } from '@/types/database';
+// Public + admin reads/writes for the services catalogue. Reads return null
+// when the database is unavailable, so callers can show an honest state.
 
-// Public + admin reads/writes for the services catalogue. Every function
-// returns null when Supabase is not configured or the call fails, so callers
-// can fall back to a known-good static value instead of showing a fake one.
-
-export async function listActiveServices(client: SupabaseClient | null): Promise<Service[] | null> {
-  if (!client) return null;
-  const { data, error } = await client
-    .from('services')
-    .select('*')
-    .eq('is_active', true)
-    .order('sort_order', { ascending: true })
-    .returns<Service[]>();
-  if (error) {
-    console.error('services_list_failed', { reason: error.message });
-    return null;
-  }
-  return data ?? [];
+/** Active services in one currency: INR for India pages, USD for country pages. */
+export async function listActiveServices(client: Db | null, currency: Currency = 'INR'): Promise<Service[] | null> {
+  return selectAll<Service>(
+    client,
+    'services_list',
+    'SELECT * FROM services WHERE is_active = 1 AND currency = ? ORDER BY sort_order',
+    [currency],
+    ['is_active'],
+  );
 }
 
-export async function listAllServices(client: SupabaseClient | null): Promise<Service[] | null> {
-  if (!client) return null;
-  const { data, error } = await client
-    .from('services')
-    .select('*')
-    .order('sort_order', { ascending: true })
-    .returns<Service[]>();
-  if (error) {
-    console.error('services_list_all_failed', { reason: error.message });
-    return null;
-  }
-  return data ?? [];
+export async function listAllServices(client: Db | null): Promise<Service[] | null> {
+  return selectAll<Service>(client, 'services_list_all', 'SELECT * FROM services ORDER BY currency DESC, sort_order', [], ['is_active']);
 }
 
-export async function listServiceOptions(client: SupabaseClient | null): Promise<ServiceOption[] | null> {
-  if (!client) return null;
-  const { data, error } = await client.from('service_options').select('*').returns<ServiceOption[]>();
-  if (error) {
-    console.error('service_options_list_failed', { reason: error.message });
-    return null;
-  }
-  return data ?? [];
+export async function listServiceOptions(client: Db | null): Promise<ServiceOption[] | null> {
+  return selectAll<ServiceOption>(client, 'service_options_list', 'SELECT * FROM service_options');
 }
 
 export type ServiceInput = Partial<Service>;
 
 /** Insert or update one service. Used only from the admin panel. */
-export async function saveService(client: SupabaseClient | null, service: ServiceInput): Promise<boolean> {
-  if (!client || !service.name?.trim()) return false;
-  const payload = {
-    name: service.name,
-    slug: service.slug ?? slugify(service.name),
-    description: service.description ?? '',
-    includes: service.includes ?? '',
-    excludes: service.excludes ?? '',
-    delivery_time: service.delivery_time ?? '',
-    billing_type: service.billing_type ?? 'one_time',
-    base_price: service.base_price ?? 0,
-    is_active: service.is_active ?? true,
-    sort_order: service.sort_order ?? 0,
-  };
-  const { error } = service.id
-    ? await client.from('services').update(payload).eq('id', service.id)
-    : await client.from('services').insert(payload);
-  if (error) {
-    console.error('service_save_failed', { reason: error.message });
-    return false;
-  }
-  return true;
+export async function saveService(client: Db | null, service: ServiceInput): Promise<boolean> {
+  if (!service.name?.trim()) return false;
+  const values = [
+    service.name,
+    service.slug || slugify(service.name),
+    service.description ?? '',
+    service.includes ?? '',
+    service.excludes ?? '',
+    service.delivery_time ?? '',
+    service.billing_type ?? 'one_time',
+    service.base_price ?? 0,
+    service.currency ?? 'INR',
+    service.is_active === false ? 0 : 1,
+    service.sort_order ?? 0,
+  ];
+  const changed = service.id
+    ? await run(
+        client,
+        'service_save',
+        `UPDATE services SET name = ?, slug = ?, description = ?, includes = ?, excludes = ?, delivery_time = ?,
+         billing_type = ?, base_price = ?, currency = ?, is_active = ?, sort_order = ?, updated_at = ? WHERE id = ?`,
+        [...values, now(), service.id],
+      )
+    : await run(
+        client,
+        'service_save',
+        `INSERT INTO services (id, name, slug, description, includes, excludes, delivery_time, billing_type, base_price, currency, is_active, sort_order)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [crypto.randomUUID(), ...values],
+      );
+  return changed === 1;
 }
 
-export async function setServiceActive(
-  client: SupabaseClient | null,
-  id: string,
-  isActive: boolean,
-): Promise<boolean> {
-  if (!client) return false;
-  const { error } = await client.from('services').update({ is_active: isActive }).eq('id', id);
-  if (error) {
-    console.error('service_toggle_failed', { reason: error.message });
-    return false;
-  }
-  return true;
+export async function setServiceActive(client: Db | null, id: string, isActive: boolean): Promise<boolean> {
+  return (await run(client, 'service_toggle', 'UPDATE services SET is_active = ?, updated_at = ? WHERE id = ?', [isActive ? 1 : 0, now(), id])) === 1;
 }
 
 export type ServiceOptionInput = Partial<ServiceOption> & { service_id: string; option_name: string };
 
-export async function saveServiceOption(
-  client: SupabaseClient | null,
-  option: ServiceOptionInput,
-): Promise<boolean> {
-  if (!client) return false;
-  const payload = {
-    service_id: option.service_id,
-    option_name: option.option_name,
-    extra_price: option.extra_price ?? 0,
-    description: option.description ?? '',
-  };
-  const { error } = option.id
-    ? await client.from('service_options').update(payload).eq('id', option.id)
-    : await client.from('service_options').insert(payload);
-  if (error) {
-    console.error('service_option_save_failed', { reason: error.message });
-    return false;
-  }
-  return true;
+export async function saveServiceOption(client: Db | null, option: ServiceOptionInput): Promise<boolean> {
+  const values = [option.service_id, option.option_name, option.extra_price ?? 0, option.description ?? ''];
+  const changed = option.id
+    ? await run(
+        client,
+        'service_option_save',
+        'UPDATE service_options SET service_id = ?, option_name = ?, extra_price = ?, description = ?, updated_at = ? WHERE id = ?',
+        [...values, now(), option.id],
+      )
+    : await run(
+        client,
+        'service_option_save',
+        'INSERT INTO service_options (id, service_id, option_name, extra_price, description) VALUES (?, ?, ?, ?, ?)',
+        [crypto.randomUUID(), ...values],
+      );
+  return changed === 1;
 }
 
 function slugify(name: string): string {

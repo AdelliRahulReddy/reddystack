@@ -8,8 +8,8 @@ import ts from 'typescript';
 const require = createRequire(import.meta.url);
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, now = Date.now();
-const env = { RESEND_API_KEY: 'test-only', VERCEL: '1' };
+let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
+const env = { RESEND_API_KEY: 'test-only' };
 const context = vm.createContext({
   exports: {}, process: { env }, Request, Response, URL, TextDecoder, Uint8Array,
   Date: class extends Date { static now() { return now; } },
@@ -19,7 +19,9 @@ const context = vm.createContext({
   } } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
     : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+'] }
     : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'not-sure', title: 'Not sure yet' }] }
-    : name === '@/lib/supabase/server' ? { createSupabaseServerClient: async () => ({ __fakeDb: true }) }
+    : name === '@/lib/db' ? { getDb: async () => ({ __fakeDb: true }) }
+    // Cloudflare's rate limiter decides; the route must honour its answer.
+    : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
     : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return 'test-enquiry-uuid'; } }
     : require(name),
 });
@@ -68,23 +70,16 @@ providerThrows = true;
 assert.equal((await post(valid)).status, 502, 'Handle transport failure');
 assert.ok(!JSON.stringify(logs).includes('private provider detail'));
 providerThrows = false;
+limited = true;
 const throttled = await post(valid);
-assert.equal(throttled.status, 429, 'Fourth attempt in the window must be throttled');
+assert.equal(throttled.status, 429, 'A post the rate limiter refuses must be throttled');
 assert.ok(Number(throttled.headers.get('retry-after')) > 0);
-now += 600001;
-assert.equal((await post(valid)).status, 200, 'Allow requests after the window expires');
+assert.equal(sent.length, 3, 'A throttled post sends no email');
+limited = false;
+assert.equal((await post(valid)).status, 200, 'Allow requests once the limiter allows them');
 const before = sent.length;
 assert.equal((await post({ ...valid, email: '' })).status, 200, 'Email is optional when phone is given');
 assert.equal(sent[before].replyTo, undefined, 'No reply-to address without an email');
-now += 600001;
-for (let i = 0; i < 20; i++) {
-  assert.equal((await post(valid, { 'x-vercel-forwarded-for': `192.0.2.${i + 10}` })).status, 200);
-}
-assert.equal((await post(valid, { 'x-vercel-forwarded-for': '192.0.2.99' })).status, 429, 'Bound the instance-wide send volume');
-now += 600001;
-env.VERCEL = '';
-for (let i = 0; i < 3; i++) assert.equal((await post(valid, { 'x-forwarded-for': `192.0.2.${i}` })).status, 200);
-assert.equal((await post(valid, { 'x-forwarded-for': '192.0.2.200' })).status, 429, 'Do not trust spoofable client headers on other hosts');
 env.RESEND_API_KEY = '';
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));

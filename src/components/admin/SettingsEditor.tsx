@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { AppSettings, SettingKey } from '@/types/database';
-import { saveSetting } from '@/lib/settings';
-import { getBrowserClient } from '@/lib/supabase/client';
+import { saveSetting } from '@/lib/adminClient';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -15,6 +14,7 @@ const FIELDS: { key: SettingKey; label: string; type: 'text' | 'number' }[] = [
   { key: 'email', label: 'Email', type: 'text' },
   { key: 'advance_percent', label: 'Advance %', type: 'number' },
   { key: 'guarantee_text', label: 'Guarantee text (homepage guarantee section)', type: 'text' },
+  { key: 'fx_rates', label: 'Local currency per 1 USD, shown next to USD prices on country pages (e.g. SGD=1.30,AED=3.67)', type: 'text' },
 ];
 
 export default function SettingsEditor({ settings }: { settings: AppSettings }) {
@@ -25,12 +25,10 @@ export default function SettingsEditor({ settings }: { settings: AppSettings }) 
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
     setMessage('');
     const results = await Promise.all(
-      FIELDS.map((field) => saveSetting(client, field.key, String(values[field.key]))),
+      FIELDS.map((field) => saveSetting(field.key, String(values[field.key]))),
     );
     setSaving(false);
     setMessage(results.every(Boolean) ? 'Saved.' : 'Save failed.');

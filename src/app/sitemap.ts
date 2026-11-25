@@ -46,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const marketRoutes = markets.map((market) => ({
     url: `${siteConfig.siteUrl}${market.href}`,
-    lastModified: "2026-09-23",
+    lastModified: "2026-11-25",
     alternates: { languages: marketLanguageAlternates },
   }));
 

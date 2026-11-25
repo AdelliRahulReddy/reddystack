@@ -1,38 +1,24 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
-
 import type { SiteContent } from '@/types/database';
+import { type Db, now, run, selectAll } from './db';
 
 // site_content holds one row per section (section is UNIQUE): title + body.
 export const SITE_CONTENT_SECTIONS = ['hero', 'positioning'] as const;
 export type SiteContentSection = (typeof SITE_CONTENT_SECTIONS)[number];
 
-export async function getSiteContent(
-  client: SupabaseClient | null,
-  section: SiteContentSection,
-): Promise<SiteContent | null> {
-  if (!client) return null;
-  const { data, error } = await client
-    .from('site_content')
-    .select('*')
-    .eq('section', section)
-    .eq('is_shown', true)
-    .maybeSingle();
-  if (error) {
-    console.error('site_content_fetch_failed', { section, reason: error.message });
-    return null;
-  }
-  return data;
+export async function getSiteContent(client: Db | null, section: SiteContentSection): Promise<SiteContent | null> {
+  const rows = await selectAll<SiteContent>(
+    client,
+    'site_content_fetch',
+    'SELECT * FROM site_content WHERE section = ? AND is_shown = 1',
+    [section],
+    ['is_shown'],
+  );
+  return rows?.[0] ?? null;
 }
 
 /** Admin: every section row, including hidden ones. */
-export async function listAllSiteContent(client: SupabaseClient | null): Promise<SiteContent[] | null> {
-  if (!client) return null;
-  const { data, error } = await client.from('site_content').select('*').order('section', { ascending: true }).returns<SiteContent[]>();
-  if (error) {
-    console.error('site_content_list_failed', { reason: error.message });
-    return null;
-  }
-  return data ?? [];
+export async function listAllSiteContent(client: Db | null): Promise<SiteContent[] | null> {
+  return selectAll<SiteContent>(client, 'site_content_list', 'SELECT * FROM site_content ORDER BY section', [], ['is_shown']);
 }
 
 export type HeroContent = {
@@ -55,22 +41,14 @@ export type SiteContentInput = {
 };
 
 /** Upserts one section row by its UNIQUE section. Admin only. */
-export async function saveSiteContent(
-  client: SupabaseClient | null,
-  section: SiteContentSection,
-  input: SiteContentInput,
-): Promise<boolean> {
-  if (!client) return false;
-  const { data: existing } = await client.from('site_content').select('id').eq('section', section).maybeSingle();
-
-  const payload = { title: input.title, body: input.body, is_shown: input.is_shown ?? true };
-  const { error } = existing
-    ? await client.from('site_content').update(payload).eq('id', existing.id)
-    : await client.from('site_content').insert({ section, ...payload });
-
-  if (error) {
-    console.error('site_content_save_failed', { section, reason: error.message });
-    return false;
-  }
-  return true;
+export async function saveSiteContent(client: Db | null, section: SiteContentSection, input: SiteContentInput): Promise<boolean> {
+  if (!SITE_CONTENT_SECTIONS.includes(section)) return false;
+  const changed = await run(
+    client,
+    'site_content_save',
+    `INSERT INTO site_content (id, section, title, body, is_shown) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT (section) DO UPDATE SET title = excluded.title, body = excluded.body, is_shown = excluded.is_shown, updated_at = ?`,
+    [crypto.randomUUID(), section, input.title, input.body, input.is_shown === false ? 0 : 1, now()],
+  );
+  return changed === 1;
 }

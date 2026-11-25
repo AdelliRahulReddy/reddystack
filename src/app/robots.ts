@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        disallow: ["/admin", "/api/"],
       },
       {
         userAgent: [
@@ -20,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "PerplexityBot",
         ],
         allow: "/",
+        disallow: ["/admin", "/api/"],
       },
     ],
     sitemap: `${siteConfig.siteUrl}/sitemap.xml`,

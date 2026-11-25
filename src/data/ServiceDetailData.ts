@@ -413,9 +413,9 @@ export const serviceDetailData: ServiceDetail[] = [
 {
     answerSections: [
       {
-        "title": "Where an AI presenter is useful",
+        "title": "Where a digital presenter is useful",
         "paragraphs": [
-          "An AI presenter can introduce a service, explain a process or narrate supplied product footage. The format is useful when you need a repeatable presentation and have accurate material to work from. It should be described as generated or AI-assisted where required by the intended use and platform.",
+          "A digital presenter can introduce a service, explain a process or narrate supplied product footage. The format is useful when you need a repeatable presentation and have accurate material to work from. It should be described as generated where required by the intended use and platform.",
           "It cannot supply a real customer's experience. A script claiming that the presenter bought a product, visited a business or achieved a personal result would be inappropriate if that never happened. If the message needs a genuine testimonial or physical demonstration, plan real participation and footage."
         ]
       },
@@ -442,23 +442,23 @@ export const serviceDetailData: ServiceDetail[] = [
       {
         "title": "Publishing needs its own checks",
         "paragraphs": [
-          "Before delivery, agree the intended usage and review the current rules of the publishing platform. Disclosure, rights and factual accuracy are separate checks. Labelling a clip as AI-generated does not fix an unsupported product claim or a fabricated endorsement.",
+          "Before delivery, agree the intended usage and review the current rules of the publishing platform. Disclosure, rights and factual accuracy are separate checks. Labelling a clip as generated does not fix an unsupported product claim or a fabricated endorsement.",
           "The deliverable is the agreed video asset and production work. Advertising approval, reach and conversion results depend on factors outside the edit and are not guaranteed. Campaign setup or testing can be discussed as a separate scope."
         ]
       }
     ],
   "slug": "ai-ugc-videos",
   "updatedAt": "2026-09-26",
-  "heading": "AI UGC-style video ads for your product or service.",
+  "heading": "UGC-style video ads for your product or service.",
   "path": "/service/ai-ugc-videos",
-  "subtitle": "AI Presenters, Demos & Explainers",
-  "title": "AI UGC-Style Videos",
-  "introPrimary": "Explain your product or service through conversational AI-presenter videos designed for ads and social content.",
-  "introSecondary": "An AI-assisted production capability used where it supports a defined message, channel, and evidence plan.",
+  "subtitle": "Digital Presenters, Demos & Explainers",
+  "title": "UGC-Style Videos",
+  "introPrimary": "Explain your product or service through conversational digital-presenter videos designed for ads and social content.",
+  "introSecondary": "A production capability used where it supports a defined message, channel, and evidence plan.",
   "overviewPrimary": "We agree the script, presenter style, language, length, and intended use before production. You can supply product footage, screenshots, and brand assets to support the story.",
-  "overviewSecondary": "These are AI-generated, creator-style videos. They are not presented as genuine customer testimonials or real customer experiences. Presenter permissions and asset rights are checked for the agreed use.",
+  "overviewSecondary": "These are generated, creator-style videos. They are not presented as genuine customer testimonials or real customer experiences. Presenter permissions and asset rights are checked for the agreed use.",
   "features": [
-    "AI-presenter videos",
+    "digital-presenter videos",
     "Product demonstrations using supplied assets",
     "Service explainer scripts",
     "Editing, captions, and agreed export formats"
@@ -466,23 +466,23 @@ export const serviceDetailData: ServiceDetail[] = [
   "closingSummary": "Tell us about your business and goals to get a custom quote.",
   "sideTitle": "What We Can Help With",
   "categories": [
-    "AI-presenter videos",
+    "digital-presenter videos",
     "Product demonstrations using supplied assets",
     "Service explainer scripts",
     "Editing, captions, and agreed export formats"
   ],
   "highlightTitle": [
-    "AI UGC-Style Videos",
+    "UGC-Style Videos",
     "for your business"
   ],
-  "highlightText": "Explain your product or service through conversational AI-presenter videos designed for ads and social content.",
-  "metaTitle": "AI UGC Video Ads & AI Presenter Videos | ReddyStack",
-  "relatedLinks": [{ "title": "AI video workflows and production checklists", "path": "/blog/ai-ugc-videos" }],
-  "metaDescription": "AI UGC-style video ads and AI presenter videos for your product or service, scripted for ads and social, with AI use disclosed where required.",
+  "highlightText": "Explain your product or service through conversational digital-presenter videos designed for ads and social content.",
+  "metaTitle": "UGC-Style Video Ads & Digital Presenter Videos | ReddyStack",
+  "relatedLinks": [{ "title": "Video workflows and production checklists", "path": "/blog/ai-ugc-videos" }],
+  "metaDescription": "UGC-style video ads and digital presenter videos for your product or service, scripted for ads and social, with the use of a generated presenter disclosed where required.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
-    "faqTitle": "AI UGC-Style Videos Questions",
+    "faqTitle": "UGC-Style Videos Questions",
     "faqDescription": "Scope, expectations, and next steps.",
     "showFaqShapes": false
   },
@@ -506,9 +506,9 @@ export const serviceDetailData: ServiceDetail[] = [
   "faqItems": [
     {
       "question": "Is this the same as hiring a real UGC creator?",
-      "answer": "No. This service uses AI presenters and production tools. Live filming and human creator partnerships are separate scopes; the final content should accurately represent the product and the presenter.",
+      "answer": "No. This service uses digital presenters and production tools. Live filming and human creator partnerships are separate scopes; the final content should accurately represent the product and the presenter.",
       "some_features": [
-        "AI-presenter videos",
+        "digital-presenter videos",
         "Product demonstrations using supplied assets",
         "Service explainer scripts"
       ]
@@ -961,9 +961,9 @@ export const serviceDetailData: ServiceDetail[] = [
         ]
       },
       {
-        "title": "Use AI-assisted development with review",
+        "title": "Review every build before it ships",
         "paragraphs": [
-          "AI-assisted tools can help produce code and explore implementation options, but generated output still needs review. The project is judged by the working behaviour, permissions and maintainability of the release, not by how quickly a screen can be produced.",
+          "Tools can speed up writing code, but every change still gets a human review. The project is judged by the working behaviour, permissions and maintainability of the release, not by how quickly a screen can be produced.",
           "Keep third-party services and technical choices understandable. A simple implementation that the owner can operate is more valuable than a collection of experimental tools with unclear costs or access. Any material limitations should be visible at handover."
         ]
       },
@@ -990,7 +990,7 @@ export const serviceDetailData: ServiceDetail[] = [
       'This is built for early traction, real user feedback, founder demos, and first-version launches where speed matters but the product still needs to feel coherent.',
     features: [
       'Lean feature scoping for first-release products',
-      'Rapid execution with Vibe Coding and AI-assisted workflows',
+      'Rapid execution with Vibe Coding and reviewed builds',
       'Core onboarding, user journeys, and launch-ready release planning',
       'Iteration-friendly structure for post-launch learning',
     ],
@@ -1048,7 +1048,7 @@ export const serviceDetailData: ServiceDetail[] = [
       },
       {
         "label": "Build a limited workflow.",
-        "text": "Use rules where possible and add AI only for the parts that need interpretation."
+        "text": "Use fixed rules where possible and add automatic replies only for the parts that need them."
       },
       {
         "label": "Check and hand over.",
@@ -1061,7 +1061,7 @@ export const serviceDetailData: ServiceDetail[] = [
         "title": "Map the process before choosing a tool",
         "paragraphs": [
           "Bring a recent example of the work: where it arrives, who handles it, which systems it touches and what a correct result looks like. Include the awkward cases, such as missing information, duplicate messages and requests that need judgement.",
-          "A fixed rule may solve part of the problem more reliably than a model. For example, routing a form by its selected service does not require AI. Summarising a long free-text request may benefit from AI, provided the summary is checked before it drives an important action."
+          "A fixed rule may solve part of the problem more reliably than anything smarter. For example, routing a form by its selected service needs only a rule. A long free-text request may need a person to read it, and the summary should be checked before it drives an important action."
         ]
       },
       {
@@ -1081,7 +1081,7 @@ export const serviceDetailData: ServiceDetail[] = [
         "title": "Test exceptions before expanding volume",
         "paragraphs": [
           "Use normal examples and deliberate failures: empty fields, contradictory instructions, an unavailable provider and the same event delivered twice. The workflow should not create two records or send two messages because a retry occurred.",
-          "AI output can be incomplete or incorrect even when it sounds confident. Check required fields and source facts before passing the result onward. Customer messages and imported documents are inputs to process, not permission to change the workflow's rules or expose private data."
+          "Automated output can be incomplete or wrong even when it reads well. Check required fields and source facts before passing the result onward. Customer messages and imported documents are inputs to process, not permission to change the workflow's rules or expose private data."
         ]
       },
       {
@@ -1094,21 +1094,21 @@ export const serviceDetailData: ServiceDetail[] = [
     ],
     slug: 'ai-automations',
     updatedAt: '2026-09-26',
-    heading: 'AI automation consulting and builds for small teams.',
+    heading: 'WhatsApp auto-replies and lead follow-up for small teams.',
     path: '/service/ai-automations',
     subtitle: 'Workflow Systems',
-    title: 'AI Automations',
+    title: 'Business Automations',
     introPrimary:
       "Automate a repetitive business process with clear inputs, checked outputs and a person responsible when something needs attention.",
     introSecondary:
-      "Suitable starting points include enquiry routing, draft preparation, record updates and internal summaries. The workflow decides whether AI is useful.",
+      "Suitable starting points include automatic WhatsApp replies, enquiry routing, follow-up messages and record updates. Start with the one task that costs you the most time.",
     overviewPrimary:
       'The work covers workflow mapping, automation planning, Prompt Engineering, and implementation across customer handling, content operations, and internal processes. The goal is to make repetitive business actions more consistent, trackable, and easier to scale.',
     overviewSecondary:
       'Automations can also be paired with lightweight interfaces, forms, landing pages, or custom logic when the workflow needs a clearer front end for users, clients, or internal team members.',
     features: [
       'Workflow mapping for repetitive business operations',
-      'Prompt Engineering and AI-assisted process design',
+      'Message templates and process design',
       'Automation setup for lead handling, ops, and content workflows',
       'Practical systems that reduce follow-up and manual friction',
     ],
@@ -1120,14 +1120,14 @@ export const serviceDetailData: ServiceDetail[] = [
       'Workflow Design',
       'Internal Ops',
       'Lead Handling',
-      'AI Automation',
+      'WhatsApp Auto-Replies',
     ],
     highlightTitle: ['Practical', 'automation systems'],
     highlightText:
       'Built to reduce manual work and help lean teams move faster with better operational flow.',
-    metaTitle: 'AI Automation Consultant & Services | ReddyStack',
+    metaTitle: 'Business Automation & WhatsApp Auto-Replies | ReddyStack',
     metaDescription:
-      'AI automation services by ReddyStack for small teams that need workflow design, prompt engineering, lead handling, and practical business automation systems.',
+      'Automation services by ReddyStack for small teams that need WhatsApp auto-replies, enquiry routing, follow-up messages, and practical business workflows.',
     faqItems: [
       {
         question: 'What kinds of automations can ReddyStack build?',

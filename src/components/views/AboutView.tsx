@@ -10,7 +10,7 @@ const capabilities = ['Landing pages', 'Websites', 'Admin panels', 'Facebook & I
 const principles = [
   ['Enquiries, not activity', 'The work is judged by whether customers can reach you on WhatsApp, by phone, on Instagram or through a form, not by hours spent.'],
   ['Prices in public', 'Every service has a fixed public price. One time and monthly are always labelled, and ad spend is paid directly to Meta.'],
-  ['Open about AI', 'AI can help with research and drafts. Rahul stays responsible for every decision, the quality of the work, and every reply.'],
+  ['One person answers', 'Rahul stays responsible for every decision, the quality of the work, and every reply.'],
   ['Yours to keep', "Your domain, hosting, ad accounts, tracking and business assets stay in your name."],
 ] as const;
 

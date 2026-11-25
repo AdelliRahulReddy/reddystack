@@ -1,12 +1,24 @@
+import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+
+// Gives `next dev` and the build the Cloudflare bindings (D1) from wrangler.jsonc,
+// via its "build" environment (the env var also reaches Next's build workers).
+process.env.NEXT_DEV_WRANGLER_ENV ??= 'build';
+initOpenNextCloudflareForDev();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
+  // Workers have no built-in image resizer, so images are served as uploaded.
+  images: { unoptimized: true },
   // Barrel packages: import only the primitives and icons actually used.
   experimental: {
     optimizePackageImports: ['radix-ui', 'lucide-react'],
   },
   async redirects() {
     return [
+      // Retired pages (2026-11-25): no US/Canada pages, India lives on /, no "AI" pages.
+      ...["/us", "/ca", "/in"].map((source) => ({ source, destination: "/", permanent: true })),
+      ...["/ai-automation", "/ai-chatbot-development"].map((source) => ({ source, destination: "/services", permanent: true })),
       {
         source: '/service/mobile-apps',
         destination: '/service/applications',
@@ -39,7 +51,7 @@ const nextConfig = {
       },
       {
         source: '/ai-automation-services-for-small-teams',
-        destination: '/ai-automation',
+        destination: '/services',
         permanent: true,
       },
       {
@@ -77,4 +89,4 @@ const nextConfig = {
 
 }
 
-module.exports = nextConfig
+export default nextConfig

@@ -1,12 +1,14 @@
 import ContentEditor from '@/components/admin/ContentEditor';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { listAllFaqs } from '@/lib/faqs';
 import { listAllSiteContent } from '@/lib/siteContent';
 
 export const dynamic = 'force-dynamic';
 
 const ContentAdminPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
   const [sections, faqs] = await Promise.all([listAllSiteContent(client), listAllFaqs(client)]);
 
   return (

@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server';
 import * as yup from 'yup';
 import { Resend } from 'resend';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 import { siteConfig } from '@/data/siteConfig';
 import { contactBudgetTitles } from '@/data/contactOptions';
 import { listEnquiryChoices } from '@/lib/enquiryChoices';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 import { insertEnquiry } from '@/lib/enquiries';
+import { allowFormPost } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
 
@@ -24,10 +25,6 @@ const contactSchema = yup
     sourcePage: yup.string().max(200).matches(/^\/(?!\/)[a-z0-9/-]*(?![\s\S])/, { excludeEmptyString: true }).default(''),
   })
   .required();
-
-// ponytail: per-instance limits reset on cold starts; use a shared edge limiter if traffic scales.
-const attempts = new Map<string, { count: number; resetAt: number }>();
-const windowMs = 10 * 60 * 1000;
 
 export async function POST(request: Request) {
   const requestId = randomUUID();
@@ -77,29 +74,15 @@ export async function POST(request: Request) {
 
     // Service choices come from the same rows as the price list. If the database
     // is unreachable, accept the enquiry rather than lose it.
-    const choices = await listEnquiryChoices(await createSupabaseServerClient());
+    const choices = await listEnquiryChoices(await getDb());
     if (choices && payload.services.some((title) => !choices.some((choice) => choice.title === title))) {
       return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
     }
 
-    const now = Date.now();
-    for (const [key, value] of attempts) if (value.resetAt <= now) attempts.delete(key);
-    // Only trust Vercel's overwritten client-IP header. Other hosts share the conservative bucket.
-    const ip = process.env.VERCEL === '1' ? request.headers.get('x-vercel-forwarded-for') || 'unknown' : 'unknown';
-    const clientKey = createHash('sha256').update(ip.slice(0, 255)).digest('hex');
-    const limits = [['all', 20], [clientKey, 3]] as const;
-    for (const [key, limit] of limits) {
-      const bucket = attempts.get(key);
-      if (bucket && bucket.count >= limit) {
-        return NextResponse.json({ error: 'Too many enquiries. Please try again later or contact us directly.' }, {
-          status: 429, headers: { 'Retry-After': String(Math.ceil((bucket.resetAt - now) / 1000)) },
-        });
-      }
-    }
-    for (const [key] of limits) {
-      const bucket = attempts.get(key) || { count: 0, resetAt: now + windowMs };
-      bucket.count++;
-      attempts.set(key, bucket);
+    if (!(await allowFormPost(request, 'contact'))) {
+      return NextResponse.json({ error: 'Too many enquiries. Please try again in a minute or contact us directly.' }, {
+        status: 429, headers: { 'Retry-After': '60' },
+      });
     }
 
     const resend = new Resend(resendApiKey);
@@ -160,13 +143,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Also record the enquiry in Supabase (status 'new', source 'website') so it
-    // shows in /admin immediately. Best-effort: an email still reaches the owner
-    // even if the database insert is unavailable (e.g. RLS not applied yet).
+    // Also record the enquiry in D1 (status 'new', source 'website') so it shows
+    // in /admin. Best-effort: the email has already reached the owner.
     try {
-      const supabase = await createSupabaseServerClient();
-      if (supabase) {
-        await insertEnquiry(supabase, {
+      const db = await getDb();
+      if (db) {
+        await insertEnquiry(db, {
           name: payload.name,
           business_name: payload.company,
           phone: payload.phone,

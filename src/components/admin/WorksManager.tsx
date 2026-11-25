@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Work, WorkType } from '@/types/database';
-import { saveWork, setWorkShown } from '@/lib/works';
-import { getBrowserClient } from '@/lib/supabase/client';
+import { saveWork, setWorkShown } from '@/lib/adminClient';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,9 +19,7 @@ export default function WorksManager({ works }: { works: Work[] }) {
   const router = useRouter();
 
   const toggleShown = async (work: Work) => {
-    const client = getBrowserClient();
-    if (!client) return;
-    await setWorkShown(client, work.id, !work.is_shown);
+    await setWorkShown(work.id, !work.is_shown);
     router.refresh();
   };
 
@@ -49,10 +46,8 @@ function WorkRow({ work, onToggle, onSaved }: { work: Work; onToggle: () => void
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveWork(client, { ...form, id: work.id, work_type: (form.work_type ?? 'portfolio') as WorkType });
+    await saveWork({ ...form, id: work.id, work_type: (form.work_type ?? 'portfolio') as WorkType });
     setSaving(false);
     setEditing(false);
     onSaved();
@@ -139,10 +134,8 @@ function NewWorkForm({ onSaved }: { onSaved: () => void }) {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    await saveWork(client, { title, work_type: type });
+    await saveWork({ title, work_type: type });
     setSaving(false);
     setTitle('');
     setOpen(false);

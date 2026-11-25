@@ -7,12 +7,12 @@ import ContentUnavailable from '@/components/blocks/ContentUnavailable';
 import ServicesPricingView from '@/components/views/ServicesPricingView';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
 import { listActiveServices } from '@/lib/services';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getDb } from '@/lib/db';
 
 export const metadata: Metadata = buildPageMetadata('servicesPricing');
 
 const ServicesPage = async () => {
-  const client = await createSupabaseServerClient();
+  const client = await getDb();
   const services = await listActiveServices(client);
 
   const breadcrumbSchema = buildBreadcrumbSchema([

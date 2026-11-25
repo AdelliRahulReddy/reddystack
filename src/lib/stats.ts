@@ -1,6 +1,5 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
-
 import type { EnquiryStatus } from '@/types/database';
+import { type Db, selectAll } from './db';
 
 const EMPTY_STATUS_COUNTS: Record<EnquiryStatus, number> = {
   new: 0,
@@ -10,55 +9,32 @@ const EMPTY_STATUS_COUNTS: Record<EnquiryStatus, number> = {
   lost: 0,
 };
 
-export async function countEnquiriesByStatus(
-  client: SupabaseClient | null,
-): Promise<Record<EnquiryStatus, number> | null> {
-  if (!client) return null;
-  const { data, error } = await client.from('enquiries').select('status');
-  if (error) {
-    console.error('enquiry_status_count_failed', { reason: error.message });
-    return null;
-  }
+export async function countEnquiriesByStatus(client: Db | null): Promise<Record<EnquiryStatus, number> | null> {
+  const rows = await selectAll<{ status: string; n: number }>(
+    client,
+    'enquiry_status_count',
+    'SELECT status, COUNT(*) AS n FROM enquiries GROUP BY status',
+  );
+  if (!rows) return null;
   const counts = { ...EMPTY_STATUS_COUNTS };
-  for (const row of data ?? []) {
-    if (row.status in counts) counts[row.status as EnquiryStatus] += 1;
-  }
+  for (const row of rows) if (row.status in counts) counts[row.status as EnquiryStatus] = row.n;
   return counts;
 }
 
-export async function countEnquiriesSince(client: SupabaseClient | null, sinceIso: string): Promise<number | null> {
-  if (!client) return null;
-  const { count, error } = await client
-    .from('enquiries')
-    .select('*', { count: 'exact', head: true })
-    .gte('created_at', sinceIso);
-  if (error) {
-    console.error('enquiry_count_since_failed', { reason: error.message });
-    return null;
-  }
-  return count ?? 0;
+export async function countEnquiriesSince(client: Db | null, sinceIso: string): Promise<number | null> {
+  const rows = await selectAll<{ n: number }>(client, 'enquiry_count_since', 'SELECT COUNT(*) AS n FROM enquiries WHERE created_at >= ?', [sinceIso]);
+  return rows ? (rows[0]?.n ?? 0) : null;
 }
 
 export type PickedService = { name: string; count: number };
 
 /** Most-picked services from the calculator's quote_items (service lines). */
-export async function listMostPickedServices(
-  client: SupabaseClient | null,
-  limit = 6,
-): Promise<PickedService[] | null> {
-  if (!client) return null;
-  const { data, error } = await client.from('quote_items').select('service_id, services(name)');
-  if (error) {
-    console.error('most_picked_failed', { reason: error.message });
-    return null;
-  }
-  const counts = new Map<string, number>();
-  for (const row of data ?? []) {
-    const name = (row as { services?: { name?: string } | null }).services?.name;
-    if (name) counts.set(name, (counts.get(name) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([name, count]) => ({ name, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, limit);
+export async function listMostPickedServices(client: Db | null, limit = 6): Promise<PickedService[] | null> {
+  return selectAll<PickedService>(
+    client,
+    'most_picked',
+    `SELECT s.name AS name, COUNT(*) AS count FROM quote_items qi JOIN services s ON s.id = qi.service_id
+     GROUP BY s.name ORDER BY count DESC LIMIT ?`,
+    [limit],
+  );
 }

@@ -1,11 +1,13 @@
 import SettingsEditor from '@/components/admin/SettingsEditor';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireAdmin } from '@/lib/admin';
+import { getDb } from '@/lib/db';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
 const SettingsAdminPage = async () => {
-  const client = await createSupabaseServerClient();
+  await requireAdmin();
+  const client = await getDb();
   const settings = await getSettings(client);
 
   return (

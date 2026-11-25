@@ -4,8 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Enquiry, EnquiryStatus } from '@/types/database';
-import { updateEnquiry } from '@/lib/enquiries';
-import { getBrowserClient } from '@/lib/supabase/client';
+import { updateEnquiry } from '@/lib/adminClient';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -63,10 +62,8 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
   const [saved, setSaved] = useState(false);
 
   const persist = async (patch: Partial<Enquiry>) => {
-    const client = getBrowserClient();
-    if (!client) return;
     setSaving(true);
-    const ok = await updateEnquiry(client, enquiry.id, patch);
+    const ok = await updateEnquiry(enquiry.id, patch);
     setSaving(false);
     setSaved(ok);
     router.refresh();

@@ -2,7 +2,7 @@ import MarketLandingPage from "@/components/country/MarketLandingPage";
 import { getMarketByCode } from "@/data/MarketConfig";
 import { marketMetadata } from "@/data/MarketSeo";
 
-const market = getMarketByCode("in")!;
+const market = getMarketByCode("nz")!;
 
 export const metadata = marketMetadata(market);
 
