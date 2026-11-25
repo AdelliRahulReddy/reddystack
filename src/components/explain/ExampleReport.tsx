@@ -12,9 +12,9 @@ const rows = [
 export default function ExampleReport() {
   return (
     <figure>
-      <div className="rounded-[var(--radius-card)] shadow-card bg-surface p-5 sm:p-6">
+      <div className="rounded-[var(--radius-card)] shadow-card bg-surface p-6 sm:p-6">
         <p className="font-semibold text-text">Weekly report</p>
-        <dl className="mt-4 grid gap-2 text-[15px]">
+        <dl className="mt-4 grid gap-2 text-sm">
           {rows.map(([label, value]) => (
             <div key={label} className="flex items-baseline justify-between gap-4">
               <dt className="text-muted">{label}</dt>
@@ -22,7 +22,7 @@ export default function ExampleReport() {
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-[15px] text-muted">
+        <p className="mt-4 text-sm text-muted">
           <span className="font-semibold text-text">What we changed:</span> paused the weaker ad image and moved its budget to the one getting messages.
         </p>
       </div>

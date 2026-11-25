@@ -24,12 +24,12 @@ const ServicesPage = async () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageHero
-        title="What we can do for your business."
+        title="What we can do for your business"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Services' }]}
         intro={
           <>
             Pages that bring enquiries, Facebook &amp; Instagram ads, and getting found on Google. Every service has a
-            public price, and ad spend is always separate — <strong>paid directly to Meta, not to us</strong>.
+            public price, and ad spend is always separate, <strong>paid directly to Meta, not to us</strong>.
           </>
         }
         actions={<ButtonLink href="/calculator">Work out my price</ButtonLink>}

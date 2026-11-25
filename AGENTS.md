@@ -6,7 +6,7 @@
 - DESIGN.md — look, wording, page shapes.
 - RULES.md — the 10 non-negotiables.
 - TASKS.md + PROGRESS.md — what is done, what is open.
-- `.agents/skills/SOURCES.md` — the 25 installed skills and where each came from.
+- `.agents/skills/SOURCES.md` — the 51 installed skills and where each came from.
 If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices, Supabase backend) overrides any older line anywhere in this repo.
 
 ## Authority
@@ -16,8 +16,8 @@ If this file ever disagrees with one of those, the other file wins for its own t
 - Never commit secrets. Env files stay out of Git.
 
 ## Mandatory skills rule
-Skills live in `.agents/skills/` (25 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
-- Design / redesign / new page: frontend-design + design-taste-frontend; system choices: ui-ux-pro-max; premium finish: impeccable; shadcn/Tailwind implementation: ui-styling; motion: emil-design-eng; accessibility/UX check: web-design-guidelines.
+Skills live in `.agents/skills/` (51 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
+- Design / redesign / new page: frontend-design + design-taste-frontend; system choices: ui-ux-pro-max; premium finish: impeccable; shadcn/Tailwind implementation: ui-styling; motion: emil-design-eng; accessibility/UX check: web-design-guidelines; landing page structure, copy and visual system: landing-page-design (DESIGN.md records where the site bends it); work inside Figma: figma-designer.
 - Database / RLS / auth: supabase + supabase-postgres-best-practices.
 - Speed / bloat: next-bundle-optimizer + ponytail (smallest change that fully works; never add a dependency for a few lines).
 - SEO: claude-seo + seo-audit.
@@ -27,9 +27,9 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 
 ## Stack (detail in ARCHITECTURE.md)
 - Next.js 16 App Router, React 19, TypeScript; build uses webpack (`next build --webpack`).
-- Tailwind CSS v4 + shadcn/ui primitives; lucide-react icons; Motion for transitions; GSAP ScrollTrigger + Lenis for scroll scenes.
+- Tailwind CSS v4 + shadcn/ui primitives; Phosphor icon paths inline (`LineIcon`); Motion for transitions; GSAP ScrollTrigger + Lenis for scroll scenes.
 - Supabase (Postgres + Auth) as the only backend. Hosting: Vercel, at ship time only, on the owner's word.
-- The public site is light (owner decision, 2026-10-25): bone background, near-black ink, one marigold fill on actions and a darker amber for accent text, tokens in `src/styles/globals.css` scoped by `.site-theme`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
+- The public site is light (owner decision, 2026-10-25): brand palette since 2026-11-15 (website and Instagram): cream background, charcoal ink, lavender tint, one purple fill on actions with white text, a darker purple for accent text, lime as a highlight only (and the button colour inside the charcoal and purple bands; DESIGN.md has the hexes and rules); landing-page-design system since 2026-11-17 (Manrope, named text styles, flat colour with no gradients except the hero H1 text, floating nav, `.card-soft`, `.pill-label`, `.icon-tile`, Phosphor icons inline in `LineIcon`); tokens in `src/styles/globals.css` scoped by `.site-theme`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
 
 ## Quality bar
 - Work at a senior level across design, frontend, backend, security, accessibility, SEO, performance, and deployment. Do not claim expertise or verification without evidence.

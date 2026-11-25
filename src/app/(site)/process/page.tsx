@@ -23,7 +23,7 @@ const ProcessPage = async () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageHero
-        title="What happens after you enquire."
+        title="What happens after you enquire"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Process' }]}
         intro={<>Four steps, written updates, no daily calls needed. You always know what is done and what comes next.</>}
       />

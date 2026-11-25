@@ -12,7 +12,7 @@ export default function PortfolioIndexView() {
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Portfolio notes' }]}
-        title="Our own builds, explained."
+        title="Our own builds, explained"
         intro="What was built, the decisions behind it, and what has not been measured. These are personal and demo projects, not client case studies. For client work, see the Works page."
         actions={
           <>
@@ -32,7 +32,7 @@ export default function PortfolioIndexView() {
 
       <section aria-labelledby="read-title" className="section bg-surface">
         <div className="site-wrap grid gap-6 min-[861px]:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
-          <h2 id="read-title" className="text-h2">How to read these builds</h2>
+          <h2 id="read-title" className="heading-2">How to read these builds</h2>
           <div className="grid gap-4 text-muted">
             <p>Each page covers the problem, the decisions made, the working result and its limits. Client case studies are added only when the client agrees and the numbers are real.</p>
             <p>A similar project for your business needs its own brief and checks. Use an example to show the direction you want, then <Link href="/contact?source=/portfolio" className="font-semibold text-action-text underline underline-offset-4">tell us about it</Link>.</p>

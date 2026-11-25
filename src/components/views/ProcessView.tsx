@@ -18,7 +18,7 @@ export default function ProcessView({ advancePercent }: { advancePercent: number
       <section aria-labelledby="updates-title" className="section bg-surface">
         <div className="site-wrap grid gap-10 min-[961px]:grid-cols-2 min-[961px]:items-center">
           <div>
-            <h2 id="updates-title" className="text-h2">Written updates, no daily calls</h2>
+            <h2 id="updates-title" className="heading-2">Written updates, no daily calls</h2>
             <p className="mt-4 max-w-[46ch] text-muted">
               Everything is written down, so you can catch up in a few minutes whenever you have time. We agree the
               review points up front and keep every update in one place. Between updates, ask anything on WhatsApp or email.

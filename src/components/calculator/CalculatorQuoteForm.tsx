@@ -28,7 +28,7 @@ function quoteMessage(result: Result) {
   return [
     `ReddyStack quote #${result.quote_id.slice(0, 8)}`,
     `Items: ${result.items_summary}`,
-    `One-time: ${formatInr(result.total_one_time)}`,
+    `One time: ${formatInr(result.total_one_time)}`,
     result.total_monthly ? `Monthly: ${formatInr(result.total_monthly)}` : '',
     `Ad spend (paid to Meta): ${formatInr(result.ad_spend_estimate)}`,
     '',
@@ -57,7 +57,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
     if (submitting) return;
     setError('');
     if (!hasItems) {
-      setError('Pick the 7-day enquiry plan or at least one service to build a quote.');
+      setError('Pick the 7 day enquiry plan or at least one service to build a quote.');
       return;
     }
     setSubmitting(true);
@@ -96,18 +96,18 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
   if (result) {
     return (
       <div className="mt-6 grid gap-4">
-        <p className="rounded-2xl border border-action-text/40 bg-lime/10 px-4 py-3 text-[15px] text-ivory">
+        <p className="rounded-2xl border border-action-text/40 bg-lime/10 px-4 py-3 text-sm text-ivory">
           Quote saved. Your reference is <span className="tabular-nums">#{result.quote_id.slice(0, 8)}</span>.
         </p>
         <a
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 font-semibold text-lime-ink transition-colors hover:bg-action-hover"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-lime-ink transition-colors hover:bg-action-hover"
           href={buildWhatsAppLink(whatsappNumber, quoteMessage(result))}
           target="_blank"
           rel="noreferrer"
         >
           Send this quote on WhatsApp
         </a>
-        <button type="button" onClick={() => setResult(null)} className="text-[14px] text-muted-foreground underline underline-offset-4 hover:text-ivory">
+        <button type="button" onClick={() => setResult(null)} className="text-sm text-muted-foreground underline underline-offset-4 hover:text-ivory">
           Edit my selection
         </button>
       </div>
@@ -136,11 +136,11 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
         <Label htmlFor="calc-message">Anything else we should know (optional)</Label>
         <textarea id="calc-message" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className={textareaClass} />
       </div>
-      {error && <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-4 py-3 text-[15px] text-ivory">{error}</p>}
+      {error && <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-4 py-3 text-sm text-ivory">{error}</p>}
       <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
         {submitting ? 'Saving…' : <>Save quote</>}
       </Button>
-      <p className="text-[13px] text-faint">A saved quote does not start paid work.</p>
+      <p className="text-xs text-faint">A saved quote does not start paid work.</p>
     </form>
   );
 }

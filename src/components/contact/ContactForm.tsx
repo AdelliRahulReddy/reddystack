@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { Check } from 'lucide-react';
+import LineIcon from '@/components/blocks/LineIcon';
 
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
 import { Button } from '@/components/ui/button';
@@ -32,10 +32,10 @@ const schema = yup
 const MESSAGE_MAX = 4000;
 
 const chip =
-  'rounded-full border px-4 py-2 text-[14.5px] font-medium transition-[background-color,border-color,color] duration-300 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'rounded-full border px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-300 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
-  return <p id={id} role="alert" className="min-h-5 pt-1.5 text-[13.5px] text-coral">{message}</p>;
+  return <p id={id} role="alert" className="min-h-5 pt-2 text-xs text-coral">{message}</p>;
 }
 
 type Props = {
@@ -106,10 +106,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
         {sentRef !== null ? (
           <div
             role="status"
-            className="grid justify-items-start gap-5 py-6"
+            className="grid justify-items-start gap-6 py-6"
           >
-            <span className="grid size-14 place-items-center rounded-full bg-lime text-lime-ink"><Check className="size-7" strokeWidth={2.5} /></span>
-            <h2 className="text-[clamp(28px,3vw,40px)]">Message sent.</h2>
+            <span className="grid size-14 place-items-center rounded-full bg-lime text-lime-ink"><LineIcon name="check" className="size-7" /></span>
+            <h2 className="text-2xl lg:text-4xl">Message sent.</h2>
             <p className="max-w-[48ch] text-muted-foreground">
               Thank you. Rahul reads every enquiry himself and will reply on WhatsApp or by phone.
               {sentRef && <> Your reference is <span className="tabular-nums text-ivory">{sentRef.slice(0, 8)}</span>.</>}
@@ -120,14 +120,14 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
           <form
             noValidate
             onSubmit={(event) => { void handleSubmit(onSubmit)(event); }}
-            className="grid gap-9"
+            className="grid gap-10"
           >
             <div hidden>
               <label htmlFor="contact-website">Leave this field empty</label>
               <input ref={honeypot} id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="grid gap-x-5 gap-y-2 min-[641px]:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-2 min-[641px]:grid-cols-2">
               <div>
                 <Label htmlFor="contact-name">Your name</Label>
                 <Input id="contact-name" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby="contact-name-error" {...register('name')} />
@@ -152,8 +152,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
             {choices.length > 0 && (
               <fieldset>
-                <legend className="font-display text-[22px] font-semibold tracking-[-0.02em]">What do you need?</legend>
-                <p className="mt-1 text-[14.5px] text-muted-foreground">Optional. Pick any that fit.</p>
+                <legend className="font-display text-xl font-semibold tracking-[-0.02em]">What do you need?</legend>
+                <p className="mt-1 text-sm text-muted-foreground">Optional. Pick any that fit.</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {choices.map((c) => {
                     const on = services.includes(c.title);
@@ -188,13 +188,13 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                 aria-describedby="contact-message-error contact-message-hint"
                 {...register('message')}
               />
-              <p id="contact-message-hint" className="pt-1.5 text-[13px] text-faint">Keep passwords, payment details and private customer records out of the form.</p>
+              <p id="contact-message-hint" className="pt-2 text-xs text-faint">Keep passwords, payment details and private customer records out of the form.</p>
               <FieldError id="contact-message-error" message={errors.message?.message} />
             </div>
 
             <fieldset>
-              <legend className="font-display text-[22px] font-semibold tracking-[-0.02em]">Budget range</legend>
-              <p className="mt-1 text-[14.5px] text-muted-foreground">Optional. Ad spend is separate and paid directly to Meta.</p>
+              <legend className="font-display text-xl font-semibold tracking-[-0.02em]">Budget range</legend>
+              <p className="mt-1 text-sm text-muted-foreground">Optional. Ad spend is separate and paid directly to Meta.</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {contactBudgetOptions.map((o) => {
                   const on = budget === o.title;
@@ -214,21 +214,21 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             </fieldset>
 
             {submitError && (
-              <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-5 py-4 text-[15px] text-ivory">
+              <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-6 py-4 text-sm text-ivory">
                 {submitError}{' '}
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="font-medium text-action-text underline underline-offset-4">Send it on WhatsApp instead</a>.
               </p>
             )}
 
-            <div className="flex flex-wrap items-center gap-5">
+            <div className="flex flex-wrap items-center gap-6">
               <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
                 {submitting ? 'Sending…' : <>Send enquiry</>}
               </Button>
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="text-[15px] font-medium text-action-text underline underline-offset-4 hover:text-ivory">
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="text-sm font-medium text-action-text underline underline-offset-4 hover:text-ivory">
                 Or WhatsApp us directly
               </a>
             </div>
-            <p className="-mt-5 text-[14px] text-faint">An enquiry does not start paid work.</p>
+            <p className="-mt-6 text-sm text-faint">An enquiry does not start paid work.</p>
           </form>
         )}
     </div>

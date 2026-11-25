@@ -7,31 +7,23 @@ import {
   organizationSchema,
 } from "@/data/siteConfig";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Geist_Mono, Manrope } from "next/font/google";
 
-import { DM_Sans, JetBrains_Mono } from "next/font/google";
-
-const sora = localFont({
-  src: '../../public/assets/fonts/Sora-SemiBold.woff2',
-  weight: '600',
-  display: 'swap',
-  variable: '--font-brand-sora',
-});
-
-
-const dmSans = DM_Sans({
-  weight: ["400", "500", "600"],
+// One face for the whole site (landing-page-design: Manrope, nothing heavier than bold).
+const manrope = Manrope({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  display: "swap",
+  variable: "--font-manrope",
 });
 
 
 
-// Only /admin uses the monospace face, so public pages never preload it.
-const jetbrainsMono = JetBrains_Mono({
+// Monospace only where a code or data face is needed (mostly /admin), never preloaded.
+const geistMono = Geist_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-mono",
   preload: false,
 });
 
@@ -87,7 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sora.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${geistMono.variable}`}
     >
       <head>
         {/* Site-level JSON-LD. Page/entity schemas are injected by their routes. */}

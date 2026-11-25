@@ -6,7 +6,7 @@ export type Crumb = { name: string; href?: string };
 export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
   if (crumbs.length < 2) return null;
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label="Breadcrumb" className="mb-8">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-muted">
         {crumbs.map((c, i) => (
           <li key={`${c.name}-${i}`} className="flex items-center gap-2">
@@ -14,7 +14,7 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
             {c.href ? (
               <Link href={c.href} className="underline-offset-4 hover:text-text hover:underline">{c.name}</Link>
             ) : (
-              <span aria-current="page" className="text-text/80">{c.name}</span>
+              <span aria-current="page" className="text-text">{c.name}</span>
             )}
           </li>
         ))}

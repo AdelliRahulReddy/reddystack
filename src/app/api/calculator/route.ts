@@ -80,7 +80,7 @@ export async function POST(request: Request) {
   );
 
   if (lines.every((line) => line.kind === 'option')) {
-    return NextResponse.json({ error: 'Pick the 7-day enquiry plan or at least one service to build a quote.' }, { status: 400 });
+    return NextResponse.json({ error: 'Pick the 7 day enquiry plan or at least one service to build a quote.' }, { status: 400 });
   }
 
   const totals = computeQuoteTotals(pricedItems);

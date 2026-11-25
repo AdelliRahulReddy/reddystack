@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3ecf62a1-e375-4486-954f-a6901393053b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\projects\\reddystack\\.archify\\architecture-reddystack-20261108-185727\\candidate.json",
+  "output": "C:\\projects\\reddystack\\.archify\\architecture-reddystack-20261108-185727\\reddystack-architecture.html",
+  "specification": {
+    "sha256": "9374e0aef99f852d189fc4ce824ac0104d91aec43d78e55468afdc3c4e719680",
+    "bytes": 4078
+  },
+  "artifact": {
+    "sha256": "5d4ea9d41d4f739eb5aef25f8555abb5711966843ae551462829f096d19c73a6",
+    "bytes": 849921
+  }
+}

@@ -17,20 +17,20 @@ type Props =
 
 const hubs = seoPages.filter((p) => p.kind === 'hub' && p.parent === '/blog');
 const guidesOf = (hubPath: string) => seoPages.filter((p) => p.kind === 'guide' && p.parent === hubPath);
-const tile = 'block rounded-[var(--radius-card)] shadow-card bg-surface p-5 transition-colors hover:bg-surface-2 sm:p-6';
+const tile = 'block rounded-[var(--radius-card)] shadow-card bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-6';
 
 function SearchForm({ query = '' }: { query?: string }) {
   return (
-    <form action="/blog" method="get" role="search" className="flex w-full max-w-[520px] items-center gap-2 rounded-full bg-surface p-1.5 pl-5">
+    <form action="/blog" method="get" role="search" className="flex w-full max-w-[520px] items-center gap-2 rounded-full bg-surface p-2 pl-6">
       <label htmlFor="blog-q" className="sr-only">Search guides and articles</label>
       <input id="blog-q" type="search" name="q" defaultValue={query} maxLength={120} placeholder="Search: ads, budget, local search…" className="min-w-0 flex-1 bg-transparent text-base text-text placeholder:text-muted focus:outline-none" />
-      <button type="submit" className="min-h-11 rounded-full bg-action px-5 font-semibold text-action-ink hover:bg-action-hover">Search</button>
+      <button type="submit" className="min-h-11 rounded-full bg-action px-6 font-semibold text-action-ink hover:bg-action-hover">Search</button>
     </form>
   );
 }
 
 function CategoryLinks({ active }: { active?: string }) {
-  const chip = 'rounded-full px-3.5 py-1.5 text-[14px] transition-colors aria-[current=page]:bg-text aria-[current=page]:text-ground';
+  const chip = 'rounded-full px-4 py-2 text-sm transition-colors aria-[current=page]:bg-text aria-[current=page]:text-ground';
   return (
     <nav aria-label="Article topics" className="flex flex-wrap gap-2">
       <Link href="/blog#articles" aria-current={!active ? 'page' : undefined} className={cn(chip, 'bg-surface text-muted hover:text-text')}>All</Link>
@@ -64,14 +64,14 @@ export default function BlogIndexView(props: Props) {
                     <Link href={r.path} className={tile}>
                       <span className="block text-small text-muted">{r.kind}</span>
                       <span className="mt-1 block font-semibold text-text">{r.title}</span>
-                      {r.note && <span className="mt-1 line-clamp-2 block text-[15px] text-muted">{r.note}</span>}
+                      {r.note && <span className="mt-1 line-clamp-2 block text-sm text-muted">{r.note}</span>}
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
               <div className="rounded-[var(--radius-card)] shadow-card bg-surface p-8">
-                <h2 className="text-h3 font-semibold">No articles found</h2>
+                <h2 className="heading-6">No articles found</h2>
                 <p className="mt-2 text-muted">Try another topic, or go back to all guides and articles.</p>
               </div>
             )}
@@ -89,7 +89,7 @@ export default function BlogIndexView(props: Props) {
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Guides and articles' }]}
-        title="Guides for getting more customers."
+        title="Guides for getting more customers"
         intro="Plain guides on ads, pages and getting found on Google. Examples explain a method; they are not client results."
         actions={<SearchForm />}
       />
@@ -101,8 +101,8 @@ export default function BlogIndexView(props: Props) {
             {hubs.map((h) => (
               <li key={h.path}>
                 <Link href={h.path} className={cn(tile, 'h-full')}>
-                  <span className="block text-h3 font-semibold text-text">{h.title}</span>
-                  <span className="mt-1 block text-[15px] text-muted">{guidesOf(h.path).length} guides</span>
+                  <span className="block heading-6 text-text">{h.title}</span>
+                  <span className="mt-1 block text-sm text-muted">{guidesOf(h.path).length} guides</span>
                 </Link>
               </li>
             ))}
@@ -117,8 +117,8 @@ export default function BlogIndexView(props: Props) {
           <ul className="grid gap-4 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
             {blogPosts.map((p) => (
               <li key={p.slug}>
-                <Link href={p.path} className="group/p flex h-full flex-col rounded-[var(--radius-card)] shadow-card bg-ground p-4 transition-colors hover:bg-surface-2">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] bg-surface-2">
+                <Link href={p.path} className="group/p flex h-full flex-col card-soft p-4 transition-colors hover:bg-surface-2">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[12px] bg-surface-2">
                     <Image src={p.cardImage} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 33vw" className="object-cover" />
                   </div>
                   <span className="mt-4 text-small text-muted">{p.categoryLabel}, {p.readTime}</span>
@@ -132,12 +132,12 @@ export default function BlogIndexView(props: Props) {
 
       <section aria-labelledby="all-guides" className="section">
         <div className="site-wrap grid gap-8 min-[961px]:grid-cols-[minmax(0,.7fr)_minmax(0,1.3fr)]">
-          <h2 id="all-guides" className="text-h2">Every guide</h2>
+          <h2 id="all-guides" className="heading-2">Every guide</h2>
           <div className="grid gap-2">
             {hubs.map((h, i) => (
-              <details key={h.path} open={i === 0} className="rounded-[var(--radius-card)] shadow-card bg-surface px-5 sm:px-6">
+              <details key={h.path} open={i === 0} className="rounded-[var(--radius-card)] shadow-card bg-surface px-6 sm:px-6">
                 <summary className="cursor-pointer py-4 font-semibold text-text">{h.title} ({guidesOf(h.path).length})</summary>
-                <ul className="grid gap-x-8 gap-y-2 pb-5 text-[15.5px] min-[641px]:grid-cols-2">
+                <ul className="grid gap-x-8 gap-y-2 pb-6 text-sm min-[641px]:grid-cols-2">
                   {guidesOf(h.path).map((g) => <li key={g.path}><Link href={g.path} className="text-muted hover:text-action-text">{g.title}</Link></li>)}
                 </ul>
               </details>

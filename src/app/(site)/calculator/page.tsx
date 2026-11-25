@@ -32,12 +32,12 @@ const CalculatorPage = async ({ searchParams }: { searchParams: Promise<Record<s
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageHero
-        title="Work out your price."
+        title="Work out your price"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Calculator' }]}
         intro={
           <>
-            Tick the main offer, or just the services you need. One-time and monthly totals are shown separately, and ad
-            spend is always separate — <strong>paid directly to Meta, not to us</strong>.
+            Tick the main offer, or just the services you need. One time and monthly totals are shown separately, and ad
+            spend is always separate, <strong>paid directly to Meta, not to us</strong>.
           </>
         }
       />

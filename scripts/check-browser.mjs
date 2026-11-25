@@ -41,24 +41,29 @@ try {
   // Scroll scenes must never pin the hero's entrance at its first frame.
   run('wait', '--fn', `[...document.querySelectorAll('[data-chip], [data-flow]')].every((e) => getComputedStyle(e).opacity === '1')`);
 
-  // Primary buttons stay readable at rest and on hover (the ivory sweep).
-  const cta = 'main a[data-slot="button"][data-variant="default"]';
+  // Primary buttons stay readable at rest and on hover (the hover fill is the
+  // band's own --color-action-hover: purple on light, lime in the dark hero).
+  const cta = 'main a.bg-action[href^="/contact"]';
   assert.ok(evaluate(contrast(`getComputedStyle(document.querySelector('${cta}')).color`, `getComputedStyle(document.querySelector('${cta}')).backgroundColor`)) >= 4.5, 'Primary button text contrast');
-  assert.ok(evaluate(contrast(`getComputedStyle(document.querySelector('${cta}')).color`, `'rgb(247, 244, 235)'`)) >= 4.5, 'Primary button hover contrast');
+  assert.ok(evaluate(contrast(`getComputedStyle(document.querySelector('${cta}')).color`, `(() => { const d = document.createElement('i'); d.style.color = getComputedStyle(document.querySelector('${cta}')).getPropertyValue('--color-action-hover'); document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; })()`)) >= 4.5, 'Primary button hover contrast');
   run('hover', cta);
   assert.deepEqual(evaluate('window.regressionErrors'), [], 'Hover must not throw');
 
-  // Diagnostic tabs follow the ARIA tabs keyboard pattern.
-  assert.equal(evaluate('document.getElementById("hv3-tab-visibility").tabIndex'), 0, 'Initial tab must be reachable');
-  run('focus', '#hv3-tab-visibility');
-  run('press', 'ArrowRight');
-  assert.equal(evaluate('document.activeElement.id'), 'hv3-tab-conversion');
-  assert.equal(evaluate('document.getElementById("hv3-tab-conversion").getAttribute("aria-selected")'), 'true');
+  // Hero steps follow the ARIA tabs keyboard pattern: one tab stop, arrow keys, Home.
+  assert.equal(evaluate('document.getElementById("hero-step-0").tabIndex'), 0, 'First step must be reachable');
+  run('focus', '#hero-step-0');
+  run('press', 'ArrowDown');
+  assert.equal(evaluate('document.activeElement.id'), 'hero-step-1');
+  assert.equal(evaluate('document.getElementById("hero-step-1").getAttribute("aria-selected")'), 'true');
   run('press', 'Home');
-  assert.equal(evaluate('document.activeElement.id'), 'hv3-tab-visibility');
+  assert.equal(evaluate('document.activeElement.id'), 'hero-step-0');
 
-  // FAQ answers stay in the page and expose their state.
+  // FAQ answers stay in the page and expose their state. The homepage hides its FAQ while the faqs table is empty.
+  run('open', `${base}/service/meta-ads`);
   assert.ok(evaluate(`(() => { const d = document.querySelectorAll('#main details')[1]; d.querySelector('summary').click(); return d.open; })()`), 'FAQ items must open');
+  run('open', base);
+  run('wait', '--load', 'networkidle');
+  evaluate('window.regressionErrors=[]; window.addEventListener("error", e => window.regressionErrors.push(e.message))');
 
   // Repeated client-side navigation cleans up scroll scenes and listeners.
   // Keyboard activation: the header hides while scrolling, so pointer clicks would depend on scroll timing.
@@ -69,7 +74,7 @@ try {
     run('focus', 'header a[aria-label="ReddyStack home"]');
     run('press', 'Enter');
     run('wait', '--url', `${base}/`);
-    run('wait', '#hv3-title');
+    run('wait', '#home-title');
   }
   assert.deepEqual(evaluate('window.regressionErrors'), [], 'Client-side navigation must not throw');
   console.log('Verified no-JS content, button contrast, keyboard tabs, FAQ and repeated navigation.');
@@ -87,60 +92,55 @@ try {
   run('open', `${base}/contact`);
   run('click', 'button[type="submit"]');
   run('wait', '--fn', 'document.activeElement && document.activeElement.id === "contact-name"');
-  assert.equal(evaluate('["name","company","email","message"].filter(f => document.getElementById(`contact-${f}-error`).textContent).length'), 4);
+  assert.equal(evaluate('["name","company","phone","message"].filter(f => document.getElementById(`contact-${f}-error`).textContent).length'), 4);
   assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile contact must not overflow');
   // Stub the network boundary so checking a failed send cannot email anyone.
   run('network', 'route', '**/api/contact', '--abort');
   run('fill', '#contact-name', 'Browser check');
   run('fill', '#contact-company', 'Example');
+  run('fill', '#contact-phone', '+91 98765 43210');
   run('fill', '#contact-email', 'test@example.test');
   run('fill', '#contact-message', 'Keep this enquiry on a failed send.');
   run('focus', 'button[type="submit"]');
   run('press', 'Enter');
-  run('wait', '--fn', 'Boolean(document.querySelector("form a[href^=mailto]"))');
+  run('wait', '--fn', 'Boolean(document.querySelector("form p[role=alert] a[target=_blank]"))');
   assert.equal(evaluate('document.getElementById("contact-message").value'), 'Keep this enquiry on a failed send.');
   run('network', 'unroute', '**/api/contact');
 
   // Service pages: a quote link is visible without scrolling on a small phone and carries context.
   run('set', 'viewport', '360', '800');
-  run('open', `${base}/service/ai-ugc-videos`);
+  run('open', `${base}/service/meta-ads`);
   const earlyCta = 'main a[href^="/contact?service="]';
   assert.ok(evaluate(`document.querySelector('${earlyCta}').getBoundingClientRect().bottom <= innerHeight`), 'Mobile quote link must be visible without scrolling');
   run('click', earlyCta);
   run('wait', '--fn', 'Boolean(document.querySelector("fieldset button[aria-pressed=true]"))');
-  assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), 'AI-Assisted Video');
+  assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), 'Meta ads management');
   run('click', 'fieldset button[aria-pressed=true]');
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Preselected service remains editable');
-  run('find', 'role', 'button', 'click', '--name', 'AI-Assisted Video', '--exact');
-  run('find', 'role', 'button', 'click', '--name', 'GBP', '--exact');
-  run('find', 'role', 'button', 'click', '--name', '£750–£2,000', '--exact');
+  run('find', 'role', 'button', 'click', '--name', 'Meta ads management', '--exact');
+  run('find', 'role', 'button', 'click', '--name', 'Under ₹25k', '--exact');
   evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
     window.fetch=async (url, options)=>{if(url!='/api/contact') throw new Error('Unexpected test fetch'); window.enquiryBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,requestId:'test-reference'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
   run('fill', '#contact-name', 'Browser check');
   run('fill', '#contact-company', 'My project');
+  run('fill', '#contact-phone', '+91 98765 43210');
   run('fill', '#contact-email', 'test@example.test');
-  run('fill', '#contact-message', 'Discuss the AI video scope.');
+  run('fill', '#contact-message', 'Discuss the Meta ads scope.');
   run('focus', 'button[type="submit"]');
   run('press', 'Enter');
   run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="contact_form_submit")');
-  assert.equal(evaluate('window.enquiryBody.sourcePage'), '/service/ai-ugc-videos');
-  assert.deepEqual(evaluate('window.enquiryBody.services'), ['AI-Assisted Video']);
-  assert.equal(evaluate('window.enquiryBody.budget'), '£750–£2,000', 'GBP budgets reach the API');
+  assert.equal(evaluate('window.enquiryBody.sourcePage'), '/service/meta-ads');
+  assert.deepEqual(evaluate('window.enquiryBody.services'), ['Meta ads management']);
+  assert.equal(evaluate('window.enquiryBody.budget'), 'Under ₹25k', 'Rupee budgets reach the API');
   const lead = evaluate('window.enquiryEvents.find(e=>e[1]==="contact_form_submit")[2]');
-  assert.equal(lead.source_page, '/service/ai-ugc-videos');
+  assert.equal(lead.source_page, '/service/meta-ads');
   assert.equal(lead.lead_id, 'test-reference');
   assert.ok(!JSON.stringify(lead).includes('test@example.test'), 'Do not send enquiry PII to analytics');
   run('wait', '--fn', 'document.body.textContent.includes("Message sent.")');
-  for (const [path, service] of [['/website-development', 'Website & Tracking Foundation'], ['/service/ai-automations', 'Automation or Product Build']]) {
-    run('open', `${base}${path}`);
-    run('click', earlyCta);
-    run('wait', '--fn', 'Boolean(document.querySelector("fieldset button[aria-pressed=true]"))');
-    assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), service);
-  }
   run('open', `${base}/contact?service=unknown&source=https%3A%2F%2Fspam.example`);
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Unknown service must not select a category');
   assert.equal(evaluate('document.querySelector("link[rel=canonical]").href'), 'https://www.reddystack.com/contact', 'Context must not create a separate canonical URL');
-  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, currency budgets and lead analytics. No email sent.');
+  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, rupee budgets and lead analytics. No email sent.');
 
   // Reduced motion: everything visible immediately, SVG animations paused, no smooth-scroll hijack.
   run('set', 'viewport', '1440', '1000');

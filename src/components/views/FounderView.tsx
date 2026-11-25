@@ -32,7 +32,7 @@ export default function FounderView({ ctx }: { ctx: ReturnType<typeof getSeoCont
               {facts.map(([k, v]) => (
                 <div key={k} className="rounded-[var(--radius-card)] shadow-card bg-surface p-4">
                   <dt className="text-small text-muted">{k}</dt>
-                  <dd className="mt-1 text-[15px] text-ivory">{v}</dd>
+                  <dd className="mt-1 text-sm text-ivory">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -41,29 +41,29 @@ export default function FounderView({ ctx }: { ctx: ReturnType<typeof getSeoCont
       />
 
       <section aria-label="Profile" className="section pt-0">
-        <div className="site-wrap grid gap-[clamp(32px,5vw,80px)] min-[1025px]:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="site-wrap grid gap-8 lg:gap-20 min-[1025px]:grid-cols-[260px_minmax(0,1fr)]">
           <nav aria-label="On this page" className="max-[1024px]:hidden min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)] min-[1025px]:self-start">
             <p className="mb-3 text-small text-muted">On this page</p>
             <ol className="grid gap-1">
               {page.sections.map((s, i) => (
                 <li key={s.title}>
-                  <a href={`#s-${i}`} className="block py-1 text-[15px] text-muted transition-colors hover:text-text">{s.title}</a>
+                  <a href={`#s-${i}`} className="block py-1 text-sm text-muted transition-colors hover:text-text">{s.title}</a>
                 </li>
               ))}
             </ol>
           </nav>
-          <div className="grid max-w-[760px] gap-[clamp(40px,5vw,64px)]">
+          <div className="grid max-w-[760px] gap-10 lg:gap-16">
             {page.sections.map((s, i) => (
               <section key={s.title} id={`s-${i}`} aria-labelledby={`s-${i}-t`} className="scroll-mt-[calc(var(--header-h)+24px)]">
-                <h2 id={`s-${i}-t`} className="text-h2">{s.title}</h2>
-                <div className="prose-studio mt-5">
+                <h2 id={`s-${i}-t`} className="heading-2">{s.title}</h2>
+                <div className="prose-studio mt-6">
                   {s.body.map((p) => <p key={p}>{p}</p>)}
                   {s.bullets && <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
                 </div>
                 {s.links && (
-                  <div className="mt-6 flex flex-wrap gap-2.5">
+                  <div className="mt-6 flex flex-wrap gap-3">
                     {s.links.map((l) => (
-                      <Link key={l.path} href={l.path} className="rounded-full bg-surface px-4 py-2 text-[15px] font-medium transition-colors hover:bg-surface-2 hover:text-action-text">{l.title}</Link>
+                      <Link key={l.path} href={l.path} className="rounded-full bg-surface px-4 py-2 text-sm font-medium transition-colors hover:bg-surface-2 hover:text-action-text">{l.title}</Link>
                     ))}
                   </div>
                 )}

@@ -19,11 +19,11 @@ export default function PricingView({ bundle, services, faqs }: Props) {
   return (
     <>
       <PageHero
-        title="Prices, in plain rupees."
+        title="Prices, in plain rupees"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Pricing' }]}
         intro={
           <>
-            Every price is public. One-time and monthly are always labelled, and ad spend is always separate —{' '}
+            Every price is public. One time and monthly are always labelled, and ad spend is always separate,{' '}
             <strong>paid directly to Meta, not to us</strong>.
           </>
         }

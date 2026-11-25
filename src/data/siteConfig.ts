@@ -106,25 +106,25 @@ export const pageSeo = {
   contact: {
     title: "Contact ReddyStack | Get More Enquiries for Your Business",
     description:
-      "Tell Rahul Reddy what you want more of: WhatsApp chats, calls, Instagram DMs or form fills. Fixed public prices, India-wide, based in Hyderabad.",
+      "Tell Rahul Reddy what you want more of: WhatsApp chats, calls, Instagram DMs or form fills. Fixed public prices, across India, based in Hyderabad.",
     path: "/contact",
   },
   pricing: {
     title: "Pricing | ReddyStack",
     description:
-      "Public prices: the 7-day enquiry plan ₹14,999 one-time, plus landing pages, websites, admin panels, Meta ads and SEO — one-time vs monthly clearly labelled.",
+      "Public prices: the 7 day enquiry plan ₹14,999 one time, plus landing pages, websites, admin panels, Meta ads and SEO, with one time and monthly clearly labelled.",
     path: "/pricing",
   },
   servicesPricing: {
     title: "Services & Prices | ReddyStack",
     description:
-      "Plain-English services and public prices for ReddyStack: landing pages, websites, admin panels, Meta ads and SEO, with one-time vs monthly clearly labelled.",
+      "Services in plain words and public prices for ReddyStack: landing pages, websites, admin panels, Meta ads and SEO, with one time and monthly clearly labelled.",
     path: "/services",
   },
   calculator: {
     title: "Price Calculator | ReddyStack",
     description:
-      "Pick services and add-ons to see one-time and monthly totals instantly. Ad spend is shown separately as paid directly to Meta, not to us.",
+      "Pick services and extras to see one time and monthly totals instantly. Ad spend is shown separately as paid directly to Meta, not to us.",
     path: "/calculator",
   },
   works: {
@@ -328,7 +328,7 @@ export const schemaIds = {
 
 export const engagementOffers = [
   {
-    name: "7-day enquiry plan",
+    name: "7 day enquiry plan",
     description:
       "A landing page, one Meta campaign, image creatives, tracking, and seven days of async optimisation — sold on enquiries, not activities.",
   },

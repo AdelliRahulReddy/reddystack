@@ -16,7 +16,7 @@ export default function ServicesIndexView() {
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'All service pages' }]}
-        title="Every service, explained."
+        title="Every service, explained"
         intro="Each page says what the work is, what is included, and how it runs. For prices, see the pricing page."
         actions={
           <>
@@ -42,7 +42,7 @@ export default function ServicesIndexView() {
           <SectionHead id="ext-title" title="When you need software" intro="Apps, first versions of a product, and automations." />
           <div className="grid gap-4 min-[961px]:grid-cols-3">
             {extended.map((s) => (
-              <ServiceCard key={s.slug} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary} className="bg-ground hover:bg-surface-2" />
+              <ServiceCard key={s.slug} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary}/>
             ))}
           </div>
         </div>
@@ -54,7 +54,7 @@ export default function ServicesIndexView() {
           <ul className="grid gap-2 min-[861px]:grid-cols-2">
             {intentLandingPages.map((p) => (
               <li key={p.path}>
-                <Link href={p.path} className="block rounded-[var(--radius-card)] shadow-card bg-surface px-5 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text">
+                <Link href={p.path} className="block rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text">
                   {p.navLabel}
                 </Link>
               </li>

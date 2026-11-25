@@ -15,7 +15,7 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
         <span
           aria-hidden="true"
           className={cn(
-            'grid size-6 flex-none place-items-center rounded-full border text-[13px] leading-none transition-colors',
+            'grid size-6 flex-none place-items-center rounded-full border text-xs leading-none transition-colors',
             on ? 'border-action-text bg-lime text-lime-ink' : 'border-line-strong text-transparent',
           )}
         >
@@ -23,17 +23,17 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
         </span>
         <span>
           <span className="block text-small font-semibold text-action-text">{planLabel}</span>
-          <span className="mt-1 block font-display text-[21px] font-semibold tracking-[-0.02em]">{offerHeadline}</span>
+          <span className="mt-1 block font-display text-xl font-semibold tracking-[-0.02em]">{offerHeadline}</span>
           <span className="mt-1 block text-muted-foreground">{offerSentence}</span>
         </span>
       </button>
-      <div className="mt-5 flex items-center justify-between gap-4">
-        <span className="font-display text-[24px] font-semibold">{formatInr(bundle.fixed_price)}</span>
-        <Badge>One-time</Badge>
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <span className="font-display text-2xl font-semibold">{formatInr(bundle.fixed_price)}</span>
+        <Badge>One time</Badge>
       </div>
-      <p className="mt-3 text-[14.5px] text-muted-foreground">Ad spend is extra and paid directly to Meta, not to us.</p>
+      <p className="mt-3 text-sm text-muted-foreground">Ad spend is extra and paid directly to Meta, not to us.</p>
       {bundle.guarantee_text && (
-        <p className="mt-4 border-t border-line pt-4 text-[14.5px] text-ivory">
+        <p className="mt-4 border-t border-line pt-4 text-sm text-ivory">
           <strong className="text-action-text">Guarantee:</strong> {bundle.guarantee_text}
         </p>
       )}

@@ -17,11 +17,11 @@ const destinations = [
 export default function NotFound() {
   return (
     <SiteChrome>
-      <section className="pb-[clamp(40px,6vw,88px)] pt-[clamp(28px,5vw,72px)]">
+      <section className="pb-10 lg:pb-24 pt-8 lg:pt-20">
         <div className="site-wrap">
           <p className="text-small text-muted">Page not found</p>
-          <h1 className="mt-2 max-w-[18ch] text-[clamp(2.25rem,1.5rem+2.8vw,3.75rem)] leading-[1.04]">This page moved, or never existed.</h1>
-          <p className="mt-5 max-w-[48ch] text-muted">Start from the homepage, or pick one of the pages below.</p>
+          <h1 className="mt-2 max-w-[18ch] text-4xl lg:text-6xl leading-[1.04]">This page moved, or never existed.</h1>
+          <p className="mt-6 max-w-[48ch] text-muted">Start from the homepage, or pick one of the pages below.</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink href="/">Back to the homepage</ButtonLink>
             <TextLink href="/contact">Ask Rahul directly</TextLink>
@@ -35,8 +35,8 @@ export default function NotFound() {
             {destinations.map((d) => (
               <li key={d.href}>
                 <Link href={d.href} className="block h-full rounded-[var(--radius-card)] shadow-card bg-surface p-6 transition-colors hover:bg-surface-2">
-                  <span className="block text-h3 font-semibold text-text">{d.title}</span>
-                  <span className="mt-1 block text-[15px] text-muted">{d.body}</span>
+                  <span className="block heading-6 text-text">{d.title}</span>
+                  <span className="mt-1 block text-sm text-muted">{d.body}</span>
                 </Link>
               </li>
             ))}

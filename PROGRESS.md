@@ -42,3 +42,58 @@
 - 2026-10-25: full public-site redesign on branch dev (not committed, not deployed). One system for every public page: dark charcoal ground, warm ink, one marigold action colour (scoped to the public site via `.site-theme`; /admin unchanged), Sora + DM Sans only, one type scale, one button, one card, one section rhythm. Plain-words homepage (offer headline, price, promise and one action on the first phone screen), animated "ad → message → enquiry" explainer (CSS only, reduced-motion safe), labelled examples (enquiry page, message, weekly report), work showcase with clean picture slots, one menu (Home, Services, Pricing, Works, Process, FAQ, Contact + Enquire), one footer with country links, breadcrumbs on inner pages, every page ends with an enquiry step. Country pages keep their routes and market copy on the shared template. Removed: smooth scroll, GSAP scenes, custom cursor, scramble/split text, glow and grid backgrounds, page transitions, old homepage template and illustrations (gsap, lenis, motion, sass now unused but still installed). Homepage JS ~1,039 KB → ~822 KB unpacked; fonts 4 → 3. Gates: typecheck clean, lint 0/0, tests 13/13, check-contact pass, build 134/134, check-seo-routes 118 pages pass. Report: docs/redesign-2026-10-25.md.
 - 2026-10-25: public site converted to LIGHT on branch dev (owner decision; not committed, not deployed). Tokens only, same layout, words, explainer, examples, menu, footer, country pages and phone bar: bone background #f6f4ef, ink #1c1915 (16:1), muted #5c564c (6.7:1), white cards with a visible edge + soft shadow (`shadow-card`), marigold #f2b13a fill with dark ink on buttons (9.6:1), darker amber #8a5a00 for accent text and links (5.5:1), input borders #8f8677 (3.3:1). /admin keeps its dark look (public tokens scoped by `.site-theme`). AGENTS.md dark-only line and DESIGN.md direction updated; TASKS.md design-direction item ticked. Gates: typecheck clean, lint 0/0, tests 13/13, check-contact pass, build 134/134. Measured contrast on 14 pages (1,600+ text elements): lowest 4.94:1, no real failures.
 - 2026-10-26: homepage improvement run on branch dev (not committed, not deployed). Hero rebuilt around the outcome: no price, no plan name, one action, and a tap-through enquiry journey (customer sees your ad → messages, calls or fills a form → enquiry reaches your phone) on a phone mock that plays once, stops on the first touch, and shows a complete still picture with reduced motion. "Enquiry Sprint" is now shown as "7-day enquiry plan" everywhere public (display label only; database name and prices unchanged; zero occurrences across 124 built public pages). Offer block compressed into one card with three tap-to-open examples; promise shown once; the old journey section and promise band removed from the homepage; homepage FAQ folded into the enquiry close while empty (pricing too). Contrast: muted #4a443b, accent text #734a00, solid sticky header and bottom bars; measured lowest body 7.05:1, small text 7.05:1. Work cards show illustrated browser/phone frames until real pictures exist. Homepage words 939 → 757; phone page height 11,914px → 9,504px; homepage script 822.9 KB live → 817.0 KB. Gates: typecheck clean, lint 0/0, tests 13/13, check-contact pass, build 134/134, check-seo-routes 118 pages pass. Report section in docs/redesign-2026-10-25.md.
+- 2026-11-15: brand palette applied to the public site (owner's word; not committed, not deployed). Same palette for website and Instagram: cream #F6F1E8 ground, charcoal #1F1D24 text, lavender #ECE6FF tint (surface-2), purple #7B4DF0 action fill with white text (5:1; hover #6C3FE6 6:1), accent text #6C3FE6 (5.4:1 on cream), lime #C8F56A highlight only (active hero step number, text selection). Tokens only in src/styles/globals.css plus one hero class; DESIGN.md and AGENTS.md updated; check-browser hover colour updated. Verified: lint, build, check-contact, check-seo-routes; contrast scan clean on 9 key pages; screenshots at 1440 and 375. Pre-existing failures, not caused by this change: check-ui-contracts and check-browser still look for the removed hv3 hero; npm audit reports existing advisories.
+- 2026-11-15: "calm premium" redesign of every public page (owner's word; not committed, not deployed). Owner choices: calm premium, a few bands, all public pages, subtle motion. Same words, data, routes and palette. Larger type scale (hero up to 84px, section titles up to 56px, lead text up to 22px, nothing under 13px), more section space, one elevation (cards are an edge ring; soft shadow only on floating things), lists/steps/work items without card boxes. Bands: charcoal promise and footer (with a large wordmark), purple closing enquiry step, re-pointing the same tokens. Homepage: full-width headline, founder line beside the action, hero steps as ARIA tabs (arrow keys, Home/End), lavender offer, cream price rows. Header: lighter nav (Services, Pricing, Works, Process, FAQ + Enquire). FAQ: sticky title, plus-in-circle toggles. CSS-only scroll reveal (opacity floor 0.6, headings never animate, off with reduced motion). .taste-skill/ (inspector screenshots) added to .gitignore. check-ui-contracts and check-browser rewritten for the current markup (home-title, hero-step tabs, phone-required contact, rupee budgets, /service/meta-ads mapping); the article-search assertion now checks the link back to the blog index (search box was removed in the 2026-10-25 redesign). Contrast scan on 19 templates at 1440 (end state, animations off; 95–176 text elements per page): lowest 5.05:1, no failures; contact failed-send alert 14.1:1, its WhatsApp link 5.09:1, field errors #B42318 on white. Scroll reveal ends a fixed 180px after a block's top enters (measured: every reveal block fully opaque once its top is 40% up the screen, at 390 and 1440). Taste inspector homepage 11 → 5 fails (remaining: owner palette purple, phone float shadow, no stock photos, fixed phone bar, 3-line headline at 390px). Not run: impeccable init/concept-seed/finish-reviewer. Blog cover images still use the old green colours. check-browser also updated: the FAQ step runs on /service/meta-ads (homepage hides its FAQ while the faqs table is empty) and failed-send recovery expects the WhatsApp link (email fallback was replaced in the India-first change). Gates: lint clean, check-contact pass, build success, check-seo-routes 118 pages pass, check-ui-contracts pass, check-browser pass (all three sections). npm audit: 12 existing advisories (1 critical in next, 4 high: sharp, zod, brace-expansion, source-map-js), no package changes in this work.
+- 2026-11-15: bright agency redesign of every public page (owner's word, after rejecting calm premium and bento; not committed, not deployed). Plus Jakarta Sans replaces Sora + DM Sans. Homepage: hero with highlighted "7 days.", founder photo in a round frame with floating example cards and an apps strip (approved by owner), journey in a soft card, services as icon cards with public prices, offer as a purple gradient panel with a white price card and the promise, a charcoal strip of four offer facts (7 days, plan price, 4 enquiry routes, founder answers), work cards, numbered step cards, closing purple panel with founder and form. Shared: SectionHead eyebrow pill + centring, PageHero glow + 800 headings, soft cards (`card-soft`, `shadow-card`, 24px radius), FAQ cards, service steps as cards, EnquiryStep as a rounded gradient panel. Bento CSS and the six downloaded stock photos removed (unused). Gates: typecheck clean, lint clean, check-contact pass, build success (one transient Google Fonts fetch failure, passed on retry), check-seo-routes 118 pages pass, check-ui-contracts pass, check-browser pass. Screenshots reviewed at 1440 and 390 (reduced motion) for home and 10 inner pages; motion-on spot check of the homepage at phone width. Not run: full contrast scan of the new pieces (white on #7B4DF0 is 5:1 per the palette entry above). npm audit unchanged (12 existing advisories).
+- 2026-11-17: whole public site rebuilt to the landing-page-design skill
+  (owner-approved intake and plan). Manrope with fixed named text styles,
+  flat brand colours (only the hero H1 text has a gradient), Tailwind
+  spacing and radius steps only, floating nav with a full-screen mobile
+  menu, Phosphor icons inline (lucide-react removed). Homepage: hero with
+  an example inbox, five benefits (one per owner worry), word-by-word
+  tagline, three steps, proof, price, risk reversal, ten FAQ answers, and
+  the same "Get my free plan" action at the end. Inner pages share the new
+  PageHero, EnquiryStep and FAQ blocks; their long SEO copy is unchanged.
+  Interface and short copy have no hyphens or dashes (long SEO copy kept). The ten FAQ answers were approved by the
+  owner (2026-11-17) and show on / and /faq, with FAQ schema, while the
+  faqs table is empty; client result
+  slots stay hidden until the owner sends numbers. Database stays Supabase
+  (Cloudflare D1 compared, not adopted). Gates: lint, contact, build, SEO
+  routes (118), UI contracts, browser (incl. reduced motion) all pass; motion
+  on checked in the browser. npm audit now reports 21 advisories (was 12;
+  the lockfile was not changed before this count, so these are likely
+  newly published). Not committed.
+- 2026-11-18: homepage hero replaced (owner's word, after a reel of animated
+  AI landing pages; owner chose a code-drawn scene over a paid generated
+  image). Full-bleed dusk shopfront illustration in SVG and CSS
+  (`src/components/home/DuskScene.tsx`, `HomeHero.module.css`): settling
+  sun, lights coming on, twinkling string lights, customers walking up, and
+  example enquiry cards popping in over the shop. White-to-grey heading
+  gradient and lime button on the dark panel; scene below the text on
+  phones. check-browser now reads each button's own hover colour (the hero
+  button is lime). Gates: lint, contact, build, SEO routes (118), UI
+  contracts, browser (incl. reduced motion) pass; motion on checked in the
+  browser (32 running animations, heading not animated, LCP 0.44s locally).
+  Not committed.
+- 2026-11-18: homepage hero rebuilt again as a scroll story (owner: the dusk
+  illustration did not feel premium; wanted an advanced JS story, speed cost
+  accepted; story must show websites, ads and SEO). `HeroStory.tsx` +
+  `HeroStory.module.css`: realistic CSS phone that tilts in 3D through four
+  beats (website builds, feed ad and tap, search with the business ranked
+  first, enquiries on the lock screen), pinned and scrubbed on desktop with
+  GSAP ScrollTrigger (dynamic import, gsap.context cleanup, a React-owned
+  wrapper around the pin so client navigation stays clean), looping on
+  phones, still last beat with reduced motion or no JavaScript. Dusk scene
+  files deleted; `search` icon added to LineIcon. Gates: lint, contact,
+  build, SEO routes (118), UI contracts, browser (incl. repeated navigation
+  and reduced motion) pass. Screens reviewed at 1536x680, 1440x900 and
+  390x844 with motion on. Not committed.
+
+- 2026-11-18: homepage hero replaced again, owner disliked the phone concept
+  and chose the "growth canvas". `HeroCanvas` (tilted 3D canvas: website, ad,
+  search and inbox cards joined by DOM-measured lime lines that flow into the
+  inbox; four beats; step list under the canvas). Desktop pins and scrubs,
+  phones loop, reduced motion or no JS shows the final canvas. Phone story
+  files deleted. Gates: lint, contact, build, SEO routes (118), UI contracts,
+  browser (incl. repeated navigation and reduced motion) pass. Screens
+  reviewed at 1536x680, 1440x900 and 390x844 with motion on. Not committed.

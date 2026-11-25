@@ -13,6 +13,7 @@ import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
+import { defaultFaqs } from '@/content/plainOffer';
 
 export const metadata: Metadata = {
   ...buildPageMetadata("home"),
@@ -36,8 +37,10 @@ const MainHome = async () => {
   const bundle = bundles?.[0] ?? null;
   const workGroups = groupWorksByType(works ?? []);
 
+  // Same list HomeView shows: database answers, else the approved defaults.
+  const faqItems = faqs && faqs.length > 0 ? faqs : defaultFaqs;
   const homeFaqSchema = buildFAQPageSchema(
-    (faqs ?? []).map((faq) => ({ question: faq.question, answer: faq.answer })),
+    faqItems.map((faq) => ({ question: faq.question, answer: faq.answer })),
     '/',
   );
 
@@ -47,7 +50,7 @@ const MainHome = async () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
       />
-      {(faqs ?? []).length > 0 && (
+      {faqs && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}

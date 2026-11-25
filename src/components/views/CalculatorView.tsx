@@ -51,7 +51,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
   };
 
   return (
-    <section className="site-wrap py-[clamp(48px,7vw,96px)] max-[960px]:pb-32">
+    <section className="site-wrap py-12 lg:py-24 max-[960px]:pb-24">
       <div className="grid gap-10 min-[961px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="grid content-start gap-4">
           {activeBundles.map((bundle) => (
@@ -75,22 +75,22 @@ export default function CalculatorView({ bundles, services, options, settings, i
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'grid size-6 flex-none place-items-center rounded-full border text-[13px] leading-none transition-colors',
+                      'grid size-6 flex-none place-items-center rounded-full border text-xs leading-none transition-colors',
                       on ? 'border-action-text bg-lime text-lime-ink' : 'border-line-strong text-transparent',
                     )}
                   >
                     ✓
                   </span>
                   <span>
-                    <span className="font-display text-[20px] font-semibold tracking-[-0.02em]">{service.name}</span>
+                    <span className="font-display text-xl font-semibold tracking-[-0.02em]">{service.name}</span>
                     <span className="mt-1 block text-muted-foreground">{service.description}</span>
                   </span>
                 </button>
-                <div className="mt-5">
+                <div className="mt-6">
                   <ServiceCardFacts service={service} />
                 </div>
                 {serviceOptions.length > 0 && on && (
-                  <div className="mt-5 grid gap-2 border-t border-line pt-5">
+                  <div className="mt-6 grid gap-2 border-t border-line pt-6">
                     {serviceOptions.map((option) => {
                       const optionOn = selectedOptions.includes(option.id);
                       return (
@@ -100,7 +100,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                           aria-pressed={optionOn}
                           onClick={() => setSelectedOptions((prev) => toggle(prev, option.id))}
                           className={cn(
-                            'flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-[15px] transition-colors',
+                            'flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-sm transition-colors',
                             optionOn ? 'border-violet-soft bg-raised' : 'border-line',
                           )}
                         >
@@ -108,7 +108,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'grid size-5 flex-none place-items-center rounded-md border text-[12px]',
+                                'grid size-5 flex-none place-items-center rounded-md border text-xs',
                                 optionOn ? 'border-violet-soft bg-violet text-white' : 'border-line-strong text-transparent',
                               )}
                             >
@@ -129,20 +129,20 @@ export default function CalculatorView({ bundles, services, options, settings, i
 
         <aside id="calc-quote" className="h-fit scroll-mt-[calc(var(--header-h)+16px)] min-[961px]:sticky min-[961px]:top-[calc(var(--header-h)+24px)]">
           <div className="rounded-[var(--radius-card)] shadow-card border border-line bg-raised p-6 sm:p-8">
-            <h2 className="font-display text-[22px] font-semibold tracking-[-0.02em]">Your quote</h2>
-            {items.length > 0 && <p className="mt-2 text-[14.5px] text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
-            <dl className="mt-5 grid gap-3 border-t border-line pt-5 text-[15px]">
+            <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Your quote</h2>
+            {items.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
+            <dl className="mt-6 grid gap-3 border-t border-line pt-6 text-sm">
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted-foreground">One-time</dt>
-                <dd className="font-display text-[22px] font-semibold">{formatInr(totals.total_one_time)}</dd>
+                <dt className="text-muted-foreground">One time</dt>
+                <dd className="font-display text-xl font-semibold">{formatInr(totals.total_one_time)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-muted-foreground">Monthly</dt>
-                <dd className="font-display text-[22px] font-semibold">{formatInr(totals.total_monthly)}</dd>
+                <dd className="font-display text-xl font-semibold">{formatInr(totals.total_monthly)}</dd>
               </div>
             </dl>
 
-            <div className="mt-5 border-t border-line pt-5">
+            <div className="mt-6 border-t border-line pt-6">
               <Label htmlFor="calc-adspend">Monthly ad spend you plan to run (optional)</Label>
               <Input
                 id="calc-adspend"
@@ -153,7 +153,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                 value={adSpend || ''}
                 onChange={(e) => setAdSpend(Number(e.target.value) || 0)}
               />
-              <p className="pt-1.5 text-[13px] text-faint">{AD_SPEND_HINT}</p>
+              <p className="pt-2 text-xs text-faint">{AD_SPEND_HINT}</p>
             </div>
 
             <CalculatorQuoteForm selection={selection} hasItems={items.length > 0} adSpend={adSpend} whatsappNumber={settings.whatsapp_number} />

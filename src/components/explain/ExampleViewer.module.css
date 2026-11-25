@@ -10,7 +10,7 @@
   padding: 0;
   background: var(--color-ground);
   color: var(--color-text);
-  box-shadow: 0 30px 80px -20px rgb(28 25 21 / 0.5);
+  box-shadow: 0 2px 6px rgb(31 29 36 / 0.06), 0 32px 80px -24px rgb(31 29 36 / 0.5);
   opacity: 0;
   transform: scale(0.97);
   transition: opacity 200ms ease-out, transform 200ms ease-out, overlay 200ms allow-discrete, display 200ms allow-discrete;
@@ -29,11 +29,21 @@
 }
 
 .dialog::backdrop {
-  background: rgb(28 25 21 / 0.55);
+  background: rgb(31 29 36 / 0.6);
 }
 
 .preview {
+  display: flex;
+  justify-content: center;
   height: 150px;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* In narrow cards, show the example at phone width, scaled down, instead of squeezing its text. */
+@media (min-width: 640px) {
+  .preview > * {
+    width: 320px;
+    zoom: 0.56;
+  }
 }

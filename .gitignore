@@ -39,3 +39,6 @@ next-env.d.ts
 # local agent tooling
 /.codex-remote-attachments/
 /.claude/
+
+# Design inspector and screenshot output
+.taste-skill/

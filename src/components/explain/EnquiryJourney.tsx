@@ -8,7 +8,7 @@ import s from './EnquiryJourney.module.css';
 function AdStage() {
   return (
     <div className={s.card} aria-hidden="true">
-      <p className="text-[12.5px] text-muted">Your business · Sponsored</p>
+      <p className="text-xs text-muted">Your business · Sponsored</p>
       <div className={s.adImage}>Free check-up this week</div>
       <span className={s.adButton}>
         Send message
@@ -31,8 +31,8 @@ function ReplyStage() {
 function EnquiryStage() {
   return (
     <div className={s.notice} aria-hidden="true">
-      <p className="flex items-center gap-2 text-[13px] font-semibold"><LineIcon name="bell" className="size-4" /> New enquiry</p>
-      <p className="mt-1 text-[14px]">WhatsApp message from your Instagram ad, 2 minutes ago.</p>
+      <p className="flex items-center gap-2 text-xs font-semibold"><LineIcon name="bell" className="size-4" /> New enquiry</p>
+      <p className="mt-1 text-sm">WhatsApp message from your Instagram ad, 2 minutes ago.</p>
       <span className={s.reply}>Reply</span>
     </div>
   );
@@ -48,7 +48,7 @@ const panelClass = [s.p1, s.p2, s.p3];
 export default function EnquiryJourney({ className }: { className?: string }) {
   return (
     <figure className={className}>
-      <figcaption className="mb-5 flex flex-wrap items-center gap-3 text-small text-muted">
+      <figcaption className="mb-6 flex flex-wrap items-center gap-3 text-small text-muted">
         <ExampleLabel /> How a customer becomes an enquiry
       </figcaption>
       <ol className="grid gap-4 min-[760px]:grid-cols-3">
@@ -57,7 +57,7 @@ export default function EnquiryJourney({ className }: { className?: string }) {
           return (
             <li key={step.title} className={cn(s.panel, panelClass[i])}>
               <div className={s.stage}><Stage /></div>
-              <h3 className="mt-4 text-h3 font-semibold">
+              <h3 className="mt-4 heading-6">
                 <span className="text-action-text">{i + 1}.</span> {step.title}
               </h3>
               <p className="mt-1 text-muted">{step.body}</p>

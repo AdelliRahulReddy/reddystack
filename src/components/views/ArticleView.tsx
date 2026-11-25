@@ -51,7 +51,7 @@ function readingMinutes(a: ArticleData) {
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }
 
-const cardLink = 'block rounded-[var(--radius-card)] shadow-card bg-surface px-5 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text';
+const cardLink = 'block rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text';
 
 /** Reading layout for guides, blog posts and policies: breadcrumbs, title, contents, body, related, enquiry step. */
 export default function ArticleView({ article }: { article: ArticleData }) {
@@ -62,15 +62,15 @@ export default function ArticleView({ article }: { article: ArticleData }) {
 
   return (
     <article>
-      <header className="pb-[clamp(28px,4vw,56px)] pt-[clamp(28px,5vw,72px)]">
+      <header className="pb-8 lg:pb-16 pt-8 lg:pt-20">
         <div className="site-wrap">
           <Breadcrumbs crumbs={article.crumbs} />
           <p className="text-small text-muted">{article.label}</p>
-          <h1 className="mt-2 max-w-[24ch] text-[clamp(2.25rem,1.5rem+2.8vw,3.75rem)] leading-[1.04]">{article.title}</h1>
-          {article.intro && <p className="mt-5 max-w-[62ch] text-[clamp(17px,1.35vw,20px)] text-muted">{article.intro}</p>}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-small text-muted">
+          <h1 className="mt-2 max-w-[24ch] text-4xl lg:text-6xl leading-[1.04]">{article.title}</h1>
+          {article.intro && <p className="mt-6 max-w-[62ch] text-base lg:text-xl text-muted">{article.intro}</p>}
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-small text-muted">
             {article.byline && (
-              <Link href="/about/rahul-reddy-adelli" className="flex items-center gap-2.5 text-text hover:text-action-text">
+              <Link href="/about/rahul-reddy-adelli" className="flex items-center gap-3 text-text hover:text-action-text">
                 <Image src={portrait} alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
                 Rahul Reddy Adelli
               </Link>
@@ -88,8 +88,8 @@ export default function ArticleView({ article }: { article: ArticleData }) {
         </div>
       )}
 
-      <div className="site-wrap py-[clamp(32px,5vw,72px)]">
-        <div className={showToc ? 'grid gap-[clamp(28px,4vw,64px)] min-[1101px]:grid-cols-[240px_minmax(0,720px)]' : 'mx-auto max-w-[760px]'}>
+      <div className="site-wrap py-8 lg:py-20">
+        <div className={showToc ? 'grid gap-8 lg:gap-16 min-[1101px]:grid-cols-[240px_minmax(0,720px)]' : 'mx-auto max-w-[760px]'}>
           {showToc && (
             <aside className="min-[1101px]:sticky min-[1101px]:top-[calc(var(--header-h)+24px)] min-[1101px]:self-start" aria-label="Contents">
               <details className="rounded-[var(--radius-card)] shadow-card bg-surface p-4 min-[1101px]:hidden">
@@ -143,13 +143,13 @@ export default function ArticleView({ article }: { article: ArticleData }) {
       {article.related && article.related.length > 0 && (
         <section aria-labelledby="related-reading" className="section-tight">
           <div className="site-wrap">
-            <h2 id="related-reading" className="text-h3 font-semibold">{article.relatedTitle ?? 'Related guides'}</h2>
+            <h2 id="related-reading" className="heading-6">{article.relatedTitle ?? 'Related guides'}</h2>
             <ul className="mt-4 grid gap-2 min-[761px]:grid-cols-2">
               {article.related.map((r) => (
                 <li key={r.path}>
                   <Link href={r.path} className={cardLink}>
                     {r.title}
-                    {r.note && <span className="mt-1 block text-[15px] font-normal text-muted">{r.note}</span>}
+                    {r.note && <span className="mt-1 block text-sm font-normal text-muted">{r.note}</span>}
                   </Link>
                 </li>
               ))}

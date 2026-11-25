@@ -25,7 +25,7 @@ const WorksPage = async () => {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <PageHero
-        title="Work we have built."
+        title="Work we have built"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Works' }]}
         intro={<>Client work and our own projects are shown separately and labelled. A demo is never shown as client work.</>}
       />

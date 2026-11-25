@@ -66,3 +66,13 @@ and credential exfiltration patterns: no hits. The only matches were benign
 code). Script files present only in: ui-ux-pro-max (18), design-system (7),
 impeccable (5), ui-styling (4), design-taste-frontend (3),
 deploy-to-vercel (2) — the skills' own local lookup/verify scripts.
+## System design (2026-11-08) - 24 new folders, total 49. pinchen147/system-design-skill skills/system-design as system-design. proyecto26/system-design-skills skills/* as 21 blocks plus system-design renamed to system-design-26 (name changed to avoid duplicate). tt-a1i/archify archify as archify.
+## Landing pages and Figma (2026-11-17) - 2 new folders, total 51
+- landing-page-design — elayadesign/ai-design-skills, skills/landing-page-design
+- figma-designer — elayadesign/ai-design-skills, skills/figma-designer
+  (commit 456d9e0, MIT, LICENSE copied into each folder; markdown only, no
+  scripts. Read in full before install: no install-via-curl, destructive
+  commands or credential patterns. Their visual rules (no background
+  gradients, no eyebrow pills, Tailwind-only sizes, Geist/Manrope/Poppins,
+  max weight bold) differ from the owner's 2026-11-15 agency look; DESIGN.md
+  wins for this site. Use Part A of landing-page-design for structure and copy.)

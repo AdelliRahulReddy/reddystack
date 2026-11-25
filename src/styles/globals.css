@@ -1,6 +1,7 @@
 /* ReddyStack design system.
-   Public site (light): bone ground, warm near-black ink, one marigold fill on
-   actions only; a darker amber for any accent text.
+   Public site (light): cream ground, charcoal ink, lavender tint for cards and
+   sections, one purple fill on actions (white text), a darker purple for accent
+   text, lime as a highlight only.
    Tokens are declared once below; the public site applies them through
    `.site-theme` (SiteChrome). /admin keeps the earlier values. */
 
@@ -27,42 +28,52 @@
   --color-line: rgb(247 244 235 / 0.1);
   --color-line-strong: rgb(247 244 235 / 0.18);
 
-  /* Public site palette (semantic names), light. Contrast on --color-ground:
-     text 16:1, muted 8.8:1 (8:1 on surface-2), action-text 7.1:1 (6.5:1 on
-     surface-2); action fill with action-ink 9.6:1; input borders 3.3:1. */
-  --color-ground: #f6f4ef;
+  /* Public site palette (brand: cream, lavender, charcoal, purple, lime).
+     Contrast on --color-ground (cream): text 14.8:1, muted 7.7:1 (7.1:1 on
+     lavender), action-text 5.4:1 (5:1 on lavender); white on the purple fill
+     5:1, on hover 6:1; input borders 3.3:1. Lime is a highlight only, with
+     charcoal on it (13.3:1); lime on cream is 1.1:1, so never as text or fill there. */
+  --color-ground: #f6f1e8;
   --color-surface: #ffffff;
-  --color-surface-2: #eeeae2;
-  --color-text: #1c1915;
-  --color-muted: #4a443b;
-  --color-action: #f2b13a;
-  --color-action-hover: #e6a21f;
-  --color-action-ink: #1a1306;
-  --color-action-text: #734a00;
-  --color-edge: #ded7ca;
+  --color-surface-2: #ece6ff;
+  --color-text: #1f1d24;
+  --color-muted: #4e4a57;
+  --color-action: #7b4df0;
+  --color-action-hover: #6c3fe6;
+  --color-action-ink: #ffffff;
+  --color-action-text: #6c3fe6;
+  --color-highlight: #c8f56a;
+  --color-edge: #ddd5c8;
   --color-danger: #b42318;
 
-  --font-display: var(--font-brand-sora), 'Sora', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* One type scale: display, h2, h3, body, small. */
-  --text-display: clamp(2.5rem, 1.55rem + 3.6vw, 4.75rem);
-  --text-display--line-height: 1.02;
-  --text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
-  --text-h2--line-height: 1.08;
-  --text-h3: 1.3125rem;
+  /* One type scale: display, h2, lead, h3, body, small. */
+  --text-display: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2rem, 1.3rem + 2.3vw, 3.5rem);
+  --text-h2--line-height: 1.04;
+  --text-h2--letter-spacing: -0.032em;
+  --text-lead: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-h3: 1.375rem;
   --text-h3--line-height: 1.25;
-  --text-body: 1.0625rem;
+  --text-body: clamp(1.0625rem, 1rem + 0.15vw, 1.125rem);
   --text-body--line-height: 1.6;
-  --text-small: 0.875rem;
+  --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
 
-  --radius-card: 20px;
-  --radius-panel: 28px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
 
-  --ease-studio: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* landing-page-design B7: one weighted curve, 500ms for layout, 300ms for colour. */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 300ms;
 
   --container-site: 1240px;
   --container-prose: 44rem;
@@ -87,10 +98,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 4px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 6px);
+  /* The public site puts Tailwind's own radius steps back (--site-radius-*). */
+  --radius-sm: var(--site-radius-sm, calc(var(--radius) - 6px));
+  --radius-md: var(--site-radius-md, calc(var(--radius) - 4px));
+  --radius-lg: var(--site-radius-lg, var(--radius));
+  --radius-xl: var(--site-radius-xl, calc(var(--radius) + 6px));
 }
 
 :root {
@@ -114,17 +126,85 @@
   --ring: #d2ed7a;
 
   --gutter: clamp(20px, 4vw, 48px);
-  --header-h: 68px;
+  --header-h: 80px;
   color-scheme: dark;
 }
 
+/* Two full-width bands re-point the palette, so any block placed inside them
+   (headings, links, buttons, labels, inverted chips) stays readable.
+   Charcoal band: cream text 14.8:1, muted 8.5:1 (6.4:1 on its surface-2),
+   lime links and lime button with charcoal text 13.3:1.
+   Purple band: white text only (5:1; 6:1 on its surface), lime button with
+   charcoal text, lime focus ring. Cream or charcoal text on purple fails. */
+.band-dark {
+  --color-ground: #1f1d24;
+  --color-surface: #2a2832;
+  --color-surface-2: #353240;
+  --color-text: #f6f1e8;
+  --color-muted: #bdb6c9;
+  --color-action: #c8f56a;
+  --color-action-hover: #d7f98f;
+  --color-action-ink: #1f1d24;
+  --color-action-text: #c8f56a;
+  --color-edge: #3a3745;
+}
+.band-brand {
+  --color-ground: #7b4df0;
+  --color-surface: #6c3fe6;
+  --color-surface-2: #6c3fe6;
+  --color-text: #ffffff;
+  --color-muted: #ffffff;
+  --color-action: #c8f56a;
+  --color-action-hover: #d7f98f;
+  --color-action-ink: #1f1d24;
+  --color-action-text: #ffffff;
+  --color-edge: #9a78f4;
+}
+/* Light card inside a coloured band: puts the public light palette back. */
+.band-light {
+  --color-ground: #f6f1e8;
+  --color-surface: #ffffff;
+  --color-surface-2: #ece6ff;
+  --color-text: #1f1d24;
+  --color-muted: #4e4a57;
+  --color-action: #7b4df0;
+  --color-action-hover: #6c3fe6;
+  --color-action-ink: #ffffff;
+  --color-action-text: #6c3fe6;
+  --color-edge: #ddd5c8;
+  --ring: #6c3fe6;
+}
+/* Lime tile: charcoal text 13:1, muted 9:1, charcoal button with cream text. */
+.band-lime {
+  --color-ground: #c8f56a;
+  --color-surface: #d7f98f;
+  --color-surface-2: #b9e65a;
+  --color-text: #1f1d24;
+  --color-muted: #3b3d2a;
+  --color-action: #1f1d24;
+  --color-action-hover: #353240;
+  --color-action-ink: #f6f1e8;
+  --color-action-text: #1f1d24;
+  --color-edge: #a9d24f;
+  --ring: #1f1d24;
+}
+.band-dark, .band-brand { --ring: var(--color-highlight); }
+/* Layered, so a utility on the same element (text-*, bg-*) still wins. */
+@layer components {
+  .band-dark, .band-brand, .band-lime, .band-light {
+    background: var(--color-ground);
+    color: var(--color-text);
+  }
+}
+
 /* The public site: earlier utility names resolve to the new palette, so every
-   page (including older templates) reads as one system. */
-.site-theme {
+   page (including older templates) reads as one system. Repeated on the bands
+   so the aliases resolve against the band's own values. */
+.site-theme, .band-dark, .band-brand, .band-lime, .band-light {
   --color-ink: var(--color-ground);
   --color-graphite: var(--color-surface);
   --color-raised: var(--color-surface-2);
-  --color-charcoal: #e3ddd2;
+  --color-charcoal: #ded5ff;
   --color-ivory: var(--color-text);
   --color-faint: var(--color-muted);
   --color-violet: var(--color-action-text);
@@ -149,20 +229,108 @@
   --accent: var(--color-surface-2);
   --destructive: var(--color-danger);
   --border: var(--color-edge);
-  --input: #8f8677;
-  --ring: var(--color-action-text);
+  --input: #8a8296;
   /* Shared Button hover on the public site (admin falls back to its own). */
   --btn-hover: var(--color-action-hover);
+}
 
+.site-theme {
+  --ring: var(--color-action-text);
+  --radius-card: 16px;
+  --radius-panel: 24px;
+  --site-radius-sm: 4px;
+  --site-radius-md: 6px;
+  --site-radius-lg: 8px;
+  --site-radius-xl: 12px;
+  /* landing-page-design B1: every size is a Tailwind step with its own line
+     height. Headings step up at 768px and 1024px; nothing sits between steps. */
+  --text-display: 2.25rem;   --text-display--line-height: 2.5rem;   --text-display--letter-spacing: -0.02em;
+  --text-h2: 1.875rem;       --text-h2--line-height: 2.25rem;       --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;        --text-h3--line-height: 1.75rem;
+  --text-lead: 1.125rem;     --text-lead--line-height: 1.75rem;
+  --text-body: 1rem;         --text-body--line-height: 1.5rem;
+  --text-small: 0.875rem;    --text-small--line-height: 1.25rem;
   color-scheme: light;
   min-height: 100dvh;
   background: var(--color-ground);
   color: var(--color-text);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+@media (min-width: 768px) {
+  .site-theme {
+    --text-display: 3rem;    --text-display--line-height: 1;
+    --text-h2: 2.25rem;      --text-h2--line-height: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .site-theme {
+    --text-display: 3.75rem; --text-display--line-height: 1;
+    --text-h2: 3rem;         --text-h2--line-height: 1;
+    --text-h3: 1.5rem;       --text-h3--line-height: 2rem;
+    --text-lead: 1.25rem;    --text-lead--line-height: 1.75rem;
+  }
 }
 
-/* On light, every card, panel and example needs an edge, or it reads as loose text. */
+/* Named text styles (landing-page-design B1). Heading 1 and 2 follow the
+   responsive steps above; the rest are fixed steps. */
+@utility heading-1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 600; }
+@utility heading-2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--text-h2--letter-spacing); font-weight: 600; }
+@utility heading-3 { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; @media (min-width: 1024px) { font-size: 2.25rem; line-height: 2.5rem; } }
+@utility heading-4 { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; }
+@utility heading-5 { font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.01em; font-weight: 600; }
+@utility heading-6 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
+@utility title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
+@utility title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+@utility title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+@utility title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+@utility title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+@utility body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+@utility body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
+@utility body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
+@utility body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+@utility body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+@utility body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+@utility button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+@utility button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+@utility button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
+@utility button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+@utility caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+@utility caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+@utility caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
+@utility caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
+@utility caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+/* Hero heading only (B5): left to right text gradient, black to grey.
+   The grey end is 5.3:1 on cream. Solid charcoal where clipping is unsupported. */
+@utility text-hero-gradient {
+  color: #1f1d24;
+  @supports (background-clip: text) {
+    background-image: linear-gradient(90deg, #000000, #666666);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+/* Dark version of the same rule (B5), for the hero heading over the dusk scene. */
+@utility text-hero-gradient-dark {
+  color: #ffffff;
+  @supports (background-clip: text) {
+    background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* One elevation on light: a faint edge plus a soft drop, matching .card-soft.
+   The edge keeps a white card visible on cream on a phone in daylight. */
 @utility shadow-card {
-  box-shadow: 0 0 0 1px var(--color-edge), 0 1px 2px rgb(28 25 21 / 0.04), 0 10px 28px -14px rgb(28 25 21 / 0.18);
+  box-shadow: 0 0 0 1px rgb(31 29 36 / 0.06), 0 18px 40px -28px rgb(31 29 36 / 0.32);
+}
+
+/* Things that really float (the hero phone, dialogs) get the one shadow. */
+@utility shadow-float {
+  box-shadow: 0 2px 6px rgb(31 29 36 / 0.06), 0 28px 56px -28px rgb(31 29 36 / 0.45);
 }
 
 @layer base {
@@ -186,8 +354,8 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-wrap: balance;
     color: var(--color-ivory);
     overflow-wrap: break-word;
@@ -199,6 +367,7 @@
     border-radius: 6px;
   }
   ::selection { background: var(--color-lime); color: var(--color-lime-ink); }
+  .site-theme ::selection { background: var(--color-highlight); color: var(--color-text); }
 }
 
 @layer components {
@@ -208,10 +377,47 @@
     padding-inline: var(--gutter);
   }
 
-  /* One section rhythm for every page. */
-  .section { padding-block: clamp(64px, 8vw, 128px); }
-  .section-tight { padding-block: clamp(40px, 5vw, 72px); }
+  /* One section rhythm for every page: close enough that a screen never holds only a heading. */
+  /* Spacing tokens only (B2): 64px on phones, 96px from 1024px. */
+  .section { padding-block: 64px; }
+  .section-tight { padding-block: 48px; }
+  @media (min-width: 1024px) {
+    .section { padding-block: 96px; }
+    .section-tight { padding-block: 64px; }
+  }
+  /* Two plain cream sections in a row share one gap; tinted or banded sections keep their own. */
+  .section:not([class*='bg-'], [class*='band-']) + .section:not([class*='bg-'], [class*='band-']) { padding-top: 0; }
 
+  /* Shared pieces (landing-page-design: flat backgrounds, Tailwind radii). */
+  .card-soft {
+    border-radius: 24px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 0 0 1px rgb(31 29 36 / 0.06), 0 16px 32px -24px rgb(31 29 36 / 0.3);
+  }
+  .bg-surface-2 .pill-label { background: var(--color-surface); }
+  .pill-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 999px;
+    background: var(--color-surface-2);
+    color: var(--color-action-text);
+    padding: 4px 12px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+  }
+  .icon-tile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--color-surface-2);
+    color: var(--color-action-text);
+  }
   /* Small meta label: body face, sentence case, never tracked capitals. */
   .eyebrow {
     font-size: var(--text-small);
@@ -220,28 +426,40 @@
 
   /* Rich text for guides, articles and policies. */
   .prose-studio {
-    color: color-mix(in srgb, var(--color-ivory) 88%, transparent);
-    font-size: 18px;
-    line-height: 1.75;
+    color: var(--color-ivory);
+    font-size: 1.125rem;
+    line-height: 1.75rem;
   }
-  .prose-studio > * + * { margin-top: 1.1em; }
-  .prose-studio h2 { font-size: clamp(26px, 2.6vw, 34px); margin-top: 2.2em; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
-  .prose-studio h3 { font-size: clamp(21px, 2vw, 25px); margin-top: 1.8em; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
-  .prose-studio h2 + *, .prose-studio h3 + * { margin-top: 0.7em; }
+  .prose-studio > * + * { margin-top: 16px; }
+  .prose-studio h2 { font-size: 1.875rem; line-height: 2.25rem; margin-top: 48px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .prose-studio h3 { font-size: 1.5rem; line-height: 2rem; margin-top: 40px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .prose-studio h2 + *, .prose-studio h3 + * { margin-top: 12px; }
   .prose-studio a { color: var(--color-action-text); text-decoration: underline; text-underline-offset: 3px; }
   .prose-studio strong { color: var(--color-ivory); font-weight: 600; }
   .prose-studio ul { list-style: disc; padding-left: 1.2em; }
   .prose-studio ol { list-style: decimal; padding-left: 1.3em; }
   .prose-studio li::marker { color: var(--color-action-text); }
-  .prose-studio li + li { margin-top: 0.5em; }
-  .prose-studio blockquote { padding-left: 1.2em; box-shadow: inset 3px 0 0 var(--color-lime); color: var(--color-ivory); font-size: 1.1em; }
-  .prose-studio table { width: 100%; border-collapse: collapse; font-size: 15.5px; display: block; overflow-x: auto; }
-  .prose-studio th, .prose-studio td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; }
+  .prose-studio li + li { margin-top: 8px; }
+  .prose-studio blockquote { padding-left: 1.2em; box-shadow: inset 3px 0 0 var(--color-lime); color: var(--color-ivory); font-size: 1.25rem; line-height: 1.75rem; }
+  .prose-studio table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.25rem; display: block; overflow-x: auto; }
+  .prose-studio th, .prose-studio td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; }
   .prose-studio tr + tr td { box-shadow: inset 0 1px 0 var(--color-line); }
-  .prose-studio th { font-size: 14px; color: var(--muted-foreground); font-weight: 500; }
+  .prose-studio th { font-size: 0.875rem; color: var(--muted-foreground); font-weight: 500; }
   .prose-studio code { font-size: 0.9em; background: var(--color-raised); padding: 0.12em 0.4em; border-radius: 6px; }
   .prose-studio img { border-radius: 16px; }
   .prose-studio > section:first-child > h2:first-child { margin-top: 0; }
+}
+
+/* Scroll reveal (landing-page-design B7): blocks rise 32px and fade in once,
+   700ms on the base curve. Only after RevealObserver adds .reveal-on to <html>
+   (never with reduced motion), so without JavaScript everything is visible.
+   Page heroes are never inside a .section, so the hero never fades. */
+.reveal-on .site-theme .section > .site-wrap > * {
+  transition: opacity 700ms var(--ease-studio), transform 700ms var(--ease-studio);
+}
+.reveal-on .site-theme .section > .site-wrap > *:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(32px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -253,3 +471,21 @@
   }
 }
 
+
+/* Menu toggle: the two lines meet into a cross on the base curve. */
+.menu-lines > span { transition: transform 500ms var(--ease-studio); }
+.menu-lines.is-open > span:first-child { transform: translateY(5px) rotate(45deg); }
+.menu-lines.is-open > span:last-child { transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-lines.is-open > span { animation: rs-cross-in 500ms var(--ease-studio) both; }
+  .menu-lines.is-open > span:last-child { animation-name: rs-cross-in-b; }
+  /* Phone menu links arrive in reading order, 24px up while fading in. */
+  .menu-link { animation: rs-menu-in 500ms var(--ease-studio) both; }
+}
+@keyframes rs-cross-in { from { transform: none; } }
+@keyframes rs-cross-in-b { from { transform: none; } }
+@keyframes rs-menu-in { from { opacity: 0; transform: translateY(24px); } }
+
+/* Tagline reveal (B11): muted until each word crosses the trigger line. */
+.tagline-reveal.is-armed [data-word] { color: rgb(31 29 36 / 0.3); transition: color 500ms var(--ease-studio); }
+.tagline-reveal.is-armed [data-word].is-lit { color: var(--color-text); }

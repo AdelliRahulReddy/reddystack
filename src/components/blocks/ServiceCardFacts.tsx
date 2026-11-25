@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react';
+import LineIcon from './LineIcon';
 
 import type { Service } from '@/types/database';
 import { formatInr } from '@/lib/money';
@@ -12,17 +12,17 @@ export default function ServiceCardFacts({ service }: { service: Service }) {
   return (
     <>
       <p className="flex items-baseline gap-2">
-        <span className="font-display text-[26px] font-semibold tabular-nums text-text">{formatInr(service.base_price)}</span>
-        <span className="text-small text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one-time'}</span>
+        <span className="heading-5 tabular-nums text-text">{formatInr(service.base_price)}</span>
+        <span className="text-small text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
       </p>
 
       {(service.includes || service.excludes) && (
-        <ul className="mt-4 grid gap-2 text-[15px]">
+        <ul className="mt-4 grid gap-2 text-sm">
           {service.includes && (
-            <li className="flex gap-2.5"><Check aria-hidden="true" className="mt-0.5 size-4 flex-none text-action-text" /><span><span className="sr-only">Includes: </span>{service.includes}</span></li>
+            <li className="flex gap-3"><LineIcon name="check" className="mt-0.5 size-4 flex-none text-action-text" /><span><span className="sr-only">Includes: </span>{service.includes}</span></li>
           )}
           {service.excludes && (
-            <li className="flex gap-2.5 text-muted"><X aria-hidden="true" className="mt-0.5 size-4 flex-none" /><span><span className="sr-only">Not included: </span>{service.excludes}</span></li>
+            <li className="flex gap-3 text-muted"><LineIcon name="close" className="mt-0.5 size-4 flex-none" /><span><span className="sr-only">Not included: </span>{service.excludes}</span></li>
           )}
         </ul>
       )}
