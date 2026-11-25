@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 import { markets } from '@/data/MarketConfig';
 import { useSettings } from '@/lib/useSettings';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import { BrandSymbol } from './BrandSymbol';
 import CurrentYear from './CurrentYear';
 import { legalNav, moreNav, primaryNav } from './navigation';
@@ -43,7 +43,7 @@ export default function SiteFooter() {
                 Chat on WhatsApp
               </a>
             </li>
-            <li><a href={`tel:${phone}`} className="text-text underline-offset-4 hover:underline">Call {phone}</a></li>
+            <li><a href={`tel:${phone}`} className="text-text underline-offset-4 hover:underline">Call {formatPhone(phone)}</a></li>
             <li><a href={`mailto:${settings.email}`} className="break-all text-text underline-offset-4 hover:underline">{settings.email}</a></li>
           </ul>
         </div>

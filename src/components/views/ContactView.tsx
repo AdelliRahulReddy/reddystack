@@ -4,7 +4,7 @@ import ContactForm from '@/components/contact/ContactForm';
 import PageHero from '@/components/blocks/PageHero';
 import { TextLink } from '@/components/blocks/ButtonLink';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import type { AppSettings } from '@/types/database';
 import portrait from '@/assets/img/hero/ab-hero-1.jpg';
 
@@ -55,7 +55,7 @@ export default function ContactView({ choices, settings, initialService, sourceP
                 Chat on WhatsApp
               </a>
               <p className="mt-4 grid gap-1 text-sm">
-                <TextLink href={`tel:${phone}`}>Call {phone}</TextLink>
+                <TextLink href={`tel:${phone}`}>Call {formatPhone(phone)}</TextLink>
                 <TextLink href={`mailto:${settings.email}`} className="break-all">{settings.email}</TextLink>
               </p>
             </div>

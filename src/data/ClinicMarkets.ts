@@ -79,7 +79,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Can I pay in Singapore dollars?",
         answer:
-          "Prices on this page are shown in SGD. Rahul confirms the exact amount and the billing currency in writing before you pay anything.",
+          "Prices are fixed in US dollars; the SGD figures beside them are approximate, for reference. Rahul confirms the exact amount and the billing currency in writing before you pay anything.",
       },
       {
         question: "Does Rahul work with clinics from India?",
@@ -162,7 +162,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Can I pay in dirhams?",
         answer:
-          "Prices on this page are shown in AED. Rahul confirms the exact amount and the currency of the invoice in writing before you pay.",
+          "The packages are priced in US dollars, and the AED amounts shown are a rough guide only. Rahul confirms the exact figure and the invoice currency in writing before you pay.",
       },
       {
         question: "Does it matter that Rahul is in India?",
@@ -245,7 +245,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Can I be billed in Australian dollars?",
         answer:
-          "Prices on this page are shown in AUD. Rahul confirms the amount and the billing currency in writing before any work starts.",
+          "Each package has a fixed US dollar price; the AUD numbers next to it are an estimate to help you compare. Rahul confirms the amount and the billing currency in writing before any work starts.",
       },
       {
         question: "Is the time difference a problem?",
@@ -328,7 +328,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Will I see prices in New Zealand dollars?",
         answer:
-          "Prices on this page are shown in NZD. Rahul confirms the exact amount and the billing currency in writing before you commit.",
+          "Yes, as a guide: each US dollar price has an approximate NZD figure beside it. Rahul confirms the exact amount and the billing currency in writing before you commit.",
       },
       {
         question: "How does working across time zones go?",
@@ -411,7 +411,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Are prices shown in euro?",
         answer:
-          "Prices on this page are shown in EUR. Rahul confirms the exact amount and the billing currency in writing before any work starts.",
+          "The fixed prices are in US dollars, with an approximate euro figure under each one for reference. Rahul confirms the exact amount and the billing currency in writing before any work starts.",
       },
       {
         question: "Is it a problem that Rahul works from India?",
@@ -494,7 +494,7 @@ export const clinicMarkets: ClinicMarketCopy[] = [
       {
         question: "Will I be charged in pounds?",
         answer:
-          "Prices on this page are shown in GBP. Rahul confirms the exact amount and the billing currency in writing before you pay.",
+          "Packages are charged at a fixed US dollar price, and the pound figures shown are approximate. Rahul confirms the exact amount and the billing currency in writing before you pay.",
       },
       {
         question: "Can someone in India run ads for a UK clinic?",

@@ -14,7 +14,7 @@ import { getDb } from '@/lib/db';
 import { approxLocal, formatMoney, parseFxRates } from '@/lib/money';
 import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
-import { buildWhatsAppLink } from '@/lib/whatsapp';
+import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 
 const json = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
 
@@ -33,6 +33,10 @@ export default async function MarketLandingPage({ market }: { market: Market }) 
   const waHref = buildWhatsAppLink(whatsapp, `Hi Rahul, I run a clinic in ${market.name} and want more patient enquiries.`);
   const callHref = `tel:+${whatsapp}`;
   const contactHref = `/contact?source=${market.href}`;
+  const setup = packages?.find((p) => p.billing_type === 'one_time');
+  const monthly = packages
+    ?.filter((p) => p.billing_type === 'monthly')
+    .sort((a, b) => a.base_price - b.base_price)[0];
 
   const schemas = [
     marketServiceSchema(
@@ -60,11 +64,30 @@ export default async function MarketLandingPage({ market }: { market: Market }) 
         actions={
           <>
             <ButtonLink href={waHref} target="_blank" rel="noreferrer">Chat on WhatsApp</ButtonLink>
-            <TextLink href={callHref}>Call +{whatsapp}</TextLink>
+            <TextLink href={callHref}>Call {formatPhone(whatsapp)}</TextLink>
             <TextLink href="#prices">See prices</TextLink>
           </>
         }
-        meta={`${market.contactNote} For clinics in ${market.cities.join(', ')}.`}
+        aside={
+          <div className="card-soft p-6 lg:p-8">
+            <p className="pill-label">{market.name} clinics</p>
+            <p className="mt-4 text-text">{market.contactNote}</p>
+            {setup && (
+              <p className="mt-6 border-t border-line pt-6 text-text">
+                <span className="font-semibold">Setup {formatMoney(setup.base_price, 'USD')}</span>
+                {monthly && <>, then from <span className="font-semibold">{formatMoney(monthly.base_price, 'USD')} a month</span></>}
+                <span className="mt-1 block text-small text-muted">
+                  {[approxLocal(setup.base_price, market.currency, rates), monthly && approxLocal(monthly.base_price, market.currency, rates)]
+                    .filter(Boolean)
+                    .map((v) => `about ${v}`)
+                    .join(' and ')}
+                  . No lock-in.
+                </span>
+              </p>
+            )}
+            <p className="mt-6 border-t border-line pt-6 text-small text-muted">For clinics in {market.cities.join(', ')}.</p>
+          </div>
+        }
       />
 
       <section aria-labelledby="market-problems" className="section bg-surface">

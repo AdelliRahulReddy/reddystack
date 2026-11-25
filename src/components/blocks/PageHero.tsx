@@ -37,7 +37,7 @@ export default function PageHero({ title, intro, actions, aside, crumbs, meta, s
             </div>
           )}
           {actions && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div>}
-          {meta && <div className="mt-8 caption-2 text-muted">{meta}</div>}
+          {meta && <div className="mt-8 max-w-[680px] caption-2 text-muted">{meta}</div>}
         </div>
         {aside && <div className="min-w-0">{aside}</div>}
       </div>
