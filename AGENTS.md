@@ -28,7 +28,7 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 ## Stack (detail in ARCHITECTURE.md)
 - Next.js 16 App Router, React 19, TypeScript; build uses webpack (`next build --webpack`).
 - Tailwind CSS v4 + shadcn/ui primitives; Phosphor icon paths inline (`LineIcon`); Motion for transitions; GSAP ScrollTrigger + Lenis for scroll scenes.
-- Cloudflare as the only backend: Workers (OpenNext) + D1 + R2 + Zero Trust Access for /admin. Deploy and DNS changes only on the owner's word. The old Vercel + Supabase build stays live until DNS is switched.
+- Cloudflare as the only backend: Workers (OpenNext) + D1 + R2 + Zero Trust Access for /admin. Deploy and DNS changes only on the owner's word. Live on reddystack.com (Worker custom domains) since 2026-11-26; Access protects only /admin and /api/admin. The old Vercel project stays deployed for rollback only (DNS no longer points to it). `npm run dev` and builds read and write the production D1.
 - The public site is light (owner decision, 2026-10-25): brand palette since 2026-11-15 (website and Instagram): cream background, charcoal ink, lavender tint, one purple fill on actions with white text, a darker purple for accent text, lime as a highlight only (and the button colour inside the charcoal and purple bands; DESIGN.md has the hexes and rules); landing-page-design system since 2026-11-17 (Manrope, named text styles, flat colour with no gradients except the hero H1 text, floating nav, `.card-soft`, `.pill-label`, `.icon-tile`, Phosphor icons inline in `LineIcon`); tokens in `src/styles/globals.css` scoped by `.site-theme`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
 
 ## Quality bar

@@ -67,3 +67,7 @@ Before the switch: copy `NEXT_PUBLIC_GA_MEASUREMENT_ID` from Vercel into
    domains `reddystack.com` and `www.reddystack.com`.
 4. Set up the Access application from section 6.
 5. Rollback: point the records back at Vercel (the old site stays deployed there).
+
+## Done 2026-11-26
+reddystack.com and www are Worker custom domains (`routes` in wrangler.jsonc);
+workers.dev is off. Rollback values for the old Vercel records are in PROGRESS.md.

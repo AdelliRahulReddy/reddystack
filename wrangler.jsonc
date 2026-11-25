@@ -8,14 +8,19 @@
   "compatibility_date": "2026-11-20",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "workers_dev": true,
-  "preview_urls": true,
+  // Live on reddystack.com since 2026-11-26; the workers.dev staging URL is off.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "reddystack.com", "custom_domain": true },
+    { "pattern": "www.reddystack.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true },
   "vars": {
     // Zero Trust team domain, e.g. "reddystack.cloudflareaccess.com"
     "ACCESS_TEAM_DOMAIN": "reddystack.cloudflareaccess.com",
     // Application Audience (AUD) tag of the Access app that protects /admin
-    "ACCESS_AUD": "152c28e7abd9a8844cdfaac2bb6be76666200d514213af8e0413d21c3ec47709",
+    "ACCESS_AUD": "eb57aaf001f54e43571a547d7cad9370d8bec2739e451c62af7e5160c402b7c6",
     "ADMIN_EMAIL": "rahul@reddystack.com",
     // Where new-enquiry emails go (owner, 2026-11-26)
     "CONTACT_TO_EMAIL": "rahul@reddystack.com"
@@ -51,7 +56,7 @@
       "name": "reddystack-build",
       "vars": {
         "ACCESS_TEAM_DOMAIN": "reddystack.cloudflareaccess.com",
-        "ACCESS_AUD": "152c28e7abd9a8844cdfaac2bb6be76666200d514213af8e0413d21c3ec47709",
+        "ACCESS_AUD": "eb57aaf001f54e43571a547d7cad9370d8bec2739e451c62af7e5160c402b7c6",
         "ADMIN_EMAIL": "rahul@reddystack.com"
       },
       "d1_databases": [
