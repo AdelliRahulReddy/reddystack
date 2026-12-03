@@ -20,8 +20,9 @@
 
 ## Data flow (the sync rule)
 Public pages and admin both read/write the same D1 tables. There is no second
-copy of prices, services, works or content in code (country page wording lives
-in src/data/ClinicMarkets.ts; their prices come from D1).
+copy of prices, services, works or content in code (country hub wording lives
+in src/content/countryHubs.ts and is quote only; the remaining clinic pages'
+wording in src/data/ClinicMarkets.ts, their prices from D1).
 - Public reads: services, service_options, bundles, works, faqs, site_content, settings.
 - Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
 - Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.
@@ -48,11 +49,14 @@ Apply 0003 to the remote D1 before deploying code that writes these columns.
 
 Markets (src/data/MarketConfig.ts, the one list for routes, sitemap and
 hreflang): `marketPlan` holds the six hubs (in, ae, us, uk, ca, sg) and the
-clinic pages (au, nz, ie). A hub renders only when `published` (India since
-batch 4); unpublished hubs /us and /ca redirect to "/" in next.config.mjs,
+remaining clinic pages (au, nz, ie). A hub renders only when `published`
+(in, ae, uk, sg); unpublished hubs /us and /ca redirect to "/" in next.config.mjs,
 and a test fails if a published hub is still redirected. hreflang groups are
 built in src/data/MarketSeo.ts with src/lib/hreflang.ts: "/" + published hubs
-(x-default "/"), and the clinic pages on their own.
+(x-default "/"), and the remaining clinic pages on their own. Each published
+hub has /<code>/[service] (shared src/components/country/MarketServicePage.tsx,
+dynamicParams = false): only pairs with `page: true` build, every other pair
+is a 404. No pair is marked yet.
 
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).

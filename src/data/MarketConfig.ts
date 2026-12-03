@@ -10,8 +10,8 @@ import { clinicMarkets, type ClinicMarketCode, type ClinicMarketCopy } from "./C
  * - A service gets its own /<code>/<slug> page only when `page` is true
  *   (keyword research plus a useful local offer); every other pair returns 404.
  *
- * Until the activation batch, no hub is published, so `markets` below (the clinic
- * pages) and every SEO output stay exactly as they were.
+ * Published hubs: in (HomeView), ae, uk, sg (CountryHubPage). `markets` below are the
+ * remaining clinic pages (au, nz, ie), outside the six markets.
  */
 export type MarketKind = "hub" | "legacy-clinic";
 
@@ -42,18 +42,18 @@ const hubServices = (): MarketPlanEntry["services"] => [
 ];
 
 export const marketPlan: MarketPlanEntry[] = [
-  // The six hubs. ae, uk and sg serve their clinic page until each hub is rewritten.
+  // The six hubs. ae, uk and sg became country hubs on 2026-12-03 (the clinic offer is retired).
   // India (published 2026-12-03): the four services the India page sells today.
   { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, services: [
     { slug: "website-development", page: false }, { slug: "seo-services", page: false },
     { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
   ] },
-  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "legacy-clinic", published: true, services: hubServices() },
+  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, services: hubServices() },
   { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: false, services: hubServices() },
-  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "legacy-clinic", published: true, services: hubServices() },
+  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, services: hubServices() },
   { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: false, services: hubServices() },
-  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "legacy-clinic", published: true, services: hubServices() },
-  // Outside the six markets: unchanged until the data review.
+  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, services: hubServices() },
+  // Outside the six markets: still the old clinic pages, waiting on the owner's retirement decision.
   { code: "au", hreflang: "en-AU", openGraphLocale: "en_AU", countryName: "Australia", kind: "legacy-clinic", published: true, services: [] },
   { code: "nz", hreflang: "en-NZ", openGraphLocale: "en_NZ", countryName: "New Zealand", kind: "legacy-clinic", published: true, services: [] },
   { code: "ie", hreflang: "en-IE", openGraphLocale: "en_IE", countryName: "Ireland", kind: "legacy-clinic", published: true, services: [] },
@@ -76,7 +76,7 @@ export function getMarketService(code: string | undefined, slug: string | undefi
 export const marketServiceParams = (code: string) =>
   (publishedHubs().find((m) => m.code === code)?.services ?? []).filter((s) => s.page).map((s) => ({ service: s.slug }));
 
-// ---- Clinic country pages (current live output, unchanged) ----
+// ---- Remaining clinic country pages (au, nz, ie) ----
 
 export type MarketCode = ClinicMarketCode;
 export type Market = ClinicMarketCopy & { href: string; hreflang: string; openGraphLocale: string; countryName: string };

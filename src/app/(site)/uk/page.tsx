@@ -1,11 +1,8 @@
-import MarketLandingPage from "@/components/country/MarketLandingPage";
-import { getMarketByCode } from "@/data/MarketConfig";
-import { marketMetadata } from "@/data/MarketSeo";
+import CountryHubPage from "@/components/country/CountryHubPage";
+import { hubMetadata } from "@/data/MarketSeo";
 
-const market = getMarketByCode("uk")!;
-
-export const metadata = marketMetadata(market);
+export const metadata = hubMetadata("uk");
 
 export default function Page() {
-  return <MarketLandingPage market={market} />;
+  return <CountryHubPage code="uk" />;
 }

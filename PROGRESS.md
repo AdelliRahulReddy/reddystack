@@ -147,3 +147,14 @@
   server-confirmed sends are leads (contact, homepage and new quote_form_submit
   events); WhatsApp/call/email taps are contact_click. Browser check covers
   lead vs tap and the mobile quote flow from /in with the save intercepted.
+- 2026-12-03 (batch 5b, hubs, not committed or deployed): clinic offer retired
+  at /ae /uk /sg; they are country hubs (CountryHubPage, copy in
+  src/content/countryHubs.ts, quote only in USD, owner to approve the copy).
+  Shared /<hub>/[service] route with dynamicParams=false: no pair allowed yet,
+  so every pair is 404. hreflang: / + in, ae, uk, sg in one group; au, nz, ie
+  in their own (still clinic pages, unlinked, waiting on the owner). Footer
+  and homepage list Global + published hubs. Dead ae/uk/sg clinic copy
+  removed; MarketLandingPage stays for au/nz/ie; no D1 rows touched. Checks
+  added: no clinic wording on any sitemap page or llms.txt (except au/nz/ie),
+  unique H1s, every page internally linked, breadcrumb schema only with
+  visible crumbs, hub hreflang group, service-pair 404s, hub UI contract.

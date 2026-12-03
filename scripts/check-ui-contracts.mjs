@@ -30,6 +30,15 @@ assert.match(india, /<h1[^>]*id="home-title"[^>]*>Websites and ads that bring In
 assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices');
 assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
 assert.match(india, /aria-label="What we run"/, 'The India hero names the four services');
+// Country hubs (2026-12-03): real hub at the old clinic URLs, quote only, honest about being remote.
+for (const [code, country] of [['ae', 'UAE'], ['uk', 'UK'], ['sg', 'Singapore']]) {
+  const hub = mainOf(await get(`/${code}`));
+  assert.match(hub, new RegExp(`<h1[^>]*>Websites, SEO and enquiry automation for ${country} businesses</h1>`), `/${code}: hub heading`);
+  assert.ok(hub.includes(`href="/contact?source=/${code}"`), `/${code}: quote request records the hub`);
+  assert.ok(!/₹|\$\d/.test(hub), `/${code}: quote only, no prices`);
+  assert.match(hub, /Hyderabad, India/, `/${code}: says where the work is done`);
+  for (const service of ['Website development', 'SEO setup', 'Enquiry automation']) assert.ok(hub.includes(service), `/${code}: lists ${service}`);
+}
 
 // Portfolio honesty: every project page says it is personal or demo work.
 for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-bot', 'gitwall-app', 'reelsxpress', 'bachelor-brother']) {

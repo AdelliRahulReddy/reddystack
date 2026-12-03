@@ -3,7 +3,8 @@ import Link from 'next/link';
 
 import portrait from '@/assets/img/hero/ab-hero-1.jpg';
 import { clientResults, defaultFaqs, globalFaqs, hero, homeServices, howSteps, indiaHero, tagline } from '@/content/plainOffer';
-import { marketHref, markets, publishedHubs } from '@/data/MarketConfig';
+import { marketHref, publishedHubs } from '@/data/MarketConfig';
+import { hubCopy } from '@/content/countryHubs';
 import type { AppSettings, Bundle, Faq, Service } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import { formatInr } from '@/lib/money';
@@ -151,26 +152,17 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
       {!india && (
         <section aria-labelledby="markets-title" className="section">
           <div className="site-wrap">
-            <SectionHead id="markets-title" eyebrow="Where we work" title="One team, prices for your country" intro="Pick your country for local prices, or ask for a quote from anywhere." />
+            <SectionHead id="markets-title" eyebrow="Where we work" title="Pick your country" intro="A page for each country we serve, or ask for a quote from anywhere." />
             <ul className="grid gap-4 min-[860px]:grid-cols-3">
               {publishedHubs().map((hub) => (
                 <li key={hub.code} className="card-soft flex flex-col p-6">
                   <h3 className="heading-6">{hub.countryName}</h3>
-                  <p className="mt-2 flex-1 body-3 text-muted">Public prices in local currency for businesses anywhere in {hub.countryName}.</p>
+                  <p className="mt-2 flex-1 body-3 text-muted">{hubCopy[hub.code]?.summary}</p>
                   <Link href={marketHref(hub.code)} hrefLang={hub.hreflang} className="mt-6 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
-                    See {hub.countryName} prices <LineIcon name="arrowRight" className="size-4" />
+                    {hub.code === 'in' ? 'See India prices' : `ReddyStack in ${hub.countryName}`} <LineIcon name="arrowRight" className="size-4" />
                   </Link>
                 </li>
               ))}
-              <li className="card-soft flex flex-col p-6">
-                <h3 className="heading-6">Clinics</h3>
-                <p className="mt-2 body-3 text-muted">Aesthetic, skin and cosmetic dental clinics, priced in US dollars.</p>
-                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
-                  {markets.map((m) => (
-                    <li key={m.code}><Link href={m.href} hrefLang={m.hreflang} className="body-5 text-action-text hover:underline">{m.name}</Link></li>
-                  ))}
-                </ul>
-              </li>
               <li className="card-soft flex flex-col p-6">
                 <h3 className="heading-6">Anywhere else</h3>
                 <p className="mt-2 flex-1 body-3 text-muted">Tell us where you are and what you sell. Rahul replies with what fits and a fixed quote.</p>

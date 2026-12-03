@@ -41,6 +41,10 @@ for (const page of pages) {
     else assert.match(link.path, /^https:\/\//, 'External references must use HTTPS');
   }
 }
+const h1s = new Map();
+const linkedFrom = new Set();
+const CLINIC_WORDS = /clinics?|patient enquir|cosmetic dental|aesthetic clinic/i;
+const CLINIC_PENDING = new Set(['/au', '/nz', '/ie']);
 for (const url of urls) {
   assert.ok(url.startsWith(`${origin}/`), `Wrong sitemap origin: ${url}`);
   const path = new URL(url).pathname;
@@ -58,6 +62,17 @@ for (const url of urls) {
   }
   assert.ok(!html.includes('/assets/img/logo/logo-black.png'), `${path}: outdated Diego logo reference`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${path}: one H1`);
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  assert.ok(!h1s.has(h1), `${path}: same H1 as ${h1s.get(h1)}`);
+  h1s.set(h1, path);
+  // The clinic offer is retired (2026-12-03); only /au, /nz and /ie keep it until the owner decides how to retire them.
+  if (!CLINIC_PENDING.has(path)) assert.doesNotMatch(html, CLINIC_WORDS, `${path}: retired clinic offer`);
+  const crumbs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'BreadcrumbList');
+  if (crumbs) assert.match(html, /<nav aria-label="Breadcrumb"/, `${path}: breadcrumb schema without visible breadcrumbs`);
+  for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
+    const target = `${origin}${href === '/' ? '/' : href.replace(/\/$/, '')}`;
+    if (target !== url) linkedFrom.add(target);
+  }
   assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html), `${path}: noindex`);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert.equal(canonical && new URL(canonical).href, new URL(url).href, `${path}: canonical`);
@@ -92,6 +107,9 @@ for (const url of urls) {
   assert.ok(!organization.makesOffer, `${path}: OfferCatalog is not an Offer`);
   assert.equal(organization.founder.url, `${origin}/about/rahul-reddy-adelli`, `${path}: founder profile`);
 }
+// Every sitemap page is reachable through a crawlable link from another page (the pending clinic pages are knowingly unlinked).
+for (const url of urls) if (!CLINIC_PENDING.has(new URL(url).pathname)) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
+assert.doesNotMatch(await (await fetch(`${base}/llms.txt`)).text(), CLINIC_WORDS, 'llms.txt: retired clinic offer');
 // Country routing (2026-12-03): /in is live, /us and /ca still redirect home, unknown country paths are 404.
 for (const path of ['/us', '/ca']) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
@@ -114,8 +132,12 @@ for (const url of urls) {
 }
 assert.deepEqual(htmlTags, sitemapTags, 'Page hreflang tags must match the sitemap');
 assert.deepEqual(hreflangProblems(htmlTags), [], 'hreflang must be valid and reciprocal');
+const hubGroup = htmlTags[`${origin}/`];
+assert.deepEqual(Object.keys(hubGroup).sort(), ['en-AE', 'en-GB', 'en-IN', 'en-SG', 'x-default'], 'One group: the global homepage and the published hubs');
+for (const p of ['/in', '/ae', '/uk', '/sg']) assert.deepEqual(htmlTags[`${origin}${p}`], hubGroup, `${p}: same group as "/"`);
+for (const p of ['/au', '/nz', '/ie']) assert.deepEqual(Object.keys(htmlTags[`${origin}${p}`]).sort(), ['en-AU', 'en-IE', 'en-NZ'], `${p}: pending clinic pages stay in their own group`);
 assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/au', '/ie', '/in', '/nz', '/sg', '/uk'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
-for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx']) {
+for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx', '/in/seo-services', '/ae/website-development', '/uk/whatsapp-automation', '/sg/seo-services', '/uk/not-a-service', '/us/website-development', '/ca/seo-services']) {
   assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `${path}: must be 404`);
 }
-console.log(`Verified ${urls.length} sitemap pages: status, canonical, unique branded metadata, social cards, H1, indexability, publisher schema and unknown-route 404s.`);
+console.log(`Verified ${urls.length} sitemap pages: status, canonical, unique branded metadata and H1s, no retired clinic offer, internal links, breadcrumbs, social cards, indexability, publisher schema and unknown-route 404s.`);

@@ -1,12 +1,13 @@
-// Market copy for the clinic pages (aesthetic, skin and cosmetic dental).
+// Market copy for the remaining clinic pages (au, nz, ie: aesthetic, skin and cosmetic dental),
+// kept until the owner decides how to retire them. ae, uk and sg are country hubs now.
 // Wording only: prices, currency amounts and the setup fee are rendered by code.
 // Every sentence is unique per market so the pages never read as duplicates.
 
-export type ClinicMarketCode = "sg" | "ae" | "au" | "nz" | "ie" | "uk";
+export type ClinicMarketCode = "au" | "nz" | "ie";
 export type ClinicMarketCopy = {
   code: ClinicMarketCode;
   name: string;
-  currency: "SGD" | "AED" | "AUD" | "NZD" | "EUR" | "GBP";
+  currency: "AUD" | "NZD" | "EUR";
   cities: string[];
   title: string;
   description: string;
@@ -20,172 +21,6 @@ export type ClinicMarketCopy = {
 };
 
 export const clinicMarkets: ClinicMarketCopy[] = [
-  {
-    code: "sg",
-    name: "Singapore",
-    currency: "SGD",
-    cities: ["Orchard", "Novena", "Raffles Place", "Tampines", "Jurong East"],
-    title: "Enquiry Stack for Singapore Clinics",
-    description:
-      "An enquiry page, Facebook and Instagram ads and WhatsApp routing for aesthetic, skin and cosmetic dental clinics in Singapore. Fixed price.",
-    h1: "More patient enquiries for Singapore aesthetic clinics",
-    intro:
-      "We build your enquiry page, run your Facebook and Instagram ads, and send every WhatsApp chat, call and form to your phone. Made for aesthetic, skin and cosmetic dental clinics in Singapore.",
-    contactNote:
-      "Most patients in Singapore message first on WhatsApp, often late in the evening, and expect a reply the same day.",
-    problems: [
-      {
-        title: "Chats wait until morning",
-        body: "A patient messages at 10pm after a long day in the office. Nobody replies until the next afternoon, and by then they have asked two other clinics.",
-      },
-      {
-        title: "Orchard and Novena are crowded",
-        body: "Many clinics sit within a few MRT stops of each other. A patient picks the one that answers first and makes booking easy.",
-      },
-      {
-        title: "You cannot tell what worked",
-        body: "Enquiries arrive from ads, Google, friends and walk ins, all mixed together. You pay for ads without knowing which ones brought a real patient.",
-      },
-    ],
-    plan: [
-      {
-        title: "A page built for WhatsApp",
-        body: "One clear page for each treatment, with a big WhatsApp button, a call button and a short form. It loads fast on a phone.",
-      },
-      {
-        title: "Ads shown near your clinic",
-        body: "Facebook and Instagram ads reach people in the parts of Singapore you serve, such as the CBD, the east or the north.",
-      },
-      {
-        title: "Every enquiry reaches your phone",
-        body: "WhatsApp chats, calls and forms land with your team, tagged with the ad that brought them. You get one plain report.",
-      },
-    ],
-    localNotes: [
-      {
-        title: "Ad rules in mind",
-        body: "Ads are written with Ministry of Health (MOH) advertising rules in mind. You approve every ad before it runs.",
-      },
-      {
-        title: "Time zone",
-        body: "Singapore is about two and a half hours ahead of Hyderabad, so Rahul is online during your clinic hours.",
-      },
-      {
-        title: "Languages",
-        body: "Pages and ads are written in plain English. We can add Chinese or Malay lines for a treatment if your patients ask for them.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Can I pay in Singapore dollars?",
-        answer:
-          "Prices are fixed in US dollars; the SGD figures beside them are approximate, for reference. Rahul confirms the exact amount and the billing currency in writing before you pay anything.",
-      },
-      {
-        question: "Does Rahul work with clinics from India?",
-        answer:
-          "Yes. He works remotely from Hyderabad over WhatsApp and phone, and Singapore hours overlap well with his working day.",
-      },
-      {
-        question: "Do the ads follow MOH rules?",
-        answer:
-          "Ads are written with MOH advertising rules in mind, and you approve every ad before it runs. Your clinic keeps the final decision on every post.",
-      },
-      {
-        question: "Who pays for the ads?",
-        answer:
-          "You do, directly to Meta, from an ad account in your clinic's name. Our price covers the setup and the work, not the ad spend.",
-      },
-      {
-        question: "Is there a contract I cannot leave?",
-        answer:
-          "No. The price is fixed, there is no lock in, and you keep access to the page, the ad account and the tracking if you stop.",
-      },
-    ],
-  },
-  {
-    code: "ae",
-    name: "United Arab Emirates",
-    currency: "AED",
-    cities: ["Dubai", "Abu Dhabi", "Sharjah", "Al Ain"],
-    title: "Patient Enquiries for UAE Clinics",
-    description:
-      "Enquiry page, Facebook and Instagram ads and WhatsApp routing for aesthetic, skin and cosmetic dental clinics in Dubai, Abu Dhabi and across the UAE.",
-    h1: "More patient enquiries for clinics in Dubai and the UAE",
-    intro:
-      "A simple enquiry system for clinics in Dubai, Abu Dhabi and Sharjah. One page, one ad campaign, and every WhatsApp message and call sent to your team's phone.",
-    contactNote:
-      "In the UAE, patients usually tap WhatsApp first, and many also want to speak to someone in Arabic or English straight away.",
-    problems: [
-      {
-        title: "Patients compare many clinics fast",
-        body: "Along Jumeirah, Business Bay or Khalifa City, a patient may message five clinics in one evening. The one that replies with clear next steps gets the visit.",
-      },
-      {
-        title: "Messages come from many places",
-        body: "Instagram messages, WhatsApp, calls and website forms all arrive in different phones. Some are missed, and nobody knows which ad started them.",
-      },
-      {
-        title: "Ads cost more every month",
-        body: "Competition among clinics keeps pushing ad prices up. Without tracking, you cannot tell which ads are worth the spend.",
-      },
-    ],
-    plan: [
-      {
-        title: "An enquiry page in clean English",
-        body: "One page per treatment, such as skin, fillers or veneers, with a WhatsApp button at the top and a call button below it.",
-      },
-      {
-        title: "Ads by emirate and area",
-        body: "Facebook and Instagram ads are shown to people around your clinic, for example in Dubai Marina, Downtown or Al Reem Island.",
-      },
-      {
-        title: "Routing and a plain report",
-        body: "Every chat, call and form goes to your phone. A short report shows spend, enquiries and which ad brought each one.",
-      },
-    ],
-    localNotes: [
-      {
-        title: "Ad rules in mind",
-        body: "Health advertising in the UAE is overseen by regulators such as the Dubai Health Authority (DHA) and the Department of Health Abu Dhabi (DOH). Ads are written with their rules in mind, and you approve every ad before it runs.",
-      },
-      {
-        title: "Time zone",
-        body: "The UAE is one and a half hours behind Hyderabad. Rahul answers during your normal clinic day.",
-      },
-      {
-        title: "Busy seasons",
-        body: "Many clinics see more interest before Ramadan and the summer travel season. We plan the ad budget with you around those weeks.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Can I pay in dirhams?",
-        answer:
-          "The packages are priced in US dollars, and the AED amounts shown are a rough guide only. Rahul confirms the exact figure and the invoice currency in writing before you pay.",
-      },
-      {
-        question: "Does it matter that Rahul is in India?",
-        answer:
-          "Not for the work. He is based in Hyderabad, only a short time difference from you, and replies on WhatsApp or by phone.",
-      },
-      {
-        question: "Will the ads follow DHA and DOH rules?",
-        answer:
-          "Ads are written with DHA and DOH rules in mind. You approve every ad before it runs, and the final say is yours.",
-      },
-      {
-        question: "Who owns the ad account?",
-        answer:
-          "Your clinic does. You pay Meta directly, the account stays in your name, and you can see every ad and every dirham of spend.",
-      },
-      {
-        question: "Can patients write in Arabic?",
-        answer:
-          "Yes. Patients can message in any language on WhatsApp. Your team replies as it normally does, and we can add Arabic lines to the page if you supply them.",
-      },
-    ],
-  },
   {
     code: "au",
     name: "Australia",
@@ -432,89 +267,6 @@ export const clinicMarkets: ClinicMarketCopy[] = [
         question: "Do I have to sign up for months?",
         answer:
           "No. The monthly price is fixed and there is no lock in, so you can stop whenever you choose.",
-      },
-    ],
-  },
-  {
-    code: "uk",
-    name: "United Kingdom",
-    currency: "GBP",
-    cities: ["London", "Manchester", "Birmingham", "Leeds", "Glasgow"],
-    title: "More Clinic Enquiries in the UK",
-    description:
-      "Enquiry page, Facebook and Instagram ads and call and WhatsApp routing for aesthetic, skin and cosmetic dental clinics in London, Manchester and the UK.",
-    h1: "More patient enquiries for UK aesthetic and dental clinics",
-    intro:
-      "We create your enquiry page, run your Facebook and Instagram ads, and send every call, form and message to your phone. Made for clinics from London to Manchester and beyond.",
-    contactNote:
-      "Patients in the UK usually call or fill in a form, and a growing share prefer WhatsApp or an Instagram message first.",
-    problems: [
-      {
-        title: "Crowded high streets",
-        body: "Harley Street, Chorlton and Headingley all have several clinics nearby. A patient picks the one that feels clear and easy to contact.",
-      },
-      {
-        title: "Strict rules, cautious clinics",
-        body: "Fear of getting an ad wrong stops many clinics from advertising at all. The ones that do often use vague posts that bring few enquiries.",
-      },
-      {
-        title: "Calls that go nowhere",
-        body: "A patient rings during lunch, hears the phone ring out and gives up. You never learn the call happened.",
-      },
-    ],
-    plan: [
-      {
-        title: "An enquiry page that looks careful",
-        body: "A clean page with the treatment, a call button, a short form and a WhatsApp link, without exaggerated claims.",
-      },
-      {
-        title: "Ads for your catchment",
-        body: "Facebook and Instagram ads reach people around your clinic, whether in Zone 2 of London, Didsbury or the Jewellery Quarter.",
-      },
-      {
-        title: "Calls, forms and chats in one place",
-        body: "Every enquiry arrives on your phone with the ad that brought it, and a plain report shows what came in each month.",
-      },
-    ],
-    localNotes: [
-      {
-        title: "Ad rules in mind",
-        body: "UK ads must follow the ASA and the CAP Code, and Meta adds its own rules on before and after images. Ads are written with the CAP Code in mind, and you approve every ad before it runs.",
-      },
-      {
-        title: "Time zone",
-        body: "The UK is four and a half to five and a half hours behind Hyderabad. Rahul works into the evening, so your working day is covered.",
-      },
-      {
-        title: "Spelling and tone",
-        body: "Copy uses British spelling and a measured tone. Treatment pages explain what happens and leave out pressure and fake urgency.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Will I be charged in pounds?",
-        answer:
-          "Packages are charged at a fixed US dollar price, and the pound figures shown are approximate. Rahul confirms the exact amount and the billing currency in writing before you pay.",
-      },
-      {
-        question: "Can someone in India run ads for a UK clinic?",
-        answer:
-          "Yes. Rahul works remotely from Hyderabad, and the ad account stays in your clinic's name, so you can see everything at any time.",
-      },
-      {
-        question: "Do the ads follow the CAP Code?",
-        answer:
-          "Ads are written with the ASA and CAP Code in mind, and you approve every ad before it runs. You see each one first.",
-      },
-      {
-        question: "Is the ad spend included in the price?",
-        answer:
-          "No. You pay Meta directly, and you set the budget. Our fixed price covers the setup and the monthly work.",
-      },
-      {
-        question: "What happens if I stop?",
-        answer:
-          "Nothing is held back. There is no lock in, and you keep the page, the ad account and the tracking.",
       },
     ],
   },

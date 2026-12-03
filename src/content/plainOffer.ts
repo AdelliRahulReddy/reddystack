@@ -97,7 +97,7 @@ export const indiaHero = {
 
 /** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */
 export const globalFaqs = [
-  { question: 'Which countries do you work with?', answer: 'Businesses anywhere in India, with public rupee prices on the India page. Aesthetic, skin and cosmetic dental clinics in the UAE, UK, Singapore, Australia, New Zealand and Ireland have their own pages in US dollars. Anywhere else, ask for a quote.' },
+  { question: 'Which countries do you work with?', answer: 'Businesses anywhere in India, with public rupee prices on the India page, and businesses in the UAE, the UK and Singapore, each with its own page and a fixed quote in US dollars. Anywhere else, ask for a quote.' },
   { question: 'How is the price set?', answer: 'You get a fixed price in writing before any work starts. Sending an enquiry is free and never starts paid work.' },
   { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
   { question: 'Do I need to join calls or learn any tools?', answer: 'No. We send written updates as we go, and you review the work at agreed points.' },

@@ -59,13 +59,19 @@
 - Global homepage and India page (2026-12-03, batch 4): one view, two
   variants. `/` is for every country: the service cards say "Fixed quote
   before we start" (no rupee or single-country price), the 7 day plan panel
-  is left out, a "Where we work" row links the published country hubs (India
-  today), the clinic country pages and "Request a quote", and the FAQ is the
+  is left out, a "Where we work" row links the published country hubs (India,
+  the UAE, the UK, Singapore) and "Request a quote", and the FAQ is the
   short global list in `plainOffer.globalFaqs`. `/in` is the India page as
   the homepage was: rupee prices, the 7 day plan and the India FAQ, with the
   H1 "Websites and ads that bring Indian businesses enquiries". Each records
-  its own path on enquiries. Footer Countries: Global, India, then the clinic
-  pages.
+  its own path on enquiries. Footer Countries: Global, then the published
+  hubs.
+- Country hubs /ae, /uk, /sg (2026-12-03, `CountryHubPage`, copy in
+  `src/content/countryHubs.ts`): page hero with visible breadcrumbs, the
+  three services with what each includes, three local notes, three steps,
+  labelled proof ("none of it is from ... yet"), FAQ and a quote step. One
+  action: "Request a quote" (WhatsApp second). No prices, no local office or
+  client claims.
 - Homepage hero (owner's word 2026-12-03: "too much info", no busy picture;
   replaces the 3D story and the example cards): centred, server-rendered,
   nothing fades in. One short H1 (`#home-title`, "Websites and ads that

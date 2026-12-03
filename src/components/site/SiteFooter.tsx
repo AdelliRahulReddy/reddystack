@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { marketHref, markets, publishedHubs } from '@/data/MarketConfig';
+import { marketHref, publishedHubs } from '@/data/MarketConfig';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import { BrandSymbol } from './BrandSymbol';
@@ -35,7 +35,7 @@ export default function SiteFooter() {
             <BrandSymbol className="size-9" />ReddyStack
           </Link>
           <p className="mt-6 max-w-[34ch] text-text">
-            Websites, SEO, Meta ads and automation that bring you enquiries, for businesses in India and clinics abroad. Run by Rahul Reddy from Hyderabad.
+            Websites, SEO and enquiry automation for businesses in India, the UAE, the UK and Singapore, plus Meta ads in India. Run by Rahul Reddy from Hyderabad.
           </p>
           <ul className="mt-8 grid gap-2 text-sm">
             <li>
@@ -57,7 +57,6 @@ export default function SiteFooter() {
           <Column title="Countries">
             <li><Link href="/">Global</Link></li>
             {publishedHubs().map((m) => <li key={m.code}><Link href={marketHref(m.code)} hrefLang={m.hreflang}>{m.countryName}</Link></li>)}
-            {markets.map((m) => <li key={m.code}><Link href={m.href} hrefLang={m.hreflang}>{m.name} clinics</Link></li>)}
           </Column>
           <Column title="Policies">
             {legalNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
@@ -65,7 +64,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="site-wrap flex flex-wrap justify-between gap-3 pb-8 text-small text-muted">
-        <p>© <CurrentYear /> ReddyStack. Prices in Indian rupees on India pages and US dollars on country pages. Ad spend is paid directly to Meta.</p>
+        <p>© <CurrentYear /> ReddyStack. Public prices in Indian rupees on India pages; fixed quotes in US dollars elsewhere. Ad spend is paid directly to Meta.</p>
         <p>Hyderabad, India</p>
       </div>
       <p aria-hidden="true" className="site-wrap select-none whitespace-nowrap text-6xl lg:text-9xl font-semibold leading-none tracking-tight text-surface-2">

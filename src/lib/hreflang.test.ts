@@ -23,13 +23,13 @@ test('builds one group and refuses duplicate codes, duplicate URLs and bad codes
   assert.throws(() => buildAlternates([{ hreflang: 'en-UK', path: '/uk' }], null, toUrl));
 });
 
-test('the live groups: "/" with the published hubs, and the clinic pages on their own', () => {
-  const hubs = buildAlternates([{ hreflang: 'en-IN', path: '/in' }], '/', toUrl);
-  assert.deepEqual(hubs, { 'en-IN': `${SITE}/in`, 'x-default': `${SITE}/` });
+test('the live groups: "/" with the published hubs, and the remaining clinic pages on their own', () => {
+  const hubs = buildAlternates(['in', 'ae', 'uk', 'sg'].map((c) => ({ hreflang: { in: 'en-IN', ae: 'en-AE', uk: 'en-GB', sg: 'en-SG' }[c]!, path: `/${c}` })), '/', toUrl);
   const clinics = buildAlternates(markets.map((m) => ({ hreflang: m.hreflang, path: m.href })), null, toUrl);
-  const pages = { [`${SITE}/`]: hubs, [`${SITE}/in`]: hubs, ...Object.fromEntries(markets.map((m) => [toUrl(m.href), clinics])) };
+  assert.deepEqual(Object.keys(clinics), ['en-AU', 'en-NZ', 'en-IE']);
+  const pages = { [`${SITE}/`]: hubs, ...Object.fromEntries(['in', 'ae', 'uk', 'sg'].map((c) => [toUrl(`/${c}`), hubs])), ...Object.fromEntries(markets.map((m) => [toUrl(m.href), clinics])) };
   assert.deepEqual(hreflangProblems(pages), [], 'x-default counts as the self entry on "/"');
-  assert.ok(!Object.values(clinics).includes(`${SITE}/`), 'clinic pages no longer point at the global homepage');
+  assert.ok(!Object.values(clinics).includes(`${SITE}/`), 'clinic pages never point at the global homepage');
 });
 
 test('finds missing return tags and missing self entries', () => {
