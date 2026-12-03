@@ -32,6 +32,7 @@ test('channel from the referring site when there are no tags', () => {
 
 test('market from page path and phone number', () => {
   assert.equal(marketFromPath('/ae'), 'ae');
+  assert.equal(marketFromPath('/in'), 'in', 'the India hub');
   assert.equal(marketFromPath('/uk/seo-services'), 'uk');
   assert.equal(marketFromPath('/website-development'), '');
   assert.equal(marketFromPath('/'), '');

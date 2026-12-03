@@ -7,8 +7,8 @@ import { intentLandingPages } from "@/data/IntentLandingPagesData";
 import { portfolioProjects } from "@/data/PortfolioProjectsData";
 import type { MetadataRoute } from "next";
 import { seoPages } from "@/data/SeoPagesData";
-import { markets } from "@/data/MarketConfig";
-import { marketLanguageAlternates } from "@/data/MarketSeo";
+import { marketHref, markets, publishedHubs } from "@/data/MarketConfig";
+import { clinicLanguageAlternates, hubLanguageAlternates } from "@/data/MarketSeo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routeConfig: Array<{
@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
       { path: "", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 1 },
+      ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: "2026-12-03", changeFrequency: "weekly" as const, priority: 0.95 })),
       { path: "/about", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.8 },
       { path: "/service", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
       { path: "/portfolio", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
@@ -36,18 +37,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })),
     ];
 
+  const buildUrl = (path: string) => (path === "" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${path}`);
   const routes = routeConfig.map((route) => ({
-      url: route.path === "" ? `${siteConfig.siteUrl}/` : `${siteConfig.siteUrl}${route.path}`,
+      url: buildUrl(route.path),
       ...(route.lastModified ? { lastModified: route.lastModified } : {}),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
-      ...(route.path === "" ? { alternates: { languages: marketLanguageAlternates } } : {}),
+      ...(Object.values(hubLanguageAlternates).includes(buildUrl(route.path)) ? { alternates: { languages: hubLanguageAlternates } } : {}),
     }));
 
   const marketRoutes = markets.map((market) => ({
     url: `${siteConfig.siteUrl}${market.href}`,
     lastModified: "2026-11-25",
-    alternates: { languages: marketLanguageAlternates },
+    alternates: { languages: clinicLanguageAlternates },
   }));
 
   const articleRoutes = blogPosts.map((post) => ({

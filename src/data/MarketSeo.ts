@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
 import { buildCanonicalUrl, buildOpenGraph, buildTwitterCard, siteConfig } from "@/data/siteConfig";
-import { markets, type Market } from "@/data/MarketConfig";
+import { marketHref, markets, publishedHubs, type Market } from "@/data/MarketConfig";
+import { buildAlternates } from "@/lib/hreflang";
 
-/** The same hreflang set on every country page and on "/", so each page links to all the others and itself. */
-export const marketLanguageAlternates: Record<string, string> = {
-  ...Object.fromEntries(markets.map((market) => [market.hreflang, buildCanonicalUrl(market.href)])),
-  "en-IN": buildCanonicalUrl("/"),
-  "x-default": buildCanonicalUrl("/"),
-};
+/** "/" (x-default) and the published country hubs: one group, so each page lists all of them and itself. */
+export const hubLanguageAlternates = buildAlternates(
+  publishedHubs().map((m) => ({ hreflang: m.hreflang, path: marketHref(m.code) })),
+  "/",
+  buildCanonicalUrl,
+);
 
-export const marketRootLanguageAlternates = marketLanguageAlternates;
+/** The clinic country pages: a separate offer from "/", so their own group without x-default. */
+export const clinicLanguageAlternates = buildAlternates(
+  markets.map((m) => ({ hreflang: m.hreflang, path: m.href })),
+  null,
+  buildCanonicalUrl,
+);
 
 export function marketMetadata(market: Market): Metadata {
   const title = `${market.title} | ReddyStack`;
@@ -17,7 +23,7 @@ export function marketMetadata(market: Market): Metadata {
   return {
     title: { absolute: title },
     description: market.description,
-    alternates: { canonical: url, languages: marketLanguageAlternates },
+    alternates: { canonical: url, languages: clinicLanguageAlternates },
     openGraph: { ...buildOpenGraph({ title, description: market.description, url }), locale: market.openGraphLocale },
     twitter: buildTwitterCard({ title, description: market.description }),
   };

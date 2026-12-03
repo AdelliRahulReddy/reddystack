@@ -18,8 +18,8 @@ const nextConfig = {
     return [
       // One canonical host (Vercel did this before the Cloudflare move).
       { source: '/:path*', has: [{ type: 'host', value: 'reddystack.com' }], destination: 'https://www.reddystack.com/:path*', permanent: true },
-      // Retired pages (2026-11-25): no US/Canada pages, India lives on /, no "AI" pages.
-      ...["/us", "/ca", "/in"].map((source) => ({ source, destination: "/", permanent: true })),
+      // No US/Canada pages yet (removed from this list when each hub is published), no "AI" pages.
+      ...["/us", "/ca"].map((source) => ({ source, destination: "/", permanent: true })),
       ...["/ai-automation", "/ai-chatbot-development"].map((source) => ({ source, destination: "/services", permanent: true })),
       {
         source: '/service/mobile-apps',

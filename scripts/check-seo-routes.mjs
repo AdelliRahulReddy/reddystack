@@ -92,7 +92,30 @@ for (const url of urls) {
   assert.ok(!organization.makesOffer, `${path}: OfferCatalog is not an Offer`);
   assert.equal(organization.founder.url, `${origin}/about/rahul-reddy-adelli`, `${path}: founder profile`);
 }
-for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market']) {
+// Country routing (2026-12-03): /in is live, /us and /ca still redirect home, unknown country paths are 404.
+for (const path of ['/us', '/ca']) {
+  const response = await fetch(`${base}${path}`, { redirect: 'manual' });
+  assert.equal(response.status, 308, `${path}: unpublished hub redirects home`);
+  assert.equal(new URL(response.headers.get('location'), base).pathname, '/', `${path}: to the global homepage`);
+}
+for (const path of ['/in', '/ae', '/uk', '/sg', '/au', '/nz', '/ie']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
+// hreflang: every page's tags (HTML and sitemap agree) are valid, self-referencing and returned.
+const { hreflangProblems } = await import('../src/lib/hreflang.ts');
+const tagsOf = (block) => Object.fromEntries([...block.matchAll(/<(?:link|xhtml:link) rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], new URL(m[2]).href]));
+const htmlTags = {}, sitemapTags = {};
+for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const tags = tagsOf(block.replace(/hreflang=/gi, 'hrefLang='));
+  if (Object.keys(tags).length) sitemapTags[block.match(/<loc>([^<]+)<\/loc>/)[1]] = tags;
+}
+for (const url of urls) {
+  const head = (await (await fetch(`${base}${new URL(url).pathname}`)).text()).split('</head>')[0];
+  const tags = tagsOf(head);
+  if (Object.keys(tags).length) htmlTags[url] = tags;
+}
+assert.deepEqual(htmlTags, sitemapTags, 'Page hreflang tags must match the sitemap');
+assert.deepEqual(hreflangProblems(htmlTags), [], 'hreflang must be valid and reciprocal');
+assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/au', '/ie', '/in', '/nz', '/sg', '/uk'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
+for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx']) {
   assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `${path}: must be 404`);
 }
 console.log(`Verified ${urls.length} sitemap pages: status, canonical, unique branded metadata, social cards, H1, indexability, publisher schema and unknown-route 404s.`);

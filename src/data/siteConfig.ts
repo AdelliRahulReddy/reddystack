@@ -74,10 +74,17 @@ type PageSeoConfig = {
 
 export const pageSeo = {
   home: {
+    title: "ReddyStack | Websites, SEO and Meta Ads That Bring Enquiries",
+    description:
+      "ReddyStack builds websites, SEO and Meta ads that bring enquiries, and sends every one to your phone. Run by one founder for businesses in India and abroad.",
+    path: "/",
+  },
+  // The India hub keeps the homepage's India title and description it had until 2026-12-03.
+  india: {
     title: "ReddyStack | Enquiry Stack for Indian Businesses",
     description:
       "The enquiry stack for Indian businesses: a landing page or website, Meta ads, tracking and WhatsApp — built and run by one founder, with fixed public prices.",
-    path: "/",
+    path: "/in",
   },
   about: {
     title: "About Rahul Reddy & ReddyStack | Enquiry Stack for Indian Businesses",
@@ -412,13 +419,14 @@ export const websiteSchema = {
   },
 } as const;
 
-export const homePageSchema = {
+/** WebPage schema for the global homepage ("home") and the country hubs ("india"). */
+export const buildWebPageSchema = (pageKey: "home" | "india") => ({
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": `${buildCanonicalUrl("/")}#webpage`,
-  name: pageSeo.home.title,
-  url: buildCanonicalUrl("/"),
-  description: pageSeo.home.description,
+  "@id": `${buildCanonicalUrl(pageSeo[pageKey].path)}#webpage`,
+  name: pageSeo[pageKey].title,
+  url: buildCanonicalUrl(pageSeo[pageKey].path),
+  description: pageSeo[pageKey].description,
   isPartOf: {
     "@id": schemaIds.website,
   },
@@ -426,7 +434,7 @@ export const homePageSchema = {
     "@id": schemaIds.organization,
   },
   primaryImageOfPage: `${siteConfig.siteUrl}${siteSeo.ogImagePath}`,
-} as const;
+});
 
 export const aboutPageSchema = {
   "@context": "https://schema.org",

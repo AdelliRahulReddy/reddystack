@@ -126,3 +126,15 @@
   Browser keeps first page + channel + UTM per tab; both form APIs re-check
   values; email and admin show where each enquiry came from. Privacy policy
   corrected (it still said Vercel and "no enquiry database").
+- 2026-12-03 (batch 4, not committed or deployed): global homepage at "/"
+  and the India hub at /in, released together; the /in → / redirect removed
+  (/us and /ca still redirect). /in keeps the old homepage title,
+  description, rupee prices, 7 day plan and FAQ; "/" has a new global title,
+  no rupee prices, a "Where we work" row and a global FAQ. hreflang: "/" and
+  /in share one group (en-IN /in, x-default /); the six clinic pages keep a
+  group of their own and no longer point at "/". Sitemap 115 → 116 (adds
+  /in). India lists four services (website, SEO, Meta ads, WhatsApp
+  automation), no service pages yet. Checks: SEO check now verifies hreflang
+  reciprocity and HTML = sitemap, /us /ca 308, /in/x and /xx 404; UI check:
+  no ₹ in "/" main, ₹ and own H1 on /in. Migration 0003 must be applied to
+  production before this deploys.

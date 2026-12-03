@@ -20,6 +20,16 @@ assert.match(home, /<main id="main"/, 'The skip destination must exist');
 assert.ok(!home.includes('id="loading"'), 'Server-rendered content must not be covered until JavaScript loads');
 assert.ok(!/tp-theme|theme-toggle/.test(home), 'The light/dark toggle was removed; the site has one theme');
 assert.match(home, /Our own projects/, 'Homepage work must keep our own projects in their own group');
+// Global homepage and India hub (2026-12-03): "/" shows no single-country prices, "/in" keeps the rupee page.
+const mainOf = (html) => html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+assert.ok(!mainOf(home).includes('₹'), 'The global homepage must not show rupee prices');
+assert.match(mainOf(home), /href="\/in"/, 'The global homepage links to the India page');
+assert.match(home, /href="\/contact\?source=\/"/, 'The global homepage records "/" as its source');
+const india = await get('/in');
+assert.match(india, /<h1[^>]*id="home-title"[^>]*>Websites and ads that bring Indian businesses enquiries/, 'The India page has its own server-rendered heading');
+assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices');
+assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
+assert.match(india, /aria-label="What we run"/, 'The India hero names the four services');
 
 // Portfolio honesty: every project page says it is personal or demo work.
 for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-bot', 'gitwall-app', 'reelsxpress', 'bachelor-brother']) {

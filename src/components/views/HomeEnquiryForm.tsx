@@ -15,6 +15,8 @@ const submitClass =
 
 type Props = {
   whatsappNumber: string;
+  /** The page the form sits on ("/" or "/in"), so the enquiry records where it came from. */
+  sourcePage: string;
 };
 
 /**
@@ -22,7 +24,7 @@ type Props = {
  * which validates, rate-limits and records the enquiry (and emails the owner
  * once Resend is configured in production). WhatsApp remains a one-tap option.
  */
-export default function HomeEnquiryForm({ whatsappNumber }: Props) {
+export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -50,7 +52,7 @@ export default function HomeEnquiryForm({ whatsappNumber }: Props) {
           budget: 'Not specified',
           services: [],
           website: '',
-          sourcePage: '/',
+          sourcePage,
           attribution: readAttribution(),
         }),
       });

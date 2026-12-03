@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import portrait from '@/assets/img/hero/ab-hero-1.jpg';
-import { clientResults, defaultFaqs, homeServices, howSteps, tagline } from '@/content/plainOffer';
+import { clientResults, defaultFaqs, globalFaqs, hero, homeServices, howSteps, indiaHero, tagline } from '@/content/plainOffer';
+import { marketHref, markets, publishedHubs } from '@/data/MarketConfig';
 import type { AppSettings, Bundle, Faq, Service } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import { formatInr } from '@/lib/money';
@@ -23,26 +24,36 @@ type Props = {
   works: WorkGroups;
   faqs: Faq[];
   settings: AppSettings;
+  /** "global" is "/" (no single-country prices); "india" is "/in" (rupee prices and the 7 day plan). */
+  variant: 'global' | 'india';
 };
 
 const per = (s: Service) => (s.billing_type === 'monthly' ? 'a month' : 'one time');
 
 /**
  * Homepage (owner's word 2026-12-03): what we do, then why to trust it.
+ * Two variants share it: "/" for every country (services without prices, where
+ * we work, a global FAQ) and "/in" for India (rupee prices, the 7 day plan).
+ * Each records its own path on enquiries.
  * Hero, the four services with their real starting prices, the tagline, how
  * it works, proof, the 7 day plan with the risk list, FAQ, and the same
  * action at the end. Backgrounds follow one rule: cream page, white cards,
  * one lavender band (how it works), one charcoal panel (the plan), and the
  * purple closing panel. Every price comes from the database.
  */
-export default function HomeView({ bundle, services, works, faqs, settings }: Props) {
+export default function HomeView({ bundle, services, works, faqs, settings, variant }: Props) {
+  const india = variant === 'india';
+  const path = india ? marketHref('in') : '/';
+  const copy = india ? indiaHero : hero;
   const inr = services.filter((s) => s.currency === 'INR');
   const lowest = (slugs: readonly string[]) =>
     inr.filter((s) => slugs.includes(s.slug)).sort((a, b) => a.base_price - b.base_price)[0];
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
-  const faqItems = faqs.length > 0
-    ? faqs.map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }))
-    : defaultFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }));
+  const faqItems = !india
+    ? globalFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))
+    : faqs.length > 0
+      ? faqs.map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }))
+      : defaultFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }));
   const risks = [
     bundle?.guarantee_text,
     `Pay ${settings.advance_percent}% to start. The rest is paid on delivery.`,
@@ -52,11 +63,11 @@ export default function HomeView({ bundle, services, works, faqs, settings }: Pr
 
   return (
     <>
-      <HomeHero />
+      <HomeHero heading={copy.heading} intro={copy.intro} source={path} />
 
       <section aria-labelledby="services-title" className="section">
         <div className="site-wrap">
-          <SectionHead id="services-title" eyebrow="What we do" title="Four things we run for you" intro="Start with one, or let us run them together. Every price is public and fixed before we start." />
+          <SectionHead id="services-title" eyebrow="What we do" title="Four things we run for you" intro={india ? 'Start with one, or let us run them together. Every price is public and fixed before we start.' : 'Start with one, or let us run them together. You get a fixed price in writing before we start.'} />
           <ul className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
             {homeServices.map((item) => {
               const svc = lowest(item.slugs);
@@ -66,7 +77,9 @@ export default function HomeView({ bundle, services, works, faqs, settings }: Pr
                   <h3 className="mt-6 heading-6">{item.title}</h3>
                   <p className="mt-2 flex-1 body-3 text-muted">{item.line}</p>
                   <p className="mt-6 border-t border-edge pt-4 body-6 text-muted">
-                    {svc ? (
+                    {!india ? (
+                      <span className="body-1 text-text">Fixed quote before we start</span>
+                    ) : svc ? (
                       <><span className="body-1 text-text tabular-nums">From {formatInr(svc.base_price)}</span> {per(svc)}</>
                     ) : (
                       <span className="body-1 text-text">Included in the 7 day plan</span>
@@ -133,7 +146,42 @@ export default function HomeView({ bundle, services, works, faqs, settings }: Pr
         </div>
       </section>
 
-      {bundle && <OfferSection bundle={bundle} showPromise={false} source="/" dark risks={risks} examples={false} />}
+      {india && bundle && <OfferSection bundle={bundle} showPromise={false} source={path} dark risks={risks} examples={false} />}
+
+      {!india && (
+        <section aria-labelledby="markets-title" className="section">
+          <div className="site-wrap">
+            <SectionHead id="markets-title" eyebrow="Where we work" title="One team, prices for your country" intro="Pick your country for local prices, or ask for a quote from anywhere." />
+            <ul className="grid gap-4 min-[860px]:grid-cols-3">
+              {publishedHubs().map((hub) => (
+                <li key={hub.code} className="card-soft flex flex-col p-6">
+                  <h3 className="heading-6">{hub.countryName}</h3>
+                  <p className="mt-2 flex-1 body-3 text-muted">Public prices in local currency for businesses anywhere in {hub.countryName}.</p>
+                  <Link href={marketHref(hub.code)} hrefLang={hub.hreflang} className="mt-6 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                    See {hub.countryName} prices <LineIcon name="arrowRight" className="size-4" />
+                  </Link>
+                </li>
+              ))}
+              <li className="card-soft flex flex-col p-6">
+                <h3 className="heading-6">Clinics</h3>
+                <p className="mt-2 body-3 text-muted">Aesthetic, skin and cosmetic dental clinics, priced in US dollars.</p>
+                <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+                  {markets.map((m) => (
+                    <li key={m.code}><Link href={m.href} hrefLang={m.hreflang} className="body-5 text-action-text hover:underline">{m.name}</Link></li>
+                  ))}
+                </ul>
+              </li>
+              <li className="card-soft flex flex-col p-6">
+                <h3 className="heading-6">Anywhere else</h3>
+                <p className="mt-2 flex-1 body-3 text-muted">Tell us where you are and what you sell. Rahul replies with what fits and a fixed quote.</p>
+                <Link href={`/contact?source=${path}`} className="mt-6 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                  Request a quote <LineIcon name="arrowRight" className="size-4" />
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </section>
+      )}
 
       <FaqBlock items={faqItems} id="home-faq" title="Questions owners ask first" whatsappHref={whatsapp} />
 
@@ -149,7 +197,7 @@ export default function HomeView({ bundle, services, works, faqs, settings }: Pr
               </p>
             </div>
             <div className="band-light rounded-2xl p-6 lg:p-8">
-              <HomeEnquiryForm whatsappNumber={settings.whatsapp_number} />
+              <HomeEnquiryForm whatsappNumber={settings.whatsapp_number} sourcePage={path} />
             </div>
           </div>
         </div>

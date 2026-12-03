@@ -43,6 +43,14 @@ every value with sanitizeAttribution. Market order: explicit choice, landing
 page's market, form page's market, phone country code (+1 gives none).
 Apply 0003 to the remote D1 before deploying code that writes these columns.
 
+Markets (src/data/MarketConfig.ts, the one list for routes, sitemap and
+hreflang): `marketPlan` holds the six hubs (in, ae, us, uk, ca, sg) and the
+clinic pages (au, nz, ie). A hub renders only when `published` (India since
+batch 4); unpublished hubs /us and /ca redirect to "/" in next.config.mjs,
+and a test fails if a published hub is still redirected. hreflang groups are
+built in src/data/MarketSeo.ts with src/lib/hreflang.ts: "/" + published hubs
+(x-default "/"), and the clinic pages on their own.
+
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).
 - Secrets (wrangler secret put): RESEND_API_KEY, optional CONTACT_TO_EMAIL, RESEND_FROM_EMAIL.

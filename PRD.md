@@ -17,7 +17,9 @@ site that sells, and the admin panel that controls it. Both read ONE database
 - Positioning (owner's word 2026-12-03): "Websites, SEO, Meta ads and
   automation that bring you enquiries", for B2B and D2C businesses in India.
   Clinics abroad stay on the country pages only. (Was: "Enquiry stack for
-  Indian businesses".)
+  Indian businesses".) Since batch 4 (2026-12-03) the India offer with rupee
+  prices lives on /in; "/" is the global homepage with no single-country
+  prices ("Fixed quote before we start") and links to each published country.
 - Lead box: Enquiry Sprint, ₹14,999 one-time (page + Meta campaign + image
   creatives + tracking + 7 days async optimisation + report), with the
   guarantee: not live with first enquiries in the agreed window → work free

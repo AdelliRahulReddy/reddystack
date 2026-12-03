@@ -2,45 +2,42 @@ import {
   buildCanonicalUrl,
   buildFAQPageSchema,
   buildPageMetadata,
-  homePageSchema,
+  buildWebPageSchema,
 } from '@/data/siteConfig';
 import type { Metadata } from 'next';
-import { marketRootLanguageAlternates } from '@/data/MarketSeo';
+import { hubLanguageAlternates } from '@/data/MarketSeo';
 import HomeView from '@/components/views/HomeView';
 import { listBundles } from '@/lib/bundles';
-import { listFaqs } from '@/lib/faqs';
 import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { getDb } from '@/lib/db';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
-import { defaultFaqs } from '@/content/plainOffer';
+import { globalFaqs } from '@/content/plainOffer';
 
 export const metadata: Metadata = {
   ...buildPageMetadata("home"),
   alternates: {
     canonical: buildCanonicalUrl("/"),
-    languages: marketRootLanguageAlternates,
+    languages: hubLanguageAlternates,
   },
 };
 
 const MainHome = async () => {
   const client = await getDb();
 
-  const [bundles, services, works, faqs, settings] = await Promise.all([
+  const [bundles, services, works, settings] = await Promise.all([
     listBundles(client),
     listActiveServices(client),
     listVisibleWorks(client),
-    listFaqs(client),
     getSettings(client),
   ]);
 
   const bundle = bundles?.[0] ?? null;
   const workGroups = groupWorksByType(works ?? []);
 
-  // Same list HomeView shows: database answers, else the approved defaults.
-  const faqItems = faqs && faqs.length > 0 ? faqs : defaultFaqs;
+  // The global FAQ HomeView shows on "/" (the database answers are India's, shown on /in).
   const homeFaqSchema = buildFAQPageSchema(
-    faqItems.map((faq) => ({ question: faq.question, answer: faq.answer })),
+    globalFaqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
     '/',
   );
 
@@ -48,20 +45,19 @@ const MainHome = async () => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildWebPageSchema('home')) }}
       />
-      {faqs && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+      />
       <HomeView
         bundle={bundle}
         services={services ?? []}
         works={workGroups}
-        faqs={faqs ?? []}
+        faqs={[]}
         settings={settings ?? DEFAULT_SETTINGS}
+        variant="global"
       />
     </>
   );

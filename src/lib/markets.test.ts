@@ -25,8 +25,9 @@ test('clinic country pages keep their exact current output', () => {
   );
 });
 
-test('no hub is published yet, so no hub or service page can render', () => {
-  assert.deepEqual(publishedHubs(), []);
+test('only India is published, with its four services and no service pages yet', () => {
+  assert.deepEqual(publishedHubs().map((m) => m.code), ['in']);
+  assert.deepEqual(marketPlan.find((m) => m.code === 'in')!.services.map((s) => s.slug), ['website-development', 'seo-services', 'meta-ads', 'whatsapp-automation']);
   for (const m of marketPlan) {
     assert.deepEqual(marketServiceParams(m.code), []);
     for (const slug of Object.keys(marketServiceCatalog)) assert.equal(getMarketService(m.code, slug), undefined);
@@ -75,6 +76,6 @@ test('the homepage redirect list never hides a published hub', () => {
   const line = config.match(/\.\.\.(\[[^\]]*\])\.map\(\(source\) => \(\{ source, destination: "\/"/);
   assert.ok(line, 'found the country redirect list in next.config.mjs');
   const sources: string[] = JSON.parse(line[1]);
-  assert.deepEqual(sources, ['/us', '/ca', '/in'], 'redirects unchanged in this batch');
+  assert.deepEqual(sources, ['/us', '/ca'], 'only the unpublished hubs still redirect');
   for (const hub of publishedHubs()) assert.ok(!sources.includes(`/${hub.code}`), `/${hub.code} is published but still redirected`);
 });

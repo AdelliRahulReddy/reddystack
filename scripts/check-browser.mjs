@@ -70,6 +70,8 @@ try {
 
   // Mobile: no sideways scroll, menu is a dialog that Escape closes.
   run('set', 'viewport', '390', '844');
+  run('open', `${base}/in`);
+  assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile India page must not overflow');
   run('open', base);
   assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile home must not overflow');
   run('find', 'role', 'button', 'click', '--name', 'Open menu');
@@ -134,6 +136,9 @@ try {
   // Reduced motion: everything visible immediately, SVG animations paused, no smooth-scroll hijack.
   run('set', 'viewport', '1440', '1000');
   run('set', 'media', 'dark', 'reduced-motion');
+  run('open', `${base}/in`);
+  run('wait', '--load', 'networkidle');
+  assert.ok(evaluate(`[...document.querySelectorAll('[data-reveal], [data-split]')].every((e) => getComputedStyle(e).opacity !== '0')`), 'Reduced motion must not hide India page content');
   run('open', base);
   run('wait', '--load', 'networkidle');
   assert.ok(evaluate(`[...document.querySelectorAll('[data-reveal], [data-split]')].every((e) => getComputedStyle(e).opacity !== '0')`), 'Reduced motion must not hide content');

@@ -45,7 +45,8 @@ export function hreflangProblems(pages: Record<string, Alternates>): string[] {
     const entries = Object.entries(alternates);
     for (const [code] of entries) if (!isValidHreflang(code)) problems.push(`${page}: invalid code ${code}`);
     const regional = entries.filter(([code]) => code !== 'x-default');
-    if (!regional.some(([, url]) => url === page)) problems.push(`${page}: no self-referencing entry`);
+    // The x-default page (the global "/") refers to itself through x-default.
+    if (!entries.some(([, url]) => url === page)) problems.push(`${page}: no self-referencing entry`);
     for (const [code, url] of regional) {
       if (url === page) continue;
       const back = pages[url];

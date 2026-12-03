@@ -23,15 +23,13 @@ test('builds one group and refuses duplicate codes, duplicate URLs and bad codes
   assert.throws(() => buildAlternates([{ hreflang: 'en-UK', path: '/uk' }], null, toUrl));
 });
 
-test('reproduces the current clinic hreflang set exactly', () => {
-  // Same output as MarketSeo.marketLanguageAlternates today, so switching to the helper changes nothing.
-  const current = {
-    ...Object.fromEntries(markets.map((m) => [m.hreflang, toUrl(m.href)])),
-    'en-IN': toUrl('/'),
-    'x-default': toUrl('/'),
-  };
-  const built = buildAlternates([...markets.map((m) => ({ hreflang: m.hreflang, path: m.href })), { hreflang: 'en-IN', path: '/' }], '/', toUrl);
-  assert.deepEqual(built, current);
+test('the live groups: "/" with the published hubs, and the clinic pages on their own', () => {
+  const hubs = buildAlternates([{ hreflang: 'en-IN', path: '/in' }], '/', toUrl);
+  assert.deepEqual(hubs, { 'en-IN': `${SITE}/in`, 'x-default': `${SITE}/` });
+  const clinics = buildAlternates(markets.map((m) => ({ hreflang: m.hreflang, path: m.href })), null, toUrl);
+  const pages = { [`${SITE}/`]: hubs, [`${SITE}/in`]: hubs, ...Object.fromEntries(markets.map((m) => [toUrl(m.href), clinics])) };
+  assert.deepEqual(hreflangProblems(pages), [], 'x-default counts as the self entry on "/"');
+  assert.ok(!Object.values(clinics).includes(`${SITE}/`), 'clinic pages no longer point at the global homepage');
 });
 
 test('finds missing return tags and missing self entries', () => {

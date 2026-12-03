@@ -83,10 +83,27 @@ export const defaultFaqs = [
 ] as const;
 
 /** Homepage hero (owner's word 2026-12-03): short headline, one sentence. */
+/** The global homepage ("/"). */
 export const hero = {
   heading: 'Websites and ads that bring you enquiries',
   intro: 'We build your website, get you found on Google, run your Meta ads and send every enquiry to your phone.',
 } as const;
+
+/** The India page ("/in"): the same promise, with prices in rupees below. */
+export const indiaHero = {
+  heading: 'Websites and ads that bring Indian businesses enquiries',
+  intro: 'We build your website, get you found on Google, run your Meta ads and send every enquiry to your phone. Every price is public, in rupees.',
+} as const;
+
+/** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */
+export const globalFaqs = [
+  { question: 'Which countries do you work with?', answer: 'Businesses anywhere in India, with public rupee prices on the India page. Aesthetic, skin and cosmetic dental clinics in the UAE, UK, Singapore, Australia, New Zealand and Ireland have their own pages in US dollars. Anywhere else, ask for a quote.' },
+  { question: 'How is the price set?', answer: 'You get a fixed price in writing before any work starts. Sending an enquiry is free and never starts paid work.' },
+  { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
+  { question: 'Do I need to join calls or learn any tools?', answer: 'No. We send written updates as we go, and you review the work at agreed points.' },
+  { question: 'Who will I work with?', answer: 'Rahul Reddy, the founder, based in Hyderabad, India, who answers every enquiry personally over WhatsApp, phone or email.' },
+  { question: 'Who owns the ad account and the website?', answer: 'Your business does. The ad account stays in your name, and you keep access to everything we set up.' },
+] as const;
 
 /**
  * The four things we run (homepage cards and hero picture). `slugs` are the

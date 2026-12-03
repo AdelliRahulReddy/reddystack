@@ -19,6 +19,7 @@ export type MarketKind = "hub" | "legacy-clinic";
 export const marketServiceCatalog = {
   "website-development": { name: "Website development", globalPath: "/website-development" },
   "seo-services": { name: "SEO", globalPath: "/seo-services" },
+  "meta-ads": { name: "Meta ads", globalPath: "/service/meta-ads" },
   "whatsapp-automation": { name: "WhatsApp enquiry automation", globalPath: "/service/ai-automations" },
 } as const;
 export type MarketServiceSlug = keyof typeof marketServiceCatalog;
@@ -33,7 +34,7 @@ export type MarketPlanEntry = {
   services: { slug: MarketServiceSlug; page: boolean }[];
 };
 
-// shortcut: every hub lists the same three services with no service pages yet; set each market's real list before its hub is published.
+// shortcut: the unpublished hubs list the same three services with no service pages yet; set each market's real list before its hub is published.
 const hubServices = (): MarketPlanEntry["services"] => [
   { slug: "website-development", page: false },
   { slug: "seo-services", page: false },
@@ -42,7 +43,11 @@ const hubServices = (): MarketPlanEntry["services"] => [
 
 export const marketPlan: MarketPlanEntry[] = [
   // The six hubs. ae, uk and sg serve their clinic page until each hub is rewritten.
-  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: false, services: hubServices() },
+  // India (published 2026-12-03): the four services the India page sells today.
+  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, services: [
+    { slug: "website-development", page: false }, { slug: "seo-services", page: false },
+    { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
+  ] },
   { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "legacy-clinic", published: true, services: hubServices() },
   { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: false, services: hubServices() },
   { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "legacy-clinic", published: true, services: hubServices() },
@@ -57,7 +62,7 @@ export const marketPlan: MarketPlanEntry[] = [
 export const marketHref = (code: string) => `/${code}`;
 export const getMarketPlan = (code: string | undefined) => marketPlan.find((m) => m.code === code);
 
-/** Published hubs (none until the activation batch). */
+/** Published hubs: their pages render, the sitemap lists them and they share one hreflang group with "/". */
 export const publishedHubs = () => marketPlan.filter((m) => m.kind === "hub" && m.published);
 
 /** Route guard for /<code>/<slug>: the service, only if its hub is published and the pair has its own page. */

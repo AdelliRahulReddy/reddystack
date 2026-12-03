@@ -35,11 +35,11 @@ The portfolio documents development work, including client projects and internal
 
 ## Routes
 
-The sitemap has 118 canonical public URLs: 111 content URLs (ten core/trust pages, nine service details, 14 intent pages, six projects, eight historical articles, 57 guides, six hubs and a founder profile) plus seven market pages.
+The sitemap has 116 canonical public URLs (checked 2026-12-03): content pages plus the India hub `/in` and six clinic country pages.
 
 - All pages live in the `src/app/(site)` route group; the group name is not part of the URL.
 - Core: `/`, `/about`, `/service`, `/portfolio`, `/blog`, `/contact`, `/pricing`, `/privacy-policy`, `/terms`, `/revision-policy`.
-- Markets: `/us`, `/uk`, `/au`, `/ca`, `/ae`, `/sg`, `/in` are explicit static routes rendering `MarketLandingPage`.
+- Markets (`src/data/MarketConfig.ts` is the one list): `/in` is the India hub (`HomeView` variant "india"); `/ae`, `/uk`, `/sg`, `/au`, `/nz`, `/ie` are clinic pages rendering `MarketLandingPage`; `/us` and `/ca` redirect to `/` until their hubs are published. `/` is the global homepage (`HomeView` variant "global"). hreflang: `/` + published hubs form one group (x-default `/`), the clinic pages their own group (`src/data/MarketSeo.ts`, built with `src/lib/hreflang.ts`).
 - Details: `/service/[slug]`, `/portfolio/[slug]`, `/about/rahul-reddy-adelli`.
 - Articles/hubs: `/blog/[slug]`; guides: `/blog/[slug]/[article]`.
 - `/blog?q=...` performs server-side search over old articles and new guides; `/blog?category=` filters articles. Results are noindex and retain the archive canonical.

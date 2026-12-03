@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { markets } from '@/data/MarketConfig';
+import { marketHref, markets, publishedHubs } from '@/data/MarketConfig';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import { BrandSymbol } from './BrandSymbol';
@@ -55,7 +55,8 @@ export default function SiteFooter() {
             {moreNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
           </Column>
           <Column title="Countries">
-            <li><Link href="/" hrefLang="en-IN">India and global</Link></li>
+            <li><Link href="/">Global</Link></li>
+            {publishedHubs().map((m) => <li key={m.code}><Link href={marketHref(m.code)} hrefLang={m.hreflang}>{m.countryName}</Link></li>)}
             {markets.map((m) => <li key={m.code}><Link href={m.href} hrefLang={m.hreflang}>{m.name} clinics</Link></li>)}
           </Column>
           <Column title="Policies">
