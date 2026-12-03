@@ -158,3 +158,9 @@
   added: no clinic wording on any sitemap page or llms.txt (except au/nz/ie),
   unique H1s, every page internally linked, breadcrumb schema only with
   visible crumbs, hub hreflang group, service-pair 404s, hub UI contract.
+- 2026-12-03 (batch 5c, docs only): docs/MARKET_SEO_PLAN.md: six-market
+  keyword-to-URL map (demand and competition MISSING, with the exact export
+  each needs), /au /nz /ie facts and a 404 proposal awaiting the owner, and
+  an overlap audit (/service vs /services, /portfolio vs /works, three
+  cheap-website pages, apps/MVP pairs, 14 URLs with "ai", five indexable
+  pages missing from the sitemap).
