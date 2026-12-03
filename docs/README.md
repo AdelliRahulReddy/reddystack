@@ -17,7 +17,7 @@ root doc, the root doc wins.
 - `CODEBASE.md` — runtime architecture, route/content ownership
   (2026-10-25 note at the end: Supabase/Auth/CMS now exist; `src/data`
   content is being replaced by database reads)
-- `MARKET_SEO_PLAN.md` — six-market keyword-to-URL map (evidence gaps marked), /au /nz /ie proposal, overlapping URL audit
+- `MARKET_SEO_PLAN.md` — six-market keyword-to-URL map (evidence gaps marked), /au /nz /ie removal (done), overlapping URL audit
 - `AI_SEO_PLAYBOOK.md` — SEO + honesty rules (positioning section is
   superseded — see the 2026-10-25 note at the end; schema/honesty rules
   still apply)

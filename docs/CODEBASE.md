@@ -35,11 +35,11 @@ The portfolio documents development work, including client projects and internal
 
 ## Routes
 
-The sitemap has 116 canonical public URLs (checked 2026-12-03): content pages plus four country hubs (`/in`, `/ae`, `/uk`, `/sg`) and three remaining clinic pages.
+The sitemap has 113 canonical public URLs (checked 2026-12-03): content pages plus four country hubs (`/in`, `/ae`, `/uk`, `/sg`).
 
 - All pages live in the `src/app/(site)` route group; the group name is not part of the URL.
 - Core: `/`, `/about`, `/service`, `/portfolio`, `/blog`, `/contact`, `/pricing`, `/privacy-policy`, `/terms`, `/revision-policy`.
-- Markets (`src/data/MarketConfig.ts` is the one list): `/in` is the India hub (`HomeView` variant "india"); `/ae`, `/uk`, `/sg` are country hubs (`CountryHubPage`); `/au`, `/nz`, `/ie` are the remaining clinic pages (`MarketLandingPage`, pending the owner's decision); each hub has a `[service]` route that 404s unless MarketConfig allows the pair; `/us` and `/ca` redirect to `/` until their hubs are published. `/` is the global homepage (`HomeView` variant "global"). hreflang: `/` + published hubs form one group (x-default `/`), the remaining clinic pages their own group (`src/data/MarketSeo.ts`, built with `src/lib/hreflang.ts`).
+- Markets (`src/data/MarketConfig.ts` is the one list): `/in` is the India hub (`HomeView` variant "india"); `/ae`, `/uk`, `/sg` are country hubs (`CountryHubPage`); `/au`, `/nz`, `/ie` (old clinic pages) were removed on 2026-12-03 and return 404; each hub has a `[service]` route that 404s unless MarketConfig allows the pair; `/us` and `/ca` redirect to `/` until their hubs are published. `/` is the global homepage (`HomeView` variant "global"). hreflang: `/` + published hubs form one group (x-default `/`), the only group (`src/data/MarketSeo.ts`, built with `src/lib/hreflang.ts`).
 - Details: `/service/[slug]`, `/portfolio/[slug]`, `/about/rahul-reddy-adelli`.
 - Articles/hubs: `/blog/[slug]`; guides: `/blog/[slug]/[article]`.
 - `/blog?q=...` performs server-side search over old articles and new guides; `/blog?category=` filters articles. Results are noindex and retain the archive canonical.

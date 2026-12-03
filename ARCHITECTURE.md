@@ -21,8 +21,7 @@
 ## Data flow (the sync rule)
 Public pages and admin both read/write the same D1 tables. There is no second
 copy of prices, services, works or content in code (country hub wording lives
-in src/content/countryHubs.ts and is quote only; the remaining clinic pages'
-wording in src/data/ClinicMarkets.ts, their prices from D1).
+in src/content/countryHubs.ts and is quote only).
 - Public reads: services, service_options, bundles, works, faqs, site_content, settings.
 - Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
 - Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.
@@ -30,9 +29,10 @@ wording in src/data/ClinicMarkets.ts, their prices from D1).
 ## Tables (10, d1/migrations/0001_init.sql)
 services, service_options, bundles, quotes, enquiries, quote_items, works,
 faqs, site_content, settings. Booleans are 0/1. Money is a whole number in the
-row's currency: `currency` is INR (India pages, calculator) or USD (country
-pages /sg /ae /au /nz /ie /uk). settings.fx_rates holds the approximate local
-currency per 1 USD shown next to USD prices. The 7 unused Supabase tables and
+row's currency: `currency` is INR (India pages, calculator) or USD (the old
+clinic packages, kept as history; no public page shows them since the /au /nz
+/ie pages were removed on 2026-12-03). settings.fx_rates holds approximate
+local currency per 1 USD (now unused by public pages). The 7 unused Supabase tables and
 admin_users were not moved (Access replaces admin_users).
 
 Enquiry attribution (d1/migrations/0003_enquiry_attribution.sql, additive):
@@ -48,12 +48,12 @@ event_category "lead"; WhatsApp, call and email taps are "contact_click".
 Apply 0003 to the remote D1 before deploying code that writes these columns.
 
 Markets (src/data/MarketConfig.ts, the one list for routes, sitemap and
-hreflang): `marketPlan` holds the six hubs (in, ae, us, uk, ca, sg) and the
-remaining clinic pages (au, nz, ie). A hub renders only when `published`
+hreflang): `marketPlan` holds the six hubs (in, ae, us, uk, ca, sg). The old
+clinic pages /au, /nz, /ie were removed on 2026-12-03 and return 404. A hub renders only when `published`
 (in, ae, uk, sg); unpublished hubs /us and /ca redirect to "/" in next.config.mjs,
 and a test fails if a published hub is still redirected. hreflang groups are
 built in src/data/MarketSeo.ts with src/lib/hreflang.ts: "/" + published hubs
-(x-default "/"), and the remaining clinic pages on their own. Each published
+(x-default "/"), the only hreflang group. Each published
 hub has /<code>/[service] (shared src/components/country/MarketServicePage.tsx,
 dynamicParams = false): only pairs with `page: true` build, every other pair
 is a 404. No pair is marked yet.

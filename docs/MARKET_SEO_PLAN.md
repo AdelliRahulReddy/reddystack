@@ -56,6 +56,12 @@ the enquiries the new tracking records per market (`enquiries.market`,
 
 ## 2. /au, /nz and /ie (outside the six markets)
 
+**Done 2026-12-03 (owner said yes, batch 5e):** the three pages were removed
+and return 404; they left the sitemap and hreflang, and `MarketLandingPage`,
+`ClinicMarkets.ts` and `marketServiceSchema` were deleted. The USD clinic
+package rows stay in D1. The /au traffic and backlink check below was not
+done (no Search Console export).
+
 What the repository shows (Git history):
 
 | URL | Live since | What it was | Internal links now | Traffic | Backlinks |

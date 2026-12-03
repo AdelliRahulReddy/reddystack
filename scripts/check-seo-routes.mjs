@@ -44,7 +44,6 @@ for (const page of pages) {
 const h1s = new Map();
 const linkedFrom = new Set();
 const CLINIC_WORDS = /clinics?|patient enquir|cosmetic dental|aesthetic clinic/i;
-const CLINIC_PENDING = new Set(['/au', '/nz', '/ie']);
 for (const url of urls) {
   assert.ok(url.startsWith(`${origin}/`), `Wrong sitemap origin: ${url}`);
   const path = new URL(url).pathname;
@@ -65,8 +64,8 @@ for (const url of urls) {
   const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   assert.ok(!h1s.has(h1), `${path}: same H1 as ${h1s.get(h1)}`);
   h1s.set(h1, path);
-  // The clinic offer is retired (2026-12-03); only /au, /nz and /ie keep it until the owner decides how to retire them.
-  if (!CLINIC_PENDING.has(path)) assert.doesNotMatch(html, CLINIC_WORDS, `${path}: retired clinic offer`);
+  // The clinic offer is retired (2026-12-03), and its last pages (/au, /nz, /ie) were removed the same day.
+  assert.doesNotMatch(html, CLINIC_WORDS, `${path}: retired clinic offer`);
   const crumbs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'BreadcrumbList');
   if (crumbs) assert.match(html, /<nav aria-label="Breadcrumb"/, `${path}: breadcrumb schema without visible breadcrumbs`);
   for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
@@ -107,8 +106,8 @@ for (const url of urls) {
   assert.ok(!organization.makesOffer, `${path}: OfferCatalog is not an Offer`);
   assert.equal(organization.founder.url, `${origin}/about/rahul-reddy-adelli`, `${path}: founder profile`);
 }
-// Every sitemap page is reachable through a crawlable link from another page (the pending clinic pages are knowingly unlinked).
-for (const url of urls) if (!CLINIC_PENDING.has(new URL(url).pathname)) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
+// Every sitemap page is reachable through a crawlable link from another page.
+for (const url of urls) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
 assert.doesNotMatch(await (await fetch(`${base}/llms.txt`)).text(), CLINIC_WORDS, 'llms.txt: retired clinic offer');
 // Country routing (2026-12-03): /in is live, /us and /ca still redirect home, unknown country paths are 404.
 for (const path of ['/us', '/ca']) {
@@ -116,7 +115,8 @@ for (const path of ['/us', '/ca']) {
   assert.equal(response.status, 308, `${path}: unpublished hub redirects home`);
   assert.equal(new URL(response.headers.get('location'), base).pathname, '/', `${path}: to the global homepage`);
 }
-for (const path of ['/in', '/ae', '/uk', '/sg', '/au', '/nz', '/ie']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
+for (const path of ['/in', '/ae', '/uk', '/sg']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
+for (const path of ['/au', '/nz', '/ie']) assert.ok(!urls.includes(`${origin}${path}`), `${path}: removed clinic page must leave the sitemap`);
 // hreflang: every page's tags (HTML and sitemap agree) are valid, self-referencing and returned.
 const { hreflangProblems } = await import('../src/lib/hreflang.ts');
 const tagsOf = (block) => Object.fromEntries([...block.matchAll(/<(?:link|xhtml:link) rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], new URL(m[2]).href]));
@@ -135,9 +135,8 @@ assert.deepEqual(hreflangProblems(htmlTags), [], 'hreflang must be valid and rec
 const hubGroup = htmlTags[`${origin}/`];
 assert.deepEqual(Object.keys(hubGroup).sort(), ['en-AE', 'en-GB', 'en-IN', 'en-SG', 'x-default'], 'One group: the global homepage and the published hubs');
 for (const p of ['/in', '/ae', '/uk', '/sg']) assert.deepEqual(htmlTags[`${origin}${p}`], hubGroup, `${p}: same group as "/"`);
-for (const p of ['/au', '/nz', '/ie']) assert.deepEqual(Object.keys(htmlTags[`${origin}${p}`]).sort(), ['en-AU', 'en-IE', 'en-NZ'], `${p}: pending clinic pages stay in their own group`);
-assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/au', '/ie', '/in', '/nz', '/sg', '/uk'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
-for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx', '/in/seo-services', '/ae/website-development', '/uk/whatsapp-automation', '/sg/seo-services', '/uk/not-a-service', '/us/website-development', '/ca/seo-services']) {
+assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/in', '/sg', '/uk'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
+for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx', '/in/seo-services', '/ae/website-development', '/uk/whatsapp-automation', '/sg/seo-services', '/uk/not-a-service', '/us/website-development', '/ca/seo-services', '/au', '/nz', '/ie']) {
   assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `${path}: must be 404`);
 }
 console.log(`Verified ${urls.length} sitemap pages: status, canonical, unique branded metadata and H1s, no retired clinic offer, internal links, breadcrumbs, social cards, indexability, publisher schema and unknown-route 404s.`);

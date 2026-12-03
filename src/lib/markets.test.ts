@@ -7,20 +7,8 @@ import {
   marketPlan,
   marketServiceCatalog,
   marketServiceParams,
-  markets,
   publishedHubs,
 } from '../data/MarketConfig.ts';
-
-test('the remaining clinic pages are only au, nz and ie', () => {
-  assert.deepEqual(
-    markets.map((m) => [m.code, m.href, m.hreflang, m.openGraphLocale, m.countryName]),
-    [
-      ['au', '/au', 'en-AU', 'en_AU', 'Australia'],
-      ['nz', '/nz', 'en-NZ', 'en_NZ', 'New Zealand'],
-      ['ie', '/ie', 'en-IE', 'en_IE', 'Ireland'],
-    ],
-  );
-});
 
 test('India, the UAE, the UK and Singapore are published hubs, with no service pages yet', () => {
   assert.deepEqual(publishedHubs().map((m) => m.code), ['in', 'ae', 'uk', 'sg']);
@@ -34,11 +22,11 @@ test('India, the UAE, the UK and Singapore are published hubs, with no service p
   }
 });
 
-test('the market plan holds the six hubs plus the three remaining clinic pages', () => {
+test('the market plan holds exactly the six hubs', () => {
   const codes = marketPlan.map((m) => m.code);
   assert.equal(new Set(codes).size, codes.length, 'market codes are unique');
   for (const code of ['in', 'ae', 'us', 'uk', 'ca', 'sg']) assert.ok(marketPlan.some((m) => m.code === code && m.services.length > 0), `${code} lists its services`);
-  for (const code of ['au', 'nz', 'ie']) assert.equal(marketPlan.find((m) => m.code === code)?.kind, 'legacy-clinic');
+  assert.deepEqual(codes, ['in', 'ae', 'us', 'uk', 'ca', 'sg'], 'the clinic pages au, nz, ie are gone');
   for (const m of marketPlan) {
     assert.match(m.code, /^[a-z]{2}$/);
     assert.match(m.hreflang, /^en-[A-Z]{2}$/);

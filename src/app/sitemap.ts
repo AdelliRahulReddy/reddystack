@@ -7,8 +7,8 @@ import { intentLandingPages } from "@/data/IntentLandingPagesData";
 import { portfolioProjects } from "@/data/PortfolioProjectsData";
 import type { MetadataRoute } from "next";
 import { seoPages } from "@/data/SeoPagesData";
-import { marketHref, markets, publishedHubs } from "@/data/MarketConfig";
-import { clinicLanguageAlternates, hubLanguageAlternates } from "@/data/MarketSeo";
+import { marketHref, publishedHubs } from "@/data/MarketConfig";
+import { hubLanguageAlternates } from "@/data/MarketSeo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routeConfig: Array<{
@@ -46,12 +46,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...(Object.values(hubLanguageAlternates).includes(buildUrl(route.path)) ? { alternates: { languages: hubLanguageAlternates } } : {}),
     }));
 
-  const marketRoutes = markets.map((market) => ({
-    url: `${siteConfig.siteUrl}${market.href}`,
-    lastModified: "2026-11-25",
-    alternates: { languages: clinicLanguageAlternates },
-  }));
-
   const articleRoutes = blogPosts.map((post) => ({
       url: `${siteConfig.siteUrl}${post.path}`,
       lastModified: post.updatedAt || post.publishedAt,
@@ -66,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
-  return [...routes, ...marketRoutes, ...articleRoutes, ...portfolioRoutes, ...seoPages.map((page) => ({
+  return [...routes, ...articleRoutes, ...portfolioRoutes, ...seoPages.map((page) => ({
     url: `${siteConfig.siteUrl}${page.path}`,
     ...(page.updatedAt || page.publishedAt ? { lastModified: page.updatedAt || page.publishedAt } : {}),
   }))];
