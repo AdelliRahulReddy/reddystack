@@ -59,7 +59,7 @@ Every service has an animated SVG illustration (`ServiceIllustrations.tsx`); the
 
 ## Contact and analytics
 
-`src/components/contact/ContactForm.tsx` (react-hook-form + yup, shadcn fields) validates required fields and POSTs JSON to `/api/contact`. The Node.js handler validates again, escapes HTML and sends via Resend. Budgets are offered in USD, GBP and INR (`contactOptions.ts`); the currency defaults to the visitor's saved market, and the API accepts exactly the listed values.
+`src/components/contact/ContactForm.tsx` (react-hook-form + yup, shadcn fields) validates required fields and POSTs JSON to `/api/contact`. The Node.js handler validates again, escapes HTML and sends via Resend. Budgets are offered in INR, or in USD when the enquiry is about a USD market (`?source=/ae` etc., else the page the visit started on; `marketCurrency` in MarketConfig); the API accepts exactly the listed values.
 
 - Required settings: `RESEND_API_KEY`; optional `CONTACT_TO_EMAIL`, `RESEND_FROM_EMAIL`. Never commit credentials.
 - Maximums: name 100, email 254, company 200, message 4000 characters; up to nine services; actual request body 24 KiB. Budget/services must match known choices.

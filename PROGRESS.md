@@ -164,3 +164,11 @@
   an overlap audit (/service vs /services, /portfolio vs /works, three
   cheap-website pages, apps/MVP pairs, 14 URLs with "ai", five indexable
   pages missing from the sitemap).
+- 2026-12-03 (batch 5d): no rupees on the hub quote path. The contact form
+  shows US dollar budget brackets (Under $1,000 to $7,500+, owner to confirm
+  the amounts) when the enquiry is for the UAE, UK or Singapore (source page,
+  else landing page); the API accepts the INR and USD brackets. On hub pages
+  the phone bar's third button is "Get a quote" (contact form with the hub as
+  source) instead of the rupee calculator. Checks: contact API accepts a USD
+  bracket and records the hub market; UI contract for the hub phone bar and
+  /contact?source=/ae budgets.

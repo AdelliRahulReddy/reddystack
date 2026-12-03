@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
@@ -12,7 +12,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { contactBudgetOptions } from '@/data/contactOptions';
+import { contactBudgetOptions, contactBudgetOptionsUsd } from '@/data/contactOptions';
+import { marketCurrency } from '@/data/MarketConfig';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
@@ -20,6 +21,9 @@ import { cn } from '@/lib/utils';
 type FormData = { name: string; phone: string; email: string; company: string; message: string };
 
 // Same limits as /api/contact.
+const noop = () => () => {};
+const usdMarket = (code: string | undefined) => !!code && marketCurrency(code) === 'USD';
+
 const schema = yup
   .object({
     name: yup.string().trim().max(100).required().label('Name'),
@@ -53,6 +57,12 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
     return match ? [match.title] : [];
   });
   const [budget, setBudget] = useState<string | null>(null);
+  // Budget brackets follow the intended market: the page that sent the visitor here, else the page their visit started on.
+  const usdBudgets = useSyncExternalStore(
+    noop,
+    () => usdMarket(marketFromPath(sourcePage) || marketFromPath(readAttribution().landing_page ?? '')),
+    () => usdMarket(marketFromPath(sourcePage)),
+  );
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [sentRef, setSentRef] = useState<string | null>(null);
@@ -199,9 +209,9 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
             <fieldset>
               <legend className="font-display text-xl font-semibold tracking-[-0.02em]">Budget range</legend>
-              <p className="mt-1 text-sm text-muted-foreground">Optional. Ad spend is separate and paid directly to Meta.</p>
+              <p className="mt-1 text-sm text-muted-foreground">{usdBudgets ? 'Optional. In US dollars, for the work only.' : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {contactBudgetOptions.map((o) => {
+                {(usdBudgets ? contactBudgetOptionsUsd : contactBudgetOptions).map((o) => {
                   const on = budget === o.title;
                   return (
                     <button

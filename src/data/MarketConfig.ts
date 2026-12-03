@@ -62,6 +62,9 @@ export const marketPlan: MarketPlanEntry[] = [
 export const marketHref = (code: string) => `/${code}`;
 export const getMarketPlan = (code: string | undefined) => marketPlan.find((m) => m.code === code);
 
+/** Currency an enquiry about this market is quoted in: rupees for India, US dollars everywhere else we list; null for no market. */
+export const marketCurrency = (code: string): "INR" | "USD" | null => (!getMarketPlan(code) ? null : code === "in" ? "INR" : "USD");
+
 /** Published hubs: their pages render, the sitemap lists them and they share one hreflang group with "/". */
 export const publishedHubs = () => marketPlan.filter((m) => m.kind === "hub" && m.published);
 

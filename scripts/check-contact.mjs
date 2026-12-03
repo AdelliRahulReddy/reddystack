@@ -19,7 +19,7 @@ const context = vm.createContext({
   require: (name) => name === 'resend' ? { Resend: class {
     emails = { send: async (message) => { sent.push(message); if (providerThrows) throw new Error('private provider detail'); return { error: providerError }; } };
   } } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
-    : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+'] }
+    : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+', 'Under $1,000', '$1,000–$3,000', '$3,000–$7,500', '$7,500+'] }
     : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'not-sure', title: 'Not sure yet' }] }
     : name === '@/lib/db' ? { getDb: async () => ({ __fakeDb: true }) }
     // Cloudflare's rate limiter decides; the route must honour its answer.
@@ -41,7 +41,7 @@ assert.equal((await post(valid, { origin: 'https://spam.example' })).status, 403
 assert.equal((await post(valid, { 'content-type': 'text/plain' })).status, 415, 'Require JSON');
 assert.equal((await post({ ...valid, services: ['invented service'] })).status, 400, 'Validate service choices');
 assert.equal((await post({ ...valid, budget: '€1,000–€2,000' })).status, 400, 'Validate budget choices');
-assert.equal((await post({ ...valid, budget: 'Under $1,000' })).status, 400, 'Budgets are INR only');
+assert.equal((await post({ ...valid, budget: 'Under $500' })).status, 400, 'Only the listed INR and USD brackets are accepted');
 assert.equal((await post({ ...valid, phone: '' })).status, 400, 'Phone is required');
 assert.equal((await post({ ...valid, phone: 'call me' })).status, 400, 'Phone must look like a number');
 for (const sourcePage of ['https://spam.example', '//spam.example', '/contact?email=private@example.test', '/service/../contact', '/service\nInjected: value', '/service\n', `/${'a'.repeat(180)}!`]) {
@@ -91,6 +91,8 @@ assert.equal(sent[before].replyTo, undefined, 'No reply-to address without an em
 const hostileAt = dbInserts.length;
 assert.equal((await post({ ...valid, phone: '+971 50 123 4567', attribution: { landing_page: 'https://spam.example', channel: 'bought', utm_source: '<script>', market: 'zz' } })).status, 200, 'Bad tracking values never block a real enquiry');
 assert.deepEqual(dbInserts[hostileAt].attribution, { landing_page: '', source_page: '/contact', market: '', channel: '', utm_source: '', utm_medium: '', utm_campaign: '' }, 'Drop bad tracking values; never infer the intended market from the phone country');
+assert.equal((await post({ ...valid, budget: '$1,000–$3,000', sourcePage: '/ae' })).status, 200, 'USD budget brackets are accepted for hub enquiries');
+assert.equal(dbInserts.at(-1).attribution.market, 'ae', 'A hub enquiry records its intended market');
 assert.equal((await post({ ...valid, attribution: { utm_campaign: 'x'.repeat(201) } })).status, 400, 'Bound tracking field sizes');
 assert.equal((await post({ ...valid, attribution: 'not an object' })).status, 400, 'Tracking must be an object');
 env.RESEND_API_KEY = '';

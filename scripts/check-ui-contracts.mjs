@@ -32,10 +32,13 @@ assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in
 assert.match(india, /aria-label="What we run"/, 'The India hero names the four services');
 // Country hubs (2026-12-03): real hub at the old clinic URLs, quote only, honest about being remote.
 for (const [code, country] of [['ae', 'UAE'], ['uk', 'UK'], ['sg', 'Singapore']]) {
-  const hub = mainOf(await get(`/${code}`));
+  const page = await get(`/${code}`);
+  const hub = mainOf(page);
   assert.match(hub, new RegExp(`<h1[^>]*>Websites, SEO and enquiry automation for ${country} businesses</h1>`), `/${code}: hub heading`);
   assert.ok(hub.includes(`href="/contact?source=/${code}"`), `/${code}: quote request records the hub`);
   assert.ok(!/₹|\$\d/.test(hub), `/${code}: quote only, no prices`);
+  const bar = page.match(/aria-label="Quick contact"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.ok(bar.includes('Get a quote') && bar.includes(`href="/contact?source=/${code}"`) && !bar.includes('href="/calculator"'), `/${code}: phone bar asks for a quote, not the rupee calculator`);
   assert.match(hub, /Hyderabad, India/, `/${code}: says where the work is done`);
   for (const service of ['Website development', 'SEO setup', 'Enquiry automation']) assert.ok(hub.includes(service), `/${code}: lists ${service}`);
 }
@@ -46,6 +49,8 @@ for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-
 }
 
 // Contact: rupee budgets and service choices, without JavaScript-only content.
+const hubContact = mainOf(await get('/contact?source=/ae'));
+assert.ok(hubContact.includes('Under $1,000') && hubContact.includes('$7,500+') && !hubContact.includes('₹'), 'A hub enquiry offers US dollar budgets, never rupees');
 const contact = await get('/contact');
 for (const label of ['Budget range', 'Under ₹25k', '₹2.5L+', 'Not sure yet']) assert.ok(contact.includes(label), `Contact must offer "${label}"`);
 assert.match(contact, /id="contact-website"/, 'Keep the honeypot field');

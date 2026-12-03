@@ -54,7 +54,9 @@
   7 day plan in the dark panel with "Your risk is covered" inside it, FAQ,
   and the purple closing panel with the same action as the top. One action
   everywhere: send an enquiry. Page buttons say "Get my free plan"; the
-  header says "Enquire" and the phone bar "Free plan" where space is short.
+  header says "Enquire" and the phone bar "Free plan" where space is short
+  (on UAE, UK, Singapore pages the phone bar says "Get a quote" and opens the
+  contact form, since the calculator is in rupees).
   WhatsApp is the quiet second choice.
 - Global homepage and India page (2026-12-03, batch 4): one view, two
   variants. `/` is for every country: the service cards say "Fixed quote

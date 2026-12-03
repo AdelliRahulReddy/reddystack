@@ -8,5 +8,13 @@ export const contactBudgetOptions = [
   { id: "above_250k", title: "₹2.5L+" },
 ] as const;
 
+/** The same brackets in US dollars, for enquiries about markets quoted in USD (the UAE, UK, Singapore hubs). */
+export const contactBudgetOptionsUsd = [
+  { id: "usd_under_1k", title: "Under $1,000" },
+  { id: "usd_1k_3k", title: "$1,000–$3,000" },
+  { id: "usd_3k_7500", title: "$3,000–$7,500" },
+  { id: "usd_above_7500", title: "$7,500+" },
+] as const;
+
 /** Every budget value the API accepts (besides "Not specified"). */
-export const contactBudgetTitles: string[] = contactBudgetOptions.map((option) => option.title);
+export const contactBudgetTitles: string[] = [...contactBudgetOptions, ...contactBudgetOptionsUsd].map((option) => option.title);
