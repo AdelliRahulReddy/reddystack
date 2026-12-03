@@ -138,3 +138,6 @@
   reciprocity and HTML = sitemap, /us /ca 308, /in/x and /xx 404; UI check:
   no ₹ in "/" main, ₹ and own H1 on /in. Migration 0003 must be applied to
   production before this deploys.
+- 2026-12-03: migration 0003 applied to the production D1 on the owner's word
+  (restore bookmark before it: 00000b29-00000000-00005136-eb15c4a23ac098811565886a536cb787).
+  6 existing enquiries kept, new columns blank. Code not deployed yet.
