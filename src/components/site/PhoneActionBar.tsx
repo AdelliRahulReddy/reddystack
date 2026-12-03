@@ -21,7 +21,7 @@ export default function PhoneActionBar() {
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed inset-x-0 bottom-0 z-[95] bg-ground pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-12px_28px_-16px_rgb(31_29_36/0.3)] min-[961px]:hidden"
+      className="fixed inset-x-0 bottom-0 z-[95] border-t border-edge bg-ground pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-12px_28px_-16px_rgb(31_29_36/0.3)] min-[961px]:hidden"
     >
       <div className="site-wrap flex gap-2 py-3">
         <a

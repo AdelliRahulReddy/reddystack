@@ -209,7 +209,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                       type="button"
                       aria-pressed={on}
                       onClick={() => setBudget(on ? null : o.title)}
-                      className={cn(chip, on ? 'border-violet-soft bg-violet text-white' : 'border-line-strong text-ivory hover:border-ivory/40')}
+                      className={cn(chip, on ? 'border-action bg-action text-action-ink' : 'border-line-strong text-ivory hover:border-ivory/40')}
                     >
                       {o.title}
                     </button>

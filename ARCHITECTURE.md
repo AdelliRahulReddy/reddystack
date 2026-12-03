@@ -58,5 +58,5 @@ Apply 0003 to the remote D1 before deploying code that writes these columns.
   next to the code (src/lib/*.test.ts).
 - src/types: shared types. src/styles, src/utils: styles + helpers.
 - d1/migrations: the D1 schema (0001) and the USD clinic packages (0002).
-  supabase/migrations: the old Postgres record, kept until Supabase is retired.
+  supabase/migrations: the old Postgres record, removed 2026-12-03 (still in Git history).
 - scripts/supabase-export.sql + scripts/supabase-to-d1.mjs: the one-time data move.

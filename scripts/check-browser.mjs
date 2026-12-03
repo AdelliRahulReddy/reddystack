@@ -38,8 +38,6 @@ try {
   run('wait', '--load', 'networkidle');
   evaluate('window.regressionErrors=[]; window.addEventListener("error", e => window.regressionErrors.push(e.message))');
   assert.ok(!evaluate('Boolean(document.getElementById("loading"))'), 'No full-screen loader over server-rendered content');
-  // Scroll scenes must never pin the hero's entrance at its first frame.
-  run('wait', '--fn', `[...document.querySelectorAll('[data-chip], [data-flow]')].every((e) => getComputedStyle(e).opacity === '1')`);
 
   // Primary buttons stay readable at rest and on hover (the hover fill is the
   // band's own --color-action-hover: purple on light, lime in the dark hero).
@@ -48,15 +46,6 @@ try {
   assert.ok(evaluate(contrast(`getComputedStyle(document.querySelector('${cta}')).color`, `(() => { const d = document.createElement('i'); d.style.color = getComputedStyle(document.querySelector('${cta}')).getPropertyValue('--color-action-hover'); document.body.append(d); const c = getComputedStyle(d).color; d.remove(); return c; })()`)) >= 4.5, 'Primary button hover contrast');
   run('hover', cta);
   assert.deepEqual(evaluate('window.regressionErrors'), [], 'Hover must not throw');
-
-  // Hero steps follow the ARIA tabs keyboard pattern: one tab stop, arrow keys, Home.
-  assert.equal(evaluate('document.getElementById("hero-step-0").tabIndex'), 0, 'First step must be reachable');
-  run('focus', '#hero-step-0');
-  run('press', 'ArrowDown');
-  assert.equal(evaluate('document.activeElement.id'), 'hero-step-1');
-  assert.equal(evaluate('document.getElementById("hero-step-1").getAttribute("aria-selected")'), 'true');
-  run('press', 'Home');
-  assert.equal(evaluate('document.activeElement.id'), 'hero-step-0');
 
   // FAQ answers stay in the page and expose their state. The homepage hides its FAQ while the faqs table is empty.
   run('open', `${base}/service/meta-ads`);
@@ -77,7 +66,7 @@ try {
     run('wait', '#home-title');
   }
   assert.deepEqual(evaluate('window.regressionErrors'), [], 'Client-side navigation must not throw');
-  console.log('Verified no-JS content, button contrast, keyboard tabs, FAQ and repeated navigation.');
+  console.log('Verified no-JS content, button contrast, FAQ and repeated navigation.');
 
   // Mobile: no sideways scroll, menu is a dialog that Escape closes.
   run('set', 'viewport', '390', '844');

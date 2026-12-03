@@ -1,7 +1,8 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import portrait from '@/assets/img/hero/ab-hero-1.jpg';
-import { benefits, clientResults, defaultFaqs, howSteps, tagline } from '@/content/plainOffer';
+import { clientResults, defaultFaqs, homeServices, howSteps, tagline } from '@/content/plainOffer';
 import type { AppSettings, Bundle, Faq, Service } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import { formatInr } from '@/lib/money';
@@ -10,7 +11,6 @@ import { TextLink } from '@/components/blocks/ButtonLink';
 import FaqBlock from '@/components/blocks/Faq';
 import LineIcon from '@/components/blocks/LineIcon';
 import SectionHead from '@/components/blocks/SectionHead';
-import HomeJourney from '@/components/hero/HomeJourney';
 import HomeHero from '@/components/home/HomeHero';
 import TaglineReveal from '@/components/home/TaglineReveal';
 import OfferSection from '@/components/offer/OfferSection';
@@ -25,14 +25,20 @@ type Props = {
   settings: AppSettings;
 };
 
+const per = (s: Service) => (s.billing_type === 'monthly' ? 'a month' : 'one time');
+
 /**
- * Homepage as one landing page (landing-page-design A2): hero, benefits, the
- * tagline, how it works, proof, price, risk reversal, FAQ, and the same action
- * again at the end. One offer (the 7 day enquiry plan), one action (send an
- * enquiry). Every number is a fact from the database or settings.
+ * Homepage (owner's word 2026-12-03): what we do, then why to trust it.
+ * Hero, the four services with their real starting prices, the tagline, how
+ * it works, proof, the 7 day plan with the risk list, FAQ, and the same
+ * action at the end. Backgrounds follow one rule: cream page, white cards,
+ * one lavender band (how it works), one charcoal panel (the plan), and the
+ * purple closing panel. Every price comes from the database.
  */
-export default function HomeView({ bundle, works, faqs, settings }: Props) {
-  const price = bundle ? formatInr(bundle.fixed_price) : undefined;
+export default function HomeView({ bundle, services, works, faqs, settings }: Props) {
+  const inr = services.filter((s) => s.currency === 'INR');
+  const lowest = (slugs: readonly string[]) =>
+    inr.filter((s) => slugs.includes(s.slug)).sort((a, b) => a.base_price - b.base_price)[0];
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
   const faqItems = faqs.length > 0
     ? faqs.map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }))
@@ -40,25 +46,38 @@ export default function HomeView({ bundle, works, faqs, settings }: Props) {
   const risks = [
     bundle?.guarantee_text,
     `Pay ${settings.advance_percent}% to start. The rest is paid on delivery.`,
-    'Your ad account and your page stay in your name.',
+    'Your ad account and your website stay in your name.',
     'Sending an enquiry is free and never starts paid work.',
   ].filter(Boolean) as string[];
 
   return (
     <>
-      <HomeHero price={price} />
+      <HomeHero />
 
-      <section aria-labelledby="benefits-title" className="section bg-surface">
+      <section aria-labelledby="services-title" className="section">
         <div className="site-wrap">
-          <SectionHead id="benefits-title" title="What changes when we run your ads" intro="Built for owners who tried ads before and got likes instead of customers." />
-          <ul className="grid gap-4 min-[700px]:grid-cols-2 min-[1024px]:grid-cols-3">
-            {benefits.map((b, i) => (
-              <li key={b.title} className={i === 0 ? 'rounded-3xl bg-surface-2 p-6 lg:p-8 min-[1024px]:col-span-2' : 'card-soft p-6 lg:p-8'}>
-                <span aria-hidden="true" className={i === 0 ? 'icon-tile bg-surface' : 'icon-tile'}><LineIcon name={b.icon} className="size-6" /></span>
-                <h3 className={i === 0 ? 'mt-6 heading-5' : 'mt-6 heading-6'}>{b.title}</h3>
-                <p className="mt-2 max-w-[48ch] body-3 text-muted">{b.body}</p>
-              </li>
-            ))}
+          <SectionHead id="services-title" eyebrow="What we do" title="Four things we run for you" intro="Start with one, or let us run them together. Every price is public and fixed before we start." />
+          <ul className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+            {homeServices.map((item) => {
+              const svc = lowest(item.slugs);
+              return (
+                <li key={item.key} className="card-soft flex flex-col p-6">
+                  <span aria-hidden="true" className="icon-tile"><LineIcon name={item.icon} className="size-6" /></span>
+                  <h3 className="mt-6 heading-6">{item.title}</h3>
+                  <p className="mt-2 flex-1 body-3 text-muted">{item.line}</p>
+                  <p className="mt-6 border-t border-edge pt-4 body-6 text-muted">
+                    {svc ? (
+                      <><span className="body-1 text-text tabular-nums">From {formatInr(svc.base_price)}</span> {per(svc)}</>
+                    ) : (
+                      <span className="body-1 text-text">Included in the 7 day plan</span>
+                    )}
+                  </p>
+                  <Link href={item.href} className="mt-4 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                    {item.key === 'automation' ? 'See the 7 day plan' : `${item.title} details`} <LineIcon name="arrowRight" className="size-4" />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
@@ -81,10 +100,6 @@ export default function HomeView({ bundle, works, faqs, settings }: Props) {
               </li>
             ))}
           </ol>
-          <div className="card-soft mt-8 p-6 lg:p-10">
-            <h3 className="mb-6 heading-5">What your customers do</h3>
-            <HomeJourney />
-          </div>
         </div>
       </section>
 
@@ -107,7 +122,7 @@ export default function HomeView({ bundle, works, faqs, settings }: Props) {
               <Image src={portrait} alt="Rahul Reddy, founder of ReddyStack" sizes="(min-width: 1024px) 320px, 100vw" className="aspect-square w-full rounded-2xl object-cover object-[50%_22%]" />
               <p className="mt-6 heading-6">Rahul Reddy</p>
               <p className="mt-1 body-6 text-muted">Founder of ReddyStack, Hyderabad</p>
-              <p className="mt-4 body-3">Answers every enquiry personally and does the work, from your page to your weekly report.</p>
+              <p className="mt-4 body-3">Answers every enquiry personally and does the work, from your website to your weekly report.</p>
               <p className="mt-4"><TextLink href="/about">About Rahul</TextLink></p>
             </aside>
             <div>
@@ -118,23 +133,7 @@ export default function HomeView({ bundle, works, faqs, settings }: Props) {
         </div>
       </section>
 
-      {bundle && <OfferSection bundle={bundle} showPromise={false} source="/" />}
-
-      <section aria-labelledby="risk-title" className="section pt-0">
-        <div className="site-wrap">
-          <div className="band-dark grid gap-8 rounded-3xl p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:p-16">
-            <h2 id="risk-title" className="heading-2">Your risk is covered</h2>
-            <ul className="grid gap-6">
-              {risks.map((r) => (
-                <li key={r} className="flex items-start gap-4">
-                  <span aria-hidden="true" className="grid size-8 flex-none place-items-center rounded-full bg-highlight text-[#1f1d24]"><LineIcon name="check" className="size-4" /></span>
-                  <span className="pt-1 body-3 lg:text-lg lg:leading-7">{r}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      {bundle && <OfferSection bundle={bundle} showPromise={false} source="/" dark risks={risks} examples={false} />}
 
       <FaqBlock items={faqItems} id="home-faq" title="Questions owners ask first" whatsappHref={whatsapp} />
 

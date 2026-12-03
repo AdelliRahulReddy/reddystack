@@ -109,7 +109,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                               aria-hidden="true"
                               className={cn(
                                 'grid size-5 flex-none place-items-center rounded-md border text-xs',
-                                optionOn ? 'border-violet-soft bg-violet text-white' : 'border-line-strong text-transparent',
+                                optionOn ? 'border-action bg-action text-action-ink' : 'border-line-strong text-transparent',
                               )}
                             >
                               ✓

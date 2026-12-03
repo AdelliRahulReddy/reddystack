@@ -54,6 +54,10 @@ because Access on the real Worker blocks wrangler's remote link. The top-level
 D1 bindings have no `"remote": true` on purpose: `opennextjs-cloudflare deploy`
 opens the same link and would be blocked too.
 
+`npm run preview` passes `--local-upstream localhost:8787`: without it wrangler
+treats local requests as reddystack.com (the first route), the apex redirect
+sends them to the live www site, and the checks quietly test production.
+
 Before the switch: copy `NEXT_PUBLIC_GA_MEASUREMENT_ID` from Vercel into
 `.env.local` (it is baked in at build time), or analytics stops.
 

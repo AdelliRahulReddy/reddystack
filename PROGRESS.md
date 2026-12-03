@@ -101,6 +101,25 @@
 - 2026-11-26: DO NOT merge cloudflare-migration into main before the DNS switch: Vercel still builds main, and this branch has no Supabase code. Not yet tested on Cloudflare itself: the R2/queue page refresh after an admin save, and a build against the real remote D1 (local tests used a local D1 copy). Open owner calls: retire the UGC video pages (/service/ai-ugc-videos, /blog/ai-ugc-videos/*; the disclosure guide still says "AI" and conflicts with RULES #4) and the Prompt Engineering post; confirm Core/Pro inclusions, fx rates, regulator lines in ClinicMarkets.ts. npm audit --omit=dev: 0 vulnerabilities.
 - 2026-11-26 (later): Staging live at https://reddystack.rahul-40c.workers.dev behind Cloudflare Access (team reddystack.cloudflareaccess.com, whole Worker, Cloudflare-account policy). Supabase data moved into remote D1 (bundle renamed "7 day enquiry plan"). Verified on staging: /sg and /ae raw HTML (h1, canonical, 8 hreflang, US$ + local), admin pages and API refuse unsigned requests, owner admin save -> D1 -> /pricing updated, contact form -> Resend email to rahul@reddystack.com (key set as Worker secret). Public and enquiry email now rahul@reddystack.com. Build reads D1 via wrangler env "build" (see docs/CLOUDFLARE.md). Still open: check-ui-contracts "Our own projects" failure, check-browser, reduced-motion and 1440/390 screenshot pass, GA ID for the build, cutover steps.
 - 2026-11-26 (cutover): reddystack.com and www now served by the Cloudflare Worker (custom domains); workers.dev and preview URLs off; Worker-wide Access removed; Access app "ReddyStack admin" (AUD eb57aaf0...) guards /admin and /api/admin on both hosts, verified incl. case/encoding/../ variants. Apex redirects to www in next.config.mjs. GA4 G-Q3YJ0S421Y built in. Email DNS fixed: root SPF typo, send.reddystack.com SPF added; Resend verified. Rollback: in Cloudflare DNS remove the Worker custom domains, re-add A @ 216.198.79.1 and CNAME www 3b8e2e8f761f29be.vercel-dns-017.com (DNS only). Next: merge cloudflare-migration into main only on the owner word (Vercel builds main but no longer serves the domain).
+- 2026-12-03: homepage redesign, step 1 of the owner-approved site plan
+  (not committed, not deployed). New story in hero, PRD and footer. The 3D
+  story hero and three.js are removed. After owner feedback ("too much info",
+  "confusing bento", "didn't like the lighter design") the hero is a short
+  centred H1, one sentence, one button and the four services in one row,
+  and the whole public site is dark (tokens in `.site-theme`, bands, work
+  frames, chips, lime WhatsApp button). Services section shows real starting
+  prices from the database; the 7 day plan and risk list share one dark
+  panel. Checks updated for the new hero. Other pages keep their old layouts
+  in the new colours; page titles still say "Enquiry Stack" (owner to
+  decide). npm audit flags 8 issues in wrangler/OpenNext build tools (new
+  advisories, separate upgrade task).
+- 2026-12-03 (later): deleted old leftovers: supabase/, supabase-export.json,
+  d1-import.sql, test-results/. Privacy policy: removed the "country
+  suggestions" section (no such feature exists in the code). The six-market
+  plan (hubs /ae /us /uk /in /ca /sg, shared [service] route, MarketConfig as
+  the one market list) is approved as architecture; batch 1 restored the
+  clinic country pages after an uncommitted blanket redirect to "/" was
+  rejected. /au /nz /ie stay unchanged until the data review.
 - 2026-12-03 (batch 3, not committed or deployed): enquiry attribution. D1
   migration 0003 (additive: landing_page, source_page, market, channel,
   utm_*), tested on a scratch local D1 only, NOT applied to production.

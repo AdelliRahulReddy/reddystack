@@ -44,20 +44,9 @@ export const processSteps = [
  * from the database and settings at render time.
  */
 
-/** Hero heading, split where the thought breaks (B5). */
-export const heroLines = ['More customer enquiries', 'for your business, live in 7 days'] as const;
 
 /** The one action, word for word the same at the top and the bottom of every page. */
 export const primaryCta = 'Get my free plan';
-
-/** One benefit per objection owners have before they enquire. */
-export const benefits = [
-  { icon: 'message', title: 'Enquiries, not likes', body: 'Every ad leads to WhatsApp, a call or a form, and you see which ad brought each enquiry.' },
-  { icon: 'chart', title: 'One fixed price', body: 'You see the full price before we start. Ad spend goes straight to Meta, never through us.' },
-  { icon: 'refresh', title: 'Live in 7 days, or we work free', body: 'If you are not live with first enquiries in the agreed window, we keep working at no cost until you are.' },
-  { icon: 'page', title: 'Nothing to learn', body: 'We write, design and run everything. You get written updates and never have to join daily calls.' },
-  { icon: 'phone', title: 'You talk to the founder', body: 'Rahul Reddy answers every enquiry personally, so you always know who is doing the work.' },
-] as const;
 
 /** The large tagline section (B11). Two lines, revealed word by word. */
 export const tagline = ['You run the business.', 'We bring the customers who want to talk to you.'] as const;
@@ -91,4 +80,22 @@ export const defaultFaqs = [
   { question: 'Who will I work with?', answer: 'Rahul Reddy, the founder, based in Hyderabad, who answers every enquiry personally.' },
   { question: 'Do you work outside Hyderabad?', answer: 'Yes. We work with businesses anywhere in India, over WhatsApp and phone.' },
   { question: 'Who owns the ad account and the page?', answer: 'Your business does. The ad account stays in your name, and you keep access to everything we set up.' },
+] as const;
+
+/** Homepage hero (owner's word 2026-12-03): short headline, one sentence. */
+export const hero = {
+  heading: 'Websites and ads that bring you enquiries',
+  intro: 'We build your website, get you found on Google, run your Meta ads and send every enquiry to your phone.',
+} as const;
+
+/**
+ * The four things we run (homepage cards and hero picture). `slugs` are the
+ * service rows whose lowest price is shown; an empty list means it comes
+ * inside the 7 day enquiry plan, not as a priced service of its own.
+ */
+export const homeServices = [
+  { key: 'website', icon: 'page', title: 'Website', line: 'A fast website or landing page that turns visitors into enquiries.', slugs: ['landing-page-basic', 'landing-page-nextjs', 'website'], href: '/website-development' },
+  { key: 'seo', icon: 'google', title: 'SEO', line: 'Show up on Google when buyers search for what you sell.', slugs: ['seo'], href: '/seo-services' },
+  { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook and Instagram ads that bring messages and calls, not just likes.', slugs: ['meta-ads'], href: '/service/meta-ads' },
+  { key: 'automation', icon: 'bell', title: 'Automation', line: 'Every WhatsApp, call and form reaches your phone, and you see which ad brought each one.', slugs: [], href: '/pricing' },
 ] as const;

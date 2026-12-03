@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 const base = process.env.SEO_CHECK_BASE || 'http://localhost:3187';
 const get = async (path) => (await fetch(`${base}${path}`)).text();
 
-// The public site is light, with one design system: no template CSS, toggles or loaders.
+// The public site is dark (owner, 2026-12-03), with one design system: no template CSS, toggles or loaders.
 const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 for (const name of ['bootstrap', 'jquery', 'wowjs', 'react-slick', 'swiper', 'lottie-react', 'react-toastify']) {
   assert.ok(!pkg.dependencies[name], `${name} must not return: the template stack was removed`);
@@ -12,7 +12,7 @@ for (const name of ['bootstrap', 'jquery', 'wowjs', 'react-slick', 'swiper', 'lo
 
 const home = await get('/');
 assert.match(home, /<h1[^>]*id="home-title"/, 'The hero heading must be server-rendered');
-assert.match(home, /id="hero-step-0"[^>]*tabindex="0"/i, 'The first hero step must be keyboard reachable');
+assert.match(home, /aria-label="What we run"/, 'The hero names the four services');
 assert.ok(!home.includes('Real feedback from people'), 'Unverified testimonial claims must not be published');
 assert.match(home, /aria-label="Open menu"/, 'Menu triggers must have an accessible name');
 assert.match(home, /href="#main"/, 'Keyboard users need a skip link');
@@ -41,4 +41,4 @@ assert.ok(!oldArticle.includes('Leave a Reply'), 'Do not expose the non-persisti
 assert.match(oldArticle, /href="\/blog"/, 'Articles must link back to the searchable blog index');
 const guide = await get('/blog/meta-ads/facebook-ads-audit-checklist');
 assert.match(guide, /On this page/, 'Guides need a table of contents');
-console.log('Verified one light system, server-rendered hero, skip target, honesty labels, rupee budgets, real search, search noindex and article navigation.');
+console.log('Verified one dark system, server-rendered hero, skip target, honesty labels, rupee budgets, real search, search noindex and article navigation.');

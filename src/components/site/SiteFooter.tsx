@@ -35,7 +35,7 @@ export default function SiteFooter() {
             <BrandSymbol className="size-9" />ReddyStack
           </Link>
           <p className="mt-6 max-w-[34ch] text-text">
-            More customer enquiries for businesses in India and clinics abroad: a page, Facebook &amp; Instagram ads, and every enquiry tracked. Run by Rahul Reddy from Hyderabad.
+            Websites, SEO, Meta ads and automation that bring you enquiries, for businesses in India and clinics abroad. Run by Rahul Reddy from Hyderabad.
           </p>
           <ul className="mt-8 grid gap-2 text-sm">
             <li>

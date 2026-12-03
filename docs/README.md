@@ -29,4 +29,3 @@ root doc, the root doc wins.
 - `SEO_KEYWORDS.md`, `SEO_KEYWORD_MAP.md`, `SEO_FIX_PLAN_Reddystack.md` —
   September US/UK research + worldwide positioning; India-first SEO will be
   researched fresh (old volumes/rules do not transfer)
-- `../test-results/performance/review.md` — generated test output

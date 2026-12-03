@@ -14,8 +14,10 @@ site that sells, and the admin panel that controls it. Both read ONE database
   a day. Everything must be runnable by him alone.
 
 ## The offer (locked by Founder Skill steps 1–2 + owner decisions)
-- Positioning: "ENQUIRY stack for Indian businesses."
-- Hero line: "One stack between your ad and your enquiry."
+- Positioning (owner's word 2026-12-03): "Websites, SEO, Meta ads and
+  automation that bring you enquiries", for B2B and D2C businesses in India.
+  Clinics abroad stay on the country pages only. (Was: "Enquiry stack for
+  Indian businesses".)
 - Lead box: Enquiry Sprint, ₹14,999 one-time (page + Meta campaign + image
   creatives + tracking + 7 days async optimisation + report), with the
   guarantee: not live with first enquiries in the agreed window → work free

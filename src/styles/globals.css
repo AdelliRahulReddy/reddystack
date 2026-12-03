@@ -137,9 +137,9 @@
    Purple band: white text only (5:1; 6:1 on its surface), lime button with
    charcoal text, lime focus ring. Cream or charcoal text on purple fails. */
 .band-dark {
-  --color-ground: #1f1d24;
-  --color-surface: #2a2832;
-  --color-surface-2: #353240;
+  --color-ground: #1c1a22;
+  --color-surface: #26232e;
+  --color-surface-2: #312d3b;
   --color-text: #f6f1e8;
   --color-muted: #bdb6c9;
   --color-action: #c8f56a;
@@ -160,19 +160,20 @@
   --color-action-text: #ffffff;
   --color-edge: #9a78f4;
 }
-/* Light card inside a coloured band: puts the public light palette back. */
+/* Raised card inside a coloured band (price card, enquiry form): the public
+   palette one step lighter than the band, purple action back. */
 .band-light {
-  --color-ground: #f6f1e8;
-  --color-surface: #ffffff;
-  --color-surface-2: #ece6ff;
-  --color-text: #1f1d24;
-  --color-muted: #4e4a57;
+  --color-ground: #26232e;
+  --color-surface: #2f2b38;
+  --color-surface-2: #38334a;
+  --color-text: #f6f1e8;
+  --color-muted: #c2bccd;
   --color-action: #7b4df0;
   --color-action-hover: #6c3fe6;
   --color-action-ink: #ffffff;
-  --color-action-text: #6c3fe6;
-  --color-edge: #ddd5c8;
-  --ring: #6c3fe6;
+  --color-action-text: #c4b0ff;
+  --color-edge: #3d3947;
+  --ring: #c4b0ff;
 }
 /* Lime tile: charcoal text 13:1, muted 9:1, charcoal button with cream text. */
 .band-lime {
@@ -204,7 +205,7 @@
   --color-ink: var(--color-ground);
   --color-graphite: var(--color-surface);
   --color-raised: var(--color-surface-2);
-  --color-charcoal: #ded5ff;
+  --color-charcoal: #3a3546;
   --color-ivory: var(--color-text);
   --color-faint: var(--color-muted);
   --color-violet: var(--color-action-text);
@@ -213,7 +214,7 @@
   --color-lime-ink: var(--color-action-ink);
   --color-coral: var(--color-danger);
   --color-line: var(--color-edge);
-  --color-line-strong: #c9c0b0;
+  --color-line-strong: #3d3947;
 
   --background: var(--color-ground);
   --foreground: var(--color-text);
@@ -229,12 +230,27 @@
   --accent: var(--color-surface-2);
   --destructive: var(--color-danger);
   --border: var(--color-edge);
-  --input: #8a8296;
+  --input: #7d7690;
   /* Shared Button hover on the public site (admin falls back to its own). */
   --btn-hover: var(--color-action-hover);
 }
 
 .site-theme {
+  /* Dark public site (owner's word 2026-12-03, replacing the light cream look).
+     Contrast on ground: text 17:1, muted 8.4:1 (7:1 on surface-2),
+     action-text 8:1; white on the purple fill 5:1, on hover 6:1;
+     lime only with charcoal text on it. */
+  --color-ground: #131217;
+  --color-surface: #1c1a22;
+  --color-surface-2: #26232e;
+  --color-text: #f6f1e8;
+  --color-muted: #b4aec0;
+  --color-action: #7b4df0;
+  --color-action-hover: #6c3fe6;
+  --color-action-ink: #ffffff;
+  --color-action-text: #b49bff;
+  --color-edge: #2e2b37;
+  --color-danger: #ff8a7a;
   --ring: var(--color-action-text);
   --radius-card: 16px;
   --radius-panel: 24px;
@@ -250,7 +266,7 @@
   --text-lead: 1.125rem;     --text-lead--line-height: 1.75rem;
   --text-body: 1rem;         --text-body--line-height: 1.5rem;
   --text-small: 0.875rem;    --text-small--line-height: 1.25rem;
-  color-scheme: light;
+  color-scheme: dark;
   min-height: 100dvh;
   background: var(--color-ground);
   color: var(--color-text);
@@ -300,20 +316,10 @@
 @utility caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
 @utility caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 @utility caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
-/* Hero heading only (B5): left to right text gradient, black to grey.
-   The grey end is 5.3:1 on cream. Solid charcoal where clipping is unsupported. */
+/* Hero heading only (B5, dark theme): left to right text gradient, white to
+   grey. The grey end is 6.9:1 on the ground. Solid cream where clipping is unsupported. */
 @utility text-hero-gradient {
-  color: #1f1d24;
-  @supports (background-clip: text) {
-    background-image: linear-gradient(90deg, #000000, #666666);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-/* Dark version of the same rule (B5), for the hero heading over the dusk scene. */
-@utility text-hero-gradient-dark {
-  color: #ffffff;
+  color: #f6f1e8;
   @supports (background-clip: text) {
     background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
     -webkit-background-clip: text;
@@ -321,16 +327,15 @@
     color: transparent;
   }
 }
-
 /* One elevation on light: a faint edge plus a soft drop, matching .card-soft.
    The edge keeps a white card visible on cream on a phone in daylight. */
 @utility shadow-card {
-  box-shadow: 0 0 0 1px rgb(31 29 36 / 0.06), 0 18px 40px -28px rgb(31 29 36 / 0.32);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 18px 40px -28px rgb(0 0 0 / 0.6);
 }
 
 /* Things that really float (the hero phone, dialogs) get the one shadow. */
 @utility shadow-float {
-  box-shadow: 0 2px 6px rgb(31 29 36 / 0.06), 0 28px 56px -28px rgb(31 29 36 / 0.45);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 28px 56px -28px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
@@ -340,7 +345,7 @@
     scroll-padding-top: calc(var(--header-h) + 16px);
     overflow-x: clip;
   }
-  html:has(.site-theme) { background: var(--color-ground); color-scheme: light; }
+  html:has(.site-theme) { background: #131217; color-scheme: dark; }
   body {
     min-height: 100vh;
     background: var(--color-ink);
@@ -393,7 +398,7 @@
     border-radius: 24px;
     background: var(--color-surface);
     color: var(--color-text);
-    box-shadow: 0 0 0 1px rgb(31 29 36 / 0.06), 0 16px 32px -24px rgb(31 29 36 / 0.3);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 32px -24px rgb(0 0 0 / 0.6);
   }
   .bg-surface-2 .pill-label { background: var(--color-surface); }
   .pill-label {
@@ -487,5 +492,6 @@
 @keyframes rs-menu-in { from { opacity: 0; transform: translateY(24px); } }
 
 /* Tagline reveal (B11): muted until each word crosses the trigger line. */
-.tagline-reveal.is-armed [data-word] { color: rgb(31 29 36 / 0.3); transition: color 500ms var(--ease-studio); }
+.tagline-reveal.is-armed [data-word] { color: color-mix(in srgb, var(--color-text) 28%, transparent); transition: color 500ms var(--ease-studio); }
 .tagline-reveal.is-armed [data-word].is-lit { color: var(--color-text); }
+
