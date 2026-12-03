@@ -39,8 +39,11 @@ enquiries also store landing_page, source_page, market, channel and
 utm_source/medium/campaign. The browser keeps the first page, a channel name
 and UTM tags in sessionStorage (src/lib/attribution.ts, captured by
 AttributionCapture in SiteChrome); /api/contact and /api/calculator re-check
-every value with sanitizeAttribution. Market order: explicit choice, landing
-page's market, form page's market, phone country code (+1 gives none).
+every value with sanitizeAttribution. `market` is the intended market, not the
+visitor's country: explicit choice, then landing page's market, then form
+page's market, else blank (the phone number is stored on its own). Analytics:
+only server-confirmed form sends (contact_form_submit, quote_form_submit) carry
+event_category "lead"; WhatsApp, call and email taps are "contact_click".
 Apply 0003 to the remote D1 before deploying code that writes these columns.
 
 Markets (src/data/MarketConfig.ts, the one list for routes, sitemap and

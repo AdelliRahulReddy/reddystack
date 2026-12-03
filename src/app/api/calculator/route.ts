@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       service_interest: serviceInterest,
       message: payload.message,
       source: 'calculator',
-      attribution: sanitizeAttribution(payload.attribution, '/calculator', payload.phone),
+      attribution: sanitizeAttribution(payload.attribution, '/calculator'),
     },
   });
 

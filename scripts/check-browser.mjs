@@ -128,10 +128,35 @@ try {
   assert.equal(lead.lead_id, 'test-reference');
   assert.ok(!JSON.stringify(lead).includes('test@example.test'), 'Do not send enquiry PII to analytics');
   run('wait', '--fn', 'document.body.textContent.includes("Message sent.")');
+  assert.equal(lead.event_category, 'lead', 'A confirmed send is a lead');
+  // A WhatsApp tap is contact intent, not a lead.
+  evaluate(`window.enquiryEvents=[]; const a=document.createElement('a'); a.href='https://wa.me/910000000000'; a.addEventListener('click', (e) => e.preventDefault()); document.body.append(a); a.click(); a.remove();`);
+  const tap = evaluate('window.enquiryEvents.find(e=>e[1]==="contact_whatsapp_click")?.[2]');
+  assert.equal(tap?.event_category, 'contact_click', 'WhatsApp taps must not be counted as leads');
+
+  // Quote flow on a phone, arriving on the India page: the saved quote carries the landing page; nothing is saved.
+  run('open', `${base}/in`);
+  run('eval', 'sessionStorage.clear()');
+  run('open', `${base}/in`);
+  run('open', `${base}/calculator`);
+  run('wait', '[id^="pick-"] button');
+  run('click', '[id^="pick-"] button');
+  evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
+    window.fetch=async (url, options)=>{if(url!='/api/calculator') throw new Error('Unexpected test fetch'); window.quoteBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,quote_id:'test-quote',totals:{total_one_time:1,total_monthly:0},items_summary:'Test'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
+  run('fill', '#calc-name', 'Browser check');
+  run('fill', '#calc-business', 'My business');
+  run('fill', '#calc-phone', '+91 98765 43210');
+  run('focus', 'form button[type="submit"]');
+  run('press', 'Enter');
+  run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="quote_form_submit")');
+  assert.equal(evaluate('window.quoteBody.attribution.landing_page'), '/in', 'The quote records the page the visit started on');
+  const quote = evaluate('window.enquiryEvents.find(e=>e[1]==="quote_form_submit")[2]');
+  assert.deepEqual([quote.market, quote.lead_id, quote.event_category], ['in', 'test-quote', 'lead'], 'A saved quote is a lead for the intended market');
+  assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile calculator must not overflow');
   run('open', `${base}/contact?service=unknown&source=https%3A%2F%2Fspam.example`);
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Unknown service must not select a category');
   assert.equal(evaluate('document.querySelector("link[rel=canonical]").href'), 'https://www.reddystack.com/contact', 'Context must not create a separate canonical URL');
-  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, rupee budgets and lead analytics. No email sent.');
+  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, rupee budgets, lead analytics (leads vs taps) and the mobile quote flow. No email sent and no quote saved.');
 
   // Reduced motion: everything visible immediately, SVG animations paused, no smooth-scroll hijack.
   run('set', 'viewport', '1440', '1000');

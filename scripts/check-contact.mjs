@@ -90,7 +90,7 @@ assert.equal((await post({ ...valid, email: '' })).status, 200, 'Email is option
 assert.equal(sent[before].replyTo, undefined, 'No reply-to address without an email');
 const hostileAt = dbInserts.length;
 assert.equal((await post({ ...valid, phone: '+971 50 123 4567', attribution: { landing_page: 'https://spam.example', channel: 'bought', utm_source: '<script>', market: 'zz' } })).status, 200, 'Bad tracking values never block a real enquiry');
-assert.deepEqual(dbInserts[hostileAt].attribution, { landing_page: '', source_page: '/contact', market: 'ae', channel: '', utm_source: '', utm_medium: '', utm_campaign: '' }, 'Drop bad tracking values; fall back to the phone country');
+assert.deepEqual(dbInserts[hostileAt].attribution, { landing_page: '', source_page: '/contact', market: '', channel: '', utm_source: '', utm_medium: '', utm_campaign: '' }, 'Drop bad tracking values; never infer the intended market from the phone country');
 assert.equal((await post({ ...valid, attribution: { utm_campaign: 'x'.repeat(201) } })).status, 400, 'Bound tracking field sizes');
 assert.equal((await post({ ...valid, attribution: 'not an object' })).status, 400, 'Tracking must be an object');
 env.RESEND_API_KEY = '';

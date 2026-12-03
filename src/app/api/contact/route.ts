@@ -97,7 +97,7 @@ export async function POST(request: Request) {
 
     const resend = new Resend(resendApiKey);
 
-    const attribution = sanitizeAttribution(payload.attribution, payload.sourcePage || '/contact', payload.phone);
+    const attribution = sanitizeAttribution(payload.attribution, payload.sourcePage || '/contact');
     const originLine = `Market: ${attribution.market || 'unknown'} · Channel: ${attribution.channel || 'unknown'} · Landing page: ${attribution.landing_page || 'unknown'}`;
 
     const selectedServices = payload.services.length

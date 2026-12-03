@@ -141,3 +141,9 @@
 - 2026-12-03: migration 0003 applied to the production D1 on the owner's word
   (restore bookmark before it: 00000b29-00000000-00005136-eb15c4a23ac098811565886a536cb787).
   6 existing enquiries kept, new columns blank. Code not deployed yet.
+- 2026-12-03 (batch 5a, tracking, not committed or deployed): enquiry "market"
+  is now the intended market only (choice, landing page, form page); the
+  phone-country fallback is removed (phone is still stored). Analytics: only
+  server-confirmed sends are leads (contact, homepage and new quote_form_submit
+  events); WhatsApp/call/email taps are contact_click. Browser check covers
+  lead vs tap and the mobile quote flow from /in with the save intercepted.

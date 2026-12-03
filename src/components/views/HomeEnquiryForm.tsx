@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Input } from '@/components/ui/input';
 import { primaryCta } from '@/content/plainOffer';
-import { readAttribution } from '@/lib/attribution';
+import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 // Plain elements styled like the shared label and button, so the homepage form
 // ships no extra component code.
@@ -40,6 +41,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
     setSubmitting(true);
     setError('');
     try {
+      const attribution = readAttribution();
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -53,11 +55,19 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
           services: [],
           website: '',
           sourcePage,
-          attribution: readAttribution(),
+          attribution,
         }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'Unable to send right now.');
+      trackLeadEvent('contact_form_submit', {
+        contact_method: 'form',
+        form_location: 'home',
+        source_page: sourcePage,
+        landing_page: attribution.landing_page,
+        market: marketFromPath(attribution.landing_page ?? '') || marketFromPath(sourcePage),
+        lead_id: result.requestId,
+      });
       setSent(true);
       setName('');
       setPhone('');

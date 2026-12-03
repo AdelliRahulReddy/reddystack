@@ -8,7 +8,8 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { readAttribution } from '@/lib/attribution';
+import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 type Result = {
   quote_id: string;
@@ -62,6 +63,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
       return;
     }
     setSubmitting(true);
+    const attribution = readAttribution();
     try {
       const response = await fetch('/api/calculator', {
         method: 'POST',
@@ -76,11 +78,21 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
           phone,
           email,
           message,
-          attribution: readAttribution(),
+          attribution,
         }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Unable to save the quote right now.');
+      if (data.quote_id) {
+        trackLeadEvent('quote_form_submit', {
+          contact_method: 'form',
+          form_location: 'calculator',
+          source_page: '/calculator',
+          landing_page: attribution.landing_page,
+          market: marketFromPath(attribution.landing_page ?? ''),
+          lead_id: data.quote_id,
+        });
+      }
       setResult({
         quote_id: data.quote_id,
         items_summary: data.items_summary,

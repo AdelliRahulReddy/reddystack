@@ -1,5 +1,6 @@
 export type LeadEventName =
   | "contact_form_submit"
+  | "quote_form_submit"
   | "contact_email_click"
   | "contact_phone_click"
   | "contact_whatsapp_click"
@@ -26,7 +27,8 @@ export const trackLeadEvent = (
   }
 
   window.gtag("event", eventName, {
-    event_category: "lead",
+    // Only a send the server confirmed (with a reference) is a lead; a tap on WhatsApp, call or email is only intent.
+    event_category: eventName === "contact_form_submit" || eventName === "quote_form_submit" ? "lead" : "contact_click",
     ...params,
   });
 };

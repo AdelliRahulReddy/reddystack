@@ -64,25 +64,15 @@ export function marketFromPath(path: string): string {
   return MARKETS.has(code) ? code : '';
 }
 
-// shortcut: +1 (US and Canada share it) gives no market; the hub page or a form choice decides those.
-const PHONE_MARKETS: [string, string][] = [['971', 'ae'], ['91', 'in'], ['44', 'uk'], ['65', 'sg'], ['61', 'au'], ['64', 'nz'], ['353', 'ie']];
-
-/** The market from an international phone number ("+971 50 …" → "ae"); '' when unknown. */
-export function marketFromPhone(phone: string): string {
-  const trimmed = phone.trim();
-  if (!trimmed.startsWith('+')) return '';
-  const digits = trimmed.replace(/\D/g, '');
-  return [...PHONE_MARKETS].sort((a, b) => b[0].length - a[0].length).find(([prefix]) => digits.startsWith(prefix))?.[1] ?? '';
-}
-
 const cleanPath = (value: unknown) => (typeof value === 'string' && PATH.test(value) ? value : '');
 const cleanUtm = (value: unknown) => (typeof value === 'string' && UTM.test(value.trim()) ? value.trim() : '');
 
 /**
- * Server side (trust boundary): keep only well-formed values. Intended market, in order:
- * an explicit market choice, the landing page's market, the form page's market, the phone's country code.
+ * Server side (trust boundary): keep only well-formed values. `market` is the INTENDED market (the
+ * market the visitor chose or was reading about), never their own country: an explicit choice, then
+ * the landing page's market, then the form page's market. The phone number is stored separately.
  */
-export function sanitizeAttribution(input: AttributionInput | undefined, sourcePage: string, phone: string): Attribution {
+export function sanitizeAttribution(input: AttributionInput | undefined, sourcePage: string): Attribution {
   const raw = input ?? {};
   const landing_page = cleanPath(raw.landing_page);
   const source_page = cleanPath(sourcePage);
@@ -90,7 +80,7 @@ export function sanitizeAttribution(input: AttributionInput | undefined, sourceP
   return {
     landing_page,
     source_page,
-    market: chosen || marketFromPath(landing_page) || marketFromPath(source_page) || marketFromPhone(phone),
+    market: chosen || marketFromPath(landing_page) || marketFromPath(source_page),
     channel: (CHANNELS as readonly string[]).includes(raw.channel ?? '') ? (raw.channel as string) : '',
     utm_source: cleanUtm(raw.utm_source),
     utm_medium: cleanUtm(raw.utm_medium),
