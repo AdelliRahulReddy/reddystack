@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { buildAlternates, hreflangProblems, isValidHreflang } from './hreflang.ts';
+import { markets } from '../data/MarketConfig.ts';
+
+const SITE = 'https://www.reddystack.com';
+const toUrl = (path: string) => (path === '/' ? `${SITE}/` : `${SITE}${path}`);
+
+test('accepts language-REGION codes and rejects common mistakes', () => {
+  for (const ok of ['en', 'en-GB', 'en-AE', 'en-IN', 'x-default']) assert.ok(isValidHreflang(ok), ok);
+  for (const bad of ['en-UK', 'en-uk', 'eng', 'EN-GB', 'AE', 'en-EU', 'en_GB', '']) assert.ok(!isValidHreflang(bad), bad);
+});
+
+test('builds one group and refuses duplicate codes, duplicate URLs and bad codes', () => {
+  assert.deepEqual(buildAlternates([{ hreflang: 'en-AE', path: '/ae' }, { hreflang: 'en-IN', path: '/in' }], '/', toUrl), {
+    'en-AE': `${SITE}/ae`,
+    'en-IN': `${SITE}/in`,
+    'x-default': `${SITE}/`,
+  });
+  assert.throws(() => buildAlternates([{ hreflang: 'en-AE', path: '/ae' }, { hreflang: 'en-AE', path: '/uae' }], null, toUrl));
+  assert.throws(() => buildAlternates([{ hreflang: 'en-AE', path: '/ae' }, { hreflang: 'en-SG', path: '/ae' }], null, toUrl));
+  assert.throws(() => buildAlternates([{ hreflang: 'en-UK', path: '/uk' }], null, toUrl));
+});
+
+test('reproduces the current clinic hreflang set exactly', () => {
+  // Same output as MarketSeo.marketLanguageAlternates today, so switching to the helper changes nothing.
+  const current = {
+    ...Object.fromEntries(markets.map((m) => [m.hreflang, toUrl(m.href)])),
+    'en-IN': toUrl('/'),
+    'x-default': toUrl('/'),
+  };
+  const built = buildAlternates([...markets.map((m) => ({ hreflang: m.hreflang, path: m.href })), { hreflang: 'en-IN', path: '/' }], '/', toUrl);
+  assert.deepEqual(built, current);
+});
+
+test('finds missing return tags and missing self entries', () => {
+  const group = buildAlternates([{ hreflang: 'en-AE', path: '/ae' }, { hreflang: 'en-IN', path: '/in' }], '/', toUrl);
+  assert.deepEqual(hreflangProblems({ [`${SITE}/ae`]: group, [`${SITE}/in`]: group }), []);
+
+  const problems = hreflangProblems({
+    [`${SITE}/ae`]: group,
+    [`${SITE}/in`]: { 'en-IN': `${SITE}/in` },
+    [`${SITE}/uk`]: { 'en-AE': `${SITE}/ae` },
+  });
+  assert.ok(problems.some((p) => p.includes('/ae') && p.includes('no return tag')));
+  assert.ok(problems.some((p) => p.includes('/uk') && p.includes('no self-referencing entry')));
+});
