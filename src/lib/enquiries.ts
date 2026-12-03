@@ -1,5 +1,10 @@
 import type { Enquiry, EnquiryStatus, NewEnquiry } from '@/types/database';
+import type { Attribution } from './attribution';
 import { type Db, now, run, selectAll } from './db';
+
+/** Attribution columns in INSERT order (migration 0003). */
+export const attributionValues = (a: Attribution) =>
+  [a.landing_page, a.source_page, a.market, a.channel, a.utm_source, a.utm_medium, a.utm_campaign];
 
 /** Inserts an enquiry and returns its UUID (made in the app). */
 export async function insertEnquiry(
@@ -10,9 +15,9 @@ export async function insertEnquiry(
   const changed = await run(
     client,
     'enquiry_insert',
-    `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
-    [id, payload.name, payload.business_name, payload.phone, payload.email, payload.service_interest, payload.message, payload.source, payload.quote_id ?? null],
+    `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status, landing_page, source_page, market, channel, utm_source, utm_medium, utm_campaign)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?)`,
+    [id, payload.name, payload.business_name, payload.phone, payload.email, payload.service_interest, payload.message, payload.source, payload.quote_id ?? null, ...attributionValues(payload.attribution)],
   );
   return changed === 1 ? id : null;
 }

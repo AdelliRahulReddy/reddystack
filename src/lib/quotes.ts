@@ -1,6 +1,7 @@
 import type { NewEnquiry } from '@/types/database';
 import type { QuoteTotals } from './quote';
 import type { Db } from './db';
+import { attributionValues } from './enquiries';
 
 export type QuoteLine =
   | { kind: 'bundle'; bundle_id: string; name: string; price: number }
@@ -49,10 +50,10 @@ export async function createQuote(client: Db | null, input: CreateQuoteInput): P
       ...items,
       client
         .prepare(
-          `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
+          `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status, landing_page, source_page, market, channel, utm_source, utm_medium, utm_campaign)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?)`,
         )
-        .bind(crypto.randomUUID(), e.name, e.business_name, e.phone, e.email, e.service_interest, e.message, e.source, quoteId),
+        .bind(crypto.randomUUID(), e.name, e.business_name, e.phone, e.email, e.service_interest, e.message, e.source, quoteId, ...attributionValues(e.attribution)),
     ]);
   } catch (error) {
     console.error('quote_insert_failed', { reason: error instanceof Error ? error.message : String(error) });

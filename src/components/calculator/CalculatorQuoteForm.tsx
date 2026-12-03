@@ -8,6 +8,7 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { readAttribution } from '@/lib/attribution';
 
 type Result = {
   quote_id: string;
@@ -75,6 +76,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
           phone,
           email,
           message,
+          attribution: readAttribution(),
         }),
       });
       const data = await response.json();

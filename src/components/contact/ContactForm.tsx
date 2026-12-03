@@ -7,6 +7,7 @@ import * as yup from 'yup';
 import LineIcon from '@/components/blocks/LineIcon';
 
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
+import { marketFromPath, readAttribution } from '@/lib/attribution';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -68,6 +69,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
     setSubmitError('');
     setSubmitting(true);
     const budgetValue = budget ?? 'Not specified';
+    const attribution = readAttribution();
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -78,6 +80,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
           budget: budgetValue,
           services,
           sourcePage,
+          attribution,
         }),
       });
       const result = await response.json();
@@ -89,6 +92,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
         selected_budget: budgetValue,
         selected_services: services.join(', '),
         source_page: sourcePage || '/contact',
+        landing_page: attribution.landing_page,
+        market: marketFromPath(attribution.landing_page ?? '') || marketFromPath(sourcePage || ''),
         lead_id: result.requestId,
       });
       setSentRef(result.requestId ?? '');

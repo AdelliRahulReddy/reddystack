@@ -5,6 +5,7 @@ import { getDb } from '@/lib/db';
 import { listBundles } from '@/lib/bundles';
 import { listActiveServices, listServiceOptions } from '@/lib/services';
 import { createQuote } from '@/lib/quotes';
+import { sanitizeAttribution } from '@/lib/attribution';
 import { allowFormPost } from '@/lib/rateLimit';
 import { computeQuoteTotals } from '@/lib/quote';
 import { resolveQuoteSelection } from '@/lib/quoteSelection';
@@ -24,6 +25,15 @@ const calculatorSchema = yup
     email: yup.string().trim().email().max(254).default(''),
     message: yup.string().trim().max(4000).default(''),
     website: yup.string().max(0).default(''),
+    // Checked field by field in sanitizeAttribution; bad values become '' instead of failing the quote.
+    attribution: yup.object({
+      landing_page: yup.string().max(200),
+      channel: yup.string().max(40),
+      market: yup.string().max(8),
+      utm_source: yup.string().max(200),
+      utm_medium: yup.string().max(200),
+      utm_campaign: yup.string().max(200),
+    }).default(undefined),
   })
   .required();
 
@@ -94,6 +104,7 @@ export async function POST(request: Request) {
       service_interest: serviceInterest,
       message: payload.message,
       source: 'calculator',
+      attribution: sanitizeAttribution(payload.attribution, '/calculator', payload.phone),
     },
   });
 

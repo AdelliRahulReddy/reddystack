@@ -8,6 +8,7 @@ import { contactBudgetTitles } from '@/data/contactOptions';
 import { listEnquiryChoices } from '@/lib/enquiryChoices';
 import { getDb } from '@/lib/db';
 import { insertEnquiry } from '@/lib/enquiries';
+import { sanitizeAttribution } from '@/lib/attribution';
 import { allowFormPost } from '@/lib/rateLimit';
 
 export const runtime = 'nodejs';
@@ -23,6 +24,15 @@ const contactSchema = yup
     services: yup.array().max(12).of(yup.string().trim().max(120).required()).default([]).required(),
     website: yup.string().max(0).default(''),
     sourcePage: yup.string().max(200).matches(/^\/(?!\/)[a-z0-9/-]*(?![\s\S])/, { excludeEmptyString: true }).default(''),
+    // Checked field by field in sanitizeAttribution; bad values become '' instead of failing the enquiry.
+    attribution: yup.object({
+      landing_page: yup.string().max(200),
+      channel: yup.string().max(40),
+      market: yup.string().max(8),
+      utm_source: yup.string().max(200),
+      utm_medium: yup.string().max(200),
+      utm_campaign: yup.string().max(200),
+    }).default(undefined),
   })
   .required();
 
@@ -87,6 +97,9 @@ export async function POST(request: Request) {
 
     const resend = new Resend(resendApiKey);
 
+    const attribution = sanitizeAttribution(payload.attribution, payload.sourcePage || '/contact', payload.phone);
+    const originLine = `Market: ${attribution.market || 'unknown'} · Channel: ${attribution.channel || 'unknown'} · Landing page: ${attribution.landing_page || 'unknown'}`;
+
     const selectedServices = payload.services.length
       ? payload.services.join(', ')
       : 'Not selected';
@@ -104,6 +117,7 @@ export async function POST(request: Request) {
       `Budget: ${payload.budget}`,
       `Services: ${selectedServices}`,
       `Source page: ${payload.sourcePage || '/contact'}`,
+      originLine,
       `Enquiry reference: ${requestId}`,
       '',
       'Message:',
@@ -120,6 +134,7 @@ export async function POST(request: Request) {
         <p><strong>Budget:</strong> ${escapeHtml(payload.budget)}</p>
         <p><strong>Services:</strong> ${escapeHtml(selectedServices)}</p>
         <p><strong>Source page:</strong> ${escapeHtml(payload.sourcePage || '/contact')}</p>
+        <p>${escapeHtml(originLine)}</p>
         <p><strong>Enquiry reference:</strong> ${requestId}</p>
         <p><strong>Message:</strong></p>
         <p>${escapeHtml(payload.message).replace(/\n/g, '<br />')}</p>
@@ -156,6 +171,7 @@ export async function POST(request: Request) {
           service_interest: selectedServices,
           message: payload.message,
           source: 'website',
+          attribution,
         });
       }
     } catch {

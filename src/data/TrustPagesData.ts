@@ -28,30 +28,23 @@ export const trustPages: Record<TrustPageSlug, TrustPageData> = {
       {
         "title": "Information you send with an enquiry",
         "body": [
-          "The contact form asks for your name, email, business or project name, message, budget range and selected services. It also includes the source page and an enquiry reference so the request can be understood and followed up. Information you send directly by email or WhatsApp is part of that conversation.",
+          "The contact form asks for your name, email, business or project name, message, budget range and selected services. It also includes the source page and an enquiry reference so the request can be understood and followed up. To see which pages and channels bring enquiries, the form also sends the first page you opened on this visit, the general channel you arrived from (for example Google search, an ad or a direct visit) and any campaign tags in that page's link. Your browser keeps these only for the current tab (session storage) and never stores the full address of the site you came from. The country of a market page, or the country code of your phone number, is used to note which market the enquiry is for. Information you send directly by email or WhatsApp is part of that conversation.",
           "Share only what is needed to explain the work. Do not put passwords, payment-card details, identity documents or private customer records into the enquiry form. If a project needs access to an account or more detailed material, the method and permissions should be agreed separately."
         ]
       },
       {
         "title": "How an enquiry reaches ReddyStack",
         "body": [
-          "The website sends validated form submissions through Resend to the ReddyStack contact inbox. The message contains the submitted details, source page and enquiry reference. The contact-form endpoint does not create a separate enquiry database; delivery and the resulting email conversation involve the email services used.",
-          "The website is hosted on Vercel. The form uses a short-lived request counter to limit repeated submissions; on Vercel, it derives the counter key from the supplied client-IP header using a hash. Form delivery errors are logged with a reference and error category rather than the full submitted message."
+          "The website sends validated form submissions through Resend to the ReddyStack contact inbox. The message contains the submitted details, source page, the visit details above and the enquiry reference. A copy of the enquiry, with the same details, is saved in the website's own database on Cloudflare so it can be followed up from the private admin panel.",
+          "The website is hosted on Cloudflare. The form uses Cloudflare's short-lived rate limiter, keyed by your IP address, to limit repeated submissions. Form delivery errors are logged with a reference and error category rather than the full submitted message."
         ]
       },
       {
         "title": "Analytics and contact-action measurement",
         "body": [
           "The website uses Google Analytics 4 to understand page visits, traffic sources, device information and recorded interactions. It records actions such as contact-link clicks and successful form submissions. A contact-link click is a navigation action, not proof that a conversation or sale occurred.",
-          "The site's custom form-submission event includes the selected services, selected budget, source page and enquiry reference. It does not intentionally include the submitted name, email or message. Analytics and hosting providers process technical information under their own arrangements; avoid placing sensitive information in a page URL or query string."
+          "The site's custom form-submission event includes the selected services, selected budget, source page, first page of the visit, market and enquiry reference. It does not intentionally include the submitted name, email or message. Analytics and hosting providers process technical information under their own arrangements; avoid placing sensitive information in a page URL or query string."
         ]
-      },
-      {
-        title: "Country suggestions and saved preference",
-        body: [
-          "On Vercel, the website may use the country code supplied in the request to suggest a matching country page. The suggestion does not redirect you. The website feature returns only a supported country code and does not store or log your raw IP address; Vercel may process request data under its own hosting arrangements. No suggestion is shown when country information is unavailable or unsupported.",
-          "If you choose a country or dismiss a suggestion, that choice is saved in this browser's local storage so the prompt does not keep returning. It stays there until you choose another option or clear the website's browser storage. The stored preference is not sent as an analytics event.",
-        ],
       },
       {
         "title": "Why the information is used",

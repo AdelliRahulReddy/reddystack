@@ -1,3 +1,4 @@
+import type { Attribution } from '@/lib/attribution';
 // Shared database row/insert types.
 //
 // Column shapes mirror d1/migrations (Cloudflare D1). Every id is a UUID
@@ -106,6 +107,14 @@ export interface Enquiry {
   notes: string;
   follow_up_date: string | null;
   created_at: string;
+  /** Where it came from (migration 0003); '' for older rows. */
+  landing_page: string;
+  source_page: string;
+  market: string;
+  channel: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
 }
 
 export interface Quote {
@@ -158,4 +167,4 @@ export interface AppSettings {
 export type NewEnquiry = Pick<
   Enquiry,
   'name' | 'business_name' | 'phone' | 'email' | 'service_interest' | 'message' | 'source'
->;
+> & { attribution: Attribution };

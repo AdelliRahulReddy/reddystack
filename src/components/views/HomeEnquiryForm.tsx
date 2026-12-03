@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Input } from '@/components/ui/input';
 import { primaryCta } from '@/content/plainOffer';
+import { readAttribution } from '@/lib/attribution';
 
 // Plain elements styled like the shared label and button, so the homepage form
 // ships no extra component code.
@@ -50,6 +51,7 @@ export default function HomeEnquiryForm({ whatsappNumber }: Props) {
           services: [],
           website: '',
           sourcePage: '/',
+          attribution: readAttribution(),
         }),
       });
       const result = await response.json();

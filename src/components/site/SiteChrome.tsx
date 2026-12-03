@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import AttributionCapture from './AttributionCapture';
 import PhoneActionBar from './PhoneActionBar';
 import RevealObserver from './RevealObserver';
 import SiteFooter from './SiteFooter';
@@ -24,6 +25,7 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       <WhatsAppButton />
       <PhoneActionBar />
       <RevealObserver />
+      <AttributionCapture />
     </div>
   );
 }

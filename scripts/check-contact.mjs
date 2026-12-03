@@ -6,6 +6,8 @@ import ts from 'typescript';
 
 // Run the real route with only the external email boundary replaced: never send test enquiries.
 const require = createRequire(import.meta.url);
+// The real attribution checks (pure TypeScript, loaded the same way the unit tests load it).
+const attribution = await import('../src/lib/attribution.ts');
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
@@ -22,6 +24,7 @@ const context = vm.createContext({
     : name === '@/lib/db' ? { getDb: async () => ({ __fakeDb: true }) }
     // Cloudflare's rate limiter decides; the route must honour its answer.
     : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
+    : name === '@/lib/attribution' ? attribution
     : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return 'test-enquiry-uuid'; } }
     : require(name),
 });
@@ -48,7 +51,7 @@ assert.equal((await post({ ...valid, website: 'spam.example' })).status, 400, 'R
 assert.equal((await post({ ...valid, padding: 'x'.repeat(25000) })).status, 413, 'Bound actual body bytes, even without Content-Length');
 assert.equal(sent.length, 0, 'Invalid requests must never send email');
 now += 600001;
-const accepted = await post({ ...valid, sourcePage: '/service/seo-websites' });
+const accepted = await post({ ...valid, sourcePage: '/service/seo-websites', attribution: { landing_page: '/ae', channel: 'google-ads', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'ae-website' } });
 assert.equal(accepted.status, 200);
 const receipt = await accepted.json();
 assert.match(receipt.requestId, /^[a-f0-9-]{36}$/, 'Return an enquiry reference after provider acceptance');
@@ -60,6 +63,11 @@ assert.deepEqual(
   { source: 'website', business_name: 'Example', service_interest: 'Website (multi-page)', email: 'test@example.test', phone: '+91 98765 43210' },
   'Map the form fields onto the enquiries row (status new, source website)',
 );
+assert.deepEqual(dbInserts[0].attribution, {
+  landing_page: '/ae', source_page: '/service/seo-websites', market: 'ae', channel: 'google-ads',
+  utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'ae-website',
+}, 'Store where the enquiry came from');
+assert.match(sent[0].text, /Market: ae · Channel: google-ads · Landing page: \/ae/, 'Show where it came from in the email');
 assert.match(sent[0].html, /Test &lt;person&gt;/, 'Escape email HTML');
 providerError = { name: 'validation_error', message: 'private email detail', statusCode: 422 };
 assert.equal((await post(valid)).status, 502, 'Report provider failure');
@@ -80,7 +88,12 @@ assert.equal((await post(valid)).status, 200, 'Allow requests once the limiter a
 const before = sent.length;
 assert.equal((await post({ ...valid, email: '' })).status, 200, 'Email is optional when phone is given');
 assert.equal(sent[before].replyTo, undefined, 'No reply-to address without an email');
+const hostileAt = dbInserts.length;
+assert.equal((await post({ ...valid, phone: '+971 50 123 4567', attribution: { landing_page: 'https://spam.example', channel: 'bought', utm_source: '<script>', market: 'zz' } })).status, 200, 'Bad tracking values never block a real enquiry');
+assert.deepEqual(dbInserts[hostileAt].attribution, { landing_page: '', source_page: '/contact', market: 'ae', channel: '', utm_source: '', utm_medium: '', utm_campaign: '' }, 'Drop bad tracking values; fall back to the phone country');
+assert.equal((await post({ ...valid, attribution: { utm_campaign: 'x'.repeat(201) } })).status, 400, 'Bound tracking field sizes');
+assert.equal((await post({ ...valid, attribution: 'not an object' })).status, 400, 'Tracking must be an object');
 env.RESEND_API_KEY = '';
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));
-console.log('Verified contact validation, body limits, origin, honeypot, escaping, throttling and safe failure logs; no email sent.');
+console.log('Verified contact validation, body limits, origin, honeypot, escaping, throttling, enquiry attribution and safe failure logs; no email sent.');

@@ -34,6 +34,15 @@ pages /sg /ae /au /nz /ie /uk). settings.fx_rates holds the approximate local
 currency per 1 USD shown next to USD prices. The 7 unused Supabase tables and
 admin_users were not moved (Access replaces admin_users).
 
+Enquiry attribution (d1/migrations/0003_enquiry_attribution.sql, additive):
+enquiries also store landing_page, source_page, market, channel and
+utm_source/medium/campaign. The browser keeps the first page, a channel name
+and UTM tags in sessionStorage (src/lib/attribution.ts, captured by
+AttributionCapture in SiteChrome); /api/contact and /api/calculator re-check
+every value with sanitizeAttribution. Market order: explicit choice, landing
+page's market, form page's market, phone country code (+1 gives none).
+Apply 0003 to the remote D1 before deploying code that writes these columns.
+
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).
 - Secrets (wrangler secret put): RESEND_API_KEY, optional CONTACT_TO_EMAIL, RESEND_FROM_EMAIL.

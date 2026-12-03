@@ -12,6 +12,8 @@ type LeadEventParams = {
   selected_services?: string;
   selected_budget?: string;
   source_page?: string;
+  landing_page?: string;
+  market?: string;
   lead_id?: string;
 };
 

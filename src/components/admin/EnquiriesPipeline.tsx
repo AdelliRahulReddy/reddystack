@@ -106,6 +106,16 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
         {enquiry.service_interest && (
           <div className="flex gap-2"><dt className="text-faint">Interested in</dt><dd className="text-ivory">{enquiry.service_interest}</dd></div>
         )}
+        {(enquiry.market || enquiry.channel || enquiry.landing_page) && (
+          <div className="flex gap-2">
+            <dt className="text-faint">Came from</dt>
+            <dd className="text-ivory">
+              {[enquiry.market && `market ${enquiry.market}`, enquiry.channel, enquiry.landing_page && `landed on ${enquiry.landing_page}`, enquiry.source_page && `sent from ${enquiry.source_page}`, enquiry.utm_campaign && `campaign ${enquiry.utm_campaign}`]
+                .filter(Boolean)
+                .join(' · ')}
+            </dd>
+          </div>
+        )}
       </dl>
 
       {enquiry.message && <p className="mt-3 rounded-2xl bg-graphite p-4 text-[15px]">{enquiry.message}</p>}
