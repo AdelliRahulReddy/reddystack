@@ -54,10 +54,14 @@
   "env": {
     "build": {
       "name": "reddystack-build",
+      // No domains: otherwise it inherits reddystack.com from the top level, and a
+      // deploy of this env would move the live domains to reddystack-build.
+      "routes": [],
       "vars": {
         "ACCESS_TEAM_DOMAIN": "reddystack.cloudflareaccess.com",
         "ACCESS_AUD": "eb57aaf001f54e43571a547d7cad9370d8bec2739e451c62af7e5160c402b7c6",
-        "ADMIN_EMAIL": "rahul@reddystack.com"
+        "ADMIN_EMAIL": "rahul@reddystack.com",
+        "CONTACT_TO_EMAIL": "rahul@reddystack.com"
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "reddystack", "database_id": "07c8da4e-2362-495e-b1ba-a1802c80133c", "remote": true }
