@@ -29,7 +29,7 @@ type Props = {
   works: WorkGroups;
   faqs: Faq[];
   settings: AppSettings;
-  /** "global" is "/" (no single-country prices); "india" is "/in" (rupee prices and the 7 day plan). */
+  /** "global" is "/" (no single-country prices); "india" is "/in" (rupee prices). */
   variant: 'global' | 'india';
 };
 
@@ -47,11 +47,11 @@ const enquiryPoints = [
 /**
  * Homepage (owner's word 2026-12-03): what we do, then why to trust it.
  * Two variants share it: "/" for every country (services without prices, where
- * we work, a global FAQ) and "/in" for India (rupee prices, the 7 day plan).
+ * we work, a global FAQ) and "/in" for India (rupee prices).
  * Each records its own path on enquiries.
  * Hero, the four services with their real starting prices (each with a 3D picture),
- * "every enquiry lands on your phone", how it works, proof, the 7 day plan with
- * the risk list, FAQ, and the same action at the end. Backgrounds follow one
+ * "every enquiry lands on your phone", how it works, proof (the lead offer panel only
+ * while a bundle is switched on), FAQ, and the same action at the end. Backgrounds follow one
  * rule (light, 2026-12-04): warm off-white page, white cards, one lavender panel
  * (every enquiry), one charcoal panel (the plan), and the purple closing panel.
  * Every price comes from the database.
@@ -78,7 +78,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
 
   return (
     <>
-      <HomeHero heading={copy.heading} intro={copy.intro} source={path} />
+      <HomeHero heading={copy.heading} intro={copy.intro} source={path} crumbs={india ? [{ name: 'Home', href: '/' }, { name: 'India' }] : undefined} />
 
       <section aria-labelledby="services-title" className="section">
         <div className="site-wrap">
@@ -88,22 +88,22 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
               const svc = lowest(item.slugs);
               return (
                 <li key={item.key} className="card-soft flex flex-col p-4 pb-6">
-                  <div className="rounded-2xl bg-ground">
+                  <div className="rounded-2xl bg-surface-2">
                     <Image src={serviceScene[item.key]} alt="" sizes="(min-width: 1100px) 22vw, (min-width: 700px) 45vw, 100vw" className="img-fade aspect-[4/3] w-full object-contain" />
                   </div>
-                  <h3 className="mt-6 px-2 heading-6">{item.title}</h3>
+                  <h3 className="mt-6 px-2 heading-5">{item.title}</h3>
                   <p className="mt-2 flex-1 px-2 body-3 text-muted">{item.line}</p>
                   <p className="mx-2 mt-6 border-t border-edge pt-4 body-6 text-muted">
-                    {!india ? (
-                      <span className="body-1 text-text">Fixed quote before we start</span>
-                    ) : svc ? (
+                    {item.key === 'automation' ? (
+                      <span className="body-1 text-text">Free with every website</span>
+                    ) : india && svc ? (
                       <><span className="body-1 text-text tabular-nums">From {formatInr(svc.base_price)}</span> {per(svc)}</>
                     ) : (
-                      <span className="body-1 text-text">Included in the 7 day plan</span>
+                      <span className="body-1 text-text">Priced in your currency</span>
                     )}
                   </p>
                   <Link href={item.href} className="mx-2 mt-4 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
-                    {item.key === 'automation' ? 'See the 7 day plan' : `${item.title} details`} <LineIcon name="arrowRight" className="size-4" />
+                    {item.key === 'automation' ? 'See prices' : `${item.title} details`} <LineIcon name="arrowRight" className="size-4" />
                   </Link>
                 </li>
               );

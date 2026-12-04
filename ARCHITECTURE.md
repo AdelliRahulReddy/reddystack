@@ -21,7 +21,8 @@
 ## Data flow (the sync rule)
 Public pages and admin both read/write the same D1 tables. There is no second
 copy of prices, services, works or content in code (country hub wording lives
-in src/content/countryHubs.ts and is quote only).
+in src/content/countryHubs.ts, with the hub prices in local currency: the D1
+currency column allows only INR and USD).
 - Public reads: services, service_options, bundles, works, faqs, site_content, settings.
 - Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
 - Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.
@@ -50,8 +51,7 @@ Apply 0003 to the remote D1 before deploying code that writes these columns.
 Markets (src/data/MarketConfig.ts, the one list for routes, sitemap and
 hreflang): `marketPlan` holds the six hubs (in, ae, us, uk, ca, sg). The old
 clinic pages /au, /nz, /ie were removed on 2026-12-03 and return 404. A hub renders only when `published`
-(in, ae, uk, sg); unpublished hubs /us and /ca redirect to "/" in next.config.mjs,
-and a test fails if a published hub is still redirected. hreflang groups are
+(all six since 2026-12-04); a test fails if a published hub is redirected. hreflang groups are
 built in src/data/MarketSeo.ts with src/lib/hreflang.ts: "/" + published hubs
 (x-default "/"), the only hreflang group. Each published
 hub has /<code>/[service] (shared src/components/country/MarketServicePage.tsx,

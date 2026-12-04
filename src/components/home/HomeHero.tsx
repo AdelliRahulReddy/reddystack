@@ -3,6 +3,7 @@ import Image from 'next/image';
 import heroScene from '@/assets/img/home/hero.webp';
 import { primaryCta } from '@/content/plainOffer';
 import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
+import Breadcrumbs, { type Crumb } from '@/components/blocks/Breadcrumbs';
 import LineIcon from '@/components/blocks/LineIcon';
 
 const facts = ['Live in 7 days', 'Fixed price before we start', 'Your site and accounts stay yours'];
@@ -13,12 +14,13 @@ const facts = ['Live in 7 days', 'Fixed price before we start', 'Your site and a
  * plain facts (no counters), and one generated 3D scene on the right.
  * Server-rendered; the heading and picture never fade in.
  */
-export default function HomeHero({ heading, intro, source }: { heading: string; intro: string; source: string }) {
+export default function HomeHero({ heading, intro, source, crumbs }: { heading: string; intro: string; source: string; crumbs?: Crumb[] }) {
   const cut = heading.lastIndexOf(' ');
   return (
     <section aria-labelledby="home-title" className="-mt-[calc(env(safe-area-inset-top,0px)+72px)] overflow-hidden">
       <div className="site-wrap grid items-center gap-10 pb-16 pt-[calc(env(safe-area-inset-top,0px)+120px)] min-[1024px]:min-h-[min(92svh,860px)] min-[1024px]:grid-cols-[minmax(0,11fr)_minmax(0,13fr)] min-[1024px]:gap-6 min-[1024px]:pb-20">
         <div>
+          {crumbs && <Breadcrumbs crumbs={crumbs} />}
           <h1 id="home-title" className="max-w-[13ch] text-balance heading-1 min-[1024px]:text-7xl min-[1024px]:leading-[0.95]">
             {heading.slice(0, cut)} <span className="text-action">{heading.slice(cut + 1)}</span>
           </h1>

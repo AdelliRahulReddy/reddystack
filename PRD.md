@@ -17,17 +17,21 @@ site that sells, and the admin panel that controls it. Both read ONE database
 - Positioning (owner's word 2026-12-03): "Websites, SEO, Meta ads and
   automation that bring you enquiries", for B2B and D2C businesses in India.
   (Was: "Enquiry stack for Indian businesses".) The clinic offer abroad was
-  retired on 2026-12-03: /ae, /uk and /sg are country hubs for website
-  development, SEO setup and enquiry automation, quote only in US dollars. Since batch 4 (2026-12-03) the India offer with rupee
+  retired on 2026-12-03: /ae, /us, /uk, /ca and /sg are country hubs selling the same four
+  packages as India, priced in each local currency (owner's list 2026-12-04). Since batch 4 (2026-12-03) the India offer with rupee
   prices lives on /in; "/" is the global homepage with no single-country
   prices ("Fixed quote before we start") and links to each published country.
-- Lead box: Enquiry Sprint, ₹14,999 one-time (page + Meta campaign + image
-  creatives + tracking + 7 days async optimisation + report), with the
-  guarantee: not live with first enquiries in the agreed window → work free
-  until it is. Ad spend extra, paid directly to Meta.
-- À-la-carte (price calculator): Landing Basic ₹4,999; Landing Next.js
-  ₹9,999; Website ₹24,999; Admin panel ₹19,999; Meta ads ₹9,999/month;
-  SEO ₹7,999/month. Dashboard add-on +₹19,999 on landing pages.
+- Price list (owner's word 2026-12-04; replaces the Enquiry Sprint lead box,
+  which is switched off in D1): Landing page ₹5,999 one time; Business website
+  (up to 5 pages) ₹19,999 one time; SEO ₹9,999/month; Meta ads management
+  ₹14,999/month (ad images and weekly report included; ad spend paid directly
+  to Meta). WhatsApp, call and form buttons with every enquiry sent to the
+  phone come free with every website. Automations, the content dashboard and
+  anything else are a custom quote.
+- Country hub prices (one time / one time / a month / a month): US $199,
+  $449, $199, $249; Canada C$279, C$619, C$279, C$349; UK £159, £359, £159,
+  £199; UAE AED 729, AED 1,649, AED 729, AED 919; Singapore S$269, S$599,
+  S$269, S$339 (src/content/countryHubs.ts).
 - Prices rise after 3–5 real client works with showable results.
 - No AI video (no budget for paid AI video tools).
 

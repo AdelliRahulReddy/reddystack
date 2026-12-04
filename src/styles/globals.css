@@ -320,7 +320,7 @@
 /* One elevation on light: a faint edge plus a soft drop, matching .card-soft.
    The edge keeps a white card visible on the off-white page in daylight. */
 @utility shadow-card {
-  box-shadow: 0 0 0 1px rgb(22 20 26 / 0.06), 0 1px 2px rgb(22 20 26 / 0.04), 0 12px 32px -12px rgb(22 20 26 / 0.14);
+  box-shadow: 0 0 0 1px rgb(22 20 26 / 0.08), 0 2px 4px -1px rgb(22 20 26 / 0.06), 0 16px 36px -12px rgb(22 20 26 / 0.2);
 }
 
 /* Things that really float (dialogs, the floating menu) get the one shadow. */
@@ -393,7 +393,7 @@
     border-radius: 24px;
     background: var(--color-surface);
     color: var(--color-text);
-    box-shadow: 0 0 0 1px rgb(22 20 26 / 0.06), 0 1px 2px rgb(22 20 26 / 0.04), 0 12px 32px -12px rgb(22 20 26 / 0.14);
+    box-shadow: 0 0 0 1px rgb(22 20 26 / 0.08), 0 2px 4px -1px rgb(22 20 26 / 0.06), 0 16px 36px -12px rgb(22 20 26 / 0.2);
   }
   .bg-surface-2 .pill-label { background: var(--color-surface); }
   .pill-label {

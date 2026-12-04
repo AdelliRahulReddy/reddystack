@@ -7,7 +7,7 @@
 - RULES.md — the 10 non-negotiables.
 - TASKS.md + PROGRESS.md — what is done, what is open.
 - `.agents/skills/SOURCES.md` — the 51 installed skills and where each came from.
-If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices) overrides any older line anywhere in this repo. Since 2026-11-25 the backend is Cloudflare (Workers + D1 + R2 + Access, branch cloudflare-migration) and the site sells to India (public rupee prices on /in) and, since 2026-12-03, through country hubs /ae, /uk and /sg (fixed quotes in USD; the clinic offer is retired and its /au /nz /ie pages return 404; /us and /ca redirect to / until their hubs are ready); the public site never says "AI".
+If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices) overrides any older line anywhere in this repo. Since 2026-11-25 the backend is Cloudflare (Workers + D1 + R2 + Access, branch cloudflare-migration) and the site sells to India (public rupee prices on /in) and, since 2026-12-03, through country hubs /ae, /us, /uk, /ca and /sg (since 2026-12-04 each shows the same four packages priced in its own currency; the clinic offer is retired and its /au /nz /ie pages return 404). Since 2026-12-04 the price list is four services (landing page, business website, SEO, Meta ads); the 7 day enquiry plan is switched off and everything else is a custom quote; the public site never says "AI".
 
 ## Authority
 - Owner: Adelli Rahul Reddy. Agents have full control of this repository: edit any file without asking first — code, design, content, data, config, docs, scripts.

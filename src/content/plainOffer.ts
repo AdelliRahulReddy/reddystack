@@ -52,7 +52,7 @@ export const primaryCta = 'Get my free plan';
 /** How working with us goes, in three steps. The advance percentage comes from settings. */
 export const howSteps = [
   { title: 'Tell us about your business', body: 'Fill a two minute form or message us on WhatsApp. Rahul replies with a plan and a fixed price.' },
-  { title: 'We go live within 7 days', body: 'Pay the advance and we build your page, your ads and your tracking. The rest is paid on delivery.' },
+  { title: 'We build and go live', body: 'Pay the advance and we build what you picked: a landing page goes live in 5 to 7 days. The rest is paid on delivery.' },
   { title: 'Enquiries reach your phone', body: 'Customers message, call or fill the form. Every week you get a plain report on what came in.' },
 ] as const;
 
@@ -68,11 +68,10 @@ export const clientResults: { client: string; result: string; detail: string }[]
  * answers added in Admin, Content replace it.
  */
 export const defaultFaqs = [
-  { question: 'What does it cost?', answer: 'The 7 day enquiry plan is a one time price, shown on the pricing page. Single services start lower, and every price on this site is public.' },
+  { question: 'What does it cost?', answer: 'A landing page is ₹5,999 and a business website is ₹19,999, one time. SEO is ₹9,999 a month and Meta ads management ₹14,999 a month. Automations and anything else get a fixed custom quote.' },
   { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
-  { question: 'What exactly do I get?', answer: 'An enquiry page, one Facebook and Instagram campaign shown to people near you, ad images in your colours, tracking for every enquiry, 7 days of improvements and one plain report.' },
-  { question: 'How fast will my ads be live?', answer: 'Within 7 days of starting, once the advance is paid and we have your business details.' },
-  { question: 'What if it does not work?', answer: 'If you are not live with first enquiries in the agreed window, we keep working for free until you are.' },
+  { question: 'What exactly do I get?', answer: 'Each service on the pricing page lists what is included and what is not. Every website comes with WhatsApp, call and form buttons, and every enquiry is sent to your phone.' },
+  { question: 'How fast will it be live?', answer: 'A landing page in 5 to 7 days and a business website in 2 to 3 weeks, once the advance is paid and we have your business details. Meta ads go live within days.' },
   { question: 'How do I pay?', answer: 'An advance books the work and the rest is paid on delivery. Sending an enquiry or saving a quote never starts paid work.' },
   { question: 'Do I need to join calls or learn any tools?', answer: 'No. We send written updates as we go, and you review the work at agreed points.' },
   { question: 'Who will I work with?', answer: 'Rahul Reddy, the founder, based in Hyderabad, who answers every enquiry personally.' },
@@ -95,7 +94,7 @@ export const indiaHero = {
 
 /** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */
 export const globalFaqs = [
-  { question: 'Which countries do you work with?', answer: 'Businesses anywhere in India, with public rupee prices on the India page, and businesses in the UAE, the UK and Singapore, each with its own page and a fixed quote in US dollars. Anywhere else, ask for a quote.' },
+  { question: 'Which countries do you work with?', answer: 'Businesses anywhere in India, with public rupee prices on the India page, and businesses in the UAE, the US, the UK, Canada and Singapore, each with its own page and prices in local currency. Anywhere else, ask for a quote.' },
   { question: 'How is the price set?', answer: 'You get a fixed price in writing before any work starts. Sending an enquiry is free and never starts paid work.' },
   { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
   { question: 'Do I need to join calls or learn any tools?', answer: 'No. We send written updates as we go, and you review the work at agreed points.' },
@@ -106,11 +105,11 @@ export const globalFaqs = [
 /**
  * The four things we run (homepage cards and hero picture). `slugs` are the
  * service rows whose lowest price is shown; an empty list means it comes
- * inside the 7 day enquiry plan, not as a priced service of its own.
+ * free with every website (bigger automations are a custom quote).
  */
 export const homeServices = [
-  { key: 'website', icon: 'page', title: 'Website', line: 'A fast website or landing page that turns visitors into enquiries.', slugs: ['landing-page-basic', 'landing-page-nextjs', 'website'], href: '/website-development' },
+  { key: 'website', icon: 'page', title: 'Website', line: 'A fast website or landing page that turns visitors into enquiries.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
   { key: 'seo', icon: 'google', title: 'SEO', line: 'Show up on Google when buyers search for what you sell.', slugs: ['seo'], href: '/seo-services' },
   { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook and Instagram ads that bring messages and calls, not just likes.', slugs: ['meta-ads'], href: '/service/meta-ads' },
-  { key: 'automation', icon: 'bell', title: 'Automation', line: 'Every WhatsApp, call and form reaches your phone, and you see which ad brought each one.', slugs: [], href: '/pricing' },
+  { key: 'automation', icon: 'bell', title: 'Automation', line: 'Every WhatsApp, call and form reaches your phone, and you see which ad brought each one. Bigger automations get a custom quote.', slugs: [], href: '/pricing' },
 ] as const;

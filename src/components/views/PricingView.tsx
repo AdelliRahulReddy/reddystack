@@ -14,7 +14,7 @@ type Props = {
   settings: AppSettings;
 };
 
-/** Pricing: the lead offer first, then every service with its public price. */
+/** Pricing: every service with its public price (the lead offer shows first only while a bundle is switched on). */
 export default function PricingView({ bundle, services, faqs }: Props) {
   return (
     <>
@@ -30,7 +30,7 @@ export default function PricingView({ bundle, services, faqs }: Props) {
         actions={
           <>
             <ButtonLink href="/calculator">Work out my price</ButtonLink>
-            <TextLink href="#offer">See the main offer</TextLink>
+            {bundle ? <TextLink href="#offer">See the main offer</TextLink> : <TextLink href="/contact?source=/pricing">Ask for a custom quote</TextLink>}
           </>
         }
       />

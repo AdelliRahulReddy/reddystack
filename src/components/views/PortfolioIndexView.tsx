@@ -22,7 +22,8 @@ export default function PortfolioIndexView() {
         }
       />
 
-      <section id="projects" aria-label="Projects" className="section pt-0 scroll-mt-[calc(var(--header-h)+16px)]">
+      <section id="projects" aria-labelledby="projects-title" className="section pt-0 scroll-mt-[calc(var(--header-h)+16px)]">
+        <h2 id="projects-title" className="sr-only">Projects</h2>
         <div className="site-wrap grid gap-4 min-[761px]:grid-cols-2">
           {portfolioProjects.map((p, i) => (
             <ProjectCard key={p.slug} project={{ ...p, image: p.listingImage }} priority={i < 2} />

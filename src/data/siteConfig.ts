@@ -79,17 +79,16 @@ export const pageSeo = {
       "ReddyStack builds websites, SEO and Meta ads that bring enquiries, and sends every one to your phone. Run by one founder for businesses in India and abroad.",
     path: "/",
   },
-  // The India hub keeps the homepage's India title and description it had until 2026-12-03.
   india: {
-    title: "ReddyStack | Enquiry Stack for Indian Businesses",
+    title: "Websites, SEO and Meta Ads for Indian Businesses | ReddyStack",
     description:
-      "The enquiry stack for Indian businesses: a landing page or website, Meta ads, tracking and WhatsApp — built and run by one founder, with fixed public prices.",
+      "Landing pages from ₹5,999, websites, SEO and Meta ads for businesses anywhere in India, with every enquiry sent to your phone. Public prices, one founder.",
     path: "/in",
   },
   about: {
-    title: "About Rahul Reddy & ReddyStack | Enquiry Stack for Indian Businesses",
+    title: "About Rahul Reddy, Founder of ReddyStack | ReddyStack",
     description:
-      "Meet Rahul Reddy, the founder behind ReddyStack: landing pages, Meta ads and tracking that turn ads into enquiries for Indian businesses, at public prices.",
+      "Meet Rahul Reddy, the founder behind ReddyStack: websites, SEO and Meta ads that bring enquiries, built from Hyderabad for businesses in India and abroad.",
     path: "/about",
   },
   services: {
@@ -117,9 +116,9 @@ export const pageSeo = {
     path: "/contact",
   },
   pricing: {
-    title: "Pricing | ReddyStack",
+    title: "Pricing: Websites, SEO and Meta Ads in Rupees | ReddyStack",
     description:
-      "Public prices: the 7 day enquiry plan ₹14,999 one time, plus landing pages, websites, admin panels, Meta ads and SEO, with one time and monthly clearly labelled.",
+      "Public prices: landing page ₹5,999, business website ₹19,999, SEO ₹9,999 a month and Meta ads ₹14,999 a month, with one time and monthly clearly labelled.",
     path: "/pricing",
   },
   servicesPricing: {
@@ -141,7 +140,7 @@ export const pageSeo = {
     path: "/works",
   },
   process: {
-    title: "How We Work | ReddyStack",
+    title: "How We Work, From First Message to Launch | ReddyStack",
     description:
       "How a ReddyStack project runs: pick, pay a percentage advance, we build, and report. Written updates, no daily calls needed.",
     path: "/process",
@@ -334,11 +333,10 @@ export const schemaIds = {
 } as const;
 
 export const engagementOffers = [
-  {
-    name: "7 day enquiry plan",
-    description:
-      "A landing page, one Meta campaign, image creatives, tracking, and seven days of async optimisation — sold on enquiries, not activities.",
-  },
+  { name: "Landing page", description: "One fast page that turns visitors into enquiries, with WhatsApp, call and form buttons." },
+  { name: "Business website", description: "A website of up to 5 pages with an enquiry form, WhatsApp and call buttons and basic SEO." },
+  { name: "SEO", description: "Monthly work to get found on Google: Business Profile, on-page SEO, rank tracking and a monthly report." },
+  { name: "Meta ads management", description: "Facebook and Instagram ads run for you every month, with ad images and a weekly written report." },
 ] as const;
 
 const serviceOfferCatalog = {

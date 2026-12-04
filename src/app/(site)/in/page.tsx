@@ -1,4 +1,5 @@
 import {
+  buildBreadcrumbSchema,
   buildCanonicalUrl,
   buildFAQPageSchema,
   buildPageMetadata,
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-/** India hub: the India homepage (rupee prices, the 7 day plan), on /in since 2026-12-03. */
+/** India hub: the India homepage (rupee prices), on /in since 2026-12-03. */
 const IndiaHome = async () => {
   const client = await getDb();
 
@@ -35,7 +36,7 @@ const IndiaHome = async () => {
     getSettings(client),
   ]);
 
-  const bundle = bundles?.[0] ?? null;
+  const bundle = bundles?.find((b) => b.is_active) ?? null;
   const workGroups = groupWorksByType(works ?? []);
 
   // Same list HomeView shows on /in: database answers, else the approved defaults.
@@ -54,6 +55,10 @@ const IndiaHome = async () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'India', path: '/in' }])) }}
       />
       <HomeView
         bundle={bundle}

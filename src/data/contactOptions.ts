@@ -8,7 +8,7 @@ export const contactBudgetOptions = [
   { id: "above_250k", title: "₹2.5L+" },
 ] as const;
 
-/** The same brackets in US dollars, for enquiries about markets quoted in USD (the UAE, UK, Singapore hubs). */
+/** The same brackets in US dollars, for enquiries from the country hubs outside India (UAE, US, UK, Canada, Singapore). */
 export const contactBudgetOptionsUsd = [
   { id: "usd_under_1k", title: "Under $1,000" },
   { id: "usd_1k_3k", title: "$1,000–$3,000" },

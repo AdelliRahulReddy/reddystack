@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildCanonicalUrl, buildOpenGraph, buildTwitterCard, siteConfig } from "@/data/siteConfig";
 import { getMarketPlan, marketHref, publishedHubs } from "@/data/MarketConfig";
-import { hubCopy, hubServiceCopy } from "@/content/countryHubs";
+import { hubCopy, hubCurrency, hubPackages, hubPrices } from "@/content/countryHubs";
 import { buildAlternates } from "@/lib/hreflang";
 
 /** "/" (x-default) and the published country hubs: one group, so each page lists all of them and itself. */
@@ -39,6 +39,17 @@ export function hubServiceSchema(code: string) {
     inLanguage: market.hreflang,
     provider: { "@id": `${siteConfig.siteUrl}/#organization` },
     areaServed: { "@type": "Country", name: market.countryName },
-    serviceType: market.services.flatMap((s) => (s.slug in hubServiceCopy ? [hubServiceCopy[s.slug as keyof typeof hubServiceCopy].title] : [])),
+    serviceType: hubPackages.map((p) => p.title),
+    offers: hubPackages.map((p) => {
+      const price = Number(hubPrices[code][p.key].replace(/[^\d.]/g, ""));
+      const priceCurrency = hubCurrency[code];
+      return {
+        "@type": "Offer",
+        name: p.title,
+        price,
+        priceCurrency,
+        ...(p.monthly ? { priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency, unitText: "MONTH" } } : {}),
+      };
+    }),
   };
 }

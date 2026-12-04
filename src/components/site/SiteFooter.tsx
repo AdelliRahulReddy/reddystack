@@ -35,7 +35,7 @@ export default function SiteFooter() {
             <BrandSymbol className="size-9" />ReddyStack
           </Link>
           <p className="mt-6 max-w-[34ch] text-text">
-            Websites, SEO and enquiry automation for businesses in India, the UAE, the UK and Singapore, plus Meta ads in India. Run by Rahul Reddy from Hyderabad.
+            Websites, SEO and Meta ads for businesses in India, the UAE, the US, the UK, Canada and Singapore. Run by Rahul Reddy from Hyderabad.
           </p>
           <ul className="mt-8 grid gap-2 text-sm">
             <li>
@@ -64,7 +64,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="site-wrap flex flex-wrap justify-between gap-3 pb-8 text-small text-muted">
-        <p>© <CurrentYear /> ReddyStack. Public prices in Indian rupees on India pages; fixed quotes in US dollars elsewhere. Ad spend is paid directly to Meta.</p>
+        <p>© <CurrentYear /> ReddyStack. Public prices in rupees on India pages and in local currency on each country page. Ad spend is paid directly to Meta.</p>
         <p>Hyderabad, India</p>
       </div>
       <p aria-hidden="true" className="site-wrap select-none whitespace-nowrap text-6xl lg:text-9xl font-semibold leading-none tracking-tight text-surface-2">

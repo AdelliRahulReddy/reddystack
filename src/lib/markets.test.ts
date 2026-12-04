@@ -10,11 +10,11 @@ import {
   publishedHubs,
 } from '../data/MarketConfig.ts';
 
-test('India, the UAE, the UK and Singapore are published hubs, with no service pages yet', () => {
-  assert.deepEqual(publishedHubs().map((m) => m.code), ['in', 'ae', 'uk', 'sg']);
+test('all six hubs are published, with no service pages yet', () => {
+  assert.deepEqual(publishedHubs().map((m) => m.code), ['in', 'ae', 'us', 'uk', 'ca', 'sg']);
   assert.deepEqual(marketPlan.find((m) => m.code === 'in')!.services.map((s) => s.slug), ['website-development', 'seo-services', 'meta-ads', 'whatsapp-automation']);
-  for (const code of ['ae', 'uk', 'sg']) {
-    assert.deepEqual(marketPlan.find((m) => m.code === code)!.services.map((s) => s.slug), ['website-development', 'seo-services', 'whatsapp-automation'], `${code}: the three main services, no Meta ads`);
+  for (const code of ['ae', 'us', 'uk', 'ca', 'sg']) {
+    assert.deepEqual(marketPlan.find((m) => m.code === code)!.services.map((s) => s.slug), ['website-development', 'seo-services', 'meta-ads', 'whatsapp-automation'], `${code}: the same four services as India`);
   }
   for (const m of marketPlan) {
     assert.deepEqual(marketServiceParams(m.code), []);
@@ -47,9 +47,10 @@ test('a published hub exposes only service pairs marked as pages', () => {
   const us = marketPlan.find((m) => m.code === 'us')!;
   const saved = structuredClone(us);
   try {
+    Object.assign(us, { published: false });
+    us.services[0].page = true;
     assert.equal(getMarketService('us', 'website-development'), undefined, 'unpublished hub');
     Object.assign(us, { published: true });
-    us.services[0].page = true;
     assert.equal(getMarketService('us', 'website-development')?.globalPath, '/website-development');
     assert.equal(getMarketService('us', 'seo-services'), undefined, 'no page yet means 404');
     assert.equal(getMarketService('us', 'not-a-service'), undefined);
@@ -59,11 +60,7 @@ test('a published hub exposes only service pairs marked as pages', () => {
   }
 });
 
-test('the homepage redirect list never hides a published hub', () => {
+test('no redirect hides a published hub', () => {
   const config = readFileSync(new URL('../../next.config.mjs', import.meta.url), 'utf8');
-  const line = config.match(/\.\.\.(\[[^\]]*\])\.map\(\(source\) => \(\{ source, destination: "\/"/);
-  assert.ok(line, 'found the country redirect list in next.config.mjs');
-  const sources: string[] = JSON.parse(line[1]);
-  assert.deepEqual(sources, ['/us', '/ca'], 'only the unpublished hubs still redirect');
-  for (const hub of publishedHubs()) assert.ok(!sources.includes(`/${hub.code}`), `/${hub.code} is published but still redirected`);
+  for (const hub of publishedHubs()) assert.ok(!config.includes(`"/${hub.code}"`), `/${hub.code} is published but still redirected`);
 });

@@ -26,7 +26,7 @@
   Every background is flat: no gradients or glows.
   Cards are lifted by a faint charcoal ring plus one soft drop shadow
   (`.card-soft` = `shadow-card`); floating things use `shadow-float`. The footer and the
-  7 day plan panel stay charcoal; the closing enquiry panel stays purple.
+  lead offer panel (only while a bundle is switched on) stay charcoal; the closing enquiry panel stays purple.
 - Headlines are bold black (800) with the last word in purple on the homepage
   hero only. Generated 3D pictures (soft clay style, purple and white, warm
   off-white ground) carry the look: the homepage hero, each service card, the
@@ -57,31 +57,33 @@
 - Homepage order (owner's word 2026-12-03, landing-page-design A2): hero,
   the four services we run (website, SEO, Meta ads, automation; each card
   shows its lowest real price from the services table, automation says
-  "Included in the 7 day plan"), the "every enquiry lands on your phone" panel, how it works in three steps, proof
-  (client results once the owner sends numbers, the founder, the work), the
-  7 day plan in the dark panel with "Your risk is covered" inside it, FAQ,
+  "Free with every website"), the "every enquiry lands on your phone" panel, how it works in three steps, proof
+  (client results once the owner sends numbers, the founder, the work), FAQ
+  (the dark lead offer panel returns only if a bundle is switched on in Admin),
   and the purple closing panel with the same action as the top. One action
   everywhere: send an enquiry. Page buttons say "Get my free plan"; the
   header says "Enquire" and the phone bar "Free plan" where space is short
-  (on UAE, UK, Singapore pages the phone bar says "Get a quote" and opens the
+  (on the UAE, US, UK, Canada and Singapore pages the phone bar says "Get a quote" and opens the
   contact form, since the calculator is in rupees).
   WhatsApp is the quiet second choice.
 - Global homepage and India page (2026-12-03, batch 4): one view, two
   variants. `/` is for every country: the service cards say "Fixed quote
-  before we start" (no rupee or single-country price), the 7 day plan panel
-  is left out, a "Where we work" row links the published country hubs (India,
-  the UAE, the UK, Singapore) and "Request a quote", and the FAQ is the
+  before we start" (no rupee or single-country price), a "Where we work" row links the published country hubs (India,
+  the UAE, the US, the UK, Canada, Singapore) and "Request a quote", and the FAQ is the
   short global list in `plainOffer.globalFaqs`. `/in` is the India page as
-  the homepage was: rupee prices, the 7 day plan and the India FAQ, with the
+  the homepage was: rupee prices and the India FAQ, with the
   H1 "Websites and ads that bring Indian businesses enquiries". Each records
   its own path on enquiries. Footer Countries: Global, then the published
   hubs.
-- Country hubs /ae, /uk, /sg (2026-12-03, `CountryHubPage`, copy in
-  `src/content/countryHubs.ts`): page hero with visible breadcrumbs, the
-  three services with what each includes, three local notes, three steps,
-  labelled proof ("none of it is from ... yet"), FAQ and a quote step. One
-  action: "Request a quote" (WhatsApp second). No prices, no local office or
-  client claims.
+- Country hubs /ae, /us, /uk, /ca, /sg (`CountryHubPage`, copy and prices in
+  `src/content/countryHubs.ts`; prices since 2026-12-04): page hero with visible
+  breadcrumbs, "Simple prices in <currency>" with the four package cards
+  (landing page, business website, SEO a month, Meta ads a month; price,
+  what is included, a "Start ..." link that opens the contact form with that
+  service), a "Free with every website" panel and a "Need something else?"
+  custom quote panel, three local notes, three steps, labelled proof ("none
+  of it is from ... yet"), FAQ and a quote step. No local office or client
+  claims. Prices are written exactly as approved, never converted at runtime.
 - Homepage hero (owner's word 2026-12-04, replaces the centred text hero):
   headline left, server-rendered, nothing fades in. H1 `#home-title`
   ("Websites and ads that bring you enquiries", last word purple), one
@@ -100,6 +102,12 @@
   `cubic-bezier(0.22, 1, 0.36, 1)`, 300ms for UI, 700ms for reveals.
   Reduced motion shows everything still.
 - Every mock or sample carries a visible "Example" label.
+- Work cards (2026-12-04): a real picture from Admin → Works when there is
+  one; without it the card is text first (an icon tile for site or ads, the
+  client or own-project pill, title, client, what was built, "Visit <host>"),
+  never an empty frame or placeholder image.
+- Service cards sit their 3D picture on a lavender tile; cards lift with a
+  ring at 8% plus a 16px/36px soft drop shadow (`shadow-card`).
 - Changes to this direction still go through the design skills in
   `.agents/skills/` (frontend-design, design-taste-frontend, ui-ux-pro-max,
   impeccable, ui-styling, design-system, hallmark, better-interface,

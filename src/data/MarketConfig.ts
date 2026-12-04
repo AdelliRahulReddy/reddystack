@@ -7,7 +7,7 @@
  * - A service gets its own /<code>/<slug> page only when `page` is true
  *   (keyword research plus a useful local offer); every other pair returns 404.
  *
- * Published hubs: in (HomeView), ae, uk, sg (CountryHubPage). The old clinic pages
+ * Published hubs: in (HomeView), ae, us, uk, ca, sg (CountryHubPage; us and ca since 2026-12-04). The old clinic pages
  * /au, /nz and /ie were removed on 2026-12-03 (owner decision) and now return 404.
  */
 export type MarketKind = "hub";
@@ -31,10 +31,11 @@ export type MarketPlanEntry = {
   services: { slug: MarketServiceSlug; page: boolean }[];
 };
 
-// shortcut: the unpublished hubs list the same three services with no service pages yet; set each market's real list before its hub is published.
+// Every country hub sells the same four packages as India (owner's list 2026-12-04), with no service pages yet.
 const hubServices = (): MarketPlanEntry["services"] => [
   { slug: "website-development", page: false },
   { slug: "seo-services", page: false },
+  { slug: "meta-ads", page: false },
   { slug: "whatsapp-automation", page: false },
 ];
 
@@ -46,16 +47,16 @@ export const marketPlan: MarketPlanEntry[] = [
     { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
   ] },
   { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, services: hubServices() },
-  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: false, services: hubServices() },
+  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, services: hubServices() },
   { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, services: hubServices() },
-  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: false, services: hubServices() },
+  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, services: hubServices() },
   { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, services: hubServices() },
 ];
 
 export const marketHref = (code: string) => `/${code}`;
 export const getMarketPlan = (code: string | undefined) => marketPlan.find((m) => m.code === code);
 
-/** Currency an enquiry about this market is quoted in: rupees for India, US dollars everywhere else we list; null for no market. */
+/** Currency of the enquiry form budgets: rupees for India, US dollars for every other hub (their page prices are local, in countryHubs.ts); null for no market. */
 export const marketCurrency = (code: string): "INR" | "USD" | null => (!getMarketPlan(code) ? null : code === "in" ? "INR" : "USD");
 
 /** Published hubs: their pages render, the sitemap lists them and they share one hreflang group with "/". */

@@ -31,17 +31,17 @@ assert.match(india, /<h1[^>]*id="home-title"[^>]*>Websites and ads that bring In
 assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices');
 assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
 assert.match(india, /aria-label="How we work"/, 'The India hero lists the plain facts');
-// Country hubs (2026-12-03): real hub at the old clinic URLs, quote only, honest about being remote.
-for (const [code, country] of [['ae', 'UAE'], ['uk', 'UK'], ['sg', 'Singapore']]) {
+// Country hubs (2026-12-04): the four packages priced in local currency, honest about being remote.
+for (const [code, country, landing] of [['ae', 'UAE', 'AED 729'], ['us', 'US', '$199'], ['uk', 'UK', '£159'], ['ca', 'Canadian', 'C$279'], ['sg', 'Singapore', 'S$269']]) {
   const page = await get(`/${code}`);
   const hub = mainOf(page);
-  assert.match(hub, new RegExp(`<h1[^>]*>Websites, SEO and enquiry automation for ${country} businesses</h1>`), `/${code}: hub heading`);
+  assert.match(hub, new RegExp(`<h1[^>]*>Websites, SEO and Meta ads for ${country} businesses</h1>`), `/${code}: hub heading`);
   assert.ok(hub.includes(`href="/contact?source=/${code}"`), `/${code}: quote request records the hub`);
-  assert.ok(!/₹|\$\d/.test(hub), `/${code}: quote only, no prices`);
+  assert.ok(hub.includes(landing) && !hub.includes('₹'), `/${code}: local prices (${landing}), never rupees`);
   const bar = page.match(/aria-label="Quick contact"[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.ok(bar.includes('Get a quote') && bar.includes(`href="/contact?source=/${code}"`) && !bar.includes('href="/calculator"'), `/${code}: phone bar asks for a quote, not the rupee calculator`);
   assert.match(hub, /Hyderabad, India/, `/${code}: says where the work is done`);
-  for (const service of ['Website development', 'SEO setup', 'Enquiry automation']) assert.ok(hub.includes(service), `/${code}: lists ${service}`);
+  for (const service of ['Landing page', 'Business website', 'SEO', 'Meta ads', 'custom quote']) assert.ok(hub.includes(service), `/${code}: lists ${service}`);
 }
 
 // Portfolio honesty: every project page says it is personal or demo work.

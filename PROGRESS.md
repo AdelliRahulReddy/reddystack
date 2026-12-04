@@ -200,3 +200,17 @@
   `npm audit fix` (no --force) cleared the critical cross-spawn and the high
   findings; 4 moderate remain in terser under @opennextjs/aws, whose only fix
   is a breaking downgrade of @opennextjs/cloudflare, so left as is.
+- 2026-12-04: maintenance deploy (commit 02f9c55) went live as Worker
+  version 29e303d7-2ce3-4826-be04-4f051e0a48dd; live sitemap 116 URLs.
+- 2026-12-04: simple price list and country prices (owner's word). D1
+  migration 0004 applied to production: landing page ₹5,999 (the two
+  landing pages merged, slug kept), business website ₹19,999, SEO ₹9,999
+  a month, Meta ads ₹14,999 a month; the Next.js landing page, admin
+  panel, clinic packages and the 7 day enquiry plan switched off (no
+  rows deleted; rollback SQL inside the migration). Country hubs show the
+  four packages in local currency (countryHubs.ts) with Offer schema; /us
+  and /ca published (sitemap 118). Design: lavender picture tiles and a
+  stronger card shadow, text-first work cards when there is no picture
+  (WorkFrame removed). SEO: new titles for /in, /about, /pricing,
+  /process; OfferCatalog on /pricing; breadcrumbs on /in; portfolio
+  heading order. Contact budgets on hubs stay in US dollars.

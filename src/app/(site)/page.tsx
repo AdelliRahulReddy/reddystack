@@ -32,7 +32,7 @@ const MainHome = async () => {
     getSettings(client),
   ]);
 
-  const bundle = bundles?.[0] ?? null;
+  const bundle = bundles?.find((b) => b.is_active) ?? null;
   const workGroups = groupWorksByType(works ?? []);
 
   // The global FAQ HomeView shows on "/" (the database answers are India's, shown on /in).

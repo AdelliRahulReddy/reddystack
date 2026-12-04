@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import Faq from '@/components/blocks/Faq';
@@ -6,7 +8,7 @@ import PageHero from '@/components/blocks/PageHero';
 import heroScene from '@/assets/img/home/hero.webp';
 import SectionHead from '@/components/blocks/SectionHead';
 import WorkShowcase from '@/components/work/WorkShowcase';
-import { hubCopy, hubServiceCopy } from '@/content/countryHubs';
+import { hubCopy, hubPackages, hubPrices } from '@/content/countryHubs';
 import { getMarketPlan, marketHref } from '@/data/MarketConfig';
 import { hubServiceSchema } from '@/data/MarketSeo';
 import { buildBreadcrumbSchema, buildFAQPageSchema } from '@/data/siteConfig';
@@ -18,15 +20,15 @@ import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 const json = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
 
 const hubSteps = [
-  { title: 'Tell us what you need', body: 'Send the short form or a WhatsApp message. Rahul replies with a plan and a fixed quote in US dollars.' },
+  { title: 'Tell us what you need', body: 'Send the short form or a WhatsApp message. Rahul replies with a plan and a fixed price.' },
   { title: 'We build and set it up', body: 'Written updates as the work moves, and you review it at agreed points. No daily calls.' },
   { title: 'Enquiries reach you', body: 'Forms, chats and calls arrive on your phone or inbox, each tagged with the page and campaign behind it.' },
 ];
 
 /**
- * Country hub (/ae, /uk, /sg; 2026-12-03, replacing the clinic pages): the
- * services offered there (MarketConfig), how we work from India, labelled
- * proof, FAQ and a quote request. No prices: every quote is written per job.
+ * Country hub (/ae, /us, /uk, /ca, /sg): the four priced packages in local currency
+ * (owner's list 2026-12-04, countryHubs.ts), local notes, how we work from India,
+ * labelled proof, FAQ and a quote request. Anything else is a custom quote.
  * Server-rendered; nothing fades in.
  */
 export default async function CountryHubPage({ code }: { code: string }) {
@@ -38,7 +40,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
   const whatsapp = (settings ?? DEFAULT_SETTINGS).whatsapp_number;
   const waHref = buildWhatsAppLink(whatsapp, `Hi Rahul, I run a business in ${copy.place} and want a quote.`);
   const quoteHref = `/contact?source=${path}`;
-  const services = market.services.flatMap((s) => (s.slug in hubServiceCopy ? [{ slug: s.slug, ...hubServiceCopy[s.slug as keyof typeof hubServiceCopy] }] : []));
+  const prices = hubPrices[code];
 
   const schemas = [
     hubServiceSchema(code),
@@ -72,25 +74,52 @@ export default async function CountryHubPage({ code }: { code: string }) {
         }
       />
 
-      <section aria-labelledby="hub-services" className="section">
+      <section aria-labelledby="hub-prices" className="section">
         <div className="site-wrap">
-          <SectionHead id="hub-services" eyebrow="What we do" title={`What we offer in ${copy.place}`} intro="Pick one or combine them. Every quote is fixed and written before work starts." />
-          <ul className="grid gap-4 min-[860px]:grid-cols-3">
-            {services.map((s) => (
-              <li key={s.slug} className="card-soft flex flex-col p-6">
-                <h3 className="heading-6">{s.title}</h3>
-                <p className="mt-2 flex-1 body-3 text-muted">{s.body}</p>
-                <ul className="mt-6 grid gap-2 border-t border-edge pt-4 body-5 text-text">
-                  {s.includes.map((line) => (
+          <SectionHead id="hub-prices" eyebrow="Prices" title={`Simple prices in ${copy.currencyName}`} intro="Pick one or combine them. Every price is fixed in writing before work starts." />
+          <ul className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+            {hubPackages.map((p) => (
+              <li key={p.key} className="card-soft flex flex-col p-6">
+                <h3 className="heading-6">{p.title}</h3>
+                <p className="mt-2 body-3 text-muted min-[700px]:min-h-[3lh]">{p.body}</p>
+                <p className="mt-6">
+                  <span className="heading-3 tabular-nums">{prices[p.key]}</span>{' '}
+                  <span className="body-6 text-muted">{p.monthly ? 'a month' : 'one time'}</span>
+                </p>
+                <ul className="mt-6 grid flex-1 content-start gap-2 border-t border-edge pt-4 body-5 text-text">
+                  {p.includes.map((line) => (
                     <li key={line} className="flex gap-2">
                       <LineIcon name="check" className="mt-0.5 size-4 flex-none text-action-text" />
                       {line}
                     </li>
                   ))}
                 </ul>
+                {p.note && <p className="mt-4 body-6 text-muted">{p.note}</p>}
+                <Link href={`${quoteHref}&service=${p.service}`} className="mt-6 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                  {p.cta} <LineIcon name="arrowRight" className="size-4" />
+                </Link>
               </li>
             ))}
           </ul>
+          <div className="mt-4 grid gap-4 min-[860px]:grid-cols-2">
+            <div className="flex items-start gap-4 rounded-3xl bg-surface-2 p-6">
+              <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-xl bg-surface text-action-text"><LineIcon name="bell" className="size-6" /></span>
+              <div>
+                <h3 className="heading-6">Free with every website</h3>
+                <p className="mt-1 body-6 text-muted">WhatsApp, call and form buttons, and every enquiry sent to your phone with the page it came from.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4 rounded-3xl bg-surface-2 p-6">
+              <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-xl bg-surface text-action-text"><LineIcon name="message" className="size-6" /></span>
+              <div>
+                <h3 className="heading-6">Need something else?</h3>
+                <p className="mt-1 body-6 text-muted">Automations, a content dashboard, bookings or anything else get a fixed custom quote.</p>
+                <Link href={quoteHref} className="mt-3 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                  Ask for a custom quote <LineIcon name="arrowRight" className="size-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -139,8 +168,8 @@ export default async function CountryHubPage({ code }: { code: string }) {
       <EnquiryStep
         href={quoteHref}
         id="hub-cta"
-        title="Get a fixed quote in one reply"
-        body={`Tell us about your business in ${copy.place} and what you need. Rahul replies with what fits and a fixed price in US dollars. No paid work starts.`}
+        title="Get a fixed price in one reply"
+        body={`Tell us about your business in ${copy.place} and what you need. Rahul replies with what fits and a fixed price in ${copy.currencyName}. No paid work starts.`}
         label="Request a quote"
       />
     </>

@@ -109,13 +109,8 @@ for (const url of urls) {
 // Every sitemap page is reachable through a crawlable link from another page.
 for (const url of urls) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
 assert.doesNotMatch(await (await fetch(`${base}/llms.txt`)).text(), CLINIC_WORDS, 'llms.txt: retired clinic offer');
-// Country routing (2026-12-03): /in is live, /us and /ca still redirect home, unknown country paths are 404.
-for (const path of ['/us', '/ca']) {
-  const response = await fetch(`${base}${path}`, { redirect: 'manual' });
-  assert.equal(response.status, 308, `${path}: unpublished hub redirects home`);
-  assert.equal(new URL(response.headers.get('location'), base).pathname, '/', `${path}: to the global homepage`);
-}
-for (const path of ['/in', '/ae', '/uk', '/sg']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
+// Country routing (2026-12-04): every hub is live, unknown country paths are 404.
+for (const path of ['/in', '/ae', '/us', '/uk', '/ca', '/sg']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
 for (const path of ['/au', '/nz', '/ie']) assert.ok(!urls.includes(`${origin}${path}`), `${path}: removed clinic page must leave the sitemap`);
 // hreflang: every page's tags (HTML and sitemap agree) are valid, self-referencing and returned.
 const { hreflangProblems } = await import('../src/lib/hreflang.ts');
@@ -133,9 +128,9 @@ for (const url of urls) {
 assert.deepEqual(htmlTags, sitemapTags, 'Page hreflang tags must match the sitemap');
 assert.deepEqual(hreflangProblems(htmlTags), [], 'hreflang must be valid and reciprocal');
 const hubGroup = htmlTags[`${origin}/`];
-assert.deepEqual(Object.keys(hubGroup).sort(), ['en-AE', 'en-GB', 'en-IN', 'en-SG', 'x-default'], 'One group: the global homepage and the published hubs');
-for (const p of ['/in', '/ae', '/uk', '/sg']) assert.deepEqual(htmlTags[`${origin}${p}`], hubGroup, `${p}: same group as "/"`);
-assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/in', '/sg', '/uk'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
+assert.deepEqual(Object.keys(hubGroup).sort(), ['en-AE', 'en-CA', 'en-GB', 'en-IN', 'en-SG', 'en-US', 'x-default'], 'One group: the global homepage and the published hubs');
+for (const p of ['/in', '/ae', '/us', '/uk', '/ca', '/sg']) assert.deepEqual(htmlTags[`${origin}${p}`], hubGroup, `${p}: same group as "/"`);
+assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/ca', '/in', '/sg', '/uk', '/us'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
 for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx', '/in/seo-services', '/ae/website-development', '/uk/whatsapp-automation', '/sg/seo-services', '/uk/not-a-service', '/us/website-development', '/ca/seo-services', '/au', '/nz', '/ie']) {
   assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `${path}: must be 404`);
 }
