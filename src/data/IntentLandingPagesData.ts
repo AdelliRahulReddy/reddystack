@@ -715,7 +715,7 @@ export const intentLandingPages: IntentLandingPage[] = [
     slug: "website-redesign-services",
     path: "/website-redesign-services",
     navLabel: "Website Redesign Services",
-    metaTitle: "Website Redesign Services | ReddyStack",
+    metaTitle: "Website Redesign Services for Small Businesses | ReddyStack",
     metaDescription:
       "Founder-led website redesign services for businesses that need clearer messaging, better SEO structure, faster performance, and stronger inquiry flow.",
     eyebrow: "Website Redesign Services",

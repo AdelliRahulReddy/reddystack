@@ -222,4 +222,14 @@
   /website-and-seo-services-hyderabad (sitemap 119). Prices on all three come
   from the Admin price list via {price:<slug>} placeholders, with price cards
   and Offer schema. Earlier deploy a6d373dc (2026-12-04, price list + US/CA
-  hubs) is live. Not committed yet.
+  hubs) is live. Commit 3de2139 pushed and deployed 2026-12-05 (version
+  79d09a93-d26c-4e7c-a67a-9dccf259a17a); live checks pass on 119 URLs.
+- 2026-12-05 (later, not deployed yet): SEO length pass and keyword wording.
+  All 119 titles now fit 25-65 characters and descriptions 70-165 (scratch
+  audit: no issues). Country hubs retargeted from the research: /ae "website
+  design and SEO in Dubai and Abu Dhabi", /us "affordable web design", /uk
+  "website design packages" + cost FAQ, /ca "affordable SEO", /sg "web design
+  and local SEO, fixed prices" + price FAQ (FAQ prices read hubPrices). Local SEO
+  page says "affordable local SEO services", Meta ads page "Facebook ads expert",
+  redesign page title adds "for small businesses". The landing page cost guide
+  now links to the website cost page. check-ui-contracts reads the new hub H1s.

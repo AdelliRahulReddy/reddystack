@@ -32,10 +32,10 @@ assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices'
 assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
 assert.match(india, /aria-label="How we work"/, 'The India hero lists the plain facts');
 // Country hubs (2026-12-04): the four packages priced in local currency, honest about being remote.
-for (const [code, country, landing] of [['ae', 'UAE', 'AED 729'], ['us', 'US', '$199'], ['uk', 'UK', '£159'], ['ca', 'Canadian', 'C$279'], ['sg', 'Singapore', 'S$269']]) {
+for (const [code, h1, landing] of [['ae', 'Website design and SEO for businesses in Dubai, Abu Dhabi and Sharjah', 'AED 729'], ['us', 'Affordable web design, SEO and Meta ads for US businesses', '$199'], ['uk', 'Website design packages, SEO and Meta ads for UK businesses', '£159'], ['ca', 'Affordable SEO, websites and Meta ads for Canadian businesses', 'C$279'], ['sg', 'Web design and local SEO for Singapore businesses, at fixed prices', 'S$269']]) {
   const page = await get(`/${code}`);
   const hub = mainOf(page);
-  assert.match(hub, new RegExp(`<h1[^>]*>Websites, SEO and Meta ads for ${country} businesses</h1>`), `/${code}: hub heading`);
+  assert.match(hub, new RegExp(`<h1[^>]*>${h1}</h1>`), `/${code}: hub heading`);
   assert.ok(hub.includes(`href="/contact?source=/${code}"`), `/${code}: quote request records the hub`);
   assert.ok(hub.includes(landing) && !hub.includes('₹'), `/${code}: local prices (${landing}), never rupees`);
   const bar = page.match(/aria-label="Quick contact"[\s\S]*?<\/nav>/)?.[0] ?? '';

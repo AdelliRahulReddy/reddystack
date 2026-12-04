@@ -122,7 +122,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Landing Pages vs SEO Websites',
     excerpt:
       "Choose a landing page or a larger website by the offer, traffic source and questions visitors need answered before taking action.",
-    metaTitle: 'Landing Pages vs SEO Websites: What Should You Launch First? | ReddyStack',
+    metaTitle: 'Landing Page or SEO Website: Which to Launch First | ReddyStack',
     metaDescription:
       'Understand when a landing page is enough and when a full SEO website is the better investment for lead generation and growth.',
     displayDate: 'April 7, 2026',
@@ -218,7 +218,7 @@ export const blogPosts: BlogPost[] = [
     title: 'How to Plan Application Features Before Development Starts',
     excerpt:
       "Turn a list of screens into a brief with user roles, workflow rules, realistic examples, dependencies and acceptance checks.",
-    metaTitle: 'How to Plan Application Features Before Development Starts | ReddyStack',
+    metaTitle: 'How to Plan App Features Before Development | ReddyStack',
     metaDescription:
       'A practical guide to prioritizing application features, user flows, and release scope before development begins.',
     displayDate: 'March 29, 2026',
@@ -406,7 +406,7 @@ export const blogPosts: BlogPost[] = [
     title: 'Prompt Engineering for Business Workflows That Save Time',
     excerpt:
       "Define approved inputs, missing-information rules and a usable output format, then test the prompt within the workflow that relies on it.",
-    metaTitle: 'Prompt Engineering for Business Workflows That Save Time | ReddyStack',
+    metaTitle: 'Prompt Engineering for Business Workflows | ReddyStack',
     metaDescription:
       'See how prompt engineering supports better automated workflows for content, operations, support, and internal process execution.',
     displayDate: 'March 8, 2026',

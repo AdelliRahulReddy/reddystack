@@ -78,6 +78,8 @@ export const hubPrices: Record<string, Record<HubPackageKey, string>> = {
   sg: { landing: 'S$269', website: 'S$599', seo: 'S$269', ads: 'S$339' },
 };
 
+const p = hubPrices;
+
 const ownership = {
   question: 'Who owns the website and the accounts?',
   answer: 'Your business does. The domain, the website code, Search Console and any ad accounts stay in your name, and you keep access to everything we set up.',
@@ -99,10 +101,10 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the UAE',
     currencyName: 'dirhams',
     summary: 'Websites, SEO and Meta ads, with prices in dirhams.',
-    title: 'Websites, SEO and Meta Ads for UAE Businesses | ReddyStack',
+    title: 'Website Design and SEO in Dubai and Abu Dhabi | ReddyStack',
     description:
-      'Websites, SEO and Meta ads for businesses in Dubai, Abu Dhabi and across the UAE. Landing pages from AED 729, built by one founder, prices fixed upfront.',
-    h1: 'Websites, SEO and Meta ads for UAE businesses',
+      'Website design, SEO and Meta ads for businesses in Dubai, Abu Dhabi and Sharjah. Landing pages from AED 729, websites from AED 1,649, prices fixed upfront.',
+    h1: 'Website design and SEO for businesses in Dubai, Abu Dhabi and Sharjah',
     intro:
       'We build your website, help buyers in the UAE find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in dirhams and fixed before any work starts.',
     facts:
@@ -113,6 +115,7 @@ export const hubCopy: Record<string, HubCopy> = {
       { title: 'WhatsApp when your customers prefer it', body: 'Your site can open a WhatsApp chat with a message that already names the page the customer was reading, so you know what they want before you reply.' },
     ],
     faqs: [
+      { question: 'How much does website design cost in Dubai with you?', answer: `A landing page is ${p.ae.landing} and a business website of up to 5 pages is ${p.ae.website}. SEO is ${p.ae.seo} a month and Meta ads management ${p.ae.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Do you have an office in the UAE?', answer: 'No. ReddyStack is run by Rahul Reddy from Hyderabad, India, and works with UAE businesses remotely over WhatsApp, email and scheduled calls.' },
       pricing('dirhams'),
       { question: 'Can you show work for UAE clients?', answer: 'Not yet. The work on this page is labelled as client work or our own projects, and none of it is from the UAE. We will not invent local case studies.' },
@@ -123,10 +126,10 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the US',
     currencyName: 'US dollars',
     summary: 'Websites, SEO and Meta ads, with prices in US dollars.',
-    title: 'Websites, SEO and Meta Ads for US Businesses | ReddyStack',
+    title: 'Affordable Web Design, SEO and Meta Ads in the US | ReddyStack',
     description:
-      'Websites, SEO and Meta ads for small businesses across the United States. Landing pages from $199, built remotely by one founder, prices fixed before work starts.',
-    h1: 'Websites, SEO and Meta ads for US businesses',
+      'Affordable website design, SEO and Facebook ads for US small businesses. Landing pages from $199, websites from $449, fixed prices in US dollars.',
+    h1: 'Affordable web design, SEO and Meta ads for US businesses',
     intro:
       'A fast website, the SEO that helps local customers find you on Google, Facebook and Instagram ads run for you, and every call and form sent straight to your phone. Prices are in US dollars and fixed before we start.',
     facts:
@@ -147,10 +150,10 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the UK',
     currencyName: 'pounds',
     summary: 'Websites, SEO and Meta ads, with prices in pounds.',
-    title: 'Websites, SEO and Meta Ads for UK Businesses | ReddyStack',
+    title: 'Website Design Packages, SEO and Meta Ads in the UK | ReddyStack',
     description:
-      'Websites, SEO and Meta ads for UK businesses in London, Manchester and beyond. Landing pages from £159, built by one founder, prices fixed upfront.',
-    h1: 'Websites, SEO and Meta ads for UK businesses',
+      'Website design packages, SEO and Facebook ads for UK businesses. See the website design cost upfront: landing pages from £159, websites from £359.',
+    h1: 'Website design packages, SEO and Meta ads for UK businesses',
     intro:
       'A fast website, the SEO that helps people across the UK find you on Google, Facebook and Instagram ads run for you, and every enquiry sent straight to your phone or inbox. Prices are in pounds and fixed before we start.',
     facts:
@@ -161,6 +164,7 @@ export const hubCopy: Record<string, HubCopy> = {
       { title: 'Enquiries in the right inbox', body: 'Forms, calls and WhatsApp messages go to the phone or email address you choose, with the page and campaign that brought each one.' },
     ],
     faqs: [
+      { question: 'How much does website design cost in the UK?', answer: `With us, a landing page is ${p.uk.landing} and a business website of up to 5 pages is ${p.uk.website}. SEO is ${p.uk.seo} a month and Meta ads management ${p.uk.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Are you based in the UK?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with UK businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('pounds'),
       { question: 'Do you have UK case studies?', answer: 'Not yet. Every project shown is labelled as client work or our own, and none of it is from the UK. We would rather show less than claim more.' },
@@ -171,10 +175,10 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'Canada',
     currencyName: 'Canadian dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Canadian dollars.',
-    title: 'Websites, SEO and Meta Ads for Canadian Businesses | ReddyStack',
+    title: 'Affordable SEO, Websites and Meta Ads in Canada | ReddyStack',
     description:
-      'Websites, SEO and Meta ads for small businesses across Canada. Landing pages from C$279, built remotely by one founder, prices fixed before work starts.',
-    h1: 'Websites, SEO and Meta ads for Canadian businesses',
+      'Affordable SEO services, websites and Facebook ads for small businesses across Canada. Landing pages from C$279, SEO from C$279 a month, prices fixed upfront.',
+    h1: 'Affordable SEO, websites and Meta ads for Canadian businesses',
     intro:
       'We build a fast website, set up the SEO that helps local customers find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in Canadian dollars and fixed before we start.',
     facts:
@@ -195,10 +199,10 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'Singapore',
     currencyName: 'Singapore dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Singapore dollars.',
-    title: 'Websites, SEO and Meta Ads for Singapore Businesses | ReddyStack',
+    title: 'Web Design and Local SEO in Singapore, Fixed Prices | ReddyStack',
     description:
-      'Websites, SEO and Meta ads for businesses across Singapore. Landing pages from S$269, built remotely by one founder in India, prices fixed before work starts.',
-    h1: 'Websites, SEO and Meta ads for Singapore businesses',
+      'Web design prices for Singapore businesses: landing pages from S$269, websites from S$599, plus local SEO and Meta ads. Fixed prices, agreed before work starts.',
+    h1: 'Web design and local SEO for Singapore businesses, at fixed prices',
     intro:
       'We build a website that loads fast on a phone, help people in Singapore find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in Singapore dollars and fixed before we start.',
     facts:
@@ -211,6 +215,7 @@ export const hubCopy: Record<string, HubCopy> = {
     faqs: [
       { question: 'Do you have a team in Singapore?', answer: 'No. ReddyStack is one founder, Rahul Reddy, working from Hyderabad, India, with Singapore businesses remotely over WhatsApp, email and booked calls.' },
       pricing('Singapore dollars'),
+      { question: 'What is the web design price in Singapore?', answer: `With us, a landing page is ${p.sg.landing} and a business website of up to 5 pages is ${p.sg.website}. Local SEO is ${p.sg.seo} a month and Meta ads management ${p.sg.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Have you worked with Singapore businesses?', answer: 'Not yet. The projects on this page are labelled as client work or our own, and none is from Singapore. We do not make up local results.' },
       ownership,
     ],

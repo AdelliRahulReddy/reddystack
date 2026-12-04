@@ -104,7 +104,7 @@ export const serviceDetailData: ServiceDetail[] = [
     ],
   "slug": "meta-ads",
   "updatedAt": "2026-09-26",
-  "heading": "Facebook and Instagram ads, run by a Meta Ads specialist.",
+  "heading": "Facebook and Instagram ads, run by a Facebook ads expert.",
   "path": "/service/meta-ads",
   "subtitle": "Facebook & Instagram Campaigns",
   "title": "Meta Ads",
@@ -131,9 +131,9 @@ export const serviceDetailData: ServiceDetail[] = [
     "for your business"
   ],
   "highlightText": "Reach potential customers on Facebook and Instagram with campaigns built around your offer and business goals.",
-  "metaTitle": "Facebook & Instagram Ads Specialist (Meta Ads) | ReddyStack",
+  "metaTitle": "Facebook Ads Expert for Small Businesses (Meta Ads) | ReddyStack",
   "relatedLinks": [{ "title": "Meta Ads guides and checklists", "path": "/blog/meta-ads" }, { "title": "Google Ads & PPC audit (includes Meta Ads)", "path": "/ppc-audit" }],
-  "metaDescription": "Founder-led Facebook and Instagram ads: a Meta Ads specialist who plans, launches and reviews campaigns around your offer, tracking and real enquiries.",
+  "metaDescription": "A Facebook ads expert for small businesses: Meta ads on Facebook and Instagram, planned, launched and reviewed around your offer and real enquiries.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
@@ -246,7 +246,7 @@ export const serviceDetailData: ServiceDetail[] = [
     "for your business"
   ],
   "highlightText": "Connect with people looking for your products or services through Google Ads campaigns and conversion tracking.",
-  "metaTitle": "Google Ads Specialist & Consultant for Small Businesses | ReddyStack",
+  "metaTitle": "Google Ads Management for Small Businesses | ReddyStack",
   "relatedLinks": [{ "title": "Google Ads & PPC audit", "path": "/ppc-audit" }, { "title": "Google Ads guides and checklists", "path": "/blog/google-ads" }],
   "metaDescription": "A founder-led Google Ads specialist for small businesses: search campaigns, conversion tracking and search-term reviews tied to real enquiries.",
   "presentation": {
@@ -478,7 +478,7 @@ export const serviceDetailData: ServiceDetail[] = [
   "highlightText": "Explain your product or service through conversational digital-presenter videos designed for ads and social content.",
   "metaTitle": "UGC-Style Video Ads & Digital Presenter Videos | ReddyStack",
   "relatedLinks": [{ "title": "Video workflows and production checklists", "path": "/blog/ai-ugc-videos" }],
-  "metaDescription": "UGC-style video ads and digital presenter videos for your product or service, scripted for ads and social, with the use of a generated presenter disclosed where required.",
+  "metaDescription": "UGC-style video ads and digital presenter videos for your product or service, scripted for ads and social, with generated presenters disclosed.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
@@ -527,7 +527,7 @@ export const serviceDetailData: ServiceDetail[] = [
 },
 {
   "slug": "seo-local-seo",
-  "heading": "Local SEO services for small businesses.",
+  "heading": "Affordable local SEO services for small businesses.",
   "path": "/service/seo-local-seo",
   "updatedAt": "2026-09-26",
   "subtitle": "Website Optimisation & Local Visibility",
@@ -555,7 +555,7 @@ export const serviceDetailData: ServiceDetail[] = [
     "for your business"
   ],
   "highlightText": "Help customers find your business through website optimisation and Google Business Profile management.",
-  "metaTitle": "Local SEO Consultant & Services for Small Businesses | ReddyStack",
+  "metaTitle": "Affordable Local SEO Services for Small Businesses | ReddyStack",
   "relatedLinks": [
     {
       "title": "Google Business Profile optimisation checklist",
@@ -574,7 +574,7 @@ export const serviceDetailData: ServiceDetail[] = [
       "path": "/about/rahul-reddy-adelli"
     }
   ],
-  "metaDescription": "Local SEO services for small businesses from a founder-led consultant: Google Business Profile, service pages, technical fixes and clear reporting.",
+  "metaDescription": "Affordable local SEO services for small businesses: Google Business Profile, service pages, technical fixes and a plain monthly report, from one founder.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
