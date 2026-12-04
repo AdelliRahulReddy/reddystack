@@ -22,7 +22,9 @@
 Public pages and admin both read/write the same D1 tables. There is no second
 copy of prices, services, works or content in code (country hub wording lives
 in src/content/countryHubs.ts, with the hub prices in local currency: the D1
-currency column allows only INR and USD).
+currency column allows only INR and USD). Intent pages that quote rupee prices
+write `{price:<slug>}` in their text and load through src/lib/pricedIntentPage.ts,
+so the figure always comes from D1.
 - Public reads: services, service_options, bundles, works, faqs, site_content, settings.
 - Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
 - Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.

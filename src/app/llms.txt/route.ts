@@ -1,4 +1,6 @@
-import { intentLandingPages } from "@/data/IntentLandingPagesData";
+import { fillPrices, intentLandingPages } from "@/data/IntentLandingPagesData";
+import { getDb } from "@/lib/db";
+import { listActiveServices } from "@/lib/services";
 import { blogPosts } from "@/data/BlogPostsData";
 import { seoPages } from "@/data/SeoPagesData";
 import { portfolioProjects } from "@/data/PortfolioProjectsData";
@@ -8,7 +10,8 @@ import { siteConfig } from "@/data/siteConfig";
 const line = (title: string, path: string, description: string) =>
   `- [${title}](${siteConfig.siteUrl}${path}): ${description}`;
 
-export function GET() {
+export async function GET() {
+  const services = await listActiveServices(await getDb());
   const sections = [
     "# ReddyStack",
     "",
@@ -37,7 +40,7 @@ export function GET() {
     ),
     "",
     "## Related Service Guides",
-    ...intentLandingPages.map((page) =>
+    ...intentLandingPages.map((page) => fillPrices(page, services)).map((page) =>
       line(page.navLabel, page.path, page.metaDescription),
     ),
     "",

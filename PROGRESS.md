@@ -214,3 +214,12 @@
   (WorkFrame removed). SEO: new titles for /in, /about, /pricing,
   /process; OfferCatalog on /pricing; breadcrumbs on /in; portfolio
   heading order. Contact budgets on hubs stay in US dollars.
+- 2026-12-05: keyword research (Semrush via NoxTools) in
+  docs/KEYWORD_RESEARCH.md + docs/keywords/: reddystack.com Authority Score
+  2, no commercial rankings. Built proposals 1-3 (owner's word): /seo-services
+  is now the India "SEO packages" page, the website cost page is "Website
+  design cost in India (2026 price list)", and new
+  /website-and-seo-services-hyderabad (sitemap 119). Prices on all three come
+  from the Admin price list via {price:<slug>} placeholders, with price cards
+  and Offer schema. Earlier deploy a6d373dc (2026-12-04, price list + US/CA
+  hubs) is live. Not committed yet.

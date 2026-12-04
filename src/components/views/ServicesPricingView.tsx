@@ -11,7 +11,8 @@ import ServiceCardFacts from '@/components/blocks/ServiceCardFacts';
 export default function ServicesPricingView({ services }: { services: Service[] }) {
   return (
     <div className="site-wrap">
-      <div className="grid gap-4 min-[760px]:grid-cols-2 min-[1100px]:grid-cols-3">
+      {/* Two or four cards sit in pairs; three columns only when rows fill evenly enough. */}
+      <div className={`grid gap-4 min-[760px]:grid-cols-2 ${services.length === 2 || services.length === 4 ? '' : 'min-[1100px]:grid-cols-3'}`}>
         {services.map((service) => (
           <article key={service.id} className="flex flex-col card-soft p-6 sm:p-8">
             <h3 className="heading-6">{service.name}</h3>

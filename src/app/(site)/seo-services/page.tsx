@@ -1,36 +1,25 @@
 import IntentLandingPage from "@/components/intent-pages/IntentLandingPage";
-import {
-  buildIntentLandingPageMetadata,
-  buildIntentLandingPageSchema,
-  getIntentLandingPage,
-} from "@/data/IntentLandingPagesData";
+import { buildIntentLandingPageMetadata, buildIntentLandingPageSchema } from "@/data/IntentLandingPagesData";
 import { buildFAQPageSchema } from "@/data/siteConfig";
+import { loadPricedIntentPage } from "@/lib/pricedIntentPage";
 
-const page = getIntentLandingPage("seo-website-development-for-small-businesses");
+const slug = "seo-website-development-for-small-businesses";
 
-if (!page) {
-  throw new Error("Intent landing page data missing for SEO services");
+export async function generateMetadata() {
+  return buildIntentLandingPageMetadata((await loadPricedIntentPage(slug)).page);
 }
 
-export const metadata = buildIntentLandingPageMetadata(page);
-
-const SeoServicesPage = () => {
-  const faqSchema = buildFAQPageSchema(page.faqItems, page.path);
-  const pageSchema = buildIntentLandingPageSchema(page);
+const SeoPackagesPage = async () => {
+  const { page, prices } = await loadPricedIntentPage(slug);
+  const json = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(pageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <IntentLandingPage page={page} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(buildIntentLandingPageSchema(page, prices)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(buildFAQPageSchema(page.faqItems, page.path)) }} />
+      <IntentLandingPage page={page} prices={prices} />
     </>
   );
 };
 
-export default SeoServicesPage;
+export default SeoPackagesPage;

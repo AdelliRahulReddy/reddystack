@@ -4,13 +4,15 @@ import {
   getAdjacentIntentServiceDetails,
   type IntentLandingPage as IntentLandingPageData,
 } from "@/data/IntentLandingPagesData";
+import type { Service } from "@/types/database";
 
 type IntentLandingPageProps = {
   page: IntentLandingPageData;
+  prices?: Service[];
 };
 
 /** Intent landing pages share the service template, illustrated by their parent service. */
-const IntentLandingPage = ({ page }: IntentLandingPageProps) => {
+const IntentLandingPage = ({ page, prices }: IntentLandingPageProps) => {
   const service = buildIntentServiceDetail(page);
   const { previousPage, nextPage } = getAdjacentIntentServiceDetails(page.slug);
 
@@ -24,6 +26,7 @@ const IntentLandingPage = ({ page }: IntentLandingPageProps) => {
       previous={previousPage}
       next={nextPage}
       illustrationSlug={page.relatedServiceSlug}
+      prices={prices}
     />
   );
 };

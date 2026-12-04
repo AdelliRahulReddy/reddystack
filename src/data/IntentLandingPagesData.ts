@@ -14,6 +14,8 @@ import {
 import type { ServiceDetail } from "@/data/ServiceDetailData";
 import { getPortfolioProject } from "@/data/PortfolioProjectsData";
 import { getBlogPost } from "@/data/BlogPostsData";
+import { fillPriceText } from "@/lib/priceText";
+import type { Service } from "@/types/database";
 
 type IntentFaqItem = {
   question: string;
@@ -55,6 +57,10 @@ type IntentLandingPage = {
   relatedBlogSlug: string;
   relatedProjectSlug: string;
   keywords?: string[];
+  /** Live price-list slugs shown as cards and as Offer schema; text may use {price:<slug>}. */
+  priceSlugs?: string[];
+  /** Place named in the Service schema; defaults to Worldwide. */
+  areaServed?: string;
   /** Last real content edit (YYYY-MM-DD); used by the sitemap. */
   updatedAt?: string;
   heroImage: StaticImageData;
@@ -589,27 +595,27 @@ export const intentLandingPages: IntentLandingPage[] = [
   {
     slug: "how-much-does-a-website-cost-in-india",
     path: "/how-much-does-a-website-cost-in-india",
-    navLabel: "How Much Does a Website Cost in India?",
-    metaTitle: "How Much Does a Website Cost in India? | ReddyStack",
+    navLabel: "Website Design Cost in India",
+    metaTitle: "Website Design Cost in India (2026 Price List) | ReddyStack",
     metaDescription:
-      "Clear website cost guidance for India, covering static websites, business websites, landing pages, redesigns, and custom website development.",
-    eyebrow: "Website Cost Guide",
+      "What a website costs in India in 2026: our landing page is {price:landing-page-basic} and a 5-page business website is {price:website}. See what each includes and how to compare quotes.",
+    eyebrow: "Website cost, India",
     shortTitle: "website cost in India",
-    headline: "How much does a website cost in India for a serious business launch?",
+    headline: "Website design cost in India: our prices, and how to compare quotes.",
     intro:
-      "A website quote is only useful when you know what it buys. In India, as elsewhere, content, functionality, migration and ongoing costs can matter more than page count. This guide explains how to prepare a brief and compare proposals without treating an unsourced price range as a market rate.",
+      "A landing page from ReddyStack costs {price:landing-page-basic}. A business website with up to 5 pages costs {price:website}. Both are one-time prices with WhatsApp, call and form buttons included. Below is what each includes, what costs extra, and how to compare other quotes fairly.",
     heroHighlights: [
-      "Static website cost: usually lower when scope is simple",
-      "Business website cost: depends on pages, copy, SEO, and conversion flow",
-      "Custom website cost: higher when workflows, dashboards, or integrations are needed",
+      "Landing page: {price:landing-page-basic}, one time",
+      "Business website (up to 5 pages): {price:website}, one time",
+      "Online stores, logins and booking systems: custom quote",
     ],
-    fitTitle: "Prepare a brief before comparing prices",
+    fitTitle: "Which one do you need?",
     fitIntro:
-      "This guide is for startups, small businesses, and founder-led teams that need a clear view of website development cost in India before starting a project.",
+      "Pick by what the site has to do, not by page count. Most small businesses need one of the first two.",
     fitBullets: [
-      "You need a credible website but do not know what budget range is realistic",
-      "You are comparing static website cost, dynamic website cost, and custom development cost",
-      "You want a site that is SEO-ready, mobile-friendly, and built around inquiries",
+      "A landing page ({price:landing-page-basic}) if you run ads or sell one main service and want one page that turns visitors into enquiries",
+      "A business website ({price:website}) if customers compare you on Google and need pages for each service, about and contact",
+      "A custom quote if you need an online store, logins, a booking system or a content dashboard",
     ],
     includedTitle: "The work to include in a comparable estimate",
     includedBullets: [
@@ -641,18 +647,30 @@ export const intentLandingPages: IntentLandingPage[] = [
       "Use actual quote figures in a simple calculation. As an illustration only, a Rs. 20,000 build plus Rs. 4,000 of stated first-year recurring charges totals Rs. 24,000 before any separately applicable charges. These figures are not ReddyStack prices or a market benchmark; they show why the initial build fee is only part of the comparison.",
       "When the total is too high, reduce a named part of the scope: fewer page types, ready-to-use content or a simpler workflow. Keep the requirements that make the release usable, including mobile checks, working forms and clear ownership. Ask for a revised quote showing exactly what changed."
     ],
-    pricingTitle: "Pricing guidance",
+    pricingTitle: "Website prices",
     pricingText:
-      "ReddyStack provides a custom quote after reviewing the brief. There is no single standard price for a landing page, store, redesign and custom application. Share the site or idea, required pages, available content, integrations and budget boundary to get a scope you can compare.",
-    finalCtaTitle: "Get a clear website scope before deciding the budget.",
+      "Our landing page is {price:landing-page-basic} and the business website is {price:website}, one time. The domain and hosting stay in your name, so you own them. Anything beyond the list, such as a store, logins or a dashboard, gets a written custom quote. The cards below come from our live price list.",
+    finalCtaTitle: "Get your website price in writing.",
     finalCtaText:
-      "If you want to understand the right website cost for your startup, small business, or service brand, share the project goal and ReddyStack will help shape a practical scope.",
+      "Tell us what the site needs to do and send any examples you like. Rahul replies with which option fits and the exact price.",
     faqItems: [
       {
-        question: "What is the average website development cost in India?",
+        question: "How much does a website cost in India?",
         answer:
-          "This page does not claim a verified market average. Quotes vary with content, page types, functionality, migration and support. Prepare one brief, request itemised proposals and compare the total first-year cost as well as the build fee.",
+          "With ReddyStack, a landing page is {price:landing-page-basic} and a business website with up to 5 pages is {price:website}, one time. Other providers vary widely, so compare itemised quotes written for the same brief.",
         some_features: ["Website Cost", "India Pricing", "Business Website"],
+      },
+      {
+        question: "How much does a landing page cost in India?",
+        answer:
+          "Ours is {price:landing-page-basic} one time: headline and offer, WhatsApp, call and form buttons, every enquiry sent to your phone, SEO basics and speed work.",
+        some_features: ["Landing Page", "Lead Generation"],
+      },
+      {
+        question: "How much does a 5-page business website cost?",
+        answer:
+          "Ours is {price:website}: up to 5 pages, an enquiry form, WhatsApp and call buttons, every enquiry sent to your phone, and basic SEO.",
+        some_features: ["Business Website", "5 Pages"],
       },
       {
         question: "What is the difference between static website cost and dynamic website cost?",
@@ -661,27 +679,31 @@ export const intentLandingPages: IntentLandingPage[] = [
         some_features: ["Static Website", "Dynamic Website", "Custom Scope"],
       },
       {
-        question: "How much does a landing page cost in India?",
-        answer:
-          "A focused landing page often starts lower than a full website, but pricing still depends on copy, design detail, forms, tracking, and whether it needs SEO or ad-campaign support.",
-        some_features: ["Landing Page", "Lead Generation", "Tracking"],
-      },
-      {
         question: "Why do website design charges vary between developers?",
         answer:
           "Charges vary because some quotes include only design and build, while others include content structure, SEO basics, speed work, forms, analytics, launch support, and revision time.",
         some_features: ["Design Charges", "SEO Setup", "Launch Support"],
       },
       {
-        question: "Can ReddyStack help choose the right website budget?",
+        question: "Are there yearly costs after the website is live?",
         answer:
-          "Yes. ReddyStack can review the goal, pages, features, and launch timeline, then suggest a practical scope that avoids both underbuilding and unnecessary overbuilding.",
-        some_features: ["Clear Scope", "Founder-led", "Practical Budget"],
+          "Domain and hosting renew every year and are paid to the provider. SEO ({price:seo} a month) and Meta ads management ({price:meta-ads} a month) are optional.",
+        some_features: ["Renewals", "Optional Services"],
       },
     ],
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "kalyamram",
+    priceSlugs: ["landing-page-basic", "website"],
+    areaServed: "India",
+    updatedAt: "2026-12-05",
+    keywords: [
+      "website design cost in India",
+      "website cost in India",
+      "website price in India",
+      "landing page price",
+      "business website price",
+    ],
     heroImage: heroWebsite,
     accent: {
       primary: "#ffdb59",
@@ -898,7 +920,7 @@ export const intentLandingPages: IntentLandingPage[] = [
     metaDescription:
       "Founder-led affordable website development for startups that need SEO-ready structure, sharp positioning, and a practical launch path.",
     eyebrow: "Startup Website Landing Page",
-    shortTitle: "Affordable website development",
+    shortTitle: "affordable website development for startups",
     headline: "A focused first website for your startup.",
     intro:
       "Launch a startup website that explains the current product or service, its intended customer and the next useful action. ReddyStack keeps the first scope focused on what the business can truthfully offer today.",
@@ -983,91 +1005,107 @@ export const intentLandingPages: IntentLandingPage[] = [
   {
     slug: "seo-website-development-for-small-businesses",
     path: "/seo-services",
-    navLabel: "SEO Services for Small Businesses",
-    metaTitle: "SEO Services for Small Businesses | ReddyStack",
+    navLabel: "SEO Packages in India",
+    metaTitle: "SEO Packages in India: {price:seo} a Month | ReddyStack",
     metaDescription:
-      "SEO services for small businesses that need better visibility, clearer service pages, and founder-led practical delivery.",
-    eyebrow: "Search-Focused Service Page",
-    shortTitle: "SEO services for small businesses",
-    headline: "SEO services for small businesses that need visibility and clearer lead flow.",
+      "One fixed SEO package for Indian small businesses: {price:seo} a month for your Google Business Profile, on-page SEO, rank tracking and a monthly report.",
+    eyebrow: "SEO packages, India",
+    shortTitle: "SEO packages in India",
+    headline: "SEO packages in India: one plan, {price:seo} a month.",
     intro:
-      "ReddyStack provides SEO services for small businesses that want stronger search visibility, cleaner service-page structure, and a more direct route from discovery to inquiry.",
+      "Most SEO packages in India hide the price until a sales call. Ours is public: {price:seo} a month for your Google Business Profile, on-page SEO on the pages that should bring enquiries, rank tracking and a plain monthly report. You deal with Rahul Reddy, the founder, from the first message.",
     heroHighlights: [
-      "Search-ready page structure from the start",
-      "Better service-page clarity for real buyers",
-      "Hyderabad-based, serving India and worldwide",
+      "{price:seo} a month, shown before you ask",
+      "Google Business Profile, pages and rankings",
+      "A written report every month",
     ],
-    fitTitle: "When service pages need more clarity",
+    fitTitle: "Who this SEO package suits",
     fitIntro:
-      "If the website should help people discover your services, understand what you do quickly, and contact you with higher intent, the build needs stronger SEO structure and better page planning from day one.",
+      "It is built for local and small businesses that want more calls and enquiries from Google, not a long audit that nobody reads.",
     fitBullets: [
-      "Small businesses with multiple services or offers",
-      "Teams that want organic growth without messy page architecture",
-      "Brands replacing unclear websites with a more useful acquisition asset",
+      "Clinics, shops, salons, coaches, restaurants and service firms that customers find on Google Maps and search",
+      "Owners who want one clear monthly price instead of a custom proposal",
+      "Businesses that already have a website, or get one from us (landing page {price:landing-page-basic}, business website {price:website})",
     ],
-    includedTitle: "What the service usually includes",
+    includedTitle: "What the monthly SEO package includes",
     includedBullets: [
-      "Keyword-aware service page planning and cleaner page hierarchy",
-      "Conversion-focused copy structure, CTAs, and inquiry paths",
-      "On-page SEO setup, technical hygiene, and performance tuning",
-      "Responsive execution that keeps the message clear on mobile and desktop",
+      "Google Business Profile: categories, services, photos and business details checked and kept current.",
+      "On-page SEO: titles, headings, page text and internal links on the pages that should bring enquiries.",
+      "Technical checks: speed, mobile layout and indexing problems shown in Search Console, fixed where we have access to the site.",
+      "Rank tracking for the searches that matter to your business, checked every month.",
+      "A plain monthly report: what was done, where you rank, and what comes next.",
     ],
-    processTitle: "How the work is approached",
+    processTitle: "How a month of SEO works",
     processSteps: [
       {
-        label: "01. Search intent",
-        text: "Map what buyers are likely searching for and decide which pages deserve dedicated visibility.",
+        label: "01. Fix the basics",
+        text: "The first month sets up or cleans up your Google Business Profile and fixes the pages that should bring enquiries.",
       },
       {
-        label: "02. Structure",
-        text: "Build a page system that supports rankings, trust, and conversion instead of forcing everything onto one page.",
+        label: "02. Track the right searches",
+        text: "We agree the searches your customers actually use and track where you rank for each one.",
       },
       {
-        label: "03. Conversion",
-        text: "Tighten the site so visitors can understand the offer quickly and move toward contact with less hesitation.",
+        label: "03. Report and repeat",
+        text: "Each month you get a written report with what changed and what we will work on next.",
       },
     ],
-    whyTitle: "Give each useful service a page that answers the buyer",
+    whyTitle: "What to expect from SEO, honestly",
     whyParagraphs: [
-      "List the services customers actually ask for and the places you can serve. Group overlapping topics where one page can answer them properly. A separate page makes sense when the service or customer question is distinct; repeating the same text with another location name adds little useful information.",
-      "A service page should cover the work, who it suits, the process, exclusions and a realistic next step. Use real business details and available evidence. A clear description of what you do is more useful than repeatedly calling the business the best or leading provider.",
-      "Review technical access alongside the content. Important pages should be available, linked from relevant parts of the site and represented by the intended canonical address. Search Console can help investigate discovery and indexing, but submitting a sitemap or requesting indexing does not force Google to include a page.",
-      "Measure relevant queries, page visibility, clicks and successful enquiries over a period appropriate to the traffic. Separate the completion of SEO work from its eventual search outcome. For eligible businesses, Google Business Profile and accurate local details can form another part of the scope; online-only businesses need a different approach."
+      "SEO is slow. First movement usually shows in 4 to 8 weeks, and competitive searches take longer. Nobody can promise a position on Google, and we do not.",
+      "For a local business, the Google Business Profile often brings calls sooner than the website, because it shows on Maps and in the map box above the normal results. That is why the package starts there. If customers never visit your address, the profile is set up as a service-area business.",
+      "Compare SEO packages by what is done each month, not by how many keywords are promised. Ask who does the work, what the report shows, and whether you keep access to your profile and website. With us, both stay in your name.",
+      "If you need enquiries this week, pair SEO with ads while rankings grow: Meta ads management is {price:meta-ads} a month, and the ad spend is paid by you directly to Meta.",
     ],
-    pricingTitle: "Pricing approach",
+    pricingTitle: "SEO package price",
     pricingText:
-      "The scope may be an audit, implementation on existing pages, a new site or ongoing support. Price depends on the pages, content gaps, technical condition and genuine business locations. Agree who implements recommendations and what reporting is included; rankings and enquiry volumes are not guaranteed.",
-    finalCtaTitle: "Turn your website into a cleaner visibility and inquiry asset.",
+      "SEO is {price:seo} a month. The cards below come straight from our live price list, so this page always shows the current figures.",
+    finalCtaTitle: "Start your SEO package.",
     finalCtaText:
-      "If your small business needs stronger SEO page structure and clearer service positioning, start with a scoped website plan.",
+      "Tell us your business, your city and the searches you want to show up for. Rahul replies with what the first month will cover.",
     faqItems: [
       {
-        question: "Do small businesses really need SEO-ready service pages?",
+        question: "How much does SEO cost per month in India?",
         answer:
-          "Yes. Service pages help search engines understand what you offer and help buyers land on the exact page that answers their question.",
-        some_features: ["Service Pages", "Search Visibility", "Lead Intent"],
+          "Our SEO package is {price:seo} a month. Prices across India vary widely, so compare what is done each month, who does the work and what the report shows.",
+        some_features: ["SEO Price", "Monthly Package", "India"],
       },
       {
-        question: "Is this different from just redesigning the website?",
+        question: "What is included in the SEO package?",
         answer:
-          "Yes. The focus is not only visual improvement. The build also improves page structure, search relevance, and conversion clarity.",
-        some_features: ["Structure", "Search Relevance", "Conversion"],
+          "Your Google Business Profile, on-page SEO on your key pages, technical checks in Search Console, rank tracking and a written monthly report. Paid ads are not included.",
+        some_features: ["Google Business Profile", "On-page SEO", "Monthly Report"],
       },
       {
-        question: "Can this work for businesses outside Hyderabad?",
+        question: "How long does SEO take to work?",
         answer:
-          "Yes. ReddyStack is based in Hyderabad but supports businesses across India and international markets through remote-first delivery.",
-        some_features: ["Hyderabad", "India", "International"],
+          "First movement usually shows in 4 to 8 weeks. Competitive searches take longer. No one can guarantee a ranking, and we do not.",
+        some_features: ["Timeline", "No Guarantees"],
+      },
+      {
+        question: "Do you do local SEO for my city?",
+        answer:
+          "Yes. We set up your Google Business Profile and pages for the city and areas you serve. If customers never visit your address, the profile is set up as a service-area business.",
+        some_features: ["Local SEO", "Google Maps"],
+      },
+      {
+        question: "Do you work with businesses outside India, or with agencies?",
+        answer:
+          "Yes. Businesses in the US, UK, UAE, Canada and Singapore see prices in their own currency on their country page. Agencies that want to outsource SEO work can ask for a custom quote.",
+        some_features: ["International", "Agencies"],
       },
     ],
     relatedServiceSlug: "seo-local-seo",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "reelsxpress",
+    priceSlugs: ["seo", "meta-ads"],
+    areaServed: "India",
+    updatedAt: "2026-12-05",
     keywords: [
-      "SEO services for small businesses",
-      "SEO services in India",
-      "SEO services in Hyderabad",
-      "SEO website development",
+      "SEO packages India",
+      "SEO price in India",
+      "monthly SEO packages",
+      "local SEO services",
       "small business SEO services",
     ],
     heroImage: heroWebsite,
@@ -1293,6 +1331,118 @@ export const intentLandingPages: IntentLandingPage[] = [
       glow: "rgba(210, 237, 122, 0.24)",
     },
   },
+  {
+    slug: "website-and-seo-services-hyderabad",
+    path: "/website-and-seo-services-hyderabad",
+    navLabel: "Websites and SEO in Hyderabad",
+    metaTitle: "SEO and Website Design Services in Hyderabad | ReddyStack",
+    metaDescription:
+      "Hyderabad-based SEO and website design for local businesses: websites from {price:landing-page-basic}, SEO {price:seo} a month. Talk to us in English, Hindi or Telugu.",
+    eyebrow: "Hyderabad",
+    shortTitle: "websites and SEO in Hyderabad",
+    headline: "SEO and website design for Hyderabad businesses, from a Hyderabad founder.",
+    intro:
+      "ReddyStack is run by Rahul Reddy in Hyderabad. If your customers look for you on Google or Maps, this is the work: a fast website that turns visits into calls and WhatsApp chats, and monthly SEO that keeps you showing up. Prices are public, and you can talk to us in English, Hindi or Telugu.",
+    heroHighlights: [
+      "Same city and time zone; Telugu, Hindi or English",
+      "Websites from {price:landing-page-basic}, SEO {price:seo} a month",
+      "You own the site, the domain and your Google profile",
+    ],
+    fitTitle: "Who we work with in Hyderabad",
+    fitIntro:
+      "Businesses whose customers are nearby and search before they call or walk in.",
+    fitBullets: [
+      "Clinics, dentists and diagnostic centres that people search for by area, like \"dentist in Kukatpally\"",
+      "Salons, gyms, coaching institutes and restaurants that live on Google Maps reviews",
+      "Real estate, interiors and home service firms that need enquiries from across the city",
+      "Hyderabad startups that need a landing page live within a week",
+    ],
+    includedTitle: "What we do for Hyderabad businesses",
+    includedBullets: [
+      "Your Google Business Profile set up or cleaned up for your real address and the areas you serve, such as Madhapur, Gachibowli, Kondapur, Kukatpally, Ameerpet or Dilsukhnagar.",
+      "A website or landing page with WhatsApp, call and form buttons, and every enquiry sent to your phone.",
+      "Local SEO for the searches your Hyderabad customers use, with rankings tracked every month.",
+      "Meta ads aimed at Hyderabad or chosen areas if you want enquiries while SEO grows ({price:meta-ads} a month; ad spend paid to Meta).",
+    ],
+    processTitle: "How we work with Hyderabad businesses",
+    processSteps: [
+      {
+        label: "01. Talk",
+        text: "A WhatsApp chat or call in Telugu, Hindi or English about your business and the areas you serve.",
+      },
+      {
+        label: "02. Build",
+        text: "Your website or landing page goes live, and your profile and pages are set up for Hyderabad searches.",
+      },
+      {
+        label: "03. Grow",
+        text: "Monthly SEO with a written report: where you rank in Hyderabad and what comes next.",
+      },
+    ],
+    whyTitle: "Why Hyderabad businesses work with us",
+    whyParagraphs: [
+      "We work remotely, even inside Hyderabad: WhatsApp, calls and screen shares, in Telugu, Hindi or English, during your working day. There is no office to visit, so the price pays for the work.",
+      "Hyderabad searches are local. People type the area, not just the city, and Google shows a map box with three businesses above the normal results. Getting into that box depends on your Google Business Profile, your reviews and how close you are, so the profile comes first in our SEO work.",
+      "The prices are the same public prices we use across India: landing page {price:landing-page-basic}, business website {price:website}, SEO {price:seo} a month and Meta ads management {price:meta-ads} a month. There is no separate Hyderabad rate and no sales call needed to see them.",
+      "You own everything. The domain, the website and your Google Business Profile stay in your name, and you take them with you if you ever leave.",
+    ],
+    pricingTitle: "Prices for Hyderabad businesses",
+    pricingText:
+      "The same public prices as the rest of India, read from our live price list below.",
+    finalCtaTitle: "Tell us about your Hyderabad business.",
+    finalCtaText:
+      "Send your business name, your area and what you want more of: calls, WhatsApp chats or walk-ins. Rahul replies personally.",
+    faqItems: [
+      {
+        question: "Are you based in Hyderabad?",
+        answer:
+          "Yes. Rahul Reddy runs ReddyStack from Hyderabad. The work is done remotely, so there is no office to visit; we talk on WhatsApp, phone and video calls.",
+        some_features: ["Hyderabad", "Founder-led"],
+      },
+      {
+        question: "Can you help my business show on Google Maps in my area?",
+        answer:
+          "Yes, that is part of the SEO package: your Google Business Profile, categories, services, photos and area details. No one can promise a spot in the map box; it depends on reviews, distance and competition, and the monthly report tells you honestly where you stand.",
+        some_features: ["Google Maps", "Local SEO"],
+      },
+      {
+        question: "Can I talk to you in Telugu?",
+        answer: "Yes. You can talk to us in Telugu, Hindi or English.",
+        some_features: ["Telugu", "Hindi", "English"],
+      },
+      {
+        question: "How much does a website cost in Hyderabad?",
+        answer:
+          "With us, a landing page is {price:landing-page-basic} and a business website with up to 5 pages is {price:website}, one time. SEO is {price:seo} a month.",
+        some_features: ["Website Price", "SEO Price"],
+      },
+      {
+        question: "Do you only work with Hyderabad businesses?",
+        answer:
+          "No. We work with businesses across India and in the US, UK, UAE, Canada and Singapore. This page is about Hyderabad because that is where we are based.",
+        some_features: ["India", "International"],
+      },
+    ],
+    relatedServiceSlug: "seo-local-seo",
+    relatedBlogSlug: "how-seo-websites-help-startups-get-better-leads",
+    relatedProjectSlug: "reelsxpress",
+    priceSlugs: ["landing-page-basic", "website", "seo", "meta-ads"],
+    areaServed: "Hyderabad",
+    updatedAt: "2026-12-05",
+    keywords: [
+      "SEO services in Hyderabad",
+      "website development company in Hyderabad",
+      "website designers in Hyderabad",
+      "local SEO services in Hyderabad",
+      "SEO company in Hyderabad",
+    ],
+    heroImage: heroWebsite,
+    accent: {
+      primary: "#00cc97",
+      secondary: "#121212",
+      glow: "rgba(0, 204, 151, 0.24)",
+    },
+  },
 ];
 
 export type IntentLandingPageSlug = (typeof intentLandingPages)[number]["slug"];
@@ -1300,6 +1450,16 @@ export type { IntentLandingPage };
 
 export function getIntentLandingPage(slug: IntentLandingPageSlug) {
   return intentLandingPages.find((page) => page.slug === slug);
+}
+
+/** The page with every {price:<slug>} filled from the admin price list. */
+export function fillPrices(page: IntentLandingPage, services: Service[] | null): IntentLandingPage {
+  return fillPriceText(page, services);
+}
+
+/** The live services a page shows as price cards, in price-list order. */
+export function pageServices(page: IntentLandingPage, services: Service[] | null): Service[] {
+  return (services ?? []).filter((s) => page.priceSlugs?.includes(s.slug));
 }
 
 function buildHighlightTitle(shortTitle: string): [string, string] {
@@ -1341,8 +1501,8 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
     metaDescription: page.metaDescription,
     heroImage: page.heroImage,
     presentation: {
-      faqTitle: `Questions About ${page.shortTitle}`,
-      faqDescription: `Clear answers for teams exploring ${page.shortTitle.toLowerCase()} with ReddyStack.`,
+      faqTitle: `Questions about ${page.shortTitle}`,
+      faqDescription: `Clear answers for teams exploring ${page.shortTitle} with ReddyStack.`,
       faqHighlights: conciseHighlights.slice(0, 3),
     },
     answerSections: [
@@ -1369,6 +1529,7 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
       ...(page.relatedServiceSlug === 'seo-websites' ? [{ title: 'Website development guides and checklists', path: '/blog/website-development' }] : []),
       ...(page.relatedServiceSlug === 'seo-local-seo' ? [{ title: 'SEO & Local SEO guides', path: '/blog/seo-local-seo' }] : []),
       ...(page.slug === 'ppc-audit' ? [{ title: 'Google Ads audit checklist', path: '/blog/google-ads/google-ads-audit-checklist' }, { title: 'Facebook Ads audit checklist', path: '/blog/meta-ads/facebook-ads-audit-checklist' }] : []),
+      ...(page.areaServed === 'India' ? [{ title: 'Based in Hyderabad? Websites and SEO in Hyderabad', path: '/website-and-seo-services-hyderabad' }] : []),
       ...(relatedBlog ? [{ title: 'Guide: ' + relatedBlog.title, path: relatedBlog.path }] : []),
       ...(project ? [{ title: 'Development example: ' + project.title, path: project.path }] : []),
     ],
@@ -1422,7 +1583,7 @@ export function buildIntentLandingPageMetadata(page: IntentLandingPage): Metadat
   };
 }
 
-export function buildIntentLandingPageSchema(page: IntentLandingPage) {
+export function buildIntentLandingPageSchema(page: IntentLandingPage, prices: Service[] = []) {
   const canonicalUrl = buildCanonicalUrl(page.path);
   const serviceId = `${canonicalUrl}#service`;
   const breadcrumbId = `${canonicalUrl}#breadcrumb`;
@@ -1458,7 +1619,20 @@ export function buildIntentLandingPageSchema(page: IntentLandingPage) {
         serviceType: page.shortTitle,
         description: page.metaDescription,
         url: canonicalUrl,
-        areaServed: "Worldwide",
+        areaServed: page.areaServed ?? "Worldwide",
+        ...(prices.length
+          ? {
+              offers: prices.map((p) => ({
+                "@type": "Offer",
+                name: p.name,
+                price: p.base_price,
+                priceCurrency: p.currency,
+                ...(p.billing_type === "monthly"
+                  ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.base_price, priceCurrency: p.currency, unitText: "MONTH" } }
+                  : {}),
+              })),
+            }
+          : {}),
         audience: {
           "@type": "Audience",
           audienceType: "Startups, creators, small businesses, founders, and online-first teams",

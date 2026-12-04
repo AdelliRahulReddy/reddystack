@@ -10,6 +10,8 @@ import ProjectCard from '@/components/blocks/ProjectCard';
 import SectionHead from '@/components/blocks/SectionHead';
 import { getPortfolioProject, type PortfolioProject } from '@/data/PortfolioProjectsData';
 import type { ServiceDetail } from '@/data/ServiceDetailData';
+import type { Service } from '@/types/database';
+import ServicesPricingView from './ServicesPricingView';
 
 // Development examples for build services. Ad and creative services get none:
 // the portfolio shows development work, not campaign results.
@@ -25,6 +27,8 @@ type Props = {
   next: ServiceDetail;
   /** Service whose examples apply (intent pages point at their parent service). */
   illustrationSlug?: string;
+  /** Live price-list cards shown under the price note. */
+  prices?: Service[];
 };
 
 function BulletList({ items }: { items: string[] }) {
@@ -41,7 +45,7 @@ function BulletList({ items }: { items: string[] }) {
 }
 
 /** Service and search-intent pages: what it is, scope, steps, price note, examples, questions, enquiry. */
-export default function ServiceDetailView({ service, previous, next, illustrationSlug }: Props) {
+export default function ServiceDetailView({ service, previous, next, illustrationSlug, prices = [] }: Props) {
   const exampleSlug = illustrationSlug ?? service.slug;
   const contactHref = `/contact?${new URLSearchParams({ service: service.contactService || service.slug, source: service.path })}`;
 
@@ -115,6 +119,7 @@ export default function ServiceDetailView({ service, previous, next, illustratio
               <div className="mt-6"><TextLink href="/pricing">See every public price</TextLink></div>
             </div>
           </div>
+          {prices.length > 0 && <div className="mt-10"><ServicesPricingView services={prices} /></div>}
         </section>
       )}
 

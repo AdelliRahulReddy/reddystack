@@ -1,0 +1,57 @@
+seed	keyword	intent	volume	kd	cpc_usd
+website design	website designer near me	T	4400	28	0.55
+website design	healthcare website design agency	I	1000	14	0.00
+website design	website design company in madurai		1000	16	0.31
+website design	website design in madurai	C	1000	17	0.31
+website design	b2b website design	I	880	24	0.36
+website design	website design company in bhubaneswar	C	880	19	0.51
+website design	website design cost in india	I	880	17	0.26
+website design	website design in patna	C	880	13	0.26
+website design	website design india price	I	880	7	0.26
+website design	website designer in chandigarh	C	880	17	0.58
+website design	website designing company in chandigarh	C	880	14	0.58
+website design	jewelry website design	C	720	23	0.28
+website design	travel website design	I	720	27	0.32
+website design	website design company in vadodara	C	720	17	0.40
+website design	website designer in jaipur	C	720	10	0.70
+website design	website designing company in gurgaon	C	720	29	1.39
+website design	real estate website design	I	590	28	0.33
+website design	responsive website design india	I	590	8	0.00
+website design	website design in bhopal	C	590	10	0.64
+website design	website designer in gurgaon	C	590	17	0.83
+website design	website designers in hyderabad		590	18	0.76
+website design	website designing company in lucknow	C	590	29	0.42
+website design	school website design	I	480	17	0.19
+website design	website design near me	T	480	23	0.56
+website design	website designing in lucknow	C	480	12	0.45
+website design	digital marketing website design	C	390	27	0.32
+website design	ophthalmology website design agency	I	390	10	0.00
+website design	website design company in ahmedabad	C	390	15	0.48
+website design	website design company in nagpur	C	390	9	0.53
+seo services	affordable local seo services	I	3600	14	0.00
+seo services	professional seo services in mumbai	C	2400	24	1.86
+seo services	local seo services	C	1900	24	0.80
+seo services	local seo services in hyderabad	C	1300	22	0.00
+seo services	seo services in hyderabad	C	1300	23	0.54
+seo services	ecommerce seo services	I	1000	11	1.15
+seo services	small business seo services	I	1000	28	0.67
+seo services	seo services in ahmedabad	C	1000	23	1.04
+seo services	best seo services in hyderabad	C	720	12	0.59
+seo services	seo services in noida	C	720	11	0.66
+seo services	best ecommerce seo services in india	C	590	9	0.00
+seo services	local seo services india	C	590	21	0.35
+seo services	outsource seo services india	IC	590	6	0.00
+seo services	real estate seo services	I	590	10	1.15
+seo services	affordable seo services	IC	480	20
+seo services	best seo services in india	C	480	25
+seo services	healthcare seo services	I	480	11
+seo services	enterprise seo services	I	390	10
+seo services	affordable seo services for small business	IC	320	13
+seo services	dental seo services	I	320	10
+seo services	dentist seo service	C	320	17
+seo services	seo content writing services	C	320	16
+ads agency	google ads agency	I	1600	14	0.71
+ads agency	google ads agency in india	C	320	17	0.81
+ads agency	instagram ad agency	I	210	23	0.35
+ads agency	facebook ad agency near me	T	170	14	0.31
+ads agency	facebook ad agency	I	140	20	0.41

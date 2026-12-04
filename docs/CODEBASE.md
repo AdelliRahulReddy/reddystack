@@ -29,13 +29,13 @@ The portfolio documents development work, including client projects and internal
 | Homepage FAQs and FAQ schema input | `src/data/HomeFaqData.ts` |
 | Eight historical articles | `src/data/BlogPostsData.ts` |
 | 57 guides, six topic hubs, founder profile | `src/data/seo-pages.json`, `SeoPagesData.ts` |
-| 14 intent landing pages | `src/data/IntentLandingPagesData.ts` |
+| 15 intent landing pages | `src/data/IntentLandingPagesData.ts` |
 | Six development projects | `src/data/PortfolioProjectsData.ts` |
 | Privacy, terms, revision policy | `src/data/TrustPagesData.ts` |
 
 ## Routes
 
-The sitemap has 118 canonical public URLs (2026-12-04, after publishing /us and /ca): content pages plus six country hubs (`/in`, `/ae`, `/us`, `/uk`, `/ca`, `/sg`).
+The sitemap has 119 canonical public URLs (2026-12-05, after adding /website-and-seo-services-hyderabad): content pages plus six country hubs (`/in`, `/ae`, `/us`, `/uk`, `/ca`, `/sg`).
 
 - All pages live in the `src/app/(site)` route group; the group name is not part of the URL.
 - Core: `/`, `/about`, `/service`, `/portfolio`, `/blog`, `/contact`, `/pricing`, `/privacy-policy`, `/terms`, `/revision-policy`.
@@ -44,6 +44,7 @@ The sitemap has 118 canonical public URLs (2026-12-04, after publishing /us and 
 - Articles/hubs: `/blog/[slug]`; guides: `/blog/[slug]/[article]`.
 - `/blog?q=...` performs server-side search over old articles and new guides; `/blog?category=` filters articles. Results are noindex and retain the archive canonical.
 - Intent pages render `ServiceDetailView` through `buildIntentServiceDetail`, illustrated by their parent service.
+- Intent pages with `priceSlugs` (/seo-services, /how-much-does-a-website-cost-in-india, /website-and-seo-services-hyderabad) load through `src/lib/pricedIntentPage.ts`: `{price:<slug>}` in their text becomes the live Admin price, and those services show as price cards and Offer schema. Admin saves revalidate them like /pricing.
 - `next.config.js` handles old URLs. `/social-media-marketing` redirects to `/service`. Unknown paths render `src/app/not-found.tsx`.
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt` derive from shared site/content data.
 
