@@ -187,3 +187,16 @@
   Checked live: /au /nz /ie 404, /us /ca 308 to /, sitemap 113 URLs, hubs and
   hreflang group, no rupees on /contact?source=/ae; check-seo-routes and
   check-ui-contracts pass against https://www.reddystack.com.
+- 2026-12-04: deployed the light redesign (commit f1837e6, pushed to
+  origin/cloudflare-migration) to reddystack.com. Worker version
+  8de001cd-08ed-4db3-bb4d-a38bc195b0be; rollback target is the morning's
+  dacb2612-1c6c-4ed6-a0cf-c4598085db63 (`npx wrangler rollback <id>`).
+  All checks passed on the local Worker first. Checked live: home, /in, the
+  hubs, /services, /process, /pricing, /contact and /works return 200, /au
+  404, /us 308; check-seo-routes and check-ui-contracts pass against
+  https://www.reddystack.com. The deploy fails with EPERM on .open-next if
+  the local Worker preview is still running: stop it first.
+- 2026-12-04: sitemap gains /calculator, /process and /faq (113 -> 116 URLs).
+  `npm audit fix` (no --force) cleared the critical cross-spawn and the high
+  findings; 4 moderate remain in terser under @opennextjs/aws, whose only fix
+  is a breaking downgrade of @opennextjs/cloudflare, so left as is.

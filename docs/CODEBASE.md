@@ -35,7 +35,7 @@ The portfolio documents development work, including client projects and internal
 
 ## Routes
 
-The sitemap has 113 canonical public URLs (checked 2026-12-03): content pages plus four country hubs (`/in`, `/ae`, `/uk`, `/sg`).
+The sitemap has 116 canonical public URLs (checked 2026-12-04, after adding /calculator, /process and /faq): content pages plus four country hubs (`/in`, `/ae`, `/uk`, `/sg`).
 
 - All pages live in the `src/app/(site)` route group; the group name is not part of the URL.
 - Core: `/`, `/about`, `/service`, `/portfolio`, `/blog`, `/contact`, `/pricing`, `/privacy-policy`, `/terms`, `/revision-policy`.
