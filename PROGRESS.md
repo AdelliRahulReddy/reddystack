@@ -224,7 +224,9 @@
   and Offer schema. Earlier deploy a6d373dc (2026-12-04, price list + US/CA
   hubs) is live. Commit 3de2139 pushed and deployed 2026-12-05 (version
   79d09a93-d26c-4e7c-a67a-9dccf259a17a); live checks pass on 119 URLs.
-- 2026-12-05 (later, not deployed yet): SEO length pass and keyword wording.
+- 2026-12-05 (later): SEO length pass and keyword wording. Commit be41a35
+  deployed 2026-12-05 (version a94ba0af-f056-49e8-9219-59c25c3fe7aa); live
+  checks pass on 119 URLs. Cloudflare "Always Use HTTPS" turned on (owner OK).
   All 119 titles now fit 25-65 characters and descriptions 70-165 (scratch
   audit: no issues). Country hubs retargeted from the research: /ae "website
   design and SEO in Dubai and Abu Dhabi", /us "affordable web design", /uk
