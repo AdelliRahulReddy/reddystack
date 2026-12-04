@@ -73,7 +73,7 @@ export default function ContactView({ choices, settings, initialService, sourceP
               <ol className="mt-3 grid gap-3">
                 {next.map((n, i) => (
                   <li key={n.t} className="grid grid-cols-[auto_1fr] gap-3">
-                    <span className="font-display text-xl font-semibold text-action-text">{i + 1}</span>
+                    <span className="heading-6 text-action-text">{i + 1}</span>
                     <span><span className="block font-semibold text-text">{n.t}</span><span className="text-sm text-muted">{n.d}</span></span>
                   </li>
                 ))}

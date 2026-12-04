@@ -11,20 +11,30 @@
   buttons, WhatsApp button always visible, forms short (name, business,
   phone, what you need, message).
 
-## Design direction (decided: dark, owner's word 2026-12-03; replaces the 2026-10-25 light look)
+## Design direction (decided: light, owner's word 2026-12-04; replaces the 2026-12-03 dark look)
 - Brand palette, the same on the website and Instagram: Cream `#F6F1E8`,
   Soft Lavender `#ECE6FF`, Charcoal `#1F1D24`, Brand Purple `#7B4DF0`,
   Lime `#C8F56A`.
-- One dark system on every public page, country pages included, built to
-  the landing-page-design skill: near black page `#131217`, cards `#1C1A22`,
-  raised surfaces `#26232E`, cream text `#F6F1E8`, muted text `#B4AEC0`,
-  one purple fill on buttons (white text, 5:1), and a light purple `#B49BFF`
-  for accent text and links. Lime is a highlight only (label pills, check
-  marks, the floating WhatsApp button), always with charcoal text on it.
-  Every background is flat: no gradients, glows or decorative shapes. The
-  one gradient is the hero H1 text (white to `#9B9B9B`, `text-hero-gradient`).
-  Cards are lifted by a faint white ring plus a black shadow.
-- Type: Manrope only (400 to 700, never heavier than bold). Fixed named
+- One light system on every public page (reference: a courier site shot the
+  owner picked; we borrow the feel, never its content): warm off-white page
+  `#FBF9F5`, white cards `#FFFFFF`, lavender panels `#F1ECFF`, near black text
+  `#16141A`, muted text `#57525F`, hairlines `#E7E1D8`. Purple `#7B4DF0` fills
+  buttons (white text); accent text and links use `#6C3FE6` (passes 4.5:1 on
+  white and the page). Lime is a highlight only (pills and checks on purple and charcoal panels),
+  always with charcoal on it; never a fill on the light page (1.1:1). The
+  floating WhatsApp button is WhatsApp green `#25D366` with a near black icon.
+  Every background is flat: no gradients or glows.
+  Cards are lifted by a faint charcoal ring plus one soft drop shadow
+  (`.card-soft` = `shadow-card`); floating things use `shadow-float`. The footer and the
+  7 day plan panel stay charcoal; the closing enquiry panel stays purple.
+- Headlines are bold black (800) with the last word in purple on the homepage
+  hero only. Generated 3D pictures (soft clay style, purple and white, warm
+  off-white ground) carry the look: the homepage hero, each service card, the
+  "every enquiry" panel, and the page heroes of /services, /process and the
+  country hubs (`PageHero` `scene`). Pictures sit in `public/assets/img/home/`
+  as WebP and use `img-fade` so their edges melt into the page. A sample
+  message card on the hero picture carries a visible "Example" label.
+- Type: Manrope only (400 to 800; 800 for heading 1 and 2 only). Fixed named
   styles in `src/styles/globals.css`: `heading-1..6`, `title-1..5`,
   `body-1..6`, `button-lg/md/sm/xsm`, `caption-1..5`. Heading 1 is 36/48/60px
   and heading 2 is 30/36/48px at 0/768/1024px; the rest are fixed steps.
@@ -33,13 +43,12 @@
 - Spacing uses Tailwind steps only (0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20,
   24); sections are 64px, 96px from 1024px. Radii are Tailwind steps (sm 4,
   md 6, lg 8, xl 12, 2xl 16, 3xl 24); cards and panels use 24px.
-- Shared pieces: `.card-soft` (flat dark card, radius 24), `.pill-label`
+- Shared pieces: `.card-soft` (white card with a soft shadow, radius 24), `.pill-label`
   (small pill over a section title; `SectionHead` `eyebrow`, `center`),
   `.icon-tile` (48px raised square, purple icon). Icons are Phosphor regular
   paths copied inline in `LineIcon` (no icon package).
 - Coloured panels are rounded (24px) inside the page width: the purple offer
-  panel (Pricing) with a raised price card (`.band-light`, now a lighter dark
-  card), the dark plan panel on the homepage (`.band-dark`), and the purple
+  panel (Pricing) with a white price card (`.band-light`), the dark plan panel on the homepage (`.band-dark`), and the purple
   closing enquiry step. Bands re-point the same tokens, so components need no
   band colours.
 - Navigation floats: a rounded bar centred at the top on desktop, full width
@@ -48,8 +57,7 @@
 - Homepage order (owner's word 2026-12-03, landing-page-design A2): hero,
   the four services we run (website, SEO, Meta ads, automation; each card
   shows its lowest real price from the services table, automation says
-  "Included in the 7 day plan"), a large tagline whose words light up on
-  scroll, how it works in three steps (one slightly lighter band), proof
+  "Included in the 7 day plan"), the "every enquiry lands on your phone" panel, how it works in three steps, proof
   (client results once the owner sends numbers, the founder, the work), the
   7 day plan in the dark panel with "Your risk is covered" inside it, FAQ,
   and the purple closing panel with the same action as the top. One action
@@ -74,12 +82,14 @@
   labelled proof ("none of it is from ... yet"), FAQ and a quote step. One
   action: "Request a quote" (WhatsApp second). No prices, no local office or
   client claims.
-- Homepage hero (owner's word 2026-12-03: "too much info", no busy picture;
-  replaces the 3D story and the example cards): centred, server-rendered,
-  nothing fades in. One short H1 (`#home-title`, "Websites and ads that
-  bring you enquiries", hero text gradient), one sentence, one button, and
-  the four services named in a quiet row of icons (`aria-label="What we
-  run"`). No three.js, canvas or picture.
+- Homepage hero (owner's word 2026-12-04, replaces the centred text hero):
+  headline left, server-rendered, nothing fades in. H1 `#home-title`
+  ("Websites and ads that bring you enquiries", last word purple), one
+  sentence, one button, "See our work", and three plain facts
+  (`aria-label="How we work"`: live in 7 days, fixed price, you own it; no
+  counters). The generated shop scene sits on the right with the labelled
+  example enquiry card over it. The large scrolling tagline was removed; its
+  place is the lavender "Every enquiry lands on your phone" panel.
 - Plain words first: headlines say what the owner gets; offer names appear
   only as small labels. No hyphens or dashes in visible copy ("one time",
   "7 day"). Long article copy on the SEO pages was kept as it was.
@@ -99,7 +109,7 @@
   Dates in IST. No fake counters ("500+ happy clients" is banned — it would
   be a lie). No graphic eating the headline (the old site's exact fault).
   Body text and buttons pass 4.5:1 contrast. Brand Purple `#7B4DF0` is a
-  fill, not small text; accent text uses `#B49BFF`. Lime and lavender are never text.
+  fill, not small text; accent text uses `#6C3FE6`. Lime and lavender are never text.
 
 ## Pages (content order — the look of each section follows the skills)
 - Home: hero (site_content hero row) → Sprint box → services preview →

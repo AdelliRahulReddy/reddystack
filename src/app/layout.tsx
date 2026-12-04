@@ -9,9 +9,9 @@ import {
 import type { Metadata } from "next";
 import { Geist_Mono, Manrope } from "next/font/google";
 
-// One face for the whole site (landing-page-design: Manrope, nothing heavier than bold).
+// One face for the whole site (Manrope; 800 only for the big headings).
 const manrope = Manrope({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-manrope",

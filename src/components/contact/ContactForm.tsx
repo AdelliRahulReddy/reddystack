@@ -167,7 +167,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
             {choices.length > 0 && (
               <fieldset>
-                <legend className="font-display text-xl font-semibold tracking-[-0.02em]">What do you need?</legend>
+                <legend className="heading-6">What do you need?</legend>
                 <p className="mt-1 text-sm text-muted-foreground">Optional. Pick any that fit.</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {choices.map((c) => {
@@ -208,7 +208,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             </div>
 
             <fieldset>
-              <legend className="font-display text-xl font-semibold tracking-[-0.02em]">Budget range</legend>
+              <legend className="heading-6">Budget range</legend>
               <p className="mt-1 text-sm text-muted-foreground">{usdBudgets ? 'Optional. In US dollars, for the work only.' : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {(usdBudgets ? contactBudgetOptionsUsd : contactBudgetOptions).map((o) => {

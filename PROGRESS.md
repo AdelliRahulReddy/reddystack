@@ -180,3 +180,10 @@
   Checks: the three URLs must be 404 and absent from the sitemap; no page may
   carry clinic wording. Not checked first: Search Console clicks or
   backlinks for /au (no export).
+- 2026-12-04: deployed batches 4 to 5e plus the wrangler env.build fix
+  (commit 6161cc8, pushed to origin/cloudflare-migration) to reddystack.com.
+  Worker version dacb2612-1c6c-4ed6-a0cf-c4598085db63; rollback target
+  0133c463-15de-4a59-ba94-3aa5b8627134 (`npx wrangler rollback <id>`).
+  Checked live: /au /nz /ie 404, /us /ca 308 to /, sitemap 113 URLs, hubs and
+  hreflang group, no rupees on /contact?source=/ae; check-seo-routes and
+  check-ui-contracts pass against https://www.reddystack.com.

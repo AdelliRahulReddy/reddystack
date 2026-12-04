@@ -85,7 +85,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
     return (
       <div role="status" className="grid justify-items-start gap-4">
         <span className="grid size-12 place-items-center rounded-full bg-lime text-lime-ink">✓</span>
-        <h3 className="font-display text-2xl font-semibold tracking-[-0.02em]">Message sent.</h3>
+        <h3 className="heading-5">Message sent.</h3>
         <p className="text-muted-foreground">Thank you. Rahul reads every enquiry himself and will reply on WhatsApp or by phone.</p>
         <button type="button" onClick={() => setSent(false)} className="text-sm text-action-text underline underline-offset-4 hover:text-ivory">
           Send another enquiry

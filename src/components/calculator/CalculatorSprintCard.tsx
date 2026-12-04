@@ -23,12 +23,12 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
         </span>
         <span>
           <span className="block text-small font-semibold text-action-text">{planLabel}</span>
-          <span className="mt-1 block font-display text-xl font-semibold tracking-[-0.02em]">{offerHeadline}</span>
+          <span className="mt-1 block heading-6">{offerHeadline}</span>
           <span className="mt-1 block text-muted-foreground">{offerSentence}</span>
         </span>
       </button>
       <div className="mt-6 flex items-center justify-between gap-4">
-        <span className="font-display text-2xl font-semibold">{formatInr(bundle.fixed_price)}</span>
+        <span className="heading-5">{formatInr(bundle.fixed_price)}</span>
         <Badge>One time</Badge>
       </div>
       <p className="mt-3 text-sm text-muted-foreground">Ad spend is extra and paid directly to Meta, not to us.</p>

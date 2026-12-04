@@ -48,8 +48,6 @@ export const processSteps = [
 /** The one action, word for word the same at the top and the bottom of every page. */
 export const primaryCta = 'Get my free plan';
 
-/** The large tagline section (B11). Two lines, revealed word by word. */
-export const tagline = ['You run the business.', 'We bring the customers who want to talk to you.'] as const;
 
 /** How working with us goes, in three steps. The advance percentage comes from settings. */
 export const howSteps = [

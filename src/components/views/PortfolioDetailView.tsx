@@ -43,7 +43,7 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
         <ol className="mt-4 grid gap-2 min-[761px]:grid-cols-3">
           {project.heroStats.map((st, i) => (
             <li key={st.label} className="flex items-center gap-4 rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4">
-              <span className="font-display text-xl font-semibold text-action-text">{i + 1}</span>
+              <span className="heading-6 text-action-text">{i + 1}</span>
               <span className="font-semibold">{st.label}</span>
             </li>
           ))}
@@ -73,7 +73,7 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
               const [lead, ...rest] = pt.split(':');
               return (
                 <li key={pt} className="card-soft p-6">
-                  <span className="font-display text-2xl font-semibold text-action-text">{i + 1}</span>
+                  <span className="heading-5 text-action-text">{i + 1}</span>
                   {rest.length ? (
                     <>
                       <h3 className="mt-2 heading-6">{lead}</h3>

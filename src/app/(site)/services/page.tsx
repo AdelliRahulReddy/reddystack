@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ButtonLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
+import websiteScene from '@/assets/img/home/website.webp';
 import ContentUnavailable from '@/components/blocks/ContentUnavailable';
 import ServicesPricingView from '@/components/views/ServicesPricingView';
 import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
@@ -33,6 +34,7 @@ const ServicesPage = async () => {
           </>
         }
         actions={<ButtonLink href="/calculator">Work out my price</ButtonLink>}
+        scene={{ src: websiteScene, alt: 'A laptop showing a business website, with page sections floating around it' }}
       />
       <section aria-label="Services and prices" className="section bg-surface">
         {services ? <ServicesPricingView services={services} /> : <ContentUnavailable />}

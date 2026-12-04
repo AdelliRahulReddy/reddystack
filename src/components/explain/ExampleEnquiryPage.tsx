@@ -6,7 +6,7 @@ export default function ExampleEnquiryPage() {
     <figure>
       <div className="rounded-[var(--radius-card)] shadow-card bg-surface p-6 text-text sm:p-6" aria-hidden="true">
         <p className="text-xs font-medium text-muted">yourbusiness.in</p>
-        <p className="mt-3 font-display text-xl font-semibold leading-tight tracking-[-0.02em]">
+        <p className="mt-3 heading-6">
           Same-day AC repair in your area
         </p>
         <p className="mt-2 text-sm text-muted">Trained technicians, fixed visit charge, open 9 am to 9 pm.</p>

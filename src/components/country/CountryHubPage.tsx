@@ -3,6 +3,7 @@ import EnquiryStep from '@/components/blocks/EnquiryStep';
 import Faq from '@/components/blocks/Faq';
 import LineIcon from '@/components/blocks/LineIcon';
 import PageHero from '@/components/blocks/PageHero';
+import heroScene from '@/assets/img/home/hero.webp';
 import SectionHead from '@/components/blocks/SectionHead';
 import WorkShowcase from '@/components/work/WorkShowcase';
 import { hubCopy, hubServiceCopy } from '@/content/countryHubs';
@@ -62,6 +63,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
             <TextLink href={waHref} external>Chat on WhatsApp</TextLink>
           </>
         }
+        scene={{ src: heroScene, alt: 'A small shop with a laptop showing its website and a phone receiving customer messages' }}
         aside={
           <div className="card-soft p-6 lg:p-8">
             <p className="pill-label">Working with {copy.place}</p>

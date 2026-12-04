@@ -1,15 +1,15 @@
 /* ReddyStack design system.
-   Public site (light): cream ground, charcoal ink, lavender tint for cards and
-   sections, one purple fill on actions (white text), a darker purple for accent
-   text, lime as a highlight only.
+   Public site (light since 2026-12-04): warm off-white ground, white cards,
+   near-black ink, lavender tint for sections, one purple fill on actions
+   (white text), a darker purple for accent text, lime as a highlight only.
    Tokens are declared once below; the public site applies them through
    `.site-theme` (SiteChrome). /admin keeps the earlier values. */
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-/* The site is dark-only, so shadcn's dark: styles always apply. */
-@custom-variant dark (&:where(html, html *));
+/* Only /admin is dark (the public site is light since 2026-12-04), so shadcn's dark: styles apply off the public site only. */
+@custom-variant dark (&:where(html:not(:has(.site-theme)), html:not(:has(.site-theme)) *));
 @custom-variant motion-ok (@media (prefers-reduced-motion: no-preference));
 
 @theme {
@@ -160,20 +160,20 @@
   --color-action-text: #ffffff;
   --color-edge: #9a78f4;
 }
-/* Raised card inside a coloured band (price card, enquiry form): the public
-   palette one step lighter than the band, purple action back. */
+/* White card inside a coloured band (price card, enquiry form): the light
+   public palette, purple action back. */
 .band-light {
-  --color-ground: #26232e;
-  --color-surface: #2f2b38;
-  --color-surface-2: #38334a;
-  --color-text: #f6f1e8;
-  --color-muted: #c2bccd;
+  --color-ground: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1ecff;
+  --color-text: #16141a;
+  --color-muted: #57525f;
   --color-action: #7b4df0;
   --color-action-hover: #6c3fe6;
   --color-action-ink: #ffffff;
-  --color-action-text: #c4b0ff;
-  --color-edge: #3d3947;
-  --ring: #c4b0ff;
+  --color-action-text: #6c3fe6;
+  --color-edge: #e7e1d8;
+  --ring: #6c3fe6;
 }
 /* Lime tile: charcoal text 13:1, muted 9:1, charcoal button with cream text. */
 .band-lime {
@@ -205,7 +205,8 @@
   --color-ink: var(--color-ground);
   --color-graphite: var(--color-surface);
   --color-raised: var(--color-surface-2);
-  --color-charcoal: #3a3546;
+  /* Mixed from the band's own text, so borders and hovers suit light and dark bands alike. */
+  --color-charcoal: color-mix(in srgb, var(--color-text) 10%, var(--color-surface-2));
   --color-ivory: var(--color-text);
   --color-faint: var(--color-muted);
   --color-violet: var(--color-action-text);
@@ -214,7 +215,7 @@
   --color-lime-ink: var(--color-action-ink);
   --color-coral: var(--color-danger);
   --color-line: var(--color-edge);
-  --color-line-strong: #3d3947;
+  --color-line-strong: color-mix(in srgb, var(--color-text) 24%, transparent);
 
   --background: var(--color-ground);
   --foreground: var(--color-text);
@@ -236,21 +237,21 @@
 }
 
 .site-theme {
-  /* Dark public site (owner's word 2026-12-03, replacing the light cream look).
-     Contrast on ground: text 17:1, muted 8.4:1 (7:1 on surface-2),
-     action-text 8:1; white on the purple fill 5:1, on hover 6:1;
-     lime only with charcoal text on it. */
-  --color-ground: #131217;
-  --color-surface: #1c1a22;
-  --color-surface-2: #26232e;
-  --color-text: #f6f1e8;
-  --color-muted: #b4aec0;
+  /* Light public site (owner's word 2026-12-04, Swift-style reference: warm
+     off-white page, white cards, near-black type, purple actions). The ground
+     matches the generated 3D pictures. Contrast on ground: text 17.6:1, muted
+     7.4:1, action-text 5.5:1; white on the purple fill 5:1, on hover 6:1. */
+  --color-ground: #fbf9f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1ecff;
+  --color-text: #16141a;
+  --color-muted: #57525f;
   --color-action: #7b4df0;
   --color-action-hover: #6c3fe6;
   --color-action-ink: #ffffff;
-  --color-action-text: #b49bff;
-  --color-edge: #2e2b37;
-  --color-danger: #ff8a7a;
+  --color-action-text: #6c3fe6;
+  --color-edge: #e7e1d8;
+  --color-danger: #b42318;
   --ring: var(--color-action-text);
   --radius-card: 16px;
   --radius-panel: 24px;
@@ -266,7 +267,7 @@
   --text-lead: 1.125rem;     --text-lead--line-height: 1.75rem;
   --text-body: 1rem;         --text-body--line-height: 1.5rem;
   --text-small: 0.875rem;    --text-small--line-height: 1.25rem;
-  color-scheme: dark;
+  color-scheme: light;
   min-height: 100dvh;
   background: var(--color-ground);
   color: var(--color-text);
@@ -290,8 +291,8 @@
 
 /* Named text styles (landing-page-design B1). Heading 1 and 2 follow the
    responsive steps above; the rest are fixed steps. */
-@utility heading-1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: var(--text-display--letter-spacing); font-weight: 600; }
-@utility heading-2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: var(--text-h2--letter-spacing); font-weight: 600; }
+@utility heading-1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: -0.035em; font-weight: 800; }
+@utility heading-2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: -0.03em; font-weight: 800; }
 @utility heading-3 { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; @media (min-width: 1024px) { font-size: 2.25rem; line-height: 2.5rem; } }
 @utility heading-4 { font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; }
 @utility heading-5 { font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.01em; font-weight: 600; }
@@ -316,26 +317,20 @@
 @utility caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
 @utility caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
 @utility caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
-/* Hero heading only (B5, dark theme): left to right text gradient, white to
-   grey. The grey end is 6.9:1 on the ground. Solid cream where clipping is unsupported. */
-@utility text-hero-gradient {
-  color: #f6f1e8;
-  @supports (background-clip: text) {
-    background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
 /* One elevation on light: a faint edge plus a soft drop, matching .card-soft.
-   The edge keeps a white card visible on cream on a phone in daylight. */
+   The edge keeps a white card visible on the off-white page in daylight. */
 @utility shadow-card {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 18px 40px -28px rgb(0 0 0 / 0.6);
+  box-shadow: 0 0 0 1px rgb(22 20 26 / 0.06), 0 1px 2px rgb(22 20 26 / 0.04), 0 12px 32px -12px rgb(22 20 26 / 0.14);
 }
 
-/* Things that really float (the hero phone, dialogs) get the one shadow. */
+/* Things that really float (dialogs, the floating menu) get the one shadow. */
 @utility shadow-float {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 28px 56px -28px rgb(0 0 0 / 0.7);
+  box-shadow: 0 0 0 1px rgb(22 20 26 / 0.06), 0 2px 4px rgb(22 20 26 / 0.04), 0 24px 48px -16px rgb(22 20 26 / 0.22);
+}
+
+/* Generated 3D pictures sit on a near-page background; fade their edges so no box shows on any surface. */
+@utility img-fade {
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%);
 }
 
 @layer base {
@@ -345,7 +340,7 @@
     scroll-padding-top: calc(var(--header-h) + 16px);
     overflow-x: clip;
   }
-  html:has(.site-theme) { background: #131217; color-scheme: dark; }
+  html:has(.site-theme) { background: #fbf9f5; color-scheme: light; }
   body {
     min-height: 100vh;
     background: var(--color-ink);
@@ -398,7 +393,7 @@
     border-radius: 24px;
     background: var(--color-surface);
     color: var(--color-text);
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 0 16px 32px -24px rgb(0 0 0 / 0.6);
+    box-shadow: 0 0 0 1px rgb(22 20 26 / 0.06), 0 1px 2px rgb(22 20 26 / 0.04), 0 12px 32px -12px rgb(22 20 26 / 0.14);
   }
   .bg-surface-2 .pill-label { background: var(--color-surface); }
   .pill-label {
@@ -436,7 +431,7 @@
     line-height: 1.75rem;
   }
   .prose-studio > * + * { margin-top: 16px; }
-  .prose-studio h2 { font-size: 1.875rem; line-height: 2.25rem; margin-top: 48px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .prose-studio h2 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.025em; margin-top: 48px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
   .prose-studio h3 { font-size: 1.5rem; line-height: 2rem; margin-top: 40px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
   .prose-studio h2 + *, .prose-studio h3 + * { margin-top: 12px; }
   .prose-studio a { color: var(--color-action-text); text-decoration: underline; text-underline-offset: 3px; }
@@ -490,8 +485,3 @@
 @keyframes rs-cross-in { from { transform: none; } }
 @keyframes rs-cross-in-b { from { transform: none; } }
 @keyframes rs-menu-in { from { opacity: 0; transform: translateY(24px); } }
-
-/* Tagline reveal (B11): muted until each word crosses the trigger line. */
-.tagline-reveal.is-armed [data-word] { color: color-mix(in srgb, var(--color-text) 28%, transparent); transition: color 500ms var(--ease-studio); }
-.tagline-reveal.is-armed [data-word].is-lit { color: var(--color-text); }
-

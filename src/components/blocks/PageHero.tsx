@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image, { type StaticImageData } from 'next/image';
 
 import { cn } from '@/lib/utils';
 import Breadcrumbs, { type Crumb } from './Breadcrumbs';
@@ -11,6 +12,8 @@ type Props = {
   /** One primary action (a ButtonLink), optionally followed by a quiet text link. */
   actions?: ReactNode;
   aside?: ReactNode;
+  /** One of the generated 3D scenes, shown on the right (above `aside` when both are given). */
+  scene?: { src: StaticImageData; alt: string };
   crumbs?: Crumb[];
   meta?: ReactNode;
   size?: 'lg' | 'md';
@@ -22,10 +25,11 @@ type Props = {
  * sentence, one action. Server-rendered and never animated in, so the heading
  * is visible at once (protects LCP and no-JS reading).
  */
-export default function PageHero({ title, intro, actions, aside, crumbs, meta, size = 'md', className }: Props) {
+export default function PageHero({ title, intro, actions, aside, scene, crumbs, meta, size = 'md', className }: Props) {
+  const side = aside || scene;
   return (
     <section className={cn('pb-16 pt-8 lg:pb-24 lg:pt-16', className)}>
-      <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', aside && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
+      <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
         <div className="min-w-0">
           {crumbs && <Breadcrumbs crumbs={crumbs} />}
           <h1 className={cn('max-w-[680px] text-balance', size === 'lg' ? 'heading-1' : 'heading-2')}>
@@ -39,7 +43,12 @@ export default function PageHero({ title, intro, actions, aside, crumbs, meta, s
           {actions && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div>}
           {meta && <div className="mt-8 max-w-[680px] caption-2 text-muted">{meta}</div>}
         </div>
-        {aside && <div className="min-w-0">{aside}</div>}
+        {side && (
+          <div className={cn('min-w-0', scene && 'max-[960px]:mx-auto max-[960px]:w-full max-[960px]:max-w-[520px]')}>
+            {scene && <Image src={scene.src} alt={scene.alt} priority sizes="(min-width: 961px) 45vw, 100vw" className="img-fade w-full" />}
+            {aside && <div className={cn(scene && 'relative -mt-10')}>{aside}</div>}
+          </div>
+        )}
       </div>
     </section>
   );

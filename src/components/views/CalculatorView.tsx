@@ -82,7 +82,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                     ✓
                   </span>
                   <span>
-                    <span className="font-display text-xl font-semibold tracking-[-0.02em]">{service.name}</span>
+                    <span className="heading-6">{service.name}</span>
                     <span className="mt-1 block text-muted-foreground">{service.description}</span>
                   </span>
                 </button>
@@ -129,16 +129,16 @@ export default function CalculatorView({ bundles, services, options, settings, i
 
         <aside id="calc-quote" className="h-fit scroll-mt-[calc(var(--header-h)+16px)] min-[961px]:sticky min-[961px]:top-[calc(var(--header-h)+24px)]">
           <div className="rounded-[var(--radius-card)] shadow-card border border-line bg-raised p-6 sm:p-8">
-            <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Your quote</h2>
+            <h2 className="heading-6">Your quote</h2>
             {items.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
             <dl className="mt-6 grid gap-3 border-t border-line pt-6 text-sm">
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-muted-foreground">One time</dt>
-                <dd className="font-display text-xl font-semibold">{formatInr(totals.total_one_time)}</dd>
+                <dd className="heading-6">{formatInr(totals.total_one_time)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-muted-foreground">Monthly</dt>
-                <dd className="font-display text-xl font-semibold">{formatInr(totals.total_monthly)}</dd>
+                <dd className="heading-6">{formatInr(totals.total_monthly)}</dd>
               </div>
             </dl>
 
