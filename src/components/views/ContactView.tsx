@@ -6,7 +6,7 @@ import { TextLink } from '@/components/blocks/ButtonLink';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
 import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import type { AppSettings } from '@/types/database';
-import portrait from '@/assets/img/hero/ab-hero-1.jpg';
+import portrait from '@/assets/img/hero/rahul-avatar.webp';
 
 const include = [
   'Your business and city',

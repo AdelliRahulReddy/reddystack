@@ -2,3 +2,7 @@
 # in their name, so browsers can keep them for a year.
 /_next/static/*
   Cache-Control: public,max-age=31536000,immutable
+
+# Pictures and fonts in /public/assets keep the same name when replaced, so a week only.
+/assets/*
+  Cache-Control: public,max-age=604800

@@ -1,14 +1,39 @@
 import type { Metadata } from 'next';
 
 import EnquiryStep from '@/components/blocks/EnquiryStep';
+import { FaqList } from '@/components/blocks/Faq';
+import SectionHead from '@/components/blocks/SectionHead';
 import PageHero from '@/components/blocks/PageHero';
 import ContentUnavailable from '@/components/blocks/ContentUnavailable';
 import WorkShowcase from '@/components/work/WorkShowcase';
-import { buildBreadcrumbSchema, buildPageMetadata } from '@/data/siteConfig';
+import { buildBreadcrumbSchema, buildFAQPageSchema, buildPageMetadata } from '@/data/siteConfig';
 import { getDb } from '@/lib/db';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 
 export const metadata: Metadata = buildPageMetadata('works');
+
+const workFaqs = [
+  {
+    question: 'What is the difference between client work and our own projects?',
+    answer:
+      'Client work was built for a paying business. Our own projects are products and sites we built and run ourselves, such as ReelsXpress. Each card is labelled, and a demo is never shown as client work.',
+  },
+  {
+    question: 'Can I see the live site or talk to a past client?',
+    answer:
+      'Where a project is live, the card links to it. If you want to speak to a past client, ask Rahul on WhatsApp and he will check whether they are happy to take a short call.',
+  },
+  {
+    question: 'Why do some projects not show results?',
+    answer:
+      'We only publish numbers that are real and that the business agreed to share. When we cannot share a result, we describe what was built instead of guessing at one.',
+  },
+  {
+    question: 'Will my project be shown here?',
+    answer:
+      'Only if you agree. Some owners prefer to keep their supplier private, and that is fine. Your website, Google profile and ad accounts stay in your name either way.',
+  },
+];
 
 const WorksPage = async () => {
   const client = await getDb();
@@ -20,10 +45,12 @@ const WorksPage = async () => {
   ]);
 
   const groups = works ? groupWorksByType(works) : null;
+  const faqSchema = buildFAQPageSchema(workFaqs, '/works');
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />
       <PageHero
         title="Work we have built"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Works' }]}
@@ -31,6 +58,12 @@ const WorksPage = async () => {
       />
       <section aria-label="Client work and our own projects" className="section pt-0">
         <div className="site-wrap">{groups ? <WorkShowcase works={groups} headingLevel={2} /> : <ContentUnavailable />}</div>
+      </section>
+      <section aria-labelledby="works-faq-title" className="section pt-0">
+        <div className="site-wrap">
+          <SectionHead id="works-faq-title" title="Questions about our work" />
+          <FaqList items={workFaqs} />
+        </div>
       </section>
       <EnquiryStep href="/contact?source=/works" />
     </>

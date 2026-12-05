@@ -5,7 +5,7 @@ import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
 import { siteConfig } from '@/data/siteConfig';
 import type { getSeoContext } from '@/components/seo/seoContent';
-import portrait from '@/assets/img/hero/ab-hero-1.jpg';
+import portrait from '@/assets/img/hero/ab-hero-1.webp';
 
 const facts = [
   ['Based in', 'Hyderabad, India'],

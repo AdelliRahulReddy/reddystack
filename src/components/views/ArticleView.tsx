@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/blocks/Breadcrumbs';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import TableOfContents from '@/components/blocks/TableOfContents';
-import portrait from '@/assets/img/hero/ab-hero-1.jpg';
+import portrait from '@/assets/img/hero/rahul-avatar.webp';
 
 export type ArticleSection = {
   title?: string;

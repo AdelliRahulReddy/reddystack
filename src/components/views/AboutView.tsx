@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
-import portrait from '@/assets/img/hero/ab-hero-1.jpg';
+import portrait from '@/assets/img/hero/ab-hero-1.webp';
 
 const capabilities = ['Landing pages', 'Websites', 'Admin panels', 'Facebook & Instagram ads', 'Ad images', 'Enquiry tracking', 'Google profile and search'];
 

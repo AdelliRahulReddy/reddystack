@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import portrait from '@/assets/img/hero/ab-hero-1.jpg';
-import automationScene from '@/assets/img/home/automation.webp';
+import portrait from '@/assets/img/hero/ab-hero-1.webp';
+import automationScene from '@/assets/img/home/automation-card.webp';
 import enquiriesScene from '@/assets/img/home/enquiries.webp';
-import metaAdsScene from '@/assets/img/home/meta-ads.webp';
-import seoScene from '@/assets/img/home/seo.webp';
-import websiteScene from '@/assets/img/home/website.webp';
+import metaAdsScene from '@/assets/img/home/meta-ads-card.webp';
+import seoScene from '@/assets/img/home/seo-card.webp';
+import websiteScene from '@/assets/img/home/website-card.webp';
 import { clientResults, defaultFaqs, globalFaqs, hero, homeServices, howSteps, indiaHero } from '@/content/plainOffer';
 import { marketHref, publishedHubs } from '@/data/MarketConfig';
 import { hubCopy } from '@/content/countryHubs';

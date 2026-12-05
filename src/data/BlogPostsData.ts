@@ -1,6 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
-import authorAvatar from '@/assets/img/hero/ab-hero-1.jpg';
+import authorAvatar from '@/assets/img/hero/ab-hero-1.webp';
 import blogCoverOne from '@/assets/img/insights/how-seo-websites-help-startups-get-better-leads.png';
 import blogCoverTwo from '@/assets/img/insights/landing-pages-vs-seo-websites-what-should-you-launch-first.png';
 import blogCoverThree from '@/assets/img/insights/when-to-build-an-application-instead-of-a-website.png';
