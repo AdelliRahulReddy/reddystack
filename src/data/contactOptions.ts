@@ -8,13 +8,39 @@ export const contactBudgetOptions = [
   { id: "above_250k", title: "₹2.5L+" },
 ] as const;
 
-/** The same brackets in US dollars, for enquiries from the country hubs outside India (UAE, US, UK, Canada, Singapore). */
-export const contactBudgetOptionsUsd = [
-  { id: "usd_under_1k", title: "Under $1,000" },
-  { id: "usd_1k_3k", title: "$1,000–$3,000" },
-  { id: "usd_3k_7500", title: "$3,000–$7,500" },
-  { id: "usd_above_7500", title: "$7,500+" },
-] as const;
+/** The same brackets in each country hub's own currency (roughly the US dollar brackets, rounded), keyed by hub code. */
+export const hubBudgetOptions: Record<string, readonly { id: string; title: string }[]> = {
+  us: [
+    { id: "usd_under_1k", title: "Under $1,000" },
+    { id: "usd_1k_3k", title: "$1,000–$3,000" },
+    { id: "usd_3k_7500", title: "$3,000–$7,500" },
+    { id: "usd_above_7500", title: "$7,500+" },
+  ],
+  uk: [
+    { id: "gbp_under_800", title: "Under £800" },
+    { id: "gbp_800_2500", title: "£800–£2,500" },
+    { id: "gbp_2500_6k", title: "£2,500–£6,000" },
+    { id: "gbp_above_6k", title: "£6,000+" },
+  ],
+  ae: [
+    { id: "aed_under_3500", title: "Under AED 3,500" },
+    { id: "aed_3500_11k", title: "AED 3,500–11,000" },
+    { id: "aed_11k_27500", title: "AED 11,000–27,500" },
+    { id: "aed_above_27500", title: "AED 27,500+" },
+  ],
+  ca: [
+    { id: "cad_under_1400", title: "Under C$1,400" },
+    { id: "cad_1400_4k", title: "C$1,400–C$4,000" },
+    { id: "cad_4k_10k", title: "C$4,000–C$10,000" },
+    { id: "cad_above_10k", title: "C$10,000+" },
+  ],
+  sg: [
+    { id: "sgd_under_1300", title: "Under S$1,300" },
+    { id: "sgd_1300_4k", title: "S$1,300–S$4,000" },
+    { id: "sgd_4k_10k", title: "S$4,000–S$10,000" },
+    { id: "sgd_above_10k", title: "S$10,000+" },
+  ],
+};
 
 /** Every budget value the API accepts (besides "Not specified"). */
-export const contactBudgetTitles: string[] = [...contactBudgetOptions, ...contactBudgetOptionsUsd].map((option) => option.title);
+export const contactBudgetTitles: string[] = [...contactBudgetOptions, ...Object.values(hubBudgetOptions).flat()].map((option) => option.title);

@@ -12,8 +12,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { contactBudgetOptions, contactBudgetOptionsUsd } from '@/data/contactOptions';
-import { marketCurrency } from '@/data/MarketConfig';
+import { contactBudgetOptions, hubBudgetOptions } from '@/data/contactOptions';
+import { hubCopy } from '@/content/countryHubs';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
@@ -22,7 +22,8 @@ type FormData = { name: string; phone: string; email: string; company: string; m
 
 // Same limits as /api/contact.
 const noop = () => () => {};
-const usdMarket = (code: string | undefined) => !!code && marketCurrency(code) === 'USD';
+/** The hub whose currency the budgets use; '' means rupees (India, or no market). */
+const budgetHub = (code: string | undefined) => (code && hubBudgetOptions[code] ? code : '');
 
 const schema = yup
   .object({
@@ -58,10 +59,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
   });
   const [budget, setBudget] = useState<string | null>(null);
   // Budget brackets follow the intended market: the page that sent the visitor here, else the page their visit started on.
-  const usdBudgets = useSyncExternalStore(
+  const hub = useSyncExternalStore(
     noop,
-    () => usdMarket(marketFromPath(sourcePage) || marketFromPath(readAttribution().landing_page ?? '')),
-    () => usdMarket(marketFromPath(sourcePage)),
+    () => budgetHub(marketFromPath(sourcePage) || marketFromPath(readAttribution().landing_page ?? '')),
+    () => budgetHub(marketFromPath(sourcePage)),
   );
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -209,9 +210,9 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
             <fieldset>
               <legend className="heading-6">Budget range</legend>
-              <p className="mt-1 text-sm text-muted-foreground">{usdBudgets ? 'Optional. In US dollars, for the work only.' : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{hub ? `Optional. In ${hubCopy[hub].currencyName}, for the work only.` : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {(usdBudgets ? contactBudgetOptionsUsd : contactBudgetOptions).map((o) => {
+                {(hub ? hubBudgetOptions[hub] : contactBudgetOptions).map((o) => {
                   const on = budget === o.title;
                   return (
                     <button

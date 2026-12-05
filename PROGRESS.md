@@ -245,3 +245,7 @@
   services and Admin prices, written per trade, with a "prices in your currency"
   row linking to the country hubs. No "clinic" wording (retired offer); the
   Hyderabad page bullet now says "Dentists, doctors and diagnostic centres".
+- 2026-12-05: contact form budgets in local currency (not deployed yet):
+  visitors from /us, /uk, /ae, /ca or /sg see budget ranges in dollars, pounds,
+  dirhams, Canadian or Singapore dollars; India keeps rupees. The API accepts
+  every listed range; tests and UI/contact checks cover /ae and /uk.

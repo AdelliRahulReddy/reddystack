@@ -51,7 +51,9 @@ for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-
 
 // Contact: rupee budgets and service choices, without JavaScript-only content.
 const hubContact = mainOf(await get('/contact?source=/ae'));
-assert.ok(hubContact.includes('Under $1,000') && hubContact.includes('$7,500+') && !hubContact.includes('₹'), 'A hub enquiry offers US dollar budgets, never rupees');
+assert.ok(hubContact.includes('Under AED 3,500') && hubContact.includes('In dirhams') && !hubContact.includes('₹') && !hubContact.includes('Under $1,000'), 'A UAE enquiry offers dirham budgets, never rupees or dollars');
+const ukContact = mainOf(await get('/contact?source=/uk'));
+assert.ok(ukContact.includes('Under £800') && ukContact.includes('£6,000+') && !ukContact.includes('₹'), 'A UK enquiry offers pound budgets');
 const contact = await get('/contact');
 for (const label of ['Budget range', 'Under ₹25k', '₹2.5L+', 'Not sure yet']) assert.ok(contact.includes(label), `Contact must offer "${label}"`);
 assert.match(contact, /id="contact-website"/, 'Keep the honeypot field');
