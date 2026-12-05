@@ -254,3 +254,9 @@
   /service/business-automation, /blog/ai-ugc-videos/* -> /blog/ugc-videos/*,
   plus the blog category ?category=automations. Every old address 308s to its
   new one (next.config.mjs); sitemap and all internal links use the new ones.
+- 2026-12-05: Cloudflare DNS tidy-up (owner approved): deleted the 5 unused
+  Hostinger mail records (autoconfig, autodiscover, hostingermail-a/b/c DKIM),
+  SPF is now "v=spf1 include:_spf.google.com ~all", DMARC moved p=none ->
+  p=quarantine (Google and Resend both sign as reddystack.com). Min TLS was
+  already 1.2. Owner asked to delete the reddywatch A record too (done). Kept:
+  both google-site-verification records.
