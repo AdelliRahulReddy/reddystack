@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: "/portfolio", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
       { path: "/blog", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 0.8 },
       { path: "/contact", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.75 },
+      { path: "/industries", lastModified: "2026-12-05", changeFrequency: "monthly", priority: 0.7 },
       { path: "/pricing", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.78 },
       { path: "/calculator", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.7 },
       { path: "/process", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.65 },

@@ -29,13 +29,13 @@ The portfolio documents development work, including client projects and internal
 | Homepage FAQs and FAQ schema input | `src/data/HomeFaqData.ts` |
 | Eight historical articles | `src/data/BlogPostsData.ts` |
 | 57 guides, six topic hubs, founder profile | `src/data/seo-pages.json`, `SeoPagesData.ts` |
-| 15 intent landing pages | `src/data/IntentLandingPagesData.ts` |
+| 17 intent landing pages (2 under /industries, listed by `src/app/(site)/industries/page.tsx`) | `src/data/IntentLandingPagesData.ts` |
 | Six development projects | `src/data/PortfolioProjectsData.ts` |
 | Privacy, terms, revision policy | `src/data/TrustPagesData.ts` |
 
 ## Routes
 
-The sitemap has 119 canonical public URLs (2026-12-05, after adding /website-and-seo-services-hyderabad): content pages plus six country hubs (`/in`, `/ae`, `/us`, `/uk`, `/ca`, `/sg`).
+The sitemap has 122 canonical public URLs (2026-12-05, after adding /industries, /industries/dentists and /industries/contractors): content pages plus six country hubs (`/in`, `/ae`, `/us`, `/uk`, `/ca`, `/sg`).
 
 - All pages live in the `src/app/(site)` route group; the group name is not part of the URL.
 - Core: `/`, `/about`, `/service`, `/portfolio`, `/blog`, `/contact`, `/pricing`, `/privacy-policy`, `/terms`, `/revision-policy`.

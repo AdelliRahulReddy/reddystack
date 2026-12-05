@@ -12,6 +12,10 @@ import { getPortfolioProject, type PortfolioProject } from '@/data/PortfolioProj
 import type { ServiceDetail } from '@/data/ServiceDetailData';
 import type { Service } from '@/types/database';
 import ServicesPricingView from './ServicesPricingView';
+import { hubCopy } from '@/content/countryHubs';
+
+/** Country hubs with their own currency, for the 'prices in your currency' row. */
+const hubCurrencyLinks = ['us', 'uk', 'ae', 'ca', 'sg'].map((code) => [code, hubCopy[code].currencyName] as const);
 
 // Development examples for build services. Ad and creative services get none:
 // the portfolio shows development work, not campaign results.
@@ -67,7 +71,7 @@ export default function ServiceDetailView({ service, previous, next, illustratio
   return (
     <>
       <PageHero
-        crumbs={[{ name: 'Home', href: '/' }, { name: 'Services', href: '/service' }, { name: service.title }]}
+        crumbs={[{ name: 'Home', href: '/' }, { name: service.crumbParent?.name ?? 'Services', href: service.crumbParent?.path ?? '/service' }, { name: service.title }]}
         title={service.heading ?? service.title}
         intro={<><p>{service.introPrimary}</p><p className="mt-3">{service.introSecondary}</p></>}
         actions={
@@ -119,7 +123,15 @@ export default function ServiceDetailView({ service, previous, next, illustratio
               <div className="mt-6"><TextLink href="/pricing">See every public price</TextLink></div>
             </div>
           </div>
-          {prices.length > 0 && <div className="mt-10"><ServicesPricingView services={prices} /></div>}
+          {service.currencyLinks && (
+            <p className="site-wrap mt-10 body-5 text-muted">
+              Outside India? See prices in{" "}
+              {hubCurrencyLinks.map(([code, name], i) => (
+                <span key={code}>{i > 0 && " · "}<a href={`/${code}`} className="text-action-text underline underline-offset-4">{name}</a></span>
+              ))}
+            </p>
+          )}
+          {prices.length > 0 && <div className={service.currencyLinks ? "mt-6" : "mt-10"}><ServicesPricingView services={prices} /></div>}
         </section>
       )}
 

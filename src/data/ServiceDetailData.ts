@@ -29,6 +29,10 @@ export type ServiceDetail = {
   contactService?: string;
   subtitle: string;
   title: string;
+  /** Breadcrumb parent; defaults to Services. */
+  crumbParent?: { name: string; path: string };
+  /** Show the "prices in your currency" row linking to the country hubs. */
+  currencyLinks?: boolean;
   /** Descriptive H1 for search; falls back to `title`. */
   heading?: string;
   introPrimary: string;
@@ -557,6 +561,14 @@ export const serviceDetailData: ServiceDetail[] = [
   "highlightText": "Help customers find your business through website optimisation and Google Business Profile management.",
   "metaTitle": "Affordable Local SEO Services for Small Businesses | ReddyStack",
   "relatedLinks": [
+    {
+      "title": "SEO and website design for dentists",
+      "path": "/industries/dentists"
+    },
+    {
+      "title": "SEO and website design for contractors",
+      "path": "/industries/contractors"
+    },
     {
       "title": "Google Business Profile optimisation checklist",
       "path": "/blog/seo-local-seo/google-business-profile-optimization-checklist"

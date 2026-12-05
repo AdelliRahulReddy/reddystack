@@ -121,6 +121,12 @@ export const pageSeo = {
       "Public prices: landing page ₹5,999, business website ₹19,999, SEO ₹9,999 a month and Meta ads ₹14,999 a month, with one time and monthly clearly labelled.",
     path: "/pricing",
   },
+  industries: {
+    title: "Websites and SEO by Industry | ReddyStack",
+    description:
+      "How our websites, SEO and Meta ads work for dentists, contractors and tradesmen: the same four services and public prices, explained for each trade.",
+    path: "/industries",
+  },
   servicesPricing: {
     title: "Services & Prices | ReddyStack",
     description:

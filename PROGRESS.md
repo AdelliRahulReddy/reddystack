@@ -240,3 +240,8 @@
   (GA4 rule copying contact_form_submit), quote_form_submit, contact_whatsapp_click.
   Analytics now skips automated browsers (navigator.webdriver) and devices opted
   out with ?notrack (?track undoes it), src/components/analytics/trackingOptOut.ts.
+- 2026-12-05: industry pages (owner approved plan and deploy): /industries,
+  /industries/dentists and /industries/contractors (sitemap 122). Same four
+  services and Admin prices, written per trade, with a "prices in your currency"
+  row linking to the country hubs. No "clinic" wording (retired offer); the
+  Hyderabad page bullet now says "Dentists, doctors and diagnostic centres".
