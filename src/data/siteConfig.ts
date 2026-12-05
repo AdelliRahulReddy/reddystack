@@ -25,7 +25,7 @@ export const siteConfig = {
   "digital growth systems",
   "website and landing page development",
   "SEO and search visibility",
-  "Meta and Google Ads",
+  "Meta ads management",
   "conversion tracking",
   "WhatsApp auto-replies",
   "Rahul Reddy",
@@ -43,10 +43,10 @@ export const siteConfig = {
   serviceAreas: ["Hyderabad", "India", "Worldwide"],
   serviceTypes: [
   "Digital growth diagnostics",
-  "Website and landing page development",
-  "SEO and search visibility",
-  "Meta and Google Ads",
-  "Creative and conversion assets",
+  "Landing page development",
+  "Business website development",
+  "Local SEO",
+  "Meta ads management",
   "Tracking and analytics",
   "WhatsApp auto-replies and automation"
 ],
@@ -94,7 +94,7 @@ export const pageSeo = {
   services: {
     title: "Digital Marketing Services for Small Businesses | ReddyStack",
     description:
-      "Digital marketing services for small businesses, combined around one growth problem: websites, SEO, Meta and Google Ads, ad creative, tracking and automation.",
+      "Public prices for small businesses: landing pages, business websites, local SEO and Meta ads, with every enquiry sent straight to your phone.",
     path: "/service",
   },
   portfolio: {
@@ -130,7 +130,7 @@ export const pageSeo = {
   servicesPricing: {
     title: "Services & Prices | ReddyStack",
     description:
-      "Services in plain words and public prices for ReddyStack: landing pages, websites, admin panels, Meta ads and SEO, with one time and monthly clearly labelled.",
+      "Services in plain words and public prices for ReddyStack: landing pages, business websites, SEO and Meta ads, with one time and monthly clearly labelled.",
     path: "/services",
   },
   calculator: {

@@ -36,14 +36,14 @@ import sharp from 'sharp';
     <rect width="1200" height="630" fill="#302F35"/>
     <g font-family="Arial, sans-serif" fill="#F7F4EB" font-weight="700">
       <text x="160" y="121" font-size="56">Reddystack</text>
-      <text x="64" y="244" font-size="64">Ads, Creative &amp; Websites</text>
-      <text x="64" y="319" font-size="64">That Grow Your Business.</text>
+      <text x="64" y="244" font-size="64">Websites, SEO &amp; Meta Ads</text>
+      <text x="64" y="319" font-size="64">That Bring Enquiries.</text>
     </g>
-    <text x="64" y="390" font-family="Arial, sans-serif" font-size="27" fill="#CBC9C3">Meta &amp; Google Ads, ad creatives, AI UGC-style videos, websites, and SEO.</text>
+    <text x="64" y="390" font-family="Arial, sans-serif" font-size="27" fill="#CBC9C3">Landing pages, business websites, local SEO and Meta ads, at public prices.</text>
     <text x="64" y="561" font-family="Arial, sans-serif" font-size="27" fill="#D2ED7A">reddystack.com</text>
   </svg>`);
   const social = await sharp(card).composite([{ input: await sharp(master).resize(92, 92).png().toBuffer(), left: 54, top: 53 }]).png().toBuffer();
-  for (const version of [1, 2, 3, 4]) await fs.writeFile(path.join(root, `public/assets/img/social/reddystack-share-v${version}.png`), social);
+  await fs.writeFile(path.join(root, 'public/assets/img/social/reddystack-share-v4.png'), social);
 
   const { data, info } = await sharp(logo).raw().toBuffer({ resolveWithObject: true });
   assert.equal(info.channels, 4);
