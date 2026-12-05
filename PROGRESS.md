@@ -266,3 +266,7 @@
   PageSpeed mobile 98/96/100/100, Semrush 96% health 0 errors (280 "broken"
   links are wa.me answering 429 to the crawler), SEO Site Checkup 75. The 7 day
   enquiry plan stays off for good (owner, 2026-12-05).
+- 2026-12-05: speed fix deployed (version 8d8476e7): pages now answer about as fast
+  as a plain Cloudflare file (median ~0.7s from this connection, which Cloudflare
+  routes via Marseille). HSTS on in Cloudflare (6 months, no subdomains, no
+  preload) plus nosniff; header confirmed live.
