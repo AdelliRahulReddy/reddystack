@@ -270,7 +270,7 @@
   as a plain Cloudflare file (median ~0.7s from this connection, which Cloudflare
   routes via Marseille). HSTS on in Cloudflare (6 months, no subdomains, no
   preload) plus nosniff; header confirmed live.
-- 2026-12-05: audit follow-ups (not deployed yet): portrait now WebP (ab-hero-1.webp)
+- 2026-12-05: audit follow-ups (commit d0a97fc, deployed 618fd707): portrait now WebP (ab-hero-1.webp)
   plus a 128px avatar for Contact and articles; home service pictures use 640px
   card copies; enquiries picture 1024px; /assets/* cached 7 days in _headers;
   /industries and /works gained a 4-question FAQ with FAQPage schema. Semrush
