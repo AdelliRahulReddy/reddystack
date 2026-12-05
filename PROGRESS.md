@@ -260,3 +260,9 @@
   p=quarantine (Google and Resend both sign as reddystack.com). Min TLS was
   already 1.2. Owner asked to delete the reddywatch A record too (done). Kept:
   both google-site-verification records.
+- 2026-12-05: speed fix (owner approved): public/_headers makes /_next/static/*
+  cacheable for a year (was max-age=0); open-next.config.ts adds a regional
+  page cache (withRegionalCache long-lived) and cache interception. Audits:
+  PageSpeed mobile 98/96/100/100, Semrush 96% health 0 errors (280 "broken"
+  links are wa.me answering 429 to the crawler), SEO Site Checkup 75. The 7 day
+  enquiry plan stays off for good (owner, 2026-12-05).
