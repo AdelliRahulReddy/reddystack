@@ -22,7 +22,7 @@ const hubCurrencyLinks = ['us', 'uk', 'ae', 'ca', 'sg'].map((code) => [code, hub
 const buildExamples: Record<string, string> = {
   applications: 'multi-format-converter',
   'mvp-builds': 'gitwall-app',
-  'ai-automations': 'telegram-auto-reply-bot',
+  'business-automation': 'telegram-auto-reply-bot',
 };
 
 type Props = {

@@ -2456,8 +2456,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Digital Presenter vs Human UGC: Which Format Fits",
     "description": "Compare UGC-style video and human UGC by use case, authenticity, cost, and production needs. Choose a format without misrepresenting real experience.",
@@ -2516,15 +2516,15 @@
         "links": [
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "Product Demo Video Concepts and Briefs",
-            "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
+            "path": "/blog/ugc-videos/product-demo-video-examples"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2532,8 +2532,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/digital-presenter-video-workflow",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Digital Presenter Video Workflow",
     "description": "A reliable digital presenter workflow starts with the message and ends with a human review of the final video. Generating the presenter is one step.",
@@ -2592,15 +2592,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Product Demo Video Examples and Briefs",
-            "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
+            "path": "/blog/ugc-videos/product-demo-video-examples"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2608,8 +2608,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/product-demo-video-examples",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Product Demo Video Examples and Briefs",
     "description": "Original product demo video concepts and briefs: clear scripts and visuals, without passing unverified footage off as a live demonstration.",
@@ -2664,15 +2664,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2680,8 +2680,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-video-ad-script-template",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/video-ad-script-template",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Video Ad Script Template",
     "description": "Use a digital-presenter video ad script template to structure the hook, offer, evidence, and call to action. Review spoken copy before generating your video.",
@@ -2741,15 +2741,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2757,8 +2757,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-ugc-video-cost",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/ugc-style-video-cost",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "UGC-Style Video Cost: Scope the Quote",
     "description": "Scope UGC-style video costs across concepts, generation, editing, revisions, and formats. Compare quotes against the deliverables you need.",
@@ -2818,15 +2818,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2834,8 +2834,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-video-brand-consistency",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/presenter-video-brand-consistency",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Digital Presenter Video Brand Consistency Checklist",
     "description": "Keep digital presenter videos consistent with a short brand and production checklist of what must stay the same, written before making a series.",
@@ -2895,15 +2895,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -2911,8 +2911,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-ugc-video-disclosure",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/ugc-style-video-disclosure",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "UGC-Style Video Disclosure: A Review Checklist",
     "description": "Review UGC-style video disclosures, synthetic presenters, and commercial relationships. Use this checklist alongside current platform and local rules.",
@@ -2987,15 +2987,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -3003,8 +3003,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-video-localization-checklist",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/video-localization-checklist",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Digital Presenter Video Localization Checklist",
     "description": "Localise digital presenter videos with checks for translation, pronunciation, visuals, prices and offers, then review with the target audience.",
@@ -3064,15 +3064,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -3080,8 +3080,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-video-quality-checklist",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/video-quality-checklist",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "Digital Presenter Video Quality Checklist",
     "description": "Review the finished video as the ad a customer will see. A clean export is not the same as an accurate, clear and publishable ad.",
@@ -3148,15 +3148,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -3164,8 +3164,8 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos/ai-ugc-ad-examples",
-    "parent": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos/ugc-style-ad-examples",
+    "parent": "/blog/ugc-videos",
     "kind": "guide",
     "title": "UGC-Style Ad Concepts and Scripts",
     "description": "Original UGC-style ad concepts and scripts for digital presenters, written as clear offer explanations, not as real campaigns or testimonials.",
@@ -3224,15 +3224,15 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           }
         ]
       }
@@ -4901,7 +4901,7 @@
     "updatedAt": "2026-09-22"
   },
   {
-    "path": "/blog/ai-ugc-videos",
+    "path": "/blog/ugc-videos",
     "parent": "/blog",
     "kind": "hub",
     "title": "UGC-style video guides",
@@ -4929,43 +4929,43 @@
         "links": [
           {
             "title": "Digital Presenter vs Human UGC: Which Format Fits",
-            "path": "/blog/ai-ugc-videos/ai-ugc-vs-human-ugc"
+            "path": "/blog/ugc-videos/digital-presenter-vs-human-ugc"
           },
           {
             "title": "Digital Presenter Video Workflow",
-            "path": "/blog/ai-ugc-videos/ai-presenter-video-workflow"
+            "path": "/blog/ugc-videos/digital-presenter-video-workflow"
           },
           {
             "title": "Product Demo Video Examples and Briefs",
-            "path": "/blog/ai-ugc-videos/ai-product-demo-video-examples"
+            "path": "/blog/ugc-videos/product-demo-video-examples"
           },
           {
             "title": "Video Ad Script Template",
-            "path": "/blog/ai-ugc-videos/ai-video-ad-script-template"
+            "path": "/blog/ugc-videos/video-ad-script-template"
           },
           {
             "title": "UGC-Style Video Cost: Scope the Quote",
-            "path": "/blog/ai-ugc-videos/ai-ugc-video-cost"
+            "path": "/blog/ugc-videos/ugc-style-video-cost"
           },
           {
             "title": "Digital Presenter Video Brand Consistency Checklist",
-            "path": "/blog/ai-ugc-videos/ai-video-brand-consistency"
+            "path": "/blog/ugc-videos/presenter-video-brand-consistency"
           },
           {
             "title": "UGC-Style Video Disclosure: A Review Checklist",
-            "path": "/blog/ai-ugc-videos/ai-ugc-video-disclosure"
+            "path": "/blog/ugc-videos/ugc-style-video-disclosure"
           },
           {
             "title": "Digital Presenter Video Localization Checklist",
-            "path": "/blog/ai-ugc-videos/ai-video-localization-checklist"
+            "path": "/blog/ugc-videos/video-localization-checklist"
           },
           {
             "title": "Digital Presenter Video Quality Checklist",
-            "path": "/blog/ai-ugc-videos/ai-video-quality-checklist"
+            "path": "/blog/ugc-videos/video-quality-checklist"
           },
           {
             "title": "UGC-Style Ad Examples and Concepts",
-            "path": "/blog/ai-ugc-videos/ai-ugc-ad-examples"
+            "path": "/blog/ugc-videos/ugc-style-ad-examples"
           }
         ]
       },
@@ -4977,7 +4977,7 @@
         "links": [
           {
             "title": "UGC-style video production",
-            "path": "/service/ai-ugc-videos"
+            "path": "/service/ugc-videos"
           },
           {
             "title": "Contact ReddyStack",

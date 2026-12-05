@@ -451,10 +451,10 @@ export const serviceDetailData: ServiceDetail[] = [
         ]
       }
     ],
-  "slug": "ai-ugc-videos",
+  "slug": "ugc-videos",
   "updatedAt": "2026-09-26",
   "heading": "UGC-style video ads for your product or service.",
-  "path": "/service/ai-ugc-videos",
+  "path": "/service/ugc-videos",
   "subtitle": "Digital Presenters, Demos & Explainers",
   "title": "UGC-Style Videos",
   "introPrimary": "Explain your product or service through conversational digital-presenter videos designed for ads and social content.",
@@ -481,7 +481,7 @@ export const serviceDetailData: ServiceDetail[] = [
   ],
   "highlightText": "Explain your product or service through conversational digital-presenter videos designed for ads and social content.",
   "metaTitle": "UGC-Style Video Ads & Digital Presenter Videos | ReddyStack",
-  "relatedLinks": [{ "title": "Video workflows and production checklists", "path": "/blog/ai-ugc-videos" }],
+  "relatedLinks": [{ "title": "Video workflows and production checklists", "path": "/blog/ugc-videos" }],
   "metaDescription": "UGC-style video ads and digital presenter videos for your product or service, scripted for ads and social, with generated presenters disclosed.",
   "presentation": {
     "showVisuals": false,
@@ -1104,10 +1104,10 @@ export const serviceDetailData: ServiceDetail[] = [
         ]
       }
     ],
-    slug: 'ai-automations',
+    slug: 'business-automation',
     updatedAt: '2026-09-26',
     heading: 'WhatsApp auto-replies and lead follow-up for small teams.',
-    path: '/service/ai-automations',
+    path: '/service/business-automation',
     subtitle: 'Workflow Systems',
     title: 'Business Automations',
     introPrimary:
@@ -1170,7 +1170,7 @@ export const serviceDetailData: ServiceDetail[] = [
   },
 ];
 
-export const primaryServiceSlugs = ["meta-ads", "google-ads", "ad-creatives", "ai-ugc-videos", "seo-websites", "seo-local-seo"];
+export const primaryServiceSlugs = ["meta-ads", "google-ads", "ad-creatives", "ugc-videos", "seo-websites", "seo-local-seo"];
 export const primaryServices = primaryServiceSlugs.map((slug) => serviceDetailData.find((service) => service.slug === slug)!);
 
 export function getServiceDetail(slug: string) {

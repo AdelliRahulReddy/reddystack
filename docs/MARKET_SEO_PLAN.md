@@ -30,7 +30,7 @@ How to read it:
 |---|---|---|---|---|---|---|---|
 | India | Website development | website development company india, website design for small business india, landing page developer | Commercial / transactional | MISSING (Keyword Planner, India) | MISSING | MISSING (Search Console, India) | `/website-development` (rupee pages); `/in` for brand + "agency" queries |
 | India | SEO setup | seo services for small business india, local seo services | Commercial | MISSING | MISSING | MISSING | `/seo-services` |
-| India | Enquiry automation | whatsapp automation for business, whatsapp auto reply for business | Commercial | MISSING | MISSING | MISSING | `/service/ai-automations` today (slug has "ai"; see section 3) |
+| India | Enquiry automation | whatsapp automation for business, whatsapp auto reply for business | Commercial | MISSING | MISSING | MISSING | `/service/business-automation` today (slug has "ai"; see section 3) |
 | India | Meta ads (India only) | facebook ads agency india, meta ads specialist | Commercial | MISSING | MISSING | MISSING | `/service/meta-ads` |
 | UAE | Website development | web design dubai, website development company dubai, web developer abu dhabi | Transactional | MISSING (Keyword Planner, UAE) | MISSING | MISSING (Search Console, UAE) | `/ae` (hub) |
 | UAE | SEO setup | seo services dubai, seo company uae | Commercial | MISSING | MISSING | MISSING | `/ae` |
@@ -94,7 +94,7 @@ proposals only: none has Search Console evidence yet.
 | Cheap website | `/affordable-website-development`, `/affordable-website-development-for-startups`, `/website-development-under-10000` | Same buyer intent (low budget, India) | Merge into one page if queries overlap | Queries each page gets in Search Console |
 | Website | `/website-development`, `/service/seo-websites`, `/landing-page-development-for-lead-generation`, `/website-redesign-services` | Related but distinct intents | Keep unless Search Console shows them competing for the same queries | Same |
 | Apps and MVPs | `/app-development`, `/service/applications`, `/custom-web-application-development-services`, `/mvp-development-for-startup-founders`, `/service/mvp-builds` | Two pairs with near-identical intent; not among the main services | Owner to confirm these are still offered; if yes, one page per intent | Owner decision, then Search Console |
-| Words in URLs | 14 sitemap URLs: `/service/ai-automations`, `/service/ai-ugc-videos`, `/blog/ai-automations-small-teams-can-actually-use`, `/blog/ai-ugc-videos` and its 10 guides | The visible text never says "AI" (checked on the preview), but these URLs do | Rename with 301s (e.g. `/service/whatsapp-automation`) | None needed for the rule; check Search Console before moving pages that rank |
+| Words in URLs | 14 sitemap URLs: `/service/business-automation`, `/service/ugc-videos`, `/blog/automations-small-teams-can-actually-use`, `/blog/ugc-videos` and its 10 guides | The visible text never says "AI" (checked on the preview), but these URLs do | Rename with 301s (e.g. `/service/whatsapp-automation`) | None needed for the rule; check Search Console before moving pages that rank |
 | Sitemap gaps | `/services`, `/works`, `/process`, `/faq`, `/calculator` | Indexable, linked from the header, missing from the sitemap | Add `/process`, `/faq`, `/calculator` now; add `/services` and `/works` after the two merges above | None for the three; merges first for the other two |
 
 ## Owner exports that unblock all of the above

@@ -12,7 +12,7 @@ export const hubService: Record<string, string> = {
   'meta-ads': 'meta-ads',
   'google-ads': 'google-ads',
   'ad-creatives': 'ad-creatives',
-  'ai-ugc-videos': 'ai-ugc-videos',
+  'ugc-videos': 'ugc-videos',
   'website-development': 'seo-websites',
   'seo-local-seo': 'seo-local-seo',
 };

@@ -249,3 +249,8 @@
   visitors from /us, /uk, /ae, /ca or /sg see budget ranges in dollars, pounds,
   dirhams, Canadian or Singapore dollars; India keeps rupees. The API accepts
   every listed range; tests and UI/contact checks cover /ae and /uk.
+- 2026-12-05: no "ai" in web addresses (not deployed yet): 14 pages renamed,
+  e.g. /service/ai-ugc-videos -> /service/ugc-videos, /service/ai-automations ->
+  /service/business-automation, /blog/ai-ugc-videos/* -> /blog/ugc-videos/*,
+  plus the blog category ?category=automations. Every old address 308s to its
+  new one (next.config.mjs); sitemap and all internal links use the new ones.

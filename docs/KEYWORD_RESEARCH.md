@@ -21,7 +21,7 @@ Rules:
 | Business website (up to 5 pages) | ₹19,999 | $449 | £359 | AED 1,649 | C$619 | S$599 | `/website-development`, hubs |
 | SEO (monthly) | ₹9,999 | $199 | £159 | AED 729 | C$279 | S$269 | `/seo-services`, `/service/seo-local-seo`, hubs |
 | Meta ads (monthly) | ₹14,999 | $249 | £199 | AED 919 | C$349 | S$339 | `/service/meta-ads`, hubs |
-| Automations, dashboards, anything else | custom quote | | | | | | `/service/ai-automations` (URL only) |
+| Automations, dashboards, anything else | custom quote | | | | | | `/service/business-automation` (URL only) |
 
 Our edge to look for in the search results: low fixed prices shown upfront,
 fast delivery (5 to 7 days), you own everything, one named founder.

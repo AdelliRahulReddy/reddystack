@@ -7,7 +7,7 @@ import blogCoverThree from '@/assets/img/insights/when-to-build-an-application-i
 import blogCoverFour from '@/assets/img/insights/how-to-plan-application-features-before-development-starts.png';
 import blogCoverFive from '@/assets/img/insights/how-to-scope-an-mvp-without-overbuilding.png';
 import blogCoverSix from '@/assets/img/insights/what-a-founder-led-mvp-launch-needs-before-release.png';
-import blogCoverSeven from '@/assets/img/insights/ai-automations-small-teams-can-actually-use.png';
+import blogCoverSeven from '@/assets/img/insights/automations-small-teams-can-actually-use.png';
 import blogCoverEight from '@/assets/img/insights/prompt-engineering-for-business-workflows-that-save-time.png';
 
 import { siteConfig } from '@/data/siteConfig';
@@ -16,7 +16,7 @@ export const blogCategories = [
   { key: 'seo-websites', label: 'SEO Websites' },
   { key: 'applications', label: 'Applications' },
   { key: 'mvp-builds', label: 'MVP Builds' },
-  { key: 'ai-automations', label: 'Automation' },
+  { key: 'automations', label: 'Automation' },
 ] as const;
 
 export type BlogCategoryKey = (typeof blogCategories)[number]['key'];
@@ -352,9 +352,9 @@ export const blogPosts: BlogPost[] = [
     sidebarVariant: 'image',
   },
   {
-    slug: 'ai-automations-small-teams-can-actually-use',
-    path: '/blog/ai-automations-small-teams-can-actually-use',
-    categoryKey: 'ai-automations',
+    slug: 'automations-small-teams-can-actually-use',
+    path: '/blog/automations-small-teams-can-actually-use',
+    categoryKey: 'automations',
     categoryLabel: 'Automation',
     title: 'Automations Small Teams Can Actually Use',
     excerpt:
@@ -401,7 +401,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'prompt-engineering-for-business-workflows-that-save-time',
     path: '/blog/prompt-engineering-for-business-workflows-that-save-time',
-    categoryKey: 'ai-automations',
+    categoryKey: 'automations',
     categoryLabel: 'Automation',
     title: 'Prompt Engineering for Business Workflows That Save Time',
     excerpt:

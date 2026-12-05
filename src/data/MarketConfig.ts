@@ -17,7 +17,7 @@ export const marketServiceCatalog = {
   "website-development": { name: "Website development", globalPath: "/website-development" },
   "seo-services": { name: "SEO", globalPath: "/seo-services" },
   "meta-ads": { name: "Meta ads", globalPath: "/service/meta-ads" },
-  "whatsapp-automation": { name: "WhatsApp enquiry automation", globalPath: "/service/ai-automations" },
+  "whatsapp-automation": { name: "WhatsApp enquiry automation", globalPath: "/service/business-automation" },
 } as const;
 export type MarketServiceSlug = keyof typeof marketServiceCatalog;
 

@@ -19,6 +19,9 @@ const nextConfig = {
       // One canonical host (Vercel did this before the Cloudflare move).
       { source: '/:path*', has: [{ type: 'host', value: 'reddystack.com' }], destination: 'https://www.reddystack.com/:path*', permanent: true },
       // No "AI" pages.
+      // Old addresses with "ai" in them (renamed 2026-12-05).
+      ...[["/blog/ai-ugc-videos/ai-ugc-vs-human-ugc","/blog/ugc-videos/digital-presenter-vs-human-ugc"],["/blog/ai-ugc-videos/ai-presenter-video-workflow","/blog/ugc-videos/digital-presenter-video-workflow"],["/blog/ai-ugc-videos/ai-product-demo-video-examples","/blog/ugc-videos/product-demo-video-examples"],["/blog/ai-ugc-videos/ai-video-ad-script-template","/blog/ugc-videos/video-ad-script-template"],["/blog/ai-ugc-videos/ai-ugc-video-cost","/blog/ugc-videos/ugc-style-video-cost"],["/blog/ai-ugc-videos/ai-video-brand-consistency","/blog/ugc-videos/presenter-video-brand-consistency"],["/blog/ai-ugc-videos/ai-ugc-video-disclosure","/blog/ugc-videos/ugc-style-video-disclosure"],["/blog/ai-ugc-videos/ai-video-localization-checklist","/blog/ugc-videos/video-localization-checklist"],["/blog/ai-ugc-videos/ai-video-quality-checklist","/blog/ugc-videos/video-quality-checklist"],["/blog/ai-ugc-videos/ai-ugc-ad-examples","/blog/ugc-videos/ugc-style-ad-examples"],["/blog/ai-ugc-videos","/blog/ugc-videos"],["/service/ai-ugc-videos","/service/ugc-videos"],["/blog/ai-automations-small-teams-can-actually-use","/blog/automations-small-teams-can-actually-use"],["/service/ai-automations","/service/business-automation"]].map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: '/blog', has: [{ type: 'query', key: 'category', value: 'ai-automations' }], destination: '/blog?category=automations', permanent: true },
       ...["/ai-automation", "/ai-chatbot-development"].map((source) => ({ source, destination: "/services", permanent: true })),
       {
         source: '/service/mobile-apps',
