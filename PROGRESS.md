@@ -276,4 +276,4 @@
   /industries and /works gained a 4-question FAQ with FAQPage schema. Semrush
   "140 pages with one incoming link" are /contact?source= links (canonical
   /contact): every sitemap page has 2+ internal links and is within 3 clicks.
-- 2026-12-05: service wording matches the four services: search labels and /service, /services descriptions drop Google Ads, ad creative and admin panels; share picture on service and industry pages no longer says AI (scripts/build-brand-assets.mjs writes only share-v4). Found via SEO Site Checkup LLM Visibility (20/100 on ChatGPT, Gemini, Claude; named only when asked about ReddyStack).
+- 2026-12-05: (commit 7a124e8, deployed 66f7de63) service wording matches the four services: search labels and /service, /services descriptions drop Google Ads, ad creative and admin panels; share picture on service and industry pages no longer says AI (scripts/build-brand-assets.mjs writes only share-v4). Found via SEO Site Checkup LLM Visibility (20/100 on ChatGPT, Gemini, Claude; named only when asked about ReddyStack).
