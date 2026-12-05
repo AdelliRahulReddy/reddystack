@@ -235,3 +235,8 @@
   page says "affordable local SEO services", Meta ads page "Facebook ads expert",
   redesign page title adds "for small businesses". The landing page cost guide
   now links to the website cost page. check-ui-contracts reads the new hub H1s.
+- 2026-12-05: GA4 cleaned up (owner OK): account renamed ReddyStack, the 4 old
+  Arrzone properties binned (restorable 35 days). Key events: generate_lead
+  (GA4 rule copying contact_form_submit), quote_form_submit, contact_whatsapp_click.
+  Analytics now skips automated browsers (navigator.webdriver) and devices opted
+  out with ?notrack (?track undoes it), src/components/analytics/trackingOptOut.ts.

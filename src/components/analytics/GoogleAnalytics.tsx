@@ -4,6 +4,7 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { trackLeadEvent } from "./gaEvents";
+import { isTrackingOffInBrowser } from "./trackingOptOut";
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 const ANALYTICS_HOSTS = new Set(["www.reddystack.com", "reddystack.com"]);
@@ -13,7 +14,8 @@ const subscribeToAnalyticsEnvironment = () => () => {};
 const getAnalyticsEnabled = () =>
   process.env.NODE_ENV === "production" &&
   Boolean(GA_MEASUREMENT_ID) &&
-  ANALYTICS_HOSTS.has(window.location.hostname);
+  ANALYTICS_HOSTS.has(window.location.hostname) &&
+  !isTrackingOffInBrowser();
 
 const getServerAnalyticsEnabled = () => false;
 
