@@ -108,7 +108,7 @@ function WorkRow({ work, onToggle, onSaved }: { work: Work; onToggle: () => void
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-3">
-            <h2 className="font-display text-[18px] font-semibold">{work.title}</h2>
+            <h2 className="font-display text-lg font-semibold">{work.title}</h2>
             <Badge variant={work.work_type === 'client' ? 'default' : 'secondary'}>
               {work.work_type === 'client' ? 'Client' : 'Portfolio'}
             </Badge>
@@ -121,7 +121,7 @@ function WorkRow({ work, onToggle, onSaved }: { work: Work; onToggle: () => void
           <Button size="sm" variant="ghost" onClick={onToggle}>{work.is_shown ? 'Hide' : 'Show'}</Button>
         </div>
       </div>
-      {work.description && <p className="mt-3 text-[14.5px] text-muted-foreground">{work.description}</p>}
+      {work.description && <p className="mt-3 text-sm text-muted-foreground">{work.description}</p>}
     </div>
   );
 }

@@ -78,14 +78,14 @@ export default function HubView({ ctx }: { ctx: ReturnType<typeof getSeoContext>
           <div className="site-wrap grid gap-8 min-[961px]:grid-cols-2">
             {otherSections.map((s, i) => (
               <TapedCard key={s.title} className={`p-6 pt-8 lg:p-10 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
-                <h2 className="font-display text-[26px] font-bold leading-tight tracking-[-0.02em]">{s.title}</h2>
+                <h2 className="font-display text-3xl font-bold leading-tight tracking-[-0.02em]">{s.title}</h2>
                 <div className="prose-studio mt-6 text-base">
                   {s.body.map((p) => <p key={p}>{p}</p>)}
                   {s.bullets && <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
                 </div>
                 {s.links && (
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {s.links.map((l) => <Link key={l.path} href={l.path} className="zig inline-flex min-h-11 items-center bg-surface-2 px-6 mono-label text-[11px] text-text transition-colors hover:bg-yellow">{l.title}</Link>)}
+                    {s.links.map((l) => <Link key={l.path} href={l.path} className="zig inline-flex min-h-11 items-center bg-surface-2 px-6 mono-label text-label text-text transition-colors hover:bg-yellow">{l.title}</Link>)}
                   </div>
                 )}
               </TapedCard>

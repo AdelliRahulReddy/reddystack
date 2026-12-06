@@ -39,7 +39,7 @@ export default function WhatsAppButton() {
             <span aria-hidden="true" className="grid size-9 flex-none place-items-center rounded-full border-2 border-text bg-surface font-display text-sm font-bold">R</span>
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-bold leading-tight">Rahul Reddy</span>
-              <span className="block font-mono text-[10px] uppercase tracking-[0.06em]">ReddyStack on WhatsApp</span>
+              <span className="block font-mono text-micro uppercase tracking-[0.06em]">ReddyStack on WhatsApp</span>
             </span>
             <button type="button" onClick={() => setHello(false)} aria-label="Close message" className="grid size-9 place-items-center text-xl leading-none">×</button>
           </div>

@@ -18,8 +18,8 @@ export default function ServiceCard({ href, kicker, title, body, tags, className
   const f = fillAt(index);
   return (
     <Link href={href} className={cn('card-soft lift group/svc flex flex-col gap-3 p-6 sm:p-8', className)} style={{ borderTop: `4px solid ${f.bg}` }}>
-      {kicker && <span className="self-start px-2 py-0.5 mono-label text-[10px]" style={{ background: f.tint }}>{kicker}</span>}
-      <h3 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] group-hover/svc:text-action-text">{title}</h3>
+      {kicker && <span className="self-start px-2 py-0.5 mono-label text-micro" style={{ background: f.tint }}>{kicker}</span>}
+      <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] group-hover/svc:text-action-text">{title}</h3>
       <p className="text-muted">{body}</p>
       {tags && tags.length > 0 && (
         <p className="mt-auto pt-2 text-small text-muted">{tags.join(', ')}</p>

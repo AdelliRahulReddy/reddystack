@@ -61,9 +61,11 @@
   --color-sky: #d6e0ff;
   --color-paper-2: #edeae3;
 
-  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  /* Four fonts in all (layout.tsx). /admin uses Inter for headings too; the public site switches display to Fraunces in .site-theme. */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, Menlo, monospace;
+  --font-hand: var(--font-gochi), 'Comic Sans MS', cursive;
 
   /* One type scale: display, h2, lead, h3, body, small. */
   --text-display: clamp(2.5rem, 1.2rem + 4.4vw, 5.25rem);
@@ -80,6 +82,19 @@
   --text-body--line-height: 1.6;
   --text-small: 0.9375rem;
   --text-small--line-height: 1.5;
+
+  /* Fixed steps (with Tailwind's xs 12, sm 14, base 16, lg 18, xl 20, 2xl 24,
+     4xl 36, 6xl 60). Every font size in the code is one of these tokens; never
+     write a pixel size in a class. micro, label and title set no line height. */
+  --text-micro: 0.625rem;   /* 10: mono tags */
+  --text-label: 0.6875rem;  /* 11: mono labels, nav */
+  --text-title: 1.375rem;   /* 22: small card titles, hand notes, tag-box */
+  --text-3xl: 1.75rem;      --text-3xl--line-height: 2.25rem;
+  --text-5xl: 2.5rem;       --text-5xl--line-height: 1;
+  /* The framed wordmark: phones, desktop scale from 600px, footer. */
+  --text-wordmark: clamp(2.5rem, 12.5vw, 3.125rem);
+  --text-wordmark-lg: clamp(3.125rem, 8.6vw, 6.25rem);
+  --text-wordmark-sm: clamp(2rem, 4vw, 2.875rem);
 
   --radius-card: 16px;
   --radius-panel: 24px;
@@ -277,9 +292,6 @@
   --color-blush: #fbd3e3;
   --color-sky: #d6e0ff;
   --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: var(--font-space-mono), ui-monospace, Menlo, monospace;
-  --font-hand: var(--font-gochi), 'Comic Sans MS', cursive;
   --ring: var(--color-action-text);
   --radius-card: 0px;
   --radius-panel: 0px;
@@ -337,30 +349,21 @@
    responsive steps above; the rest are fixed steps. */
 @utility heading-1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--text-display--line-height); letter-spacing: -0.035em; font-weight: 700; }
 @utility heading-2 { font-family: var(--font-display); font-size: var(--text-h2); line-height: var(--text-h2--line-height); letter-spacing: -0.03em; font-weight: 700; }
-@utility heading-3 { font-family: var(--font-display); font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; @media (min-width: 1024px) { font-size: 2.25rem; line-height: 2.5rem; } }
-@utility heading-4 { font-family: var(--font-display); font-size: 1.875rem; line-height: 2.25rem; letter-spacing: -0.015em; font-weight: 600; }
-@utility heading-5 { font-family: var(--font-display); font-size: 1.5rem; line-height: 2rem; letter-spacing: -0.01em; font-weight: 600; }
-@utility heading-6 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; }
-@utility title-1 { font-size: 1.25rem; line-height: 1.75rem; font-weight: 500; }
-@utility title-2 { font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
-@utility title-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-@utility title-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-@utility title-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
-@utility body-1 { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-@utility body-2 { font-size: 1rem; line-height: 1.5rem; font-weight: 500; }
-@utility body-3 { font-size: 1rem; line-height: 1.5rem; font-weight: 400; }
-@utility body-4 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
-@utility body-5 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-@utility body-6 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-@utility button-lg { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
-@utility button-md { font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
-@utility button-sm { font-size: 0.875rem; line-height: 1.25rem; font-weight: 600; }
-@utility button-xsm { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
-@utility caption-1 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
-@utility caption-2 { font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
-@utility caption-3 { font-size: 0.75rem; line-height: 1rem; font-weight: 600; }
-@utility caption-4 { font-size: 0.75rem; line-height: 1rem; font-weight: 500; }
-@utility caption-5 { font-size: 0.75rem; line-height: 1rem; font-weight: 400; }
+@utility heading-3 { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: -0.015em; font-weight: 600; @media (min-width: 1024px) { font-size: var(--text-4xl); line-height: var(--text-4xl--line-height); } }
+@utility heading-4 { font-family: var(--font-display); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); letter-spacing: -0.015em; font-weight: 600; }
+@utility heading-5 { font-family: var(--font-display); font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); letter-spacing: -0.01em; font-weight: 600; }
+@utility heading-6 { font-family: var(--font-display); font-size: var(--text-xl); line-height: var(--text-xl--line-height); font-weight: 600; }
+@utility body-1 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 600; }
+@utility body-2 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 500; }
+@utility body-3 { font-size: var(--text-base); line-height: var(--text-base--line-height); font-weight: 400; }
+@utility body-4 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 600; }
+@utility body-5 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility body-6 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; }
+@utility caption-1 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 500; }
+@utility caption-2 { font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: 400; }
+@utility caption-3 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 600; }
+@utility caption-4 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 500; }
+@utility caption-5 { font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: 400; }
 /* One elevation on light: a faint edge plus a soft drop, matching .card-soft.
    The edge keeps a white card visible on the off-white page in daylight. */
 @utility shadow-card {
@@ -390,8 +393,8 @@
     background: var(--color-ink);
     color: var(--color-ivory);
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
@@ -448,11 +451,11 @@
     background: var(--color-surface);
     color: var(--color-text);
     padding: 2px 14px;
-    font-size: 1.25rem;
-    line-height: 1.75rem;
+    font-size: var(--text-xl);
+    line-height: 1.75rem; /* fixed: the box keeps one height at 20 and 22px */
     font-weight: 600;
   }
-  @media (min-width: 768px) { .tag-box { font-size: 1.375rem; padding: 4px 16px; } }
+  @media (min-width: 768px) { .tag-box { font-size: var(--text-title); padding: 4px 16px; } }
   /* Small label: mono caps in a thin ink box (status, group, "Example"). */
   .pill-label {
     display: inline-flex;
@@ -463,8 +466,8 @@
     color: var(--color-text);
     padding: 3px 10px;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1rem;
+    font-size: var(--text-xs);
+    line-height: var(--text-xs--line-height);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -517,12 +520,12 @@
   /* Rich text for guides, articles and policies. */
   .prose-studio {
     color: var(--color-ivory);
-    font-size: 1.125rem;
-    line-height: 1.75rem;
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
   }
   .prose-studio > * + * { margin-top: 16px; }
-  .prose-studio h2 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -0.025em; margin-top: 48px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
-  .prose-studio h3 { font-size: 1.5rem; line-height: 2rem; margin-top: 40px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .prose-studio h2 { font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-weight: 700; letter-spacing: -0.025em; margin-top: 48px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
+  .prose-studio h3 { font-size: var(--text-2xl); line-height: var(--text-2xl--line-height); margin-top: 40px; color: var(--color-ivory); scroll-margin-top: calc(var(--header-h) + 24px); }
   .prose-studio h2 + *, .prose-studio h3 + * { margin-top: 12px; }
   .prose-studio a { color: var(--color-action-text); text-decoration: underline; text-underline-offset: 3px; }
   .prose-studio strong { color: var(--color-ivory); font-weight: 600; }
@@ -531,11 +534,11 @@
   .prose-studio li::marker { color: #c9481a; font-weight: 700; }
   .prose-studio li + li { margin-top: 8px; }
   /* Quotes sit on a yellow sticky note (design B). */
-  .prose-studio blockquote { background: var(--color-note); padding: 20px 24px; rotate: -0.6deg; box-shadow: 0 10px 20px rgb(0 0 0 / 0.1); color: var(--color-ivory); font-size: 1.25rem; line-height: 1.75rem; }
-  .prose-studio table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.25rem; display: block; overflow-x: auto; }
+  .prose-studio blockquote { background: var(--color-note); padding: 20px 24px; rotate: -0.6deg; box-shadow: 0 10px 20px rgb(0 0 0 / 0.1); color: var(--color-ivory); font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
+  .prose-studio table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); line-height: var(--text-sm--line-height); display: block; overflow-x: auto; }
   .prose-studio th, .prose-studio td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; }
   .prose-studio tr + tr td { box-shadow: inset 0 1px 0 var(--color-line); }
-  .prose-studio th { font-size: 0.875rem; color: var(--muted-foreground); font-weight: 500; }
+  .prose-studio th { font-size: var(--text-sm); color: var(--muted-foreground); font-weight: 500; }
   .prose-studio code { font-size: 0.9em; background: var(--color-raised); padding: 0.12em 0.4em; }
   .prose-studio img { border-radius: 0; }
   .prose-studio > section:first-child > h2:first-child { margin-top: 0; }
@@ -622,11 +625,11 @@
 /* Shared form controls on the public site (design B). The ui/ primitives keep
    their dark /admin look; these unlayered rules restyle them only inside
    .site-theme: underlined notebook fields, a boxed message area, square mono buttons. */
-.site-theme [data-slot=label] { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text); }
-.site-theme [data-slot=input] { border-radius: 0; border: 0; border-bottom: 2px solid #141414; background: transparent; color: var(--color-text); padding-inline: 2px; box-shadow: none; font-size: 1.0625rem; }
+.site-theme [data-slot=label] { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text); }
+.site-theme [data-slot=input] { border-radius: 0; border: 0; border-bottom: 2px solid #141414; background: transparent; color: var(--color-text); padding-inline: 2px; box-shadow: none; font-size: var(--text-lg); }
 .site-theme [data-slot=textarea] { border-radius: 0; border: 2px solid #141414; background: var(--color-surface); color: var(--color-text); box-shadow: none; }
 .site-theme [data-slot=input]:hover, .site-theme [data-slot=textarea]:hover { border-color: #141414; }
 .site-theme [data-slot=input]:focus-visible, .site-theme [data-slot=textarea]:focus-visible { border-color: #2d5be3; box-shadow: 0 2px 0 #2d5be3; }
 .site-theme [data-slot=input][aria-invalid=true], .site-theme [data-slot=textarea][aria-invalid=true] { border-color: #b42318; }
 .site-theme [data-slot=input]::placeholder, .site-theme [data-slot=textarea]::placeholder { color: #6b665e; }
-.site-theme button[data-slot=button], .site-theme a[data-slot=button] { border-radius: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.site-theme button[data-slot=button], .site-theme a[data-slot=button] { border-radius: 0; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }

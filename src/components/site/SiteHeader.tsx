@@ -35,7 +35,7 @@ function ToggleLines({ open }: { open?: boolean }) {
 }
 
 const dot = 'grid size-8 place-items-center rounded-full border-2 border-text';
-const freePlan = 'inline-flex min-h-11 items-center border-2 border-text bg-surface px-4 mono-label text-[11px] text-text transition-colors hover:bg-sand';
+const freePlan = 'inline-flex min-h-11 items-center border-2 border-text bg-surface px-4 mono-label text-label text-text transition-colors hover:bg-sand';
 
 /**
  * Design B top bar across the paper sheet: the R mark and wordmark, mono caps
@@ -62,7 +62,7 @@ export default function SiteHeader() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? 'page' : undefined}
-                className={cn('flex min-h-11 items-center px-3.5 mono-label text-[11px] transition-colors hover:bg-sand', active && 'bg-yellow hover:bg-yellow')}
+                className={cn('flex min-h-11 items-center px-3.5 mono-label text-label transition-colors hover:bg-sand', active && 'bg-yellow hover:bg-yellow')}
               >
                 {l.title}
               </Link>

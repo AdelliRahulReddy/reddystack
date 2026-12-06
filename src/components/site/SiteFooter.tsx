@@ -15,8 +15,8 @@ import { FramedWordmark } from './Wordmark';
 function Column({ title, tint, children }: { title: string; tint: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className={`zig inline-block px-[18px] py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-text ${tint}`}>{title}</h2>
-      <ul className="mt-3 grid text-[15px] font-medium [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:underline-offset-4 [&_a:hover]:underline">{children}</ul>
+      <h2 className={`zig inline-block px-[18px] py-1.5 font-mono text-label font-bold uppercase tracking-[0.08em] text-text ${tint}`}>{title}</h2>
+      <ul className="mt-3 grid text-base font-medium [&_a]:inline-flex [&_a]:min-h-9 [&_a]:items-center [&_a]:underline-offset-4 [&_a:hover]:underline">{children}</ul>
     </div>
   );
 }
@@ -33,15 +33,15 @@ export default function SiteFooter() {
 
   return (
     <footer className="pt-6">
-      <div aria-hidden="true" className="site-wrap flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+      <div aria-hidden="true" className="site-wrap flex items-center gap-3 font-mono text-label uppercase tracking-[0.08em] text-muted">
         <span>✂</span><span className="flex-1 border-t-2 border-dashed border-[#9a968e]" /><span>keep this</span>
       </div>
       <div className="site-wrap grid gap-12 pb-14 pt-12 min-[960px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <div>
           <Link href="/" aria-label="ReddyStack home page">
-            <FramedWordmark handles={2} className="text-[clamp(32px,4vw,46px)]" />
+            <FramedWordmark handles={2} className="text-wordmark-sm" />
           </Link>
-          <p className="hand mt-4 max-w-[300px] text-[21px] leading-snug">websites, SEO and Meta ads that bring you real enquiries. made in Hyderabad.</p>
+          <p className="hand mt-4 max-w-[300px] text-xl leading-snug">websites, SEO and Meta ads that bring you real enquiries. made in Hyderabad.</p>
           <Link href="/contact" className={`${buttonInk} mt-5`}><ButtonArrow />Get my free plan</Link>
           <ul className="mt-6 grid gap-1 text-sm">
             <li><a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center font-semibold underline underline-offset-4">Chat on WhatsApp</a></li>
@@ -66,7 +66,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e8e5de] bg-surface px-[var(--gutter)] py-2.5">
-        <p className="max-w-[80ch] font-mono text-[11px] font-bold leading-relaxed">
+        <p className="max-w-[80ch] font-mono text-label font-bold leading-relaxed">
           © <CurrentYear /> ReddyStack, Hyderabad, India. Prices in rupees on India pages and in local currency on each country page. Ad spend is paid directly to Meta.
         </p>
         <span className="flex items-center gap-1.5">
@@ -74,7 +74,7 @@ export default function SiteFooter() {
           <a href={siteConfig.socialLinks.instagram} target="_blank" rel="noreferrer" aria-label="ReddyStack on Instagram" className="grid size-9 place-items-center rounded-full border-2 border-text bg-pink text-text">
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="4" y="4" width="16" height="16" rx="5" /><circle cx="12" cy="12" r="3.5" /></svg>
           </a>
-          <a href="#main" className="inline-flex min-h-9 items-center border-2 border-text px-3 font-mono text-[11px] font-bold uppercase tracking-[0.08em]">↑ Top</a>
+          <a href="#main" className="inline-flex min-h-9 items-center border-2 border-text px-3 font-mono text-label font-bold uppercase tracking-[0.08em]">↑ Top</a>
         </span>
       </div>
     </footer>

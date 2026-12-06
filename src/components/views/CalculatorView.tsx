@@ -86,7 +86,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                     ✓
                   </span>
                   <span>
-                    <span className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em]">{service.name}</span>
+                    <span className="font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{service.name}</span>
                     <span className="mt-1 block text-muted-foreground">{service.description}</span>
                   </span>
                 </button>
@@ -135,7 +135,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
           <div className="relative -rotate-1 bg-surface p-6 pt-8 shadow-[0_16px_34px_rgb(0_0_0/0.14)] sm:p-8 sm:pt-9">
             <span aria-hidden="true" className="tape tape-green -top-2.5 left-1/2 -ml-10 w-20" />
             <p className="text-center text-xl"><Wordmark /></p>
-            <h2 className="mt-1 text-center mono-label text-[11px] text-muted">Your quote, prices in INR</h2>
+            <h2 className="mt-1 text-center mono-label text-label text-muted">Your quote, prices in INR</h2>
             {items.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
             <dl className="rule-dash mt-5 grid gap-3 pt-5 font-mono text-xs uppercase tracking-[0.04em]">
               <div className="flex items-baseline justify-between gap-4">

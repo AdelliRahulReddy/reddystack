@@ -67,7 +67,7 @@ export function AccentCard({
   const f = fillAt(fill);
   return (
     <Tag className={cn('flex flex-col', className)} style={tilt ? { rotate: tilt } : undefined}>
-      <span aria-hidden="true" className="angle inline-block self-start py-2.5 pl-3.5 pr-11 mono-label text-[10px]" style={{ background: f.bg, color: f.fg }}>
+      <span aria-hidden="true" className="angle inline-block self-start py-2.5 pl-3.5 pr-11 mono-label text-micro" style={{ background: f.bg, color: f.fg }}>
         ✦ {label}
       </span>
       <div className={cn('flex flex-1 flex-col bg-surface p-6 shadow-card sm:p-7', bodyClassName)} style={{ borderTop: `4px solid ${f.bg}` }}>
@@ -105,9 +105,9 @@ export function StepNotes({ steps, className }: { steps: { title: string; body: 
           style={{ background: NOTE_COLOURS[i % NOTE_COLOURS.length], rotate: NOTE_TILTS[i % NOTE_TILTS.length] }}
         >
           <span aria-hidden="true" className="tape tape-clear -top-2.5 left-[40%] h-5 w-[60px]" />
-          <p aria-hidden="true" className="font-display text-[40px] font-bold leading-none tracking-[-0.02em]">{String(i + 1).padStart(2, '0')}</p>
-          <h3 className="mt-3 font-display text-[22px] font-bold leading-tight tracking-[-0.015em]">{step.title}</h3>
-          <div className="mt-2.5 text-[15px] leading-relaxed text-text">{step.body}</div>
+          <p aria-hidden="true" className="font-display text-5xl font-bold leading-none tracking-[-0.02em]">{String(i + 1).padStart(2, '0')}</p>
+          <h3 className="mt-3 font-display text-title font-bold leading-tight tracking-[-0.015em]">{step.title}</h3>
+          <div className="mt-2.5 text-base leading-relaxed text-text">{step.body}</div>
         </li>
       ))}
     </ol>
@@ -133,7 +133,7 @@ export function LinkListCard({
   const f = fillAt(fill);
   return (
     <TapedCard as="section" className={cn('px-6 pb-3 pt-8', className)}>
-      {title && <h3 className="mb-3 inline-block px-3 py-1.5 mono-label text-[11px]" style={{ background: f.bg, color: f.fg }}>{title}</h3>}
+      {title && <h3 className="mb-3 inline-block px-3 py-1.5 mono-label text-label" style={{ background: f.bg, color: f.fg }}>{title}</h3>}
       <ul>
         {links.map((l) => (
           <li key={l.href} className="rule-soft first:border-t-0">

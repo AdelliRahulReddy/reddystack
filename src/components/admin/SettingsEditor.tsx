@@ -50,7 +50,7 @@ export default function SettingsEditor({ settings }: { settings: AppSettings }) 
       ))}
       <div className="flex items-center gap-3">
         <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save settings'}</Button>
-        {message && <p className="text-[14px] text-muted-foreground">{message}</p>}
+        {message && <p className="text-sm text-muted-foreground">{message}</p>}
       </div>
     </form>
   );

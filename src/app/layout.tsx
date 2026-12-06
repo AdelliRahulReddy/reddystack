@@ -7,9 +7,9 @@ import {
   organizationSchema,
 } from "@/data/siteConfig";
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Gochi_Hand, Inter, Manrope, Space_Mono } from "next/font/google";
+import { Fraunces, Gochi_Hand, Inter, Space_Mono } from "next/font/google";
 
-// Public site (design B): Fraunces headlines and Inter body preload; labels and notes load after.
+// The only four fonts (design B; /admin uses Inter and Space Mono): Fraunces and Inter preload, labels and notes load after.
 const fraunces = Fraunces({
   subsets: ["latin"],
   style: ["normal", "italic"],
@@ -21,20 +21,6 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 const spaceMono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], display: "swap", variable: "--font-space-mono", preload: false });
 const gochi = Gochi_Hand({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-gochi", preload: false });
 
-// /admin keeps Manrope and Geist Mono; neither is preloaded on public pages.
-const manrope = Manrope({
-  weight: ["400", "500", "600", "700", "800"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-manrope",
-  preload: false,
-});
-const geistMono = Geist_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  preload: false,
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -87,7 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable} ${gochi.variable} ${manrope.variable} ${geistMono.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable} ${gochi.variable}`}
     >
       <head>
         {/* Site-level JSON-LD. Page/entity schemas are injected by their routes. */}

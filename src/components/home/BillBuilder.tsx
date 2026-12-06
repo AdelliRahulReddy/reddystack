@@ -45,13 +45,13 @@ export default function BillBuilder({ items, source }: { items: BillItem[]; sour
               className="zig lift flex min-h-14 cursor-pointer flex-wrap items-center gap-x-3.5 gap-y-1 px-8 py-4 text-left text-lg font-bold sm:text-xl"
               style={{ background: pressed ? bg : '#EDEAE3', color: pressed ? fg : '#141414', rotate: TILTS[i % TILTS.length] }}
             >
-              <span aria-hidden="true" className="grid size-5 place-items-center border-2 border-current text-[13px]">{pressed ? '✓' : ''}</span>
+              <span aria-hidden="true" className="grid size-5 place-items-center border-2 border-current text-sm">{pressed ? '✓' : ''}</span>
               {it.name}
               <span className="mono-label text-xs">{label(it)}</span>
             </button>
           );
         })}
-        <p className="mt-2 font-mono text-[11px] leading-relaxed text-muted">
+        <p className="mt-2 font-mono text-label leading-relaxed text-muted">
           Meta ad spend is paid to Meta, never part of our fee. Basic WhatsApp, call and form alerts are free with every website; bigger automations get a fixed quote.
         </p>
       </div>
@@ -59,7 +59,7 @@ export default function BillBuilder({ items, source }: { items: BillItem[]; sour
       <div className="relative w-full max-w-[340px] flex-[0_1_340px] -rotate-[1.5deg] bg-surface px-6 pb-6 pt-7 shadow-[0_16px_34px_rgb(0_0_0/0.14)]">
         <span aria-hidden="true" className="tape tape-green -top-2.5 left-1/2 -ml-10 w-20" />
         <p className="text-center text-xl"><Wordmark /></p>
-        <p className="mt-1 text-center mono-label text-[10px] font-normal text-muted">your bill, prices in INR</p>
+        <p className="mt-1 text-center mono-label text-micro font-normal text-muted">your bill, prices in INR</p>
         <div className="rule-dash my-4" />
         <ul aria-live="polite">
           {chosen.map((it) => (
@@ -76,7 +76,7 @@ export default function BillBuilder({ items, source }: { items: BillItem[]; sour
         <Link href={`/contact?source=${source}`} className="btn mt-5 flex min-h-12 items-center justify-center gap-3 bg-action mono-label text-xs text-action-ink">
           Send me this as a plan <span aria-hidden="true">↗</span>
         </Link>
-        <p aria-hidden="true" className="hand mt-3 text-center text-[17px]">thank you, come again ♥</p>
+        <p aria-hidden="true" className="hand mt-3 text-center text-lg">thank you, come again ♥</p>
       </div>
     </div>
   );

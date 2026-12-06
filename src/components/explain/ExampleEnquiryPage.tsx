@@ -11,8 +11,8 @@ export default function ExampleEnquiryPage() {
         </p>
         <p className="mt-2 text-sm text-muted">Trained technicians, fixed visit charge, open 9 am to 9 pm.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-sm font-semibold">
-          <span className="bg-[#25d366] px-3 py-2 text-center mono-label text-[10px] text-text">WhatsApp us</span>
-          <span className="border-2 border-text px-3 py-2 text-center mono-label text-[10px]">Call now</span>
+          <span className="bg-[#25d366] px-3 py-2 text-center mono-label text-micro text-text">WhatsApp us</span>
+          <span className="border-2 border-text px-3 py-2 text-center mono-label text-micro">Call now</span>
         </div>
       </div>
       <figcaption className="mt-3 flex items-center gap-2 text-small text-muted">

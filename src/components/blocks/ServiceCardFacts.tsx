@@ -13,8 +13,8 @@ export default function ServiceCardFacts({ service }: { service: Service }) {
   return (
     <>
       <p className="flex items-baseline gap-2">
-        <span className="font-display text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-text">{formatInr(service.base_price)}</span>
-        <span className="mono-label text-[11px] text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
+        <span className="font-display text-4xl font-bold leading-none tracking-[-0.02em] tabular-nums text-text">{formatInr(service.base_price)}</span>
+        <span className="mono-label text-label text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
       </p>
 
       {(service.includes || service.excludes) && (
@@ -29,7 +29,7 @@ export default function ServiceCardFacts({ service }: { service: Service }) {
       )}
 
       {service.delivery_time && (
-        <p className="rule-soft mt-5 pt-3 mono-label text-[11px] text-muted">Ready in: {service.delivery_time}</p>
+        <p className="rule-soft mt-5 pt-3 mono-label text-label text-muted">Ready in: {service.delivery_time}</p>
       )}
     </>
   );

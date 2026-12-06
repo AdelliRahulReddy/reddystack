@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 /** Visible tag on every mock or sample, so nothing is ever mistaken for a real client result. */
 export default function ExampleLabel({ children = 'Example', className }: { children?: string; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center bg-text px-2.5 py-1 mono-label text-[10px] text-ground', className)}>
+    <span className={cn('inline-flex items-center bg-text px-2.5 py-1 mono-label text-micro text-ground', className)}>
       {children}
     </span>
   );

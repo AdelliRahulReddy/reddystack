@@ -35,7 +35,7 @@ export default function FounderView({ ctx }: { ctx: ReturnType<typeof getSeoCont
             <dl className="mt-2 grid grid-cols-2 gap-3">
               {facts.map(([k, v], i) => (
                 <div key={k} className="p-4 shadow-card" style={{ background: fillAt(i).tint, rotate: tiltAt(i) }}>
-                  <dt className="mono-label text-[10px] text-text">{k}</dt>
+                  <dt className="mono-label text-micro text-text">{k}</dt>
                   <dd className="mt-1 text-sm text-ivory">{v}</dd>
                 </div>
               ))}
@@ -49,7 +49,7 @@ export default function FounderView({ ctx }: { ctx: ReturnType<typeof getSeoCont
           <nav aria-label="On this page" className="max-[1024px]:hidden min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)] min-[1025px]:self-start">
             <div className="relative -rotate-1 bg-surface px-5 pb-4 pt-5 shadow-card">
               <span aria-hidden="true" className="tape -top-2.5 left-1/2 -ml-9 rotate-2" />
-              <p className="mb-2 mono-label text-[11px] text-text">On this page</p>
+              <p className="mb-2 mono-label text-label text-text">On this page</p>
               <ol className="grid gap-1">
                 {page.sections.map((s, i) => (
                   <li key={s.title}>
@@ -71,7 +71,7 @@ export default function FounderView({ ctx }: { ctx: ReturnType<typeof getSeoCont
                 {s.links && (
                   <div className="mt-6 flex flex-wrap gap-3">
                     {s.links.map((l) => (
-                      <Link key={l.path} href={l.path} className="zig inline-flex min-h-11 items-center bg-surface-2 px-6 mono-label text-[11px] text-text transition-colors hover:bg-yellow">{l.title}</Link>
+                      <Link key={l.path} href={l.path} className="zig inline-flex min-h-11 items-center bg-surface-2 px-6 mono-label text-label text-text transition-colors hover:bg-yellow">{l.title}</Link>
                     ))}
                   </div>
                 )}

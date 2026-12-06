@@ -23,7 +23,7 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
         </span>
         <span>
           <span className="pill-label">{planLabel}</span>
-          <span className="mt-3 block font-display text-[24px] font-bold leading-tight">{offerHeadline}</span>
+          <span className="mt-3 block font-display text-2xl font-bold leading-tight">{offerHeadline}</span>
           <span className="mt-1 block text-muted-foreground">{offerSentence}</span>
         </span>
       </button>

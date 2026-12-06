@@ -82,11 +82,11 @@ export default async function CountryHubPage({ code }: { code: string }) {
           <ul className="grid gap-x-6 gap-y-10 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
             {hubPackages.map((p, i) => (
               <AccentCard key={p.key} as="li" fill={i} tilt={tiltAt(i)} label={p.monthly ? 'Monthly' : 'One time'} bodyClassName="p-6 sm:p-6">
-                <h3 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em]">{p.title}</h3>
+                <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{p.title}</h3>
                 <p className="mt-2 body-3 text-muted min-[700px]:min-h-[3lh]">{p.body}</p>
                 <p className="mt-6">
                   <span className="heading-3 tabular-nums">{prices[p.key]}</span>{' '}
-                  <span className="mono-label text-[11px] text-muted">{p.monthly ? 'a month' : 'one time'}</span>
+                  <span className="mono-label text-label text-muted">{p.monthly ? 'a month' : 'one time'}</span>
                 </p>
                 <TickList items={p.includes} className="rule-dash mt-6 flex-1 content-start gap-2 pt-4 body-5" />
                 {p.note && <p className="mt-4 body-6 text-muted">{p.note}</p>}
@@ -124,7 +124,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
           <ul className="grid gap-8 min-[860px]:grid-cols-3">
             {copy.localNotes.map((n, i) => (
               <TapedCard key={n.title} as="li" className={`p-6 pt-7 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
-                <h3 className="font-display text-[22px] font-bold leading-tight tracking-[-0.015em]">{n.title}</h3>
+                <h3 className="font-display text-title font-bold leading-tight tracking-[-0.015em]">{n.title}</h3>
                 <p className="mt-2 body-3 text-muted">{n.body}</p>
               </TapedCard>
             ))}

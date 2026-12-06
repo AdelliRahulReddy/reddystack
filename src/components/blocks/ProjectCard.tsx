@@ -33,11 +33,11 @@ export default function ProjectCard({
       <span aria-hidden="true" className="tape -top-2.5 left-1/2 -ml-9 -rotate-2" />
       <div className="relative aspect-[3/2] overflow-hidden bg-surface-2">
         <Image src={project.image} alt={`${project.title}: ${project.summary}`} fill sizes={sizes} priority={priority} className="object-cover" />
-        <span className="absolute left-3 top-3 bg-text px-3 py-1 mono-label text-[10px] text-ground">{projectBadge(project)}</span>
+        <span className="absolute left-3 top-3 bg-text px-3 py-1 mono-label text-micro text-ground">{projectBadge(project)}</span>
       </div>
       <div className="px-1 pt-4">
-        <h3 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] group-hover/card:text-action-text">{project.title}</h3>
-        <p className="mt-1 mono-label text-[11px] text-muted">{project.category}</p>
+        <h3 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] group-hover/card:text-action-text">{project.title}</h3>
+        <p className="mt-1 mono-label text-label text-muted">{project.category}</p>
       </div>
     </Link>
   );

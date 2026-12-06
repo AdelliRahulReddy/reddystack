@@ -21,7 +21,7 @@ function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide
   const host = work.link ? hostOf(work.link) : '';
   const client = work.work_type === 'client';
   // Client work is a green zigzag sticker; our own projects a dashed outline (as on the homepage).
-  const label = <p className={client ? 'zig inline-block bg-green px-5 py-1.5 mono-label text-[11px] text-text' : 'inline-block border-2 border-dashed border-text px-3 py-1 mono-label text-[11px]'}>{client ? 'Client work' : 'Our own project'}</p>;
+  const label = <p className={client ? 'zig inline-block bg-green px-5 py-1.5 mono-label text-label text-text' : 'inline-block border-2 border-dashed border-text px-3 py-1 mono-label text-label'}>{client ? 'Client work' : 'Our own project'}</p>;
   const card = { borderTop: `4px solid ${client ? '#1FA76A' : '#2D5BE3'}`, rotate: tiltAt(index) };
   const link = work.link && (
     <a href={work.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 mono-label text-xs text-text underline underline-offset-4 hover:text-action-text">
@@ -37,8 +37,8 @@ function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide
           <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-6" /></span>
           {label}
         </div>
-        <Title className="mt-6 font-display text-[26px] font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
-        {work.client_name && <p className="mt-1 mono-label text-[11px] text-muted">{work.client_name}</p>}
+        <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
+        {work.client_name && <p className="mt-1 mono-label text-label text-muted">{work.client_name}</p>}
         {work.description && <p className="mt-3 max-w-[60ch] flex-1 body-3 text-muted">{work.description}</p>}
         {link && <p className="rule-dash mt-6 pt-3">{link}</p>}
       </article>
@@ -50,7 +50,7 @@ function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide
       <WorkPicture work={work} />
       <div className={wide ? 'px-2 pb-2 pt-6 min-[700px]:pt-0' : 'px-2 pb-2 pt-6'}>
         {label}
-        <Title className="mt-4 font-display text-[24px] font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
+        <Title className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
         {work.client_name && <p className="mt-1 body-6 text-muted">{work.client_name}</p>}
         {work.description && <p className="mt-3 max-w-[48ch] body-3 text-muted">{work.description}</p>}
         {link && <p className="mt-4">{link}</p>}

@@ -60,7 +60,7 @@ export default function OfferSection({ bundle, id = 'offer', showPromise = true,
               <p className="caption-1 text-muted">One time price</p>
               <p className="mt-2 heading-2 tabular-nums">{price}</p>
               <p className="mt-3 body-6 text-muted">Ad spend is extra, paid directly to Meta.</p>
-              <ButtonLink href={`/contact?source=${source}`} className="mt-6 min-h-12 w-full button-lg">{primaryCta}</ButtonLink>
+              <ButtonLink href={`/contact?source=${source}`} className="mt-6 min-h-12 w-full">{primaryCta}</ButtonLink>
               <p className="mt-3 text-center body-6 text-muted">Or <TextLink href={`/calculator?pick=${bundle.slug}`} className="body-6">work out your price</TextLink>. No paid work starts.</p>
               {promise && (
                 <div className="mt-6 flex gap-3 bg-note p-4">

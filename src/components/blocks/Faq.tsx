@@ -63,8 +63,8 @@ export default function Faq({
           {whatsappHref && items.length > 0 && (
             <div className="note mt-8 max-w-[320px] -rotate-2 p-5">
               <span aria-hidden="true" className="tape tape-blue -top-2.5 left-1/2 -ml-8 w-16" />
-              <p className="hand text-[22px] leading-snug">still curious? ask Rahul on WhatsApp, real answers in plain words.</p>
-              <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn mt-4 inline-flex min-h-11 items-center gap-3 border-2 border-text bg-green py-1.5 pl-1.5 pr-4 mono-label text-[11px] text-text">
+              <p className="hand text-title leading-snug">still curious? ask Rahul on WhatsApp, real answers in plain words.</p>
+              <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn mt-4 inline-flex min-h-11 items-center gap-3 border-2 border-text bg-green py-1.5 pl-1.5 pr-4 mono-label text-label text-text">
                 <span aria-hidden="true" className="btn-ic size-7 bg-text">↗</span>Ask a question
               </a>
             </div>

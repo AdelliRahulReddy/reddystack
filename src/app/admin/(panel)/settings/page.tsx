@@ -13,7 +13,7 @@ const SettingsAdminPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Settings</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Settings</h1>
         <p className="mt-1 text-muted-foreground">Contact details, advance percentage and guarantee text.</p>
       </div>
       <SettingsEditor settings={settings ?? DEFAULT_SETTINGS} />

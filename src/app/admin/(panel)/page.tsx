@@ -41,24 +41,24 @@ const DashboardPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Dashboard</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Dashboard</h1>
         <p className="mt-1 text-muted-foreground">Live counts from the shared database.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div className="rounded-[24px] border border-line bg-raised p-6">
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Enquiries today</p>
-          <p className="mt-2 font-display text-[36px] font-semibold">{today ?? '—'}</p>
+          <p className="mt-2 font-display text-4xl font-semibold">{today ?? '—'}</p>
         </div>
         <div className="rounded-[24px] border border-line bg-raised p-6">
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-faint">This week</p>
-          <p className="mt-2 font-display text-[36px] font-semibold">{week ?? '—'}</p>
+          <p className="mt-2 font-display text-4xl font-semibold">{week ?? '—'}</p>
         </div>
         <div className="rounded-[24px] border border-line bg-raised p-6">
           <p className="font-mono text-xs uppercase tracking-[0.1em] text-faint">By status</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {STATUS_LABELS.map((status) => (
-              <span key={status} className="rounded-full border border-line px-3 py-1 text-[13px] text-muted-foreground">
+              <span key={status} className="rounded-full border border-line px-3 py-1 text-sm text-muted-foreground">
                 {status} <span className="font-semibold text-ivory">{byStatus[status]}</span>
               </span>
             ))}
@@ -68,12 +68,12 @@ const DashboardPage = async () => {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-[24px] border border-line bg-raised p-6">
-          <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em]">Most-picked services</h2>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Most-picked services</h2>
           {mostPicked && mostPicked.length > 0 ? (
             <ul className="mt-4 grid gap-2">
               {mostPicked.map((item) => (
                 <li key={item.name} className="flex items-center justify-between gap-4 rounded-xl bg-graphite px-4 py-3">
-                  <span className="text-[15px]">{item.name}</span>
+                  <span className="text-base">{item.name}</span>
                   <span className="font-mono text-sm text-lime">{item.count}</span>
                 </li>
               ))}
@@ -84,7 +84,7 @@ const DashboardPage = async () => {
         </section>
 
         <section className="rounded-[24px] border border-line bg-raised p-6">
-          <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em]">Latest enquiries</h2>
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Latest enquiries</h2>
           {latest && latest.length > 0 ? (
             <ul className="mt-4 grid gap-2">
               {latest.slice(0, 6).map((enquiry) => (
@@ -93,7 +93,7 @@ const DashboardPage = async () => {
                     <span className="font-medium">{enquiry.name}</span>
                     <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted-foreground">{enquiry.status}</span>
                   </div>
-                  <p className="mt-1 truncate text-[13.5px] text-muted-foreground">
+                  <p className="mt-1 truncate text-sm text-muted-foreground">
                     {enquiry.service_interest || 'No service selected'} · {formatIst(enquiry.created_at)}
                   </p>
                 </li>

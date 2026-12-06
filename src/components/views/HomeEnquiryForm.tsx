@@ -8,9 +8,9 @@ import { marketFromPath, readAttribution } from '@/lib/attribution';
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 // Notebook page (design B): mono labels, handwritten answers on ink lines.
-const labelClass = 'block mono-label text-[11px]';
+const labelClass = 'block mono-label text-label';
 const fieldClass =
-  'mt-1 w-full border-0 border-b-2 border-text bg-transparent px-0.5 py-1 font-[family-name:var(--font-hand)] text-[22px] leading-9 text-text outline-offset-4 placeholder:text-[#8a857c]';
+  'mt-1 w-full border-0 border-b-2 border-text bg-transparent px-0.5 py-1 font-hand text-title leading-9 text-text outline-offset-4 placeholder:text-[#8a857c]';
 const submitClass =
   'btn mt-2 flex min-h-[52px] w-full items-center justify-center gap-3 bg-action p-2.5 mono-label text-xs text-action-ink transition-colors hover:bg-[#262626] disabled:pointer-events-none disabled:opacity-50';
 // What the visitor needs, sent as the first line of the message. Fill and text pass 4.5:1.
@@ -95,7 +95,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
     return (
       <div role="status" className="grid justify-items-center gap-3 py-9 text-center">
         <h3 className="font-display text-4xl font-bold tracking-[-0.02em]">Thanks!</h3>
-        <p className="hand text-[22px]">Rahul reads every enquiry himself and will reply on WhatsApp or by phone.</p>
+        <p className="hand text-title">Rahul reads every enquiry himself and will reply on WhatsApp or by phone.</p>
         <button type="button" onClick={() => setSent(false)} className="min-h-11 text-sm text-action-text underline underline-offset-4">
           Send another enquiry
         </button>
@@ -131,7 +131,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
           {needs.map(([name, bg, fg]) => {
             const on = need === name;
             return (
-              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="zig min-h-10 px-5 py-2 mono-label text-[11px]" style={{ background: on ? bg : '#EDEAE3', color: on ? fg : '#141414' }}>
+              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="zig min-h-10 px-5 py-2 mono-label text-label" style={{ background: on ? bg : '#EDEAE3', color: on ? fg : '#141414' }}>
                 {on && <span aria-hidden="true">✓ </span>}{name}
               </button>
             );
@@ -164,7 +164,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
       <button type="submit" disabled={submitting} aria-busy={submitting} className={submitClass}>
         <span aria-hidden="true" className="btn-ic">↗</span>{submitting ? 'Sending' : primaryCta}
       </button>
-      <p className="hand -mt-2 text-center text-[17px] text-muted">
+      <p className="hand -mt-2 text-center text-lg text-muted">
         no spam. an enquiry never starts paid work.{' '}
         <a href={buildWhatsAppLink(whatsappNumber, '')} target="_blank" rel="noreferrer" className="text-action-text underline underline-offset-4">or WhatsApp us</a>
       </p>

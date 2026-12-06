@@ -39,8 +39,15 @@ serif display on paper) disagrees with B, B wins: the owner picked it.
   uppercase, 0.08em tracking, for small labels, prices, buttons and nav;
   Gochi Hand for handwritten notes only (never for facts a reader must
   rely on, never below 16px). Loaded by `next/font`: Fraunces and Inter
-  preload, the other two do not. The named styles (`heading-1..6`,
-  `body-*`, `caption-*`, `button-*`) keep their names and now map to these.
+  preload, the other two do not. These four are the only fonts on the whole
+  site; /admin uses Inter for headings and body and Space Mono for figures.
+  Sizes come from one scale in `globals.css` (`@theme`): micro 10, label 11,
+  xs 12, sm 14, base 16, lg 18, xl 20, title 22, 2xl 24, 3xl 28, 4xl 36,
+  5xl 40, 6xl 60, plus the responsive `display`, `h2`, `h3`, `lead`, `body`,
+  `small` and the three `wordmark` sizes. Never write a pixel size in a class
+  or a rule: pick a token (new ones also go in `cn()`'s list in
+  `src/lib/utils.ts`). The named styles (`heading-1..6`, `body-*`,
+  `caption-*`) read the same tokens.
   Headings stay sentence case, no full stop, `text-balance`.
 - Wordmark: "Reddy" then an italic "Stack" with a yellow underline band
   (`box-shadow: inset 0 -0.28em 0 #F2C230`), set in Fraunces. Big versions

@@ -26,7 +26,7 @@ export default function AdminNav() {
             href={link.href}
             aria-current={active ? 'page' : undefined}
             className={cn(
-              'rounded-full px-3.5 py-2 text-[14.5px] transition-colors',
+              'rounded-full px-3.5 py-2 text-sm transition-colors',
               active ? 'bg-lime text-lime-ink' : 'text-muted-foreground hover:bg-ivory/6 hover:text-ivory',
             )}
           >

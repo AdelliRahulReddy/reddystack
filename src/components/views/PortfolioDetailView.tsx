@@ -26,12 +26,12 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Portfolio notes', href: '/portfolio' }, { name: project.title }]}
         title={project.title}
-        intro={<><span className="mb-3 inline-flex bg-text px-3 py-1 mono-label text-[10px] text-ground">{projectBadge(project)}</span><p>{project.heroDescription}</p></>}
+        intro={<><span className="mb-3 inline-flex bg-text px-3 py-1 mono-label text-micro text-ground">{projectBadge(project)}</span><p>{project.heroDescription}</p></>}
         meta={
           <dl className="grid grid-cols-2 gap-2 min-[861px]:grid-cols-4">
             {facts.map(([k, v], i) => (
               <div key={k} className="p-4 shadow-card" style={{ background: fillAt(i).tint, rotate: tiltAt(i) }}>
-                <dt className="mono-label text-[10px] text-text">{k}</dt>
+                <dt className="mono-label text-micro text-text">{k}</dt>
                 <dd className="mt-1 text-sm text-text">{v}</dd>
               </div>
             ))}
@@ -60,7 +60,7 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
           <aside className="h-fit min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)]" aria-label="Project details">
             <AccentCard label="Services" fill={1} tilt="-1deg">
               <ul className="flex flex-wrap gap-1.5">
-                {project.services.map((sv) => <li key={sv} className="bg-sky px-2 py-1 mono-label text-[10px]">{sv}</li>)}
+                {project.services.map((sv) => <li key={sv} className="bg-sky px-2 py-1 mono-label text-micro">{sv}</li>)}
               </ul>
               <p className="mt-6 text-small text-muted">Personal or demo work: this page describes design intent and decisions, not client results.</p>
               <ButtonLink href={contactHref} className="mt-6 w-full">{project.ctaLabel}</ButtonLink>
@@ -82,10 +82,10 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
               return (
                 <li key={pt} className="relative p-6 pt-7 shadow-card" style={{ background: fillAt(i).tint, rotate: tiltAt(i) }}>
                   <span aria-hidden="true" className="tape tape-clear -top-2.5 left-[40%] h-5 w-[60px]" />
-                  <span className="font-display text-[36px] font-bold leading-none">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="font-display text-4xl font-bold leading-none">{String(i + 1).padStart(2, '0')}</span>
                   {rest.length ? (
                     <>
-                      <h3 className="mt-3 font-display text-[22px] font-bold leading-tight">{lead}</h3>
+                      <h3 className="mt-3 font-display text-title font-bold leading-tight">{lead}</h3>
                       <p className="mt-2 text-text">{rest.join(':').trim()}</p>
                     </>
                   ) : (
@@ -95,7 +95,7 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
               );
             })}
           </ol>
-          <h3 className="mt-14 font-display text-[26px] font-bold">Design priorities</h3>
+          <h3 className="mt-14 font-display text-3xl font-bold">Design priorities</h3>
           <p className="mt-1 text-muted">What the build set out to get right. These are intentions, not measured outcomes.</p>
           <TickList items={project.results.map((r) => r.label)} className="mt-5" />
         </div>
@@ -105,8 +105,8 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
         <div className="site-wrap grid gap-3 min-[761px]:grid-cols-2">
           {[{ p: previous, dir: 'Previous project' }, { p: next, dir: 'Next project' }].map(({ p, dir }) => (
             <Link key={dir} href={p.path} className="group/nx block border-l-4 border-yellow bg-surface p-6 shadow-card transition-colors hover:bg-note">
-              <span className="mono-label text-[10px] text-muted">{dir === 'Previous project' ? '← ' : ''}{dir}{dir === 'Next project' ? ' →' : ''}</span>
-              <span className="mt-1 block font-display text-[22px] font-bold tracking-[-0.015em]">{p.title}</span>
+              <span className="mono-label text-micro text-muted">{dir === 'Previous project' ? '← ' : ''}{dir}{dir === 'Next project' ? ' →' : ''}</span>
+              <span className="mt-1 block font-display text-title font-bold tracking-[-0.015em]">{p.title}</span>
               <span className="mt-1 block text-sm text-muted">{p.category}, {projectBadge(p)}</span>
             </Link>
           ))}

@@ -19,7 +19,7 @@ export default function SectionHead({ title, intro, id, as: Tag = 'h2', eyebrow,
     <div className={cn('mb-8 max-w-[760px] lg:mb-12', center && 'mx-auto text-center', className)}>
       {eyebrow && <p className="tag-box mb-4 lowercase">{eyebrow}</p>}
       <Tag id={id} className="heading-2 text-balance">{title}</Tag>
-      {intro && <div className={cn('mt-4 max-w-[52ch] text-lead text-muted', center && 'mx-auto')}>{intro}</div>}
+      {intro && <div className={cn('mt-4 max-w-[52ch] text-muted', center && 'mx-auto')}>{intro}</div>}
     </div>
   );
 }

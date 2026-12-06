@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 const textareaClass =
-  'mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-[15px] text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** Edits the lead offer (the 7 day enquiry plan): name, price, what it includes and its guarantee line. */
 export default function BundleEditor({ bundle }: { bundle: Bundle }) {
@@ -50,8 +50,8 @@ export default function BundleEditor({ bundle }: { bundle: Bundle }) {
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-[24px] border border-lime/30 bg-raised p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em]">Lead offer</h2>
-        <span className="text-[14px] text-muted-foreground">Shown now: {formatInr(bundle.fixed_price)} one-time</span>
+        <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Lead offer</h2>
+        <span className="text-sm text-muted-foreground">Shown now: {formatInr(bundle.fixed_price)} one-time</span>
       </div>
       <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_200px]">
         <div>
@@ -70,16 +70,16 @@ export default function BundleEditor({ bundle }: { bundle: Bundle }) {
       <div>
         <Label htmlFor={`bundle-guarantee-${bundle.id}`}>Guarantee line in the offer box</Label>
         <textarea id={`bundle-guarantee-${bundle.id}`} rows={2} value={guarantee} onChange={(e) => setGuarantee(e.target.value)} className={textareaClass} />
-        <p className="pt-1.5 text-[13px] text-faint">The homepage guarantee section uses the separate guarantee text in Settings.</p>
+        <p className="pt-1.5 text-sm text-faint">The homepage guarantee section uses the separate guarantee text in Settings.</p>
       </div>
-      <label className="flex items-center gap-3 text-[15px]">
+      <label className="flex items-center gap-3 text-base">
         <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="size-4 accent-lime" />
         Show this offer on the site
       </label>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save lead offer'}</Button>
         {message && (
-          <p role={message.ok ? 'status' : 'alert'} className={message.ok ? 'text-[14px] text-lime' : 'text-[14px] text-coral'}>
+          <p role={message.ok ? 'status' : 'alert'} className={message.ok ? 'text-sm text-lime' : 'text-sm text-coral'}>
             {message.text}
           </p>
         )}

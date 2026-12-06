@@ -31,7 +31,7 @@ function SearchForm({ query = '' }: { query?: string }) {
 }
 
 function CategoryLinks({ active }: { active?: string }) {
-  const chip = 'zig inline-flex min-h-11 items-center px-6 mono-label text-[11px] transition-colors aria-[current=page]:bg-yellow aria-[current=page]:text-text';
+  const chip = 'zig inline-flex min-h-11 items-center px-6 mono-label text-label transition-colors aria-[current=page]:bg-yellow aria-[current=page]:text-text';
   return (
     <nav aria-label="Article topics" className="flex flex-wrap gap-2">
       <Link href="/blog#articles" aria-current={!active ? 'page' : undefined} className={cn(chip, 'bg-surface-2 text-text hover:bg-sand')}>All</Link>
@@ -63,7 +63,7 @@ export default function BlogIndexView(props: Props) {
                 {props.results.map((r) => (
                   <li key={r.path}>
                     <Link href={r.path} className={tile}>
-                      <span className="mono-label text-[10px] text-muted">{r.kind}</span>
+                      <span className="mono-label text-micro text-muted">{r.kind}</span>
                       <span className="mt-1 block font-semibold text-text">{r.title}</span>
                       {r.note && <span className="mt-1 line-clamp-2 block text-sm text-muted">{r.note}</span>}
                     </Link>
@@ -103,8 +103,8 @@ export default function BlogIndexView(props: Props) {
             {hubs.map((h, i) => (
               <li key={h.path} style={{ rotate: tiltAt(i) }} className="lift">
                 <Link href={h.path} className="block h-full bg-surface p-6 shadow-card transition-colors hover:bg-note" style={{ borderTop: `4px solid ${fillAt(i).bg}` }}>
-                  <span className="block font-display text-[24px] font-bold leading-tight tracking-[-0.02em] text-text">{h.title}</span>
-                  <span className="rule-dash mt-4 flex items-baseline justify-between pt-3"><span className="mono-label text-[11px]">{guidesOf(h.path).length} guides</span><span aria-hidden="true" className="hand text-lg text-[#C9481A]">open →</span></span>
+                  <span className="block font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-text">{h.title}</span>
+                  <span className="rule-dash mt-4 flex items-baseline justify-between pt-3"><span className="mono-label text-label">{guidesOf(h.path).length} guides</span><span aria-hidden="true" className="hand text-lg text-[#C9481A]">open →</span></span>
                 </Link>
               </li>
             ))}
@@ -125,7 +125,7 @@ export default function BlogIndexView(props: Props) {
                   <div className="relative aspect-[40/21] overflow-hidden bg-surface-2">
                     <Image src={p.cardImage} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 33vw" className="object-cover" />
                   </div>
-                  <span className="mt-4 px-1 mono-label text-[10px] text-muted">{p.categoryLabel}, {p.readTime}</span>
+                  <span className="mt-4 px-1 mono-label text-micro text-muted">{p.categoryLabel}, {p.readTime}</span>
                   <span className="mt-1.5 px-1 font-display text-xl font-bold leading-snug text-text group-hover/p:text-action-text">{p.title}</span>
                 </Link>
               </li>

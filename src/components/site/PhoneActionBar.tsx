@@ -30,7 +30,7 @@ export default function PhoneActionBar() {
   if (pathname === '/calculator') return null;
   const quote = marketCurrency(market) === 'USD';
 
-  const cell = 'flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-text mono-label text-[11px]';
+  const cell = 'flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-text mono-label text-label';
   return (
     <nav
       aria-label="Quick contact"

@@ -13,7 +13,7 @@ const WorksAdminPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Works</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Works</h1>
         <p className="mt-1 text-muted-foreground">
           Client work and portfolio are separate and labelled — never mix them.
         </p>

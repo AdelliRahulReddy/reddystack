@@ -86,10 +86,10 @@ export default function ServiceDetailView({ service, previous, next, illustratio
 
           <aside className="h-fit min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)]" aria-label="Summary">
             <AccentCard label={service.sideTitle} fill={1} tilt="1deg">
-              <h2 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em] first-letter:uppercase">{service.highlightTitle[0]} {service.highlightTitle[1]}</h2>
+              <h2 className="font-display text-2xl font-bold leading-tight tracking-[-0.02em] first-letter:uppercase">{service.highlightTitle[0]} {service.highlightTitle[1]}</h2>
               <p className="mt-2 text-muted">{service.highlightText}</p>
               <ul aria-label="Covers" className="mt-4 flex flex-wrap gap-1.5">
-                {service.categories.map((c) => <li key={c} className="bg-sky px-2 py-1 mono-label text-[10px]">{c}</li>)}
+                {service.categories.map((c) => <li key={c} className="bg-sky px-2 py-1 mono-label text-micro">{c}</li>)}
               </ul>
               <ButtonLink href={contactHref} className="mt-6 w-full">Get a price for this</ButtonLink>
               <p className="mt-3 text-center text-small text-muted">Prices for Indian businesses are public. Ad spend is separate.</p>
@@ -153,8 +153,8 @@ export default function ServiceDetailView({ service, previous, next, illustratio
         <div className="site-wrap grid gap-3 min-[761px]:grid-cols-2">
           {[{ s: previous, dir: 'Previous service' }, { s: next, dir: 'Next service' }].map(({ s, dir }) => (
             <Link key={dir} href={s.path} className={`group/nx ${cardLink} p-6`}>
-              <span className="mono-label text-[10px] text-muted">{dir === 'Previous service' ? '← ' : ''}{dir}{dir === 'Next service' ? ' →' : ''}</span>
-              <span className="mt-1 block font-display text-[22px] font-bold tracking-[-0.015em]">{s.title}</span>
+              <span className="mono-label text-micro text-muted">{dir === 'Previous service' ? '← ' : ''}{dir}{dir === 'Next service' ? ' →' : ''}</span>
+              <span className="mt-1 block font-display text-title font-bold tracking-[-0.015em]">{s.title}</span>
               <span className="mt-1 block text-sm text-muted">{s.subtitle}</span>
             </Link>
           ))}

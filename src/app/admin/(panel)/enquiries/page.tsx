@@ -13,7 +13,7 @@ const EnquiriesAdminPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Enquiries</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Enquiries</h1>
         <p className="mt-1 text-muted-foreground">Move each enquiry through new → contacted → quoted → won / lost.</p>
       </div>
       {enquiries ? <EnquiriesPipeline enquiries={enquiries} /> : (

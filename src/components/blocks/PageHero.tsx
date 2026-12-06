@@ -34,7 +34,7 @@ export default function PageHero({ title, intro, actions, aside, scene, crumbs, 
       <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
         <div className="min-w-0">
           {crumbs && <Breadcrumbs crumbs={crumbs} />}
-          {note && <p aria-hidden="true" className="hand mb-1 -rotate-2 text-[22px] text-[#C9481A]">{note}</p>}
+          {note && <p aria-hidden="true" className="hand mb-1 -rotate-2 text-title text-[#C9481A]">{note}</p>}
           <h1 className={cn('max-w-[680px] text-balance', size === 'lg' ? 'heading-1' : 'heading-2')}>
             {title}
           </h1>

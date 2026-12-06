@@ -80,7 +80,7 @@ export default function ArticleView({ article }: { article: ArticleData }) {
             )}
             {published && <span>Published <time dateTime={article.publishedAt}>{published}</time></span>}
             {updated && updated !== published && <span>Updated <time dateTime={article.updatedAt}>{updated}</time></span>}
-            <span className="bg-note px-2 py-0.5 mono-label text-[10px] text-text">{readingMinutes(article)} min read</span>
+            <span className="bg-note px-2 py-0.5 mono-label text-micro text-text">{readingMinutes(article)} min read</span>
           </div>
         </div>
       </header>
@@ -102,7 +102,7 @@ export default function ArticleView({ article }: { article: ArticleData }) {
               </details>
               <div className="relative -rotate-1 bg-surface px-3 pb-4 pt-5 shadow-card max-[1100px]:hidden">
                 <span aria-hidden="true" className="tape -top-2.5 left-1/2 -ml-9 rotate-2" />
-                <p className="mb-2 px-3 mono-label text-[11px] text-text">On this page</p>
+                <p className="mb-2 px-3 mono-label text-label text-text">On this page</p>
                 <TableOfContents items={toc} />
               </div>
             </aside>
@@ -160,12 +160,12 @@ export default function ArticleView({ article }: { article: ArticleData }) {
           <div className="site-wrap grid gap-3 min-[761px]:grid-cols-2">
             {article.previous && (
               <Link href={article.previous.path} className={cardLink}>
-                <span className="block mono-label text-[10px] font-bold text-muted">← Previous</span>{article.previous.title}
+                <span className="block mono-label text-micro font-bold text-muted">← Previous</span>{article.previous.title}
               </Link>
             )}
             {article.next && (
               <Link href={article.next.path} className={`${cardLink} min-[761px]:col-start-2`}>
-                <span className="block mono-label text-[10px] font-bold text-muted">Next →</span>{article.next.title}
+                <span className="block mono-label text-micro font-bold text-muted">Next →</span>{article.next.title}
               </Link>
             )}
           </div>

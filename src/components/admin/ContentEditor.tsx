@@ -19,7 +19,7 @@ export default function ContentEditor({ sections, faqs }: Props) {
   return (
     <div className="grid gap-8">
       <section>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em]">Site sections</h2>
+        <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">Site sections</h2>
         <div className="mt-4 grid gap-4">
           {sections.map((section) => (
             <SectionRow key={section.id} section={section} onSaved={() => router.refresh()} />
@@ -28,7 +28,7 @@ export default function ContentEditor({ sections, faqs }: Props) {
       </section>
 
       <section>
-        <h2 className="font-display text-[20px] font-semibold tracking-[-0.02em]">FAQs</h2>
+        <h2 className="font-display text-xl font-semibold tracking-[-0.02em]">FAQs</h2>
         <div className="mt-4 grid gap-4">
           <NewFaqForm onSaved={() => router.refresh()} />
           {faqs.map((faq) => (
@@ -82,7 +82,7 @@ function SectionRow({ section, onSaved }: { section: SiteContent; onSaved: () =>
               className="mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
             />
           </div>
-          <label className="flex items-center gap-2 text-[14px] text-muted-foreground">
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input type="checkbox" checked={isShown} onChange={(e) => setIsShown(e.target.checked)} className="size-4" />
             Visible on the site
           </label>
@@ -92,8 +92,8 @@ function SectionRow({ section, onSaved }: { section: SiteContent; onSaved: () =>
         </form>
       ) : (
         <div className="mt-3 grid gap-1">
-          <p className="font-display text-[17px] font-semibold">{section.title}</p>
-          <p className="text-[14.5px] text-muted-foreground">{section.body}</p>
+          <p className="font-display text-lg font-semibold">{section.title}</p>
+          <p className="text-sm text-muted-foreground">{section.body}</p>
         </div>
       )}
     </div>
@@ -139,7 +139,7 @@ function FaqRow({ faq, onSaved }: { faq: Faq; onSaved: () => void }) {
               className="mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
             />
           </div>
-          <label className="flex items-center gap-2 text-[14px] text-muted-foreground">
+          <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input type="checkbox" checked={isShown} onChange={(e) => setIsShown(e.target.checked)} className="size-4" />
             Visible on the site
           </label>
@@ -152,10 +152,10 @@ function FaqRow({ faq, onSaved }: { faq: Faq; onSaved: () => void }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-3">
-              <h3 className="font-display text-[17px] font-semibold">{faq.question}</h3>
+              <h3 className="font-display text-lg font-semibold">{faq.question}</h3>
               {!faq.is_shown && <Badge variant="secondary">Hidden</Badge>}
             </div>
-            <p className="mt-1 text-[14.5px] text-muted-foreground">{faq.answer}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{faq.answer}</p>
           </div>
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" onClick={() => setEditing(true)}>Edit</Button>

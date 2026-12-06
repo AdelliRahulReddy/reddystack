@@ -38,7 +38,7 @@ export default function NotFoundBody() {
             {destinations.map((d, i) => (
               <li key={d.href} className="lift" style={{ rotate: tiltAt(i) }}>
                 <Link href={d.href} className="block h-full bg-surface p-6 shadow-card transition-colors hover:bg-note" style={{ borderTop: `4px solid ${fillAt(i).bg}` }}>
-                  <span className="block font-display text-[24px] font-bold text-text">{d.title}</span>
+                  <span className="block font-display text-2xl font-bold text-text">{d.title}</span>
                   <span className="mt-1 block text-sm text-muted">{d.body}</span>
                 </Link>
               </li>

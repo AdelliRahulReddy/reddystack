@@ -33,7 +33,7 @@ export default function EnquiryStep({
           <span aria-hidden="true" className="tape -top-3 left-10 w-[90px] -rotate-6" />
           <span aria-hidden="true" className="tape tape-blue -top-3 right-10 w-[90px] rotate-[4deg]" />
           <div aria-hidden="true" className="absolute -top-6 right-4 hidden size-[86px] rotate-12 place-items-center rounded-full border-[3px] border-double border-orange bg-surface text-center text-[#C9481A] sm:grid">
-            <span><span className="block font-display text-xl font-bold leading-none">FREE</span><span className="mt-1 block mono-label text-[8px]">no obligation</span></span>
+            <span><span className="block font-display text-xl font-bold leading-none">FREE</span><span className="mt-1 block mono-label text-micro leading-tight tracking-normal">no obligation</span></span>
           </div>
           <p className="tag-box">let&apos;s talk</p>
           <p className="hand mt-3 text-2xl text-[#C9481A]">so, shall we?</p>

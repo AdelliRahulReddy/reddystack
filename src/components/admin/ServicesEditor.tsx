@@ -48,7 +48,7 @@ export default function ServicesEditor({ services, options }: Props) {
         />
       ))}
 
-      {message && <p className="text-[14px] text-muted-foreground">{message}</p>}
+      {message && <p className="text-sm text-muted-foreground">{message}</p>}
     </div>
   );
 }
@@ -87,7 +87,7 @@ function NewServiceForm({ onSaved }: { onSaved: () => void }) {
 
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-[24px] border border-lime/40 bg-raised p-6">
-      <h2 className="font-display text-[18px] font-semibold">Add service</h2>
+      <h2 className="font-display text-lg font-semibold">Add service</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <Label htmlFor="new-service-name">Name</Label>
@@ -221,14 +221,14 @@ function ServiceRow({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-3">
-                <h2 className="font-display text-[18px] font-semibold">{service.name}</h2>
+                <h2 className="font-display text-lg font-semibold">{service.name}</h2>
                 {!service.is_active && <Badge variant="secondary">Hidden</Badge>}
               </div>
               <p className="mt-1 font-mono text-xs text-faint">/{service.slug}</p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="font-display text-[22px] font-semibold">{formatMoney(service.base_price, service.currency)}</span>
-              <span className="rounded-full border border-line px-3 py-1 text-[12px] text-muted-foreground">
+              <span className="font-display text-title font-semibold">{formatMoney(service.base_price, service.currency)}</span>
+              <span className="rounded-full border border-line px-3 py-1 text-xs text-muted-foreground">
                 {service.billing_type === 'monthly' ? 'Per month' : 'One-time'}
               </span>
             </div>
@@ -244,7 +244,7 @@ function ServiceRow({
               <p className="font-mono text-xs uppercase tracking-[0.1em] text-faint">Options</p>
               <ul className="mt-2 grid gap-1.5">
                 {options.map((option) => (
-                  <li key={option.id} className="flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
+                  <li key={option.id} className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
                     <span>{option.option_name}</span>
                     <span className="font-medium text-ivory">+{formatMoney(option.extra_price, service.currency)}</span>
                   </li>
@@ -279,7 +279,7 @@ function AddOptionForm({ serviceId }: { serviceId: string }) {
   if (!open) {
     return (
       <div className="mt-4">
-        <button type="button" onClick={() => setOpen(true)} className="text-[13.5px] text-lime underline underline-offset-4 hover:text-ivory">
+        <button type="button" onClick={() => setOpen(true)} className="text-sm text-lime underline underline-offset-4 hover:text-ivory">
           + Add option
         </button>
       </div>

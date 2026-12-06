@@ -17,7 +17,7 @@ export default function ServicesPricingView({ services }: { services: Service[] 
       <div className={`grid gap-x-7 gap-y-10 min-[760px]:grid-cols-2 ${services.length === 2 || services.length === 4 ? '' : 'min-[1100px]:grid-cols-3'}`}>
         {services.map((service, i) => (
           <AccentCard key={service.id} as="article" fill={i} tilt={tiltAt(i)} label={service.billing_type === 'monthly' ? 'Monthly' : 'One time'}>
-            <h3 className="font-display text-[26px] font-bold leading-tight tracking-[-0.02em]">{service.name}</h3>
+            <h3 className="font-display text-3xl font-bold leading-tight tracking-[-0.02em]">{service.name}</h3>
             <p className="mt-2 text-muted">{service.description}</p>
             <div className="mt-6 flex-1">
               <ServiceCardFacts service={service} />

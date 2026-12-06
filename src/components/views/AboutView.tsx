@@ -56,9 +56,9 @@ export default function AboutView() {
               <p>Before work starts, we agree what you get, what it costs, what is not included, and when you review it. Updates are written, so you can catch up in a few minutes. Beyond the written promise on the main offer, no lead count, revenue or ranking is promised.</p>
               <p>Our own projects are always labelled as personal or demo work. Client results are published only when they are real and the client agrees.</p>
             </div>
-            <p className="mt-8 mono-label text-[11px] text-muted">What I do</p>
+            <p className="mt-8 mono-label text-label text-muted">What I do</p>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {capabilities.map((c, i) => <li key={c} className="zig px-5 py-2 mono-label text-[11px]" style={{ background: fillAt(i).bg, color: fillAt(i).fg }}>{c}</li>)}
+              {capabilities.map((c, i) => <li key={c} className="zig px-5 py-2 mono-label text-label" style={{ background: fillAt(i).bg, color: fillAt(i).fg }}>{c}</li>)}
             </ul>
           </div>
           <TapedCard className="h-fit -rotate-1 px-6 py-4 sm:px-8">
@@ -67,7 +67,7 @@ export default function AboutView() {
                 <li key={title} className={`flex gap-4 py-5 ${i ? 'rule-soft' : ''}`}>
                   <Tick ring={fillAt(i).bg} className="mt-1 size-8" />
                   <div>
-                    <h3 className="font-display text-[22px] font-bold leading-tight tracking-[-0.015em]">{title}</h3>
+                    <h3 className="font-display text-title font-bold leading-tight tracking-[-0.015em]">{title}</h3>
                     <p className="mt-1.5 text-muted">{body}</p>
                   </div>
                 </li>
@@ -85,7 +85,7 @@ export default function AboutView() {
             <ol className="mt-6 grid gap-3">
               {background.map(([time, role, where]) => (
                 <li key={time} className="border-l-4 border-yellow bg-surface p-6 shadow-card">
-                  <p className="inline-block bg-note px-2 py-0.5 mono-label text-[10px]">{time}</p>
+                  <p className="inline-block bg-note px-2 py-0.5 mono-label text-micro">{time}</p>
                   <p className="mt-2 font-display text-xl font-bold text-text">{role}</p>
                   <p className="text-sm text-muted">{where}</p>
                 </li>
@@ -96,7 +96,7 @@ export default function AboutView() {
             <p className="tag-box">still learning</p>
             <h2 className="mt-4 heading-2">Education</h2>
             <div className="mt-6 border-l-4 border-blue bg-surface p-6 shadow-card">
-              <p className="inline-block bg-sky px-2 py-0.5 mono-label text-[10px]">2022 – Present</p>
+              <p className="inline-block bg-sky px-2 py-0.5 mono-label text-micro">2022 – Present</p>
               <p className="mt-2 font-display text-xl font-bold text-text">B.Sc. Design &amp; Computing (WILP)</p>
               <p className="text-sm text-muted">BITS Pilani</p>
             </div>

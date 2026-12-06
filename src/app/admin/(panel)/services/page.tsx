@@ -15,7 +15,7 @@ const ServicesAdminPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Lead offer, services & prices</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Lead offer, services & prices</h1>
         <p className="mt-1 text-muted-foreground">
           Edits here save to the database and show on the public site within a minute, with no redeploy. INR services show on India pages, USD services on the country pages.
         </p>

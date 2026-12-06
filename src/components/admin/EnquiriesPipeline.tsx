@@ -31,7 +31,7 @@ export default function EnquiriesPipeline({ enquiries }: { enquiries: Enquiry[] 
             aria-pressed={filter === status}
             onClick={() => setFilter(status)}
             className={cn(
-              'rounded-full border px-4 py-1.5 text-[14px] transition-colors',
+              'rounded-full border px-4 py-1.5 text-sm transition-colors',
               filter === status ? 'border-lime bg-lime text-lime-ink' : 'border-line text-muted-foreground hover:border-ivory/40',
             )}
           >
@@ -78,8 +78,8 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
     <article className="rounded-[24px] border border-line bg-raised p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-[18px] font-semibold">{enquiry.name}</h2>
-          <p className="mt-0.5 text-[13.5px] text-muted-foreground">
+          <h2 className="font-display text-lg font-semibold">{enquiry.name}</h2>
+          <p className="mt-0.5 text-sm text-muted-foreground">
             {enquiry.business_name} · {formatIst(enquiry.created_at)} · <span className="font-mono text-xs">{enquiry.source}</span>
           </p>
         </div>
@@ -88,7 +88,7 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
           id={`status-${enquiry.id}`}
           value={status}
           onChange={(e) => onStatusChange(e.target.value as EnquiryStatus)}
-          className="h-10 rounded-full border border-line bg-graphite px-3 text-[14px] text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="h-10 rounded-full border border-line bg-graphite px-3 text-sm text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           {STATUSES.map((s) => (
             <option key={s} value={s}>{s}</option>
@@ -96,7 +96,7 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
         </select>
       </div>
 
-      <dl className="mt-3 grid gap-1 text-[14px] text-muted-foreground">
+      <dl className="mt-3 grid gap-1 text-sm text-muted-foreground">
         {enquiry.phone && (
           <div className="flex gap-2"><dt className="text-faint">Phone</dt><dd className="text-ivory">{enquiry.phone}</dd></div>
         )}
@@ -118,37 +118,37 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
         )}
       </dl>
 
-      {enquiry.message && <p className="mt-3 rounded-2xl bg-graphite p-4 text-[15px]">{enquiry.message}</p>}
+      {enquiry.message && <p className="mt-3 rounded-2xl bg-graphite p-4 text-base">{enquiry.message}</p>}
 
       <div className="mt-4 grid gap-3">
         <div>
-          <label htmlFor={`notes-${enquiry.id}`} className="text-[13px] font-medium text-muted-foreground">Notes</label>
+          <label htmlFor={`notes-${enquiry.id}`} className="text-sm font-medium text-muted-foreground">Notes</label>
           <textarea
             id={`notes-${enquiry.id}`}
             rows={2}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             onBlur={() => notes !== enquiry.notes && persist({ notes })}
-            className="mt-1.5 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-[15px] text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="mt-1.5 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
           />
         </div>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <label htmlFor={`followup-${enquiry.id}`} className="text-[13px] font-medium text-muted-foreground">Follow-up date</label>
+            <label htmlFor={`followup-${enquiry.id}`} className="text-sm font-medium text-muted-foreground">Follow-up date</label>
             <input
               id={`followup-${enquiry.id}`}
               type="date"
               value={followUp}
               onChange={(e) => setFollowUp(e.target.value)}
               onBlur={() => followUp !== (enquiry.follow_up_date ?? '') && persist({ follow_up_date: followUp || null })}
-              className="mt-1.5 block h-11 rounded-2xl border border-input bg-graphite px-3 text-[15px] text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="mt-1.5 block h-11 rounded-2xl border border-input bg-graphite px-3 text-base text-ivory outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
             />
           </div>
           <Button size="sm" variant="ghost" disabled={saving} onClick={() => persist({ status, notes, follow_up_date: followUp || null })}>
             {saving ? 'Saving…' : 'Save'}
           </Button>
         </div>
-        {saved && <p className="text-[13px] text-lime">Saved.</p>}
+        {saved && <p className="text-sm text-lime">Saved.</p>}
       </div>
     </article>
   );

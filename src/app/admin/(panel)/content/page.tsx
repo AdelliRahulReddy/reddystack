@@ -14,7 +14,7 @@ const ContentAdminPage = async () => {
   return (
     <div className="grid gap-6">
       <div>
-        <h1 className="font-display text-[28px] font-semibold tracking-[-0.02em]">Content</h1>
+        <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">Content</h1>
         <p className="mt-1 text-muted-foreground">Edit the home hero, positioning and FAQs. Changes appear on the site immediately.</p>
       </div>
       {sections ? (
