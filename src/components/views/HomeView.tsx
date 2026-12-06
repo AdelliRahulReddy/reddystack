@@ -227,8 +227,9 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
       {/* Tape strip of plain promises (decorative; the same facts are written out below). */}
       <div aria-hidden="true" className="-mx-5 mt-2 -rotate-1 bg-[rgb(242_194_48/0.85)] py-3.5 shadow-[0_4px_0_rgb(0_0_0/0.06)]">
         <div className="overflow-hidden">
-          <p className="marq whitespace-nowrap mono-label text-[13px]">
-            {[0, 1].map((k) => <span key={k} data-copy={k ? true : undefined} className="pr-10">{promiseStrip.join(' ✦ ')} ✦</span>)}
+          {/* Reduced motion: the strip stops, so it wraps and centres instead of being cut off. */}
+          <p className="marq whitespace-nowrap mono-label text-[13px] motion-reduce:whitespace-normal motion-reduce:px-10 motion-reduce:text-center motion-reduce:leading-relaxed">
+            {[0, 1].map((k) => <span key={k} data-copy={k ? true : undefined} className="pr-10 motion-reduce:pr-0">{promiseStrip.join(' ✦ ')} ✦</span>)}
           </p>
         </div>
       </div>
@@ -366,7 +367,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
               <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
                 <span className="zig bg-green px-5 py-2 mono-label text-[11px]">Client work</span>
                 <span className="border-2 border-dashed border-text bg-surface px-3.5 py-1.5 mono-label text-[11px]">Our own projects</span>
-                <span aria-hidden="true" className="hand text-[19px] text-[#C9481A]">keep scrolling, they stack ↓</span>
+                <span aria-hidden="true" className="hand text-[19px] text-[#C9481A] motion-reduce:hidden">keep scrolling, they stack ↓</span>
               </div>
             </div>
             {clientResults.length > 0 && (
