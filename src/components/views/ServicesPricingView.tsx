@@ -26,7 +26,9 @@ export default function ServicesPricingView({ services }: { services: Service[] 
               href={`/calculator?pick=${service.slug}`}
               className="rule-dash mt-6 flex min-h-11 items-center justify-between gap-3 pt-3 mono-label text-xs text-text hover:text-action-text"
             >
-              Add this to my price <span aria-hidden="true" className="hand text-lg normal-case tracking-normal text-[#C9481A]">tick it →</span>
+              <span className="whitespace-nowrap">Add this to my price</span>
+              {/* Decorative; no room beside the label on phones under 400px. */}
+              <span aria-hidden="true" className="hand whitespace-nowrap text-lg normal-case tracking-normal text-[#C9481A] max-[400px]:hidden">tick it →</span>
             </Link>
           </AccentCard>
         ))}

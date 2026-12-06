@@ -39,7 +39,8 @@ export default function HomeHero({ heading, intro, source, crumbs, pricesHref }:
         <span aria-hidden="true" className="bob bob-slow absolute -right-[160px] -top-7 rotate-3 whitespace-nowrap rounded-lg bg-sand px-3 py-2 mono-label text-[11px] shadow-[0_3px_0_rgb(0_0_0/0.12)] max-[860px]:hidden">SEO + automation</span>
         <Arrow />
         <Arrow flip />
-        <FramedWordmark className="text-[clamp(50px,8.6vw,100px)]" />
+        {/* One line down to 320px phones: 12.5vw there, the 8.6vw desktop scale from 600px. */}
+        <FramedWordmark className="whitespace-nowrap text-[clamp(40px,12.5vw,50px)] min-[600px]:text-[clamp(50px,8.6vw,100px)]" />
         <span aria-hidden="true" className="hand bob bob-slow absolute -bottom-12 -left-[110px] -rotate-3 whitespace-nowrap bg-yellow px-3.5 py-1.5 text-[19px] max-[860px]:hidden">websites + ads</span>
         <span aria-hidden="true" className="hand bob absolute -bottom-12 -right-[100px] rotate-2 whitespace-nowrap bg-mint px-3.5 py-1.5 text-[19px] max-[860px]:hidden">Hyderabad, IN</span>
       </div>
