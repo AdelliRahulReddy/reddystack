@@ -87,7 +87,7 @@ export default function ArticleView({ article }: { article: ArticleData }) {
 
       {article.heroImage && (
         <div className="site-wrap">
-          <Image src={article.heroImage} alt="" priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[2/1] w-full border-[10px] border-surface object-cover shadow-card" />
+          <Image src={article.heroImage} alt="" priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[40/21] w-full border-[10px] border-surface object-cover shadow-card" />
         </div>
       )}
 

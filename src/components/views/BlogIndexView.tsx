@@ -121,7 +121,8 @@ export default function BlogIndexView(props: Props) {
               <li key={p.slug} style={{ rotate: tiltAt(i) }}>
                 <Link href={p.path} className="lift group/p relative flex h-full flex-col bg-surface p-3 pb-5 shadow-card">
                   <span aria-hidden="true" className={`tape ${i % 2 ? 'tape-blue' : ''} -top-2.5 left-1/2 -ml-9 -rotate-2`} />
-                  <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
+                  {/* Covers are 1200x630: the box matches so the title text on them is never cropped. */}
+                  <div className="relative aspect-[40/21] overflow-hidden bg-surface-2">
                     <Image src={p.cardImage} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 33vw" className="object-cover" />
                   </div>
                   <span className="mt-4 px-1 mono-label text-[10px] text-muted">{p.categoryLabel}, {p.readTime}</span>
