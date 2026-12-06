@@ -3,7 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-const SELECTOR = '.site-theme .section > .site-wrap > *';
+// Section blocks rise; `.rvt` cards (design B) also tilt into place.
+const SELECTOR = '.site-theme .section > .site-wrap > *, .site-theme .rvt';
 
 /**
  * Scroll reveal (landing-page-design B7) with IntersectionObserver: each block

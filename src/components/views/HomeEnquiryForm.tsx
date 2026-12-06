@@ -3,16 +3,24 @@
 import { useState } from 'react';
 
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { Input } from '@/components/ui/input';
 import { primaryCta } from '@/content/plainOffer';
 import { marketFromPath, readAttribution } from '@/lib/attribution';
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
-// Plain elements styled like the shared label and button, so the homepage form
-// ships no extra component code.
-const labelClass = 'flex items-center gap-2 text-sm leading-none font-medium text-text';
+// Notebook page (design B): mono labels, handwritten answers on ink lines.
+const labelClass = 'block mono-label text-[11px]';
+const fieldClass =
+  'mt-1 w-full border-0 border-b-2 border-text bg-transparent px-0.5 py-1 font-[family-name:var(--font-hand)] text-[22px] leading-9 text-text outline-offset-4 placeholder:text-[#8a857c]';
 const submitClass =
-  'inline-flex min-h-11 items-center justify-center rounded-xl bg-action px-3 py-2 button-md text-action-ink transition-[background-color,transform] hover:bg-action-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
+  'btn mt-2 flex min-h-[52px] w-full items-center justify-center gap-3 bg-action p-2.5 mono-label text-xs text-action-ink transition-colors hover:bg-[#262626] disabled:pointer-events-none disabled:opacity-50';
+// What the visitor needs, sent as the first line of the message. Fill and text pass 4.5:1.
+const needs: [string, string, string][] = [
+  ['Websites', '#F2C230', '#141414'],
+  ['Meta ads', '#2D5BE3', '#FFFFFF'],
+  ['SEO', '#F2508F', '#141414'],
+  ['Automation', '#1FA76A', '#141414'],
+  ['Not sure', '#141414', '#FFFFFF'],
+];
 
 type Props = {
   whatsappNumber: string;
@@ -31,6 +39,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
+  const [need, setNeed] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
@@ -50,7 +59,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
           phone,
           email,
           company,
-          message,
+          message: need ? `Interested in: ${need}\n${message}` : message,
           budget: 'Not specified',
           services: [],
           website: '',
@@ -74,6 +83,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
       setEmail('');
       setCompany('');
       setMessage('');
+      setNeed('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send right now.');
     } finally {
@@ -83,11 +93,10 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
 
   if (sent) {
     return (
-      <div role="status" className="grid justify-items-start gap-4">
-        <span className="grid size-12 place-items-center rounded-full bg-lime text-lime-ink">✓</span>
-        <h3 className="heading-5">Message sent.</h3>
-        <p className="text-muted-foreground">Thank you. Rahul reads every enquiry himself and will reply on WhatsApp or by phone.</p>
-        <button type="button" onClick={() => setSent(false)} className="text-sm text-action-text underline underline-offset-4 hover:text-ivory">
+      <div role="status" className="grid justify-items-center gap-3 py-9 text-center">
+        <h3 className="font-display text-4xl font-bold tracking-[-0.02em]">Thanks!</h3>
+        <p className="hand text-[22px]">Rahul reads every enquiry himself and will reply on WhatsApp or by phone.</p>
+        <button type="button" onClick={() => setSent(false)} className="min-h-11 text-sm text-action-text underline underline-offset-4">
           Send another enquiry
         </button>
       </div>
@@ -95,42 +104,55 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
+    <form onSubmit={onSubmit} className="mt-3 grid gap-5">
       <div className="grid gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-name" className={labelClass}>Your name</label>
-          <Input id="home-name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+          <input id="home-name" className={fieldClass} placeholder="Priya" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </div>
         <div>
           <label htmlFor="home-company" className={labelClass}>Business name</label>
-          <Input id="home-company" required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
+          <input id="home-company" className={fieldClass} placeholder="Smile Dental" required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
         </div>
       </div>
       <div className="grid gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-phone" className={labelClass}>Phone (WhatsApp)</label>
-          <Input id="home-phone" type="tel" inputMode="tel" required pattern="\+?[0-9][0-9 \-]{6,}" title="A phone number, e.g. +91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
+          <input id="home-phone" className={fieldClass} placeholder="+91" type="tel" inputMode="tel" required pattern="\+?[0-9][0-9 \-]{6,}" title="A phone number, e.g. +91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
         </div>
         <div>
           <label htmlFor="home-email" className={labelClass}>Email (optional)</label>
-          <Input id="home-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+          <input id="home-email" className={fieldClass} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
         </div>
       </div>
+      <fieldset>
+        <legend className={labelClass}>What you need</legend>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {needs.map(([name, bg, fg]) => {
+            const on = need === name;
+            return (
+              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="zig min-h-10 px-5 py-2 mono-label text-[11px]" style={{ background: on ? bg : '#EDEAE3', color: on ? fg : '#141414' }}>
+                {on && <span aria-hidden="true">✓ </span>}{name}
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
       <div>
-        <label htmlFor="home-message" className={labelClass}>What do you want more of?</label>
+        <label htmlFor="home-message" className={labelClass}>Anything else?</label>
         <textarea
           id="home-message"
           rows={3}
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="WhatsApp chats, calls, Instagram DMs or form fills? Tell us your business and city."
-          className="mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none placeholder:text-faint focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          placeholder="We want more bookings from Google, in Pune."
+          className={`${fieldClass} resize-y`}
         />
       </div>
 
       {error && (
-        <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-4 py-3 text-sm text-ivory">
+        <p role="alert" className="border-2 border-danger bg-surface px-4 py-3 text-sm text-text">
           {error}{' '}
           <a href={buildWhatsAppLink(whatsappNumber, '')} target="_blank" rel="noreferrer" className="font-medium text-action-text underline underline-offset-4">
             Message us on WhatsApp
@@ -139,20 +161,13 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
         </p>
       )}
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" disabled={submitting} aria-busy={submitting} className={submitClass}>
-          {submitting ? 'Sending' : primaryCta}
-        </button>
-        <a
-          href={buildWhatsAppLink(whatsappNumber, '')}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sm font-medium text-action-text underline underline-offset-4 hover:text-ivory"
-        >
-          Or WhatsApp us directly
-        </a>
-      </div>
-      <p className="text-xs text-faint">An enquiry does not start paid work.</p>
+      <button type="submit" disabled={submitting} aria-busy={submitting} className={submitClass}>
+        <span aria-hidden="true" className="btn-ic">↗</span>{submitting ? 'Sending' : primaryCta}
+      </button>
+      <p className="hand -mt-2 text-center text-[17px] text-muted">
+        no spam. an enquiry never starts paid work.{' '}
+        <a href={buildWhatsAppLink(whatsappNumber, '')} target="_blank" rel="noreferrer" className="text-action-text underline underline-offset-4">or WhatsApp us</a>
+      </p>
     </form>
   );
 }

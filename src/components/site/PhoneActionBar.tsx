@@ -30,25 +30,25 @@ export default function PhoneActionBar() {
   if (pathname === '/calculator') return null;
   const quote = marketCurrency(market) === 'USD';
 
-  const cell = 'flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full text-sm font-semibold';
+  const cell = 'flex min-h-12 flex-1 items-center justify-center gap-2 border-2 border-text mono-label text-[11px]';
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed inset-x-0 bottom-0 z-[95] border-t border-edge bg-ground pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-12px_28px_-16px_rgb(31_29_36/0.3)] min-[961px]:hidden"
+      className="fixed inset-x-0 bottom-0 z-[95] border-t-2 border-text bg-surface pb-[env(safe-area-inset-bottom,0px)] min-[961px]:hidden"
     >
       <div className="site-wrap flex gap-2 py-3">
         <a
           href={buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.')}
           target="_blank"
           rel="noreferrer"
-          className={`${cell} bg-lime text-lime-ink`}
+          className={`${cell} bg-[#25d366] text-text`}
         >
           <LineIcon name="whatsapp" className="size-[18px]" /> WhatsApp
         </a>
-        <a href={`tel:+${settings.whatsapp_number}`} className={`${cell} border border-line-strong text-ivory`}>
+        <a href={`tel:+${settings.whatsapp_number}`} className={`${cell} bg-surface text-text`}>
           <LineIcon name="phone" className="size-[18px]" /> Call
         </a>
-        <Link href={quote ? `/contact?source=/${market}` : '/calculator'} className={`${cell} border border-line-strong text-ivory`}>
+        <Link href={quote ? `/contact?source=/${market}` : '/calculator'} className={`${cell} bg-yellow text-text`}>
           {quote ? 'Get a quote' : 'Free plan'}
         </Link>
       </div>

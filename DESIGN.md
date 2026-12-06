@@ -11,113 +11,97 @@
   buttons, WhatsApp button always visible, forms short (name, business,
   phone, what you need, message).
 
-## Design direction (decided: light, owner's word 2026-12-04; replaces the 2026-12-03 dark look)
-- Brand palette, the same on the website and Instagram: Cream `#F6F1E8`,
-  Soft Lavender `#ECE6FF`, Charcoal `#1F1D24`, Brand Purple `#7B4DF0`,
-  Lime `#C8F56A`.
-- One light system on every public page (reference: a courier site shot the
-  owner picked; we borrow the feel, never its content): warm off-white page
-  `#FBF9F5`, white cards `#FFFFFF`, lavender panels `#F1ECFF`, near black text
-  `#16141A`, muted text `#57525F`, hairlines `#E7E1D8`. Purple `#7B4DF0` fills
-  buttons (white text); accent text and links use `#6C3FE6` (passes 4.5:1 on
-  white and the page). Lime is a highlight only (pills and checks on purple and charcoal panels),
-  always with charcoal on it; never a fill on the light page (1.1:1). The
-  floating WhatsApp button is WhatsApp green `#25D366` with a near black icon.
-  Every background is flat: no gradients or glows.
-  Cards are lifted by a faint charcoal ring plus one soft drop shadow
-  (`.card-soft` = `shadow-card`); floating things use `shadow-float`. The footer and the
-  lead offer panel (only while a bundle is switched on) stay charcoal; the closing enquiry panel stays purple.
-- Headlines are bold black (800) with the last word in purple on the homepage
-  hero only. Generated 3D pictures (soft clay style, purple and white, warm
-  off-white ground) carry the look: the homepage hero, each service card, the
-  "every enquiry" panel, and the page heroes of /services, /process and the
-  country hubs (`PageHero` `scene`). Pictures sit in `public/assets/img/home/`
-  as WebP and use `img-fade` so their edges melt into the page. A sample
-  message card on the hero picture carries a visible "Example" label.
-- Type: Manrope only (400 to 800; 800 for heading 1 and 2 only). Fixed named
-  styles in `src/styles/globals.css`: `heading-1..6`, `title-1..5`,
-  `body-1..6`, `button-lg/md/sm/xsm`, `caption-1..5`. Heading 1 is 36/48/60px
-  and heading 2 is 30/36/48px at 0/768/1024px; the rest are fixed steps.
-  Headings are sentence case with no full stop, capped at 680px, wrapped with
-  `text-balance` and never leave one word alone on a line. Nothing below 12px.
-- Spacing uses Tailwind steps only (0.5, 1, 2, 3, 4, 6, 8, 10, 12, 16, 20,
-  24); sections are 64px, 96px from 1024px. Radii are Tailwind steps (sm 4,
-  md 6, lg 8, xl 12, 2xl 16, 3xl 24); cards and panels use 24px.
-- Shared pieces: `.card-soft` (white card with a soft shadow, radius 24), `.pill-label`
-  (small pill over a section title; `SectionHead` `eyebrow`, `center`),
-  `.icon-tile` (48px raised square, purple icon). Icons are Phosphor regular
-  paths copied inline in `LineIcon` (no icon package).
-- Coloured panels are rounded (24px) inside the page width: the purple offer
-  panel (Pricing) with a white price card (`.band-light`), the dark plan panel on the homepage (`.band-dark`), and the purple
-  closing enquiry step. Bands re-point the same tokens, so components need no
-  band colours.
-- Navigation floats: a rounded bar centred at the top on desktop, full width
-  below 1100px; the mobile menu fills the screen and its links slide in one
-  after another. Every button is at least 44px tall.
-- Homepage order (owner's word 2026-12-03, landing-page-design A2): hero,
-  the four services we run (website, SEO, Meta ads, automation; each card
-  shows its lowest real price from the services table, automation says
-  "Free with every website"), the "every enquiry lands on your phone" panel, how it works in three steps, proof
-  (client results once the owner sends numbers, the founder, the work), FAQ
-  (the dark lead offer panel returns only if a bundle is switched on in Admin),
-  and the purple closing panel with the same action as the top. One action
-  everywhere: send an enquiry. Page buttons say "Get my free plan"; the
-  header says "Enquire" and the phone bar "Free plan" where space is short
-  (on the UAE, US, UK, Canada and Singapore pages the phone bar says "Get a quote" and opens the
-  contact form, since the calculator is in rupees).
-  WhatsApp is the quiet second choice.
-- Global homepage and India page (2026-12-03, batch 4): one view, two
-  variants. `/` is for every country: the service cards say "Fixed quote
-  before we start" (no rupee or single-country price), a "Where we work" row links the published country hubs (India,
-  the UAE, the US, the UK, Canada, Singapore) and "Request a quote", and the FAQ is the
-  short global list in `plainOffer.globalFaqs`. `/in` is the India page as
-  the homepage was: rupee prices and the India FAQ, with the
-  H1 "Websites and ads that bring Indian businesses enquiries". Each records
-  its own path on enquiries. Footer Countries: Global, then the published
-  hubs.
-- Country hubs /ae, /us, /uk, /ca, /sg (`CountryHubPage`, copy and prices in
-  `src/content/countryHubs.ts`; prices since 2026-12-04): page hero with visible
-  breadcrumbs, "Simple prices in <currency>" with the four package cards
-  (landing page, business website, SEO a month, Meta ads a month; price,
-  what is included, a "Start ..." link that opens the contact form with that
-  service), a "Free with every website" panel and a "Need something else?"
-  custom quote panel, three local notes, three steps, labelled proof ("none
-  of it is from ... yet"), FAQ and a quote step. No local office or client
-  claims. Prices are written exactly as approved, never converted at runtime.
-- Homepage hero (owner's word 2026-12-04, replaces the centred text hero):
-  headline left, server-rendered, nothing fades in. H1 `#home-title`
-  ("Websites and ads that bring you enquiries", last word purple), one
-  sentence, one button, "See our work", and three plain facts
-  (`aria-label="How we work"`: live in 7 days, fixed price, you own it; no
-  counters). The generated shop scene sits on the right with the labelled
-  example enquiry card over it. The large scrolling tagline was removed; its
-  place is the lavender "Every enquiry lands on your phone" panel.
-- Plain words first: headlines say what the owner gets; offer names appear
-  only as small labels. No hyphens or dashes in visible copy ("one time",
-  "7 day"). Long article copy on the SEO pages was kept as it was.
-- Motion explains, never decorates. Section blocks rise 32px and fade in
-  once as they scroll in, but only after JavaScript marks the page ready
-  (`.reveal-on`), so content shows without JavaScript; blocks already on
-  screen are never hidden; hero and page headings never animate. Easing
-  `cubic-bezier(0.22, 1, 0.36, 1)`, 300ms for UI, 700ms for reveals.
-  Reduced motion shows everything still.
-- Every mock or sample carries a visible "Example" label.
-- Work cards (2026-12-04): a real picture from Admin → Works when there is
-  one; without it the card is text first (an icon tile for site or ads, the
-  client or own-project pill, title, client, what was built, "Visit <host>"),
-  never an empty frame or placeholder image.
-- Service cards sit their 3D picture on a lavender tile; cards lift with a
-  ring at 8% plus a 16px/36px soft drop shadow (`shadow-card`).
+## Design direction (decided: "B, scrapbook", owner's word 2026-12-06; replaces the 2026-12-04 light purple look)
+The approved prototype is design B (artifact "ReddyStack homepage redesign
+prototype", board Bold). It reads like a studio's working notebook: a paper
+sheet on a desk, with taped cards, stickers and handwritten notes. Where the
+frontend-design skill's list of "tells" (mono caps labels, middle dots,
+serif display on paper) disagrees with B, B wins: the owner picked it.
+
+- Frame: every public page sits on a grey desk grid (`#8B8B8B`, `#9A9A9A`
+  lines every 40px) inside one ruled paper sheet (`#F7F6F2`, a `#E8E5DE`
+  line every 32px), max 1440px wide (content stays in the 1240px column),
+  12px below the top of the screen, with a deep soft shadow. From 768px
+  down the desk shrinks to an 8px edge. These two backgrounds are the only
+  gradients allowed (they draw lines, not colour washes); everything else is flat.
+- Colour: ink `#141414` (text, buttons, borders), muted `#4A4640`, paper
+  `#F7F6F2`, paper 2 `#EDEAE3` (unselected chips), white cards `#FFFFFF`.
+  Accents: yellow `#F2C230`, green `#1FA76A`, pink `#F2508F`, blue
+  `#2D5BE3`, orange `#F06A3A`, brand purple `#7B4DF0` (logo, Singapore
+  stamp). Tints for notes: `#FFF6B8`, `#BFE8D2`, `#F6E3A8`, `#FBD3E3`,
+  `#D6E0FF`. Accent text on paper or white uses the dark variants: blue
+  `#2D5BE3`, orange `#C9481A`, green `#137A4C`, pink `#C2306A`.
+- Text on fills (4.5:1): ink on yellow, orange, green, pink, white and all
+  tints; white on ink, blue and purple. Never white on green or pink (about
+  3:1). The floating WhatsApp button is `#25D366` with an ink icon.
+- Type: Fraunces (600 to 800, with italic) for every H1 and H2, card and step
+  titles, big numbers and the wordmark; Inter for body and UI; Space Mono,
+  uppercase, 0.08em tracking, for small labels, prices, buttons and nav;
+  Gochi Hand for handwritten notes only (never for facts a reader must
+  rely on, never below 16px). Loaded by `next/font`: Fraunces and Inter
+  preload, the other two do not. The named styles (`heading-1..6`,
+  `body-*`, `caption-*`, `button-*`) keep their names and now map to these.
+  Headings stay sentence case, no full stop, `text-balance`.
+- Wordmark: "Reddy" then an italic "Stack" with a yellow underline band
+  (`box-shadow: inset 0 -0.28em 0 #F2C230`), set in Fraunces. Big versions
+  sit in an orange 3px frame with four square corner handles.
+- Shared pieces (in `src/styles/globals.css`):
+  `.tag-box`: a section label in a 2px ink box on white, 22px, weight 600,
+  lowercase words ("how it works"). `.pill-label`: the small version in
+  mono caps (status, group, "Example").
+  `.card-soft`: a square white card, no ring, shadow `0 12px 26px
+  rgb(0 0 0/.12)`; cards may tilt by 1 to 2 degrees (`.tilt-l`, `.tilt-r`).
+  `.tape` strips (yellow, blue, green, translucent) hold cards and notes.
+  `.zig`: a sticker with zigzag sides (clip path) for chips and toggles.
+  `.angle`: a tab with a slanted right edge sitting on top of a card, in the
+  card's accent colour. `.note`: a coloured sticky note. `.mono-label`,
+  `.hand`. Category cards carry a 4px top border in their accent and a round
+  icon with a 2px ink ring. Dashed ink rules split card footers.
+- Buttons: primary is ink with white mono caps text and a blue square holding
+  "↗" that turns 45 degrees on hover (`ButtonLink`, still `bg-action`);
+  secondary is a 2px ink outline on white. Every button is at least 44px.
+- Navigation: a white bar across the top of the sheet: the approved
+  three-piece brand symbol with the wordmark, mono caps links (the current page on yellow, hover on `#F6E3A8`),
+  WhatsApp and Instagram dots, "Free plan" outlined. Below 1100px the links
+  move into the full screen menu.
+- Footer: a dashed "cut here" line, the framed wordmark, a handwritten line,
+  the main button, link columns under zigzag labels (Website, More,
+  Countries, Policies), then a white strip with the copyright, social dots
+  and "Top".
+- Motion (easing `cubic-bezier(.22,1,.36,1)`): blocks rise and tilt into
+  place as they scroll in, driven by CSS scroll timelines where supported
+  and by `RevealObserver` (`.reveal-on`) elsewhere; content is visible
+  without JavaScript and hero copy never animates. Decorative only: hero
+  notes bob, underlines draw, two rows of business types scroll (pause on
+  hover), project cards stack while scrolling, FAQ plus turns 45 degrees,
+  the button arrow turns. Reduced motion stops all of it: rows wrap so every
+  type is readable, cards stop stacking, nothing tilts on hover.
+- Homepage order (both variants): hero (handwritten "hello, we are", the
+  framed wordmark with notes, the H1 from `plainOffer`, one sentence, the
+  main button and "See prices" or "See our work", the three facts list
+  `aria-label="How we work"`, a labelled example WhatsApp note and the
+  founder photo), a yellow tape strip of plain promises, "what we do" with
+  the founder card, the four category cards (Websites, Meta ads, SEO,
+  Automation; lowest price from the services table on `/in`, "Fixed quote"
+  on `/`), "every enquiry lands on your phone" with the example phone,
+  prices ("build your bill" receipt with rupee totals on `/in` only), the
+  work from Admin → Works as stacking cards (client work and our own
+  projects labelled apart, hidden when empty), who we build for (three
+  group cards and two moving rows of business types), a signed note of
+  three promises from Rahul, how it works on three sticky notes, FAQ on one
+  numbered sheet with a "still curious" note, and contact (notebook form
+  plus the country stamps from the published hubs).
+- Inner pages keep their content order; they inherit the frame, type,
+  labels, cards, buttons, FAQ sheet and closing step from the shared pieces.
+- Every mock or sample carries a visible "Example" label. No placeholder
+  images: a work card without a real picture is text first.
 - Changes to this direction still go through the design skills in
-  `.agents/skills/` (frontend-design, design-taste-frontend, ui-ux-pro-max,
-  impeccable, ui-styling, design-system, hallmark, better-interface,
-  emil-design-eng, web-design-guidelines, landing-page-design) and the
-  owner's word.
+  `.agents/skills/` and the owner's word.
 - Guardrails that hold in any redesign: numbers in Indian format (₹14,999).
   Dates in IST. No fake counters ("500+ happy clients" is banned — it would
   be a lie). No graphic eating the headline (the old site's exact fault).
-  Body text and buttons pass 4.5:1 contrast. Brand Purple `#7B4DF0` is a
-  fill, not small text; accent text uses `#6C3FE6`. Lime and lavender are never text.
+  Body text and buttons pass 4.5:1 contrast (see the text on fills rule
+  above). Tints and yellow are never text.
 
 ## Pages (content order — the look of each section follows the skills)
 - Home: hero (site_content hero row) → Sprint box → services preview →

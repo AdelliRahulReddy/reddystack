@@ -7,27 +7,34 @@ import {
   organizationSchema,
 } from "@/data/siteConfig";
 import type { Metadata } from "next";
-import { Geist_Mono, Manrope } from "next/font/google";
+import { Fraunces, Geist_Mono, Gochi_Hand, Inter, Manrope, Space_Mono } from "next/font/google";
 
-// One face for the whole site (Manrope; 800 only for the big headings).
+// Public site (design B): Fraunces headlines and Inter body preload; labels and notes load after.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+const spaceMono = Space_Mono({ weight: ["400", "700"], subsets: ["latin"], display: "swap", variable: "--font-space-mono", preload: false });
+const gochi = Gochi_Hand({ weight: "400", subsets: ["latin"], display: "swap", variable: "--font-gochi", preload: false });
+
+// /admin keeps Manrope and Geist Mono; neither is preloaded on public pages.
 const manrope = Manrope({
   weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-manrope",
+  preload: false,
 });
-
-
-
-// Monospace only where a code or data face is needed (mostly /admin), never preloaded.
 const geistMono = Geist_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
   variable: "--font-geist-mono",
   preload: false,
 });
-
-
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -79,7 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${geistMono.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable} ${gochi.variable} ${manrope.variable} ${geistMono.variable}`}
     >
       <head>
         {/* Site-level JSON-LD. Page/entity schemas are injected by their routes. */}
