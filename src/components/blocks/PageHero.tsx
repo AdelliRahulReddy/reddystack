@@ -16,6 +16,8 @@ type Props = {
   scene?: { src: StaticImageData; alt: string };
   crumbs?: Crumb[];
   meta?: ReactNode;
+  /** Short handwritten aside above the heading (decorative, hidden from screen readers). */
+  note?: string;
   size?: 'lg' | 'md';
   className?: string;
 };
@@ -25,18 +27,23 @@ type Props = {
  * sentence, one action. Server-rendered and never animated in, so the heading
  * is visible at once (protects LCP and no-JS reading).
  */
-export default function PageHero({ title, intro, actions, aside, scene, crumbs, meta, size = 'md', className }: Props) {
+export default function PageHero({ title, intro, actions, aside, scene, crumbs, meta, note, size = 'md', className }: Props) {
   const side = aside || scene;
   return (
-    <section className={cn('pb-16 pt-10 lg:pb-24 lg:pt-16', className)}>
+    <section className={cn('page-hero pb-10 pt-8 lg:pb-14 lg:pt-12', className)}>
       <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
         <div className="min-w-0">
           {crumbs && <Breadcrumbs crumbs={crumbs} />}
+          {note && <p aria-hidden="true" className="hand mb-1 -rotate-2 text-[22px] text-[#C9481A]">{note}</p>}
           <h1 className={cn('max-w-[680px] text-balance', size === 'lg' ? 'heading-1' : 'heading-2')}>
             {title}
           </h1>
+          {/* Drawn underline beside the heading, not inside it, so the H1 text stays plain. */}
+          <svg aria-hidden="true" viewBox="0 0 220 14" className="draw mt-3 block h-3.5 w-[180px] sm:w-[220px]">
+            <path d="M3 9 Q50 2 105 8 T217 5" fill="none" stroke="#F06A3A" strokeWidth="3" strokeLinecap="round" />
+          </svg>
           {intro && (
-            <div className="mt-6 max-w-[680px] text-lead text-muted [&_strong]:font-semibold [&_strong]:text-text">
+            <div className="mt-5 max-w-[680px] text-lead text-muted [&_strong]:font-semibold [&_strong]:text-text">
               {intro}
             </div>
           )}

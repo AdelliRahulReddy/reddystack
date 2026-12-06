@@ -7,6 +7,7 @@ import LineIcon from '@/components/blocks/LineIcon';
 import PageHero from '@/components/blocks/PageHero';
 import heroScene from '@/assets/img/home/hero.webp';
 import SectionHead from '@/components/blocks/SectionHead';
+import { AccentCard, StepNotes, TapedCard, TickList, tiltAt } from '@/components/blocks/Scrap';
 import WorkShowcase from '@/components/work/WorkShowcase';
 import { hubCopy, hubPackages, hubPrices } from '@/content/countryHubs';
 import { getMarketPlan, marketHref } from '@/data/MarketConfig';
@@ -67,7 +68,8 @@ export default async function CountryHubPage({ code }: { code: string }) {
         }
         scene={{ src: heroScene, alt: 'A small shop with a laptop showing its website and a phone receiving customer messages' }}
         aside={
-          <div className="card-soft p-6 lg:p-8">
+          <div className="note relative -rotate-2 p-6 lg:p-7">
+            <span aria-hidden="true" className="tape tape-blue -top-2.5 left-1/2 -ml-9 rotate-2" />
             <p className="pill-label">Working with {copy.place}</p>
             <p className="mt-4 text-text">{copy.facts}</p>
           </div>
@@ -77,44 +79,37 @@ export default async function CountryHubPage({ code }: { code: string }) {
       <section aria-labelledby="hub-prices" className="section">
         <div className="site-wrap">
           <SectionHead id="hub-prices" eyebrow="Prices" title={`Simple prices in ${copy.currencyName}`} intro="Pick one or combine them. Every price is fixed in writing before work starts." />
-          <ul className="grid gap-4 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
-            {hubPackages.map((p) => (
-              <li key={p.key} className="card-soft flex flex-col p-6">
-                <h3 className="heading-6">{p.title}</h3>
+          <ul className="grid gap-x-6 gap-y-10 min-[700px]:grid-cols-2 min-[1100px]:grid-cols-4">
+            {hubPackages.map((p, i) => (
+              <AccentCard key={p.key} as="li" fill={i} tilt={tiltAt(i)} label={p.monthly ? 'Monthly' : 'One time'} bodyClassName="p-6 sm:p-6">
+                <h3 className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em]">{p.title}</h3>
                 <p className="mt-2 body-3 text-muted min-[700px]:min-h-[3lh]">{p.body}</p>
                 <p className="mt-6">
                   <span className="heading-3 tabular-nums">{prices[p.key]}</span>{' '}
-                  <span className="body-6 text-muted">{p.monthly ? 'a month' : 'one time'}</span>
+                  <span className="mono-label text-[11px] text-muted">{p.monthly ? 'a month' : 'one time'}</span>
                 </p>
-                <ul className="mt-6 grid flex-1 content-start gap-2 border-t border-edge pt-4 body-5 text-text">
-                  {p.includes.map((line) => (
-                    <li key={line} className="flex gap-2">
-                      <LineIcon name="check" className="mt-0.5 size-4 flex-none text-action-text" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
+                <TickList items={p.includes} className="rule-dash mt-6 flex-1 content-start gap-2 pt-4 body-5" />
                 {p.note && <p className="mt-4 body-6 text-muted">{p.note}</p>}
-                <Link href={`${quoteHref}&service=${p.service}`} className="mt-6 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                <Link href={`${quoteHref}&service=${p.service}`} className="mt-6 inline-flex min-h-11 items-center gap-1.5 mono-label text-xs text-text hover:text-action-text">
                   {p.cta} <LineIcon name="arrowRight" className="size-4" />
                 </Link>
-              </li>
+              </AccentCard>
             ))}
           </ul>
-          <div className="mt-4 grid gap-4 min-[860px]:grid-cols-2">
-            <div className="flex items-start gap-4 rounded-3xl bg-surface-2 p-6">
-              <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-xl bg-surface text-action-text"><LineIcon name="bell" className="size-6" /></span>
+          <div className="mt-10 grid gap-6 min-[860px]:grid-cols-2">
+            <div className="flex -rotate-1 items-start gap-4 bg-mint p-6 shadow-card">
+              <span aria-hidden="true" className="icon-tile [--tile:#fff]"><LineIcon name="bell" className="size-6" /></span>
               <div>
                 <h3 className="heading-6">Free with every website</h3>
                 <p className="mt-1 body-6 text-muted">WhatsApp, call and form buttons, and every enquiry sent to your phone with the page it came from.</p>
               </div>
             </div>
-            <div className="flex items-start gap-4 rounded-3xl bg-surface-2 p-6">
-              <span aria-hidden="true" className="grid size-12 flex-none place-items-center rounded-xl bg-surface text-action-text"><LineIcon name="message" className="size-6" /></span>
+            <div className="flex rotate-1 items-start gap-4 bg-sky p-6 shadow-card">
+              <span aria-hidden="true" className="icon-tile [--tile:#fff]"><LineIcon name="message" className="size-6" /></span>
               <div>
                 <h3 className="heading-6">Need something else?</h3>
                 <p className="mt-1 body-6 text-muted">Automations, a content dashboard, bookings or anything else get a fixed custom quote.</p>
-                <Link href={quoteHref} className="mt-3 inline-flex items-center gap-1.5 body-5 text-action-text hover:underline">
+                <Link href={quoteHref} className="mt-3 inline-flex min-h-11 items-center gap-1.5 mono-label text-xs text-text underline underline-offset-4">
                   Ask for a custom quote <LineIcon name="arrowRight" className="size-4" />
                 </Link>
               </div>
@@ -123,15 +118,15 @@ export default async function CountryHubPage({ code }: { code: string }) {
         </div>
       </section>
 
-      <section aria-labelledby="hub-local" className="section bg-surface-2">
+      <section aria-labelledby="hub-local" className="section">
         <div className="site-wrap">
           <SectionHead id="hub-local" eyebrow={market.countryName} title="Set up for where your customers search" />
-          <ul className="grid gap-4 min-[860px]:grid-cols-3">
-            {copy.localNotes.map((n) => (
-              <li key={n.title} className="card-soft p-6">
-                <h3 className="heading-6">{n.title}</h3>
+          <ul className="grid gap-8 min-[860px]:grid-cols-3">
+            {copy.localNotes.map((n, i) => (
+              <TapedCard key={n.title} as="li" className={`p-6 pt-7 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+                <h3 className="font-display text-[22px] font-bold leading-tight tracking-[-0.015em]">{n.title}</h3>
                 <p className="mt-2 body-3 text-muted">{n.body}</p>
-              </li>
+              </TapedCard>
             ))}
           </ul>
         </div>
@@ -140,16 +135,8 @@ export default async function CountryHubPage({ code }: { code: string }) {
       <section aria-labelledby="hub-how" className="section">
         <div className="site-wrap">
           <SectionHead id="hub-how" eyebrow="How it works" title="Three steps from first message to first enquiry" />
-          <ol className="grid gap-4 min-[860px]:grid-cols-3">
-            {hubSteps.map((step, i) => (
-              <li key={step.title} className="card-soft p-6 lg:p-8">
-                <span aria-hidden="true" className="grid size-12 place-items-center rounded-xl bg-action heading-6 tabular-nums text-action-ink">{i + 1}</span>
-                <h3 className="mt-6 heading-6">{step.title}</h3>
-                <p className="mt-2 body-3 text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-8"><TextLink href="/process">How a project runs, step by step</TextLink></p>
+          <StepNotes steps={hubSteps} />
+          <p className="mt-10 text-center"><TextLink href="/process">How a project runs, step by step</TextLink></p>
         </div>
       </section>
 

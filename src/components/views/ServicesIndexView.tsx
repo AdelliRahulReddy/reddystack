@@ -1,12 +1,19 @@
-import Link from 'next/link';
-
 import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHead from '@/components/blocks/SectionHead';
 import ServiceCard from '@/components/blocks/ServiceCard';
+import { LinkListCard } from '@/components/blocks/Scrap';
 import { intentLandingPages } from '@/data/IntentLandingPagesData';
 import { primaryServices, primaryServiceSlugs, serviceDetailData } from '@/data/ServiceDetailData';
+
+// Request pages sorted into three cards by what the visitor is after (place and trade pages first, as they also mention SEO).
+const groupOf = (label: string) =>
+  /hyderabad|dentist|contractor|seo|google|ppc/i.test(label) ? 1 : /app|mvp|application/i.test(label) ? 2 : 0;
+const requestGroups = ['Websites', 'Google, ads and local', 'Apps and software'].map((title, i) => ({
+  title,
+  pages: intentLandingPages.filter((p) => groupOf(p.navLabel) === i),
+}));
 
 /** Every service page and common request page, in one place, so none is reachable only by guessing. */
 export default function ServicesIndexView() {
@@ -29,20 +36,20 @@ export default function ServicesIndexView() {
       <section aria-labelledby="core-title" className="section pt-0">
         <div className="site-wrap">
           <SectionHead id="core-title" title="Getting more customers" intro="Pages, ads, ad images and getting found on Google." />
-          <div className="grid gap-4 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
-            {primaryServices.map((s) => (
-              <ServiceCard key={s.slug} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary} />
+          <div className="grid gap-7 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
+            {primaryServices.map((s, i) => (
+              <ServiceCard key={s.slug} index={i} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary} />
             ))}
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="ext-title" className="section bg-surface">
+      <section aria-labelledby="ext-title" className="section">
         <div className="site-wrap">
           <SectionHead id="ext-title" title="When you need software" intro="Apps, first versions of a product, and automations." />
-          <div className="grid gap-4 min-[961px]:grid-cols-3">
-            {extended.map((s) => (
-              <ServiceCard key={s.slug} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary}/>
+          <div className="grid gap-7 min-[961px]:grid-cols-3">
+            {extended.map((s, i) => (
+              <ServiceCard key={s.slug} index={i + 2} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary}/>
             ))}
           </div>
         </div>
@@ -50,16 +57,12 @@ export default function ServicesIndexView() {
 
       <section aria-labelledby="needs-title" className="section">
         <div className="site-wrap">
-          <SectionHead id="needs-title" title="Common requests" intro="Answers to the questions people ask most often before they enquire." />
-          <ul className="grid gap-2 min-[861px]:grid-cols-2">
-            {intentLandingPages.map((p) => (
-              <li key={p.path}>
-                <Link href={p.path} className="block rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text">
-                  {p.navLabel}
-                </Link>
-              </li>
+          <SectionHead id="needs-title" eyebrow="quick answers" title="Common requests" intro="Answers to the questions people ask most often before they enquire." />
+          <div className="grid items-start gap-8 min-[861px]:grid-cols-3">
+            {requestGroups.map((g, i) => (
+              <LinkListCard key={g.title} title={g.title} fill={i} className={i === 1 ? 'rotate-[0.6deg]' : '-rotate-[0.6deg]'} links={g.pages.map((p) => ({ href: p.path, label: p.navLabel }))} />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

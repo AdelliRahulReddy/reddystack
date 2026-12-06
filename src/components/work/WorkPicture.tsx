@@ -14,7 +14,7 @@ export const hasWorkImage = (work: Work) => !!work.image_url && /^(https:\/\/|\/
 export default function WorkPicture({ work }: { work: Work }) {
   if (!hasWorkImage(work)) return null;
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface-2">
+    <div className="relative aspect-[16/10] overflow-hidden bg-surface-2">
       <Image
         src={work.image_url}
         alt={`${work.title}${work.client_name ? ` for ${work.client_name}` : ''}`}

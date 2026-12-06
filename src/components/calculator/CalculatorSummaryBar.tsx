@@ -8,7 +8,7 @@ import type { QuoteTotals } from '@/lib/quote';
  */
 export default function CalculatorSummaryBar({ totals, count }: { totals: QuoteTotals; count: number }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[95] border-t border-line-strong bg-ground pb-[env(safe-area-inset-bottom,0px)] backdrop-blur min-[961px]:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-[95] border-t-2 border-text bg-surface pb-[env(safe-area-inset-bottom,0px)] min-[961px]:hidden">
       <div className="site-wrap flex items-center justify-between gap-4 py-3">
         <dl className="grid grid-cols-2 gap-x-6 text-xs text-muted-foreground" aria-live="polite">
           <div>
@@ -20,7 +20,7 @@ export default function CalculatorSummaryBar({ totals, count }: { totals: QuoteT
             <dd className="font-display text-lg font-semibold text-ivory">{formatInr(totals.total_monthly)}</dd>
           </div>
         </dl>
-        <a href="#calc-quote" className="inline-flex min-h-11 items-center rounded-full bg-lime px-6 text-sm font-semibold text-lime-ink">
+        <a href="#calc-quote" className="inline-flex min-h-11 items-center border-2 border-text bg-yellow px-6 mono-label text-xs text-text">
           {count > 0 ? `See quote (${count})` : 'See quote'}
         </a>
       </div>

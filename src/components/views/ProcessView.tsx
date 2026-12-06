@@ -15,7 +15,7 @@ export default function ProcessView({ advancePercent }: { advancePercent: number
         </div>
       </section>
 
-      <section aria-labelledby="updates-title" className="section bg-surface">
+      <section aria-labelledby="updates-title" className="section">
         <div className="site-wrap grid gap-10 min-[961px]:grid-cols-2 min-[961px]:items-center">
           <div>
             <h2 id="updates-title" className="heading-2">Written updates, no daily calls</h2>

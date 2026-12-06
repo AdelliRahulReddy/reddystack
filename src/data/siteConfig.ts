@@ -127,12 +127,6 @@ export const pageSeo = {
       "How our websites, SEO and Meta ads work for dentists, contractors and tradesmen: the same four services and public prices, explained for each trade.",
     path: "/industries",
   },
-  servicesPricing: {
-    title: "Services & Prices | ReddyStack",
-    description:
-      "Services in plain words and public prices for ReddyStack: landing pages, business websites, SEO and Meta ads, with one time and monthly clearly labelled.",
-    path: "/services",
-  },
   calculator: {
     title: "Price Calculator | ReddyStack",
     description:

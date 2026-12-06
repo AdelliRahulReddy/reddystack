@@ -83,7 +83,8 @@ export default function SiteHeader() {
           <SheetTrigger aria-label="Open menu" className="ml-1 inline-flex size-11 items-center justify-center border-2 border-text bg-yellow text-text min-[1100px]:hidden">
             <ToggleLines />
           </SheetTrigger>
-          <SheetContent side="top" showCloseButton={false} className="sheet h-dvh gap-0 border-0 p-0">
+          {/* The portal renders outside SiteChrome, so it opts back into the site tokens; inline padding beats the desk padding .site-theme adds. */}
+          <SheetContent side="top" showCloseButton={false} className="site-theme sheet h-dvh gap-0 border-0" style={{ padding: 0 }}>
             <div className="flex h-full w-full flex-col">
               <div className="flex items-center justify-between border-b border-[#e8e5de] bg-surface px-3 py-1">
                 <SheetClose asChild><Mark /></SheetClose>
@@ -108,7 +109,7 @@ export default function SiteHeader() {
                   </SheetClose>
                 ))}
               </nav>
-              <div className="mt-auto grid gap-4 px-6 pb-8">
+              <div className="mt-auto grid gap-4 px-6 pb-28 min-[961px]:pb-8">
                 <SheetClose asChild>
                   <Link href={enquireAction.href} className="btn inline-flex min-h-12 items-center justify-center gap-3 bg-action py-2 pl-2 pr-5 mono-label text-xs text-action-ink">
                     <span aria-hidden="true" className="btn-ic">↗</span>Get my free plan

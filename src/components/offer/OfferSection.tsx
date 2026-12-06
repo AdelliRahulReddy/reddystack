@@ -24,15 +24,16 @@ export default function OfferSection({ bundle, id = 'offer', showPromise = true,
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="section scroll-mt-[calc(var(--header-h)+8px)]">
       <div className="site-wrap">
-        <div className={`${dark ? 'band-dark' : 'band-brand'} rounded-3xl p-6 lg:p-16`}>
+        <div className={`${dark ? 'band-dark' : 'band-brand'} relative p-6 shadow-card lg:p-16`}>
+          <span aria-hidden="true" className="tape tape-clear -top-2.5 left-16 -rotate-3" />
           <div className={`grid gap-10 min-[1025px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] ${dark ? "items-start" : "items-center"}`}>
             <div>
-              <p className="inline-flex rounded-full bg-highlight px-3 py-1 caption-1 text-[#1f1d24]">The {planLabel}</p>
+              <p className="pill-label">The {planLabel}</p>
               <h2 id={`${id}-title`} className="mt-6 max-w-[16ch] heading-2">Everything you need to get enquiries</h2>
               <ul className="mt-8 grid gap-x-8 gap-y-6 min-[600px]:grid-cols-2">
                 {offerIncludes.map((item) => (
                   <li key={item.title} className="flex gap-3">
-                    <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-full bg-highlight text-[#1f1d24]">{check}</span>
+                    <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-full border-2 border-current bg-highlight text-[#141414]">{check}</span>
                     <span>
                       <span className="block body-1">{item.title}</span>
                       <span className="mt-1 block body-6">{item.body}</span>
@@ -55,14 +56,14 @@ export default function OfferSection({ bundle, id = 'offer', showPromise = true,
               )}
             </div>
 
-            <div className="band-light card-soft p-6 lg:p-10">
+            <div className="band-light card-soft rotate-1 p-6 lg:p-10">
               <p className="caption-1 text-muted">One time price</p>
               <p className="mt-2 heading-2 tabular-nums">{price}</p>
               <p className="mt-3 body-6 text-muted">Ad spend is extra, paid directly to Meta.</p>
               <ButtonLink href={`/contact?source=${source}`} className="mt-6 min-h-12 w-full button-lg">{primaryCta}</ButtonLink>
               <p className="mt-3 text-center body-6 text-muted">Or <TextLink href={`/calculator?pick=${bundle.slug}`} className="body-6">work out your price</TextLink>. No paid work starts.</p>
               {promise && (
-                <div className="mt-6 flex gap-3 rounded-2xl bg-surface-2 p-4">
+                <div className="mt-6 flex gap-3 bg-note p-4">
                   <span aria-hidden="true" className="grid size-6 flex-none place-items-center rounded-full bg-action text-action-ink">{check}</span>
                   <div className="body-6">
                     <h3 id={`${id}-promise`} className="font-sans body-4">Our promise</h3>

@@ -7,6 +7,7 @@ import PageHero from '@/components/blocks/PageHero';
 import { projectBadge } from '@/components/blocks/projectBadge';
 import SectionHead from '@/components/blocks/SectionHead';
 import type { PortfolioProject } from '@/data/PortfolioProjectsData';
+import { AccentCard, fillAt, TickList, tiltAt } from '@/components/blocks/Scrap';
 
 type Props = { project: PortfolioProject; previous: PortfolioProject; next: PortfolioProject };
 
@@ -25,12 +26,12 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Portfolio notes', href: '/portfolio' }, { name: project.title }]}
         title={project.title}
-        intro={<><span className="mb-3 inline-flex rounded-full bg-text px-3 py-0.5 text-xs font-semibold text-ground">{projectBadge(project)}</span><p>{project.heroDescription}</p></>}
+        intro={<><span className="mb-3 inline-flex bg-text px-3 py-1 mono-label text-[10px] text-ground">{projectBadge(project)}</span><p>{project.heroDescription}</p></>}
         meta={
           <dl className="grid grid-cols-2 gap-2 min-[861px]:grid-cols-4">
-            {facts.map(([k, v]) => (
-              <div key={k} className="rounded-[var(--radius-card)] shadow-card bg-surface p-4">
-                <dt className="text-small text-muted">{k}</dt>
+            {facts.map(([k, v], i) => (
+              <div key={k} className="p-4 shadow-card" style={{ background: fillAt(i).tint, rotate: tiltAt(i) }}>
+                <dt className="mono-label text-[10px] text-text">{k}</dt>
                 <dd className="mt-1 text-sm text-text">{v}</dd>
               </div>
             ))}
@@ -39,11 +40,15 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
       />
 
       <div className="site-wrap">
-        <Image src={project.listingImage} alt={`${project.title} project overview`} priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[3/2] w-full rounded-[var(--radius-panel)] shadow-card object-cover" />
-        <ol className="mt-4 grid gap-2 min-[761px]:grid-cols-3">
+        <figure className="relative bg-surface p-3 shadow-card sm:p-4">
+          <span aria-hidden="true" className="tape -top-3 left-12 -rotate-6" />
+          <span aria-hidden="true" className="tape tape-blue -top-3 right-12 rotate-6" />
+          <Image src={project.listingImage} alt={`${project.title} project overview`} priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[3/2] w-full object-cover" />
+        </figure>
+        <ol className="mt-8 grid gap-4 min-[761px]:grid-cols-3">
           {project.heroStats.map((st, i) => (
-            <li key={st.label} className="flex items-center gap-4 rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4">
-              <span className="heading-6 text-action-text">{i + 1}</span>
+            <li key={st.label} className="zig flex items-center gap-4 px-8 py-4" style={{ background: fillAt(i).bg, color: fillAt(i).fg }}>
+              <span className="font-display text-2xl font-bold">{i + 1}</span>
               <span className="font-semibold">{st.label}</span>
             </li>
           ))}
@@ -52,11 +57,14 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
 
       <section aria-labelledby="about-title" className="section">
         <div className="site-wrap grid gap-8 lg:gap-20 min-[1025px]:grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="h-fit rounded-[var(--radius-card)] shadow-card bg-surface p-6 min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)]" aria-label="Project details">
-            <p className="text-small text-muted">Services</p>
-            <p className="mt-1 text-text">{project.services.join(', ')}</p>
-            <p className="mt-6 text-small text-muted">Personal or demo work: this page describes design intent and decisions, not client results.</p>
-            <ButtonLink href={contactHref} className="mt-6 w-full">{project.ctaLabel}</ButtonLink>
+          <aside className="h-fit min-[1025px]:sticky min-[1025px]:top-[calc(var(--header-h)+24px)]" aria-label="Project details">
+            <AccentCard label="Services" fill={1} tilt="-1deg">
+              <ul className="flex flex-wrap gap-1.5">
+                {project.services.map((sv) => <li key={sv} className="bg-sky px-2 py-1 mono-label text-[10px]">{sv}</li>)}
+              </ul>
+              <p className="mt-6 text-small text-muted">Personal or demo work: this page describes design intent and decisions, not client results.</p>
+              <ButtonLink href={contactHref} className="mt-6 w-full">{project.ctaLabel}</ButtonLink>
+            </AccentCard>
           </aside>
           <div className="max-w-[760px]">
             <h2 id="about-title" className="heading-2">{project.aboutTitle}</h2>
@@ -65,19 +73,20 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
         </div>
       </section>
 
-      <section aria-labelledby="overview-title" className="section bg-surface">
+      <section aria-labelledby="overview-title" className="section">
         <div className="site-wrap">
           <SectionHead id="overview-title" title="How to review this build" intro={project.overviewLead} />
-          <ol className="grid gap-4 min-[961px]:grid-cols-3">
+          <ol className="grid gap-8 min-[961px]:grid-cols-3">
             {project.overviewPoints.map((pt, i) => {
               const [lead, ...rest] = pt.split(':');
               return (
-                <li key={pt} className="card-soft p-6">
-                  <span className="heading-5 text-action-text">{i + 1}</span>
+                <li key={pt} className="relative p-6 pt-7 shadow-card" style={{ background: fillAt(i).tint, rotate: tiltAt(i) }}>
+                  <span aria-hidden="true" className="tape tape-clear -top-2.5 left-[40%] h-5 w-[60px]" />
+                  <span className="font-display text-[36px] font-bold leading-none">{String(i + 1).padStart(2, '0')}</span>
                   {rest.length ? (
                     <>
-                      <h3 className="mt-2 heading-6">{lead}</h3>
-                      <p className="mt-2 text-muted">{rest.join(':').trim()}</p>
+                      <h3 className="mt-3 font-display text-[22px] font-bold leading-tight">{lead}</h3>
+                      <p className="mt-2 text-text">{rest.join(':').trim()}</p>
                     </>
                   ) : (
                     <p className="mt-2 text-text/90">{pt}</p>
@@ -86,20 +95,18 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
               );
             })}
           </ol>
-          <h3 className="mt-12 heading-6">Design priorities</h3>
+          <h3 className="mt-14 font-display text-[26px] font-bold">Design priorities</h3>
           <p className="mt-1 text-muted">What the build set out to get right. These are intentions, not measured outcomes.</p>
-          <ul className="mt-4 grid list-disc gap-2 pl-6 marker:text-action-text">
-            {project.results.map((r) => <li key={r.label}>{r.label}</li>)}
-          </ul>
+          <TickList items={project.results.map((r) => r.label)} className="mt-5" />
         </div>
       </section>
 
       <nav aria-label="More projects" className="section-tight">
         <div className="site-wrap grid gap-3 min-[761px]:grid-cols-2">
           {[{ p: previous, dir: 'Previous project' }, { p: next, dir: 'Next project' }].map(({ p, dir }) => (
-            <Link key={dir} href={p.path} className="group/nx rounded-[var(--radius-card)] shadow-card bg-surface p-6 transition-colors hover:bg-surface-2">
-              <span className="text-small text-muted">{dir}</span>
-              <span className="mt-1 block heading-6 group-hover/nx:text-action-text">{p.title}</span>
+            <Link key={dir} href={p.path} className="group/nx block border-l-4 border-yellow bg-surface p-6 shadow-card transition-colors hover:bg-note">
+              <span className="mono-label text-[10px] text-muted">{dir === 'Previous project' ? '← ' : ''}{dir}{dir === 'Next project' ? ' →' : ''}</span>
+              <span className="mt-1 block font-display text-[22px] font-bold tracking-[-0.015em]">{p.title}</span>
               <span className="mt-1 block text-sm text-muted">{p.category}, {projectBadge(p)}</span>
             </Link>
           ))}

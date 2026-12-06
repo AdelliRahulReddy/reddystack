@@ -27,7 +27,7 @@ export default function TableOfContents({ items, className }: { items: TocItem[]
           <a
             href={`#${item.id}`}
             aria-current={active === item.id ? 'location' : undefined}
-            className="block rounded-lg px-3 py-2 text-sm leading-snug text-muted transition-colors hover:text-text aria-[current=location]:bg-surface-2 aria-[current=location]:text-text"
+            className="block border-l-4 border-transparent px-3 py-2 text-sm leading-snug text-muted transition-colors hover:text-text aria-[current=location]:border-yellow aria-[current=location]:bg-note aria-[current=location]:text-text"
           >
             {item.title}
           </a>

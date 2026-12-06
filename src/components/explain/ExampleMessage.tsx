@@ -4,7 +4,7 @@ import ExampleLabel from './ExampleLabel';
 export default function ExampleMessage() {
   return (
     <figure>
-      <div className="grid gap-2 rounded-[var(--radius-card)] shadow-card bg-surface-2 p-6 text-sm" aria-hidden="true">
+      <div className="grid gap-2 bg-[#efe7dd] p-6 text-sm shadow-card" aria-hidden="true">
         <p className="text-xs text-muted">From your Facebook ad · WhatsApp</p>
         <p className="max-w-[85%] rounded-2xl rounded-tl-sm bg-surface px-4 py-3 shadow-[0_0_0_1px_var(--color-edge)]">
           Hello, I saw your ad. What is the price for a visit on Saturday?

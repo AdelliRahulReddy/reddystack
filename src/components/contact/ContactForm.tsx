@@ -37,8 +37,9 @@ const schema = yup
 
 const MESSAGE_MAX = 4000;
 
+// Zigzag sticker choices (design B): paper grey off, accent fill on, ink text on both.
 const chip =
-  'rounded-full border px-4 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-300 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'zig min-h-11 px-6 py-2 mono-label text-xs normal-case tracking-normal text-text transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return <p id={id} role="alert" className="min-h-5 pt-2 text-xs text-coral">{message}</p>;
@@ -124,7 +125,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             role="status"
             className="grid justify-items-start gap-6 py-6"
           >
-            <span className="grid size-14 place-items-center rounded-full bg-lime text-lime-ink"><LineIcon name="check" className="size-7" /></span>
+            <span className="grid size-14 place-items-center rounded-full border-2 border-text bg-green text-text"><LineIcon name="check" className="size-7" /></span>
             <h2 className="text-2xl lg:text-4xl">Message sent.</h2>
             <p className="max-w-[48ch] text-muted-foreground">
               Thank you. Rahul reads every enquiry himself and will reply on WhatsApp or by phone.
@@ -168,9 +169,9 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
             {choices.length > 0 && (
               <fieldset>
-                <legend className="heading-6">What do you need?</legend>
+                <legend className="font-display text-2xl font-bold">What do you need?</legend>
                 <p className="mt-1 text-sm text-muted-foreground">Optional. Pick any that fit.</p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-2.5">
                   {choices.map((c) => {
                     const on = services.includes(c.title);
                     return (
@@ -179,7 +180,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                         type="button"
                         aria-pressed={on}
                         onClick={() => toggleService(c.title)}
-                        className={cn(chip, on ? 'border-action-text bg-lime text-lime-ink' : 'border-line-strong text-ivory hover:border-ivory/40')}
+                        className={cn(chip, on ? 'bg-yellow' : 'bg-surface-2 hover:bg-sand')}
                       >
                         {c.title}
                       </button>
@@ -209,7 +210,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             </div>
 
             <fieldset>
-              <legend className="heading-6">Budget range</legend>
+              <legend className="font-display text-2xl font-bold">Budget range</legend>
               <p className="mt-1 text-sm text-muted-foreground">{hub ? `Optional. In ${hubCopy[hub].currencyName}, for the work only.` : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {(hub ? hubBudgetOptions[hub] : contactBudgetOptions).map((o) => {
@@ -220,7 +221,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                       type="button"
                       aria-pressed={on}
                       onClick={() => setBudget(on ? null : o.title)}
-                      className={cn(chip, on ? 'border-action bg-action text-action-ink' : 'border-line-strong text-ivory hover:border-ivory/40')}
+                      className={cn(chip, on ? 'bg-green' : 'bg-surface-2 hover:bg-sand')}
                     >
                       {o.title}
                     </button>
@@ -230,7 +231,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             </fieldset>
 
             {submitError && (
-              <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-6 py-4 text-sm text-ivory">
+              <p role="alert" className="border-2 border-[#B42318] bg-surface px-6 py-4 text-sm text-ivory">
                 {submitError}{' '}
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="font-medium text-action-text underline underline-offset-4">Send it on WhatsApp instead</a>.
               </p>

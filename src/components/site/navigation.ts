@@ -2,7 +2,7 @@
 // all read from here, so a visitor sees the same structure everywhere.
 export const primaryNav = [
   { title: 'Home', href: '/' },
-  { title: 'Services', href: '/services' },
+  { title: 'Services', href: '/service' },
   { title: 'Pricing', href: '/pricing' },
   { title: 'Works', href: '/works' },
   { title: 'Process', href: '/process' },
@@ -16,7 +16,6 @@ export const moreNav = [
   { title: 'About Rahul', href: '/about' },
   { title: 'Portfolio notes', href: '/portfolio' },
   { title: 'Guides and articles', href: '/blog' },
-  { title: 'All service pages', href: '/service' },
 ] as const;
 
 export const legalNav = [

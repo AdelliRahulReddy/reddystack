@@ -3,7 +3,6 @@ import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import FaqBlock from '@/components/blocks/Faq';
 import PageHero from '@/components/blocks/PageHero';
-import SectionHead from '@/components/blocks/SectionHead';
 import OfferSection from '@/components/offer/OfferSection';
 import ServicesPricingView from './ServicesPricingView';
 
@@ -37,13 +36,13 @@ export default function PricingView({ bundle, services, faqs }: Props) {
 
       {bundle && <OfferSection bundle={bundle} />}
 
-      <section aria-labelledby="pricing-services" className="section bg-surface">
+      <section aria-labelledby="pricing-services" className="section">
         <div className="site-wrap">
-          <SectionHead
-            id="pricing-services"
-            title="Every service, priced"
-            intro="Each one shows what is included, what is not, and how long it takes. Tick any of them in the calculator to add them up."
-          />
+          {/* The hero already says "prices": a small label here keeps the cards in the first screen. */}
+          <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <h2 id="pricing-services" className="tag-box lowercase">Every service, priced</h2>
+            <p className="body-5 text-muted">Each one shows what is included, what is not, and how long it takes.</p>
+          </div>
         </div>
         <ServicesPricingView services={services} />
       </section>

@@ -85,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable} ${gochi.variable} ${manrope.variable} ${geistMono.variable}`}
     >

@@ -9,21 +9,21 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
   return (
     <article
       id={`pick-${bundle.slug}`}
-      className={cn('scroll-mt-[calc(var(--header-h)+16px)] rounded-[var(--radius-card)] shadow-card border bg-raised p-6 transition-colors sm:p-8', on ? 'border-action-text' : 'border-action-text/30')}
+      className={cn('relative scroll-mt-[calc(var(--header-h)+16px)] border-2 border-text p-6 shadow-card transition-colors sm:p-8', on ? 'bg-note' : 'bg-surface')}
     >
       <button type="button" aria-pressed={on} onClick={onToggle} className="flex w-full items-start gap-4 text-left">
         <span
           aria-hidden="true"
           className={cn(
-            'grid size-6 flex-none place-items-center rounded-full border text-xs leading-none transition-colors',
-            on ? 'border-action-text bg-lime text-lime-ink' : 'border-line-strong text-transparent',
+            'grid size-7 flex-none place-items-center border-2 border-text text-sm font-bold leading-none transition-colors',
+            on ? 'bg-yellow text-text' : 'bg-surface text-transparent',
           )}
         >
           ✓
         </span>
         <span>
-          <span className="block text-small font-semibold text-action-text">{planLabel}</span>
-          <span className="mt-1 block heading-6">{offerHeadline}</span>
+          <span className="pill-label">{planLabel}</span>
+          <span className="mt-3 block font-display text-[24px] font-bold leading-tight">{offerHeadline}</span>
           <span className="mt-1 block text-muted-foreground">{offerSentence}</span>
         </span>
       </button>
@@ -33,7 +33,7 @@ export default function CalculatorSprintCard({ bundle, on, onToggle }: { bundle:
       </div>
       <p className="mt-3 text-sm text-muted-foreground">Ad spend is extra and paid directly to Meta, not to us.</p>
       {bundle.guarantee_text && (
-        <p className="mt-4 border-t border-line pt-4 text-sm text-ivory">
+        <p className="rule-dash mt-4 pt-4 text-sm text-ivory">
           <strong className="text-action-text">Guarantee:</strong> {bundle.guarantee_text}
         </p>
       )}

@@ -13,6 +13,8 @@ import CalculatorSprintCard from '@/components/calculator/CalculatorSprintCard';
 import CalculatorSummaryBar from '@/components/calculator/CalculatorSummaryBar';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { fillAt } from '@/components/blocks/Scrap';
+import { Wordmark } from '@/components/site/Wordmark';
 
 type Props = {
   bundles: Bundle[];
@@ -51,7 +53,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
   };
 
   return (
-    <section className="site-wrap py-12 lg:py-24 max-[960px]:pb-24">
+    <section className="site-wrap pb-12 pt-2 lg:pb-24 max-[960px]:pb-24">
       <div className="grid gap-10 min-[961px]:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
         <div className="grid content-start gap-4">
           {activeBundles.map((bundle) => (
@@ -65,24 +67,26 @@ export default function CalculatorView({ bundles, services, options, settings, i
           {services.map((service) => {
             const on = selectedServices.includes(service.id);
             const serviceOptions = options.filter((o) => o.service_id === service.id);
+            const f = fillAt(services.indexOf(service));
             return (
               <article
                 key={service.id}
                 id={`pick-${service.slug}`}
-                className={cn('scroll-mt-[calc(var(--header-h)+16px)] rounded-[var(--radius-card)] shadow-card border bg-graphite p-6 transition-colors sm:p-8', on ? 'border-action-text' : 'border-line')}
+                className="scroll-mt-[calc(var(--header-h)+16px)] bg-surface p-6 shadow-card transition-[background-color,border-color] sm:p-8"
+                style={{ borderTop: `4px solid ${f.bg}`, background: on ? f.tint : undefined }}
               >
                 <button type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className="flex w-full items-start gap-4 text-left">
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'grid size-6 flex-none place-items-center rounded-full border text-xs leading-none transition-colors',
-                      on ? 'border-action-text bg-lime text-lime-ink' : 'border-line-strong text-transparent',
+                      'grid size-7 flex-none place-items-center border-2 border-text text-sm font-bold leading-none transition-colors',
+                      on ? 'bg-yellow text-text' : 'bg-surface text-transparent',
                     )}
                   >
                     ✓
                   </span>
                   <span>
-                    <span className="heading-6">{service.name}</span>
+                    <span className="font-display text-[24px] font-bold leading-tight tracking-[-0.02em]">{service.name}</span>
                     <span className="mt-1 block text-muted-foreground">{service.description}</span>
                   </span>
                 </button>
@@ -90,7 +94,7 @@ export default function CalculatorView({ bundles, services, options, settings, i
                   <ServiceCardFacts service={service} />
                 </div>
                 {serviceOptions.length > 0 && on && (
-                  <div className="mt-6 grid gap-2 border-t border-line pt-6">
+                  <div className="rule-dash mt-6 grid gap-2 pt-6">
                     {serviceOptions.map((option) => {
                       const optionOn = selectedOptions.includes(option.id);
                       return (
@@ -100,23 +104,23 @@ export default function CalculatorView({ bundles, services, options, settings, i
                           aria-pressed={optionOn}
                           onClick={() => setSelectedOptions((prev) => toggle(prev, option.id))}
                           className={cn(
-                            'flex items-center justify-between gap-4 rounded-2xl border px-4 py-3 text-left text-sm transition-colors',
-                            optionOn ? 'border-violet-soft bg-raised' : 'border-line',
+                            'flex min-h-11 items-center justify-between gap-4 border-2 px-4 py-3 text-left text-sm transition-colors',
+                            optionOn ? 'border-text bg-surface' : 'border-dashed border-[#c9c4ba] bg-surface/60',
                           )}
                         >
                           <span className="flex items-center gap-3">
                             <span
                               aria-hidden="true"
                               className={cn(
-                                'grid size-5 flex-none place-items-center rounded-md border text-xs',
-                                optionOn ? 'border-action bg-action text-action-ink' : 'border-line-strong text-transparent',
+                                'grid size-5 flex-none place-items-center border-2 border-text text-xs font-bold',
+                                optionOn ? 'bg-yellow text-text' : 'bg-surface text-transparent',
                               )}
                             >
                               ✓
                             </span>
                             {option.option_name}
                           </span>
-                          <span className="font-medium text-ivory">+{formatInr(option.extra_price)}</span>
+                          <span className="mono-label text-xs text-text">+{formatInr(option.extra_price)}</span>
                         </button>
                       );
                     })}
@@ -128,21 +132,23 @@ export default function CalculatorView({ bundles, services, options, settings, i
         </div>
 
         <aside id="calc-quote" className="h-fit scroll-mt-[calc(var(--header-h)+16px)] min-[961px]:sticky min-[961px]:top-[calc(var(--header-h)+24px)]">
-          <div className="rounded-[var(--radius-card)] shadow-card border border-line bg-raised p-6 sm:p-8">
-            <h2 className="heading-6">Your quote</h2>
+          <div className="relative -rotate-1 bg-surface p-6 pt-8 shadow-[0_16px_34px_rgb(0_0_0/0.14)] sm:p-8 sm:pt-9">
+            <span aria-hidden="true" className="tape tape-green -top-2.5 left-1/2 -ml-10 w-20" />
+            <p className="text-center text-xl"><Wordmark /></p>
+            <h2 className="mt-1 text-center mono-label text-[11px] text-muted">Your quote, prices in INR</h2>
             {items.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
-            <dl className="mt-6 grid gap-3 border-t border-line pt-6 text-sm">
+            <dl className="rule-dash mt-5 grid gap-3 pt-5 font-mono text-xs uppercase tracking-[0.04em]">
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-muted-foreground">One time</dt>
-                <dd className="heading-6">{formatInr(totals.total_one_time)}</dd>
+                <dd className="text-base font-bold">{formatInr(totals.total_one_time)}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
                 <dt className="text-muted-foreground">Monthly</dt>
-                <dd className="heading-6">{formatInr(totals.total_monthly)}</dd>
+                <dd className="text-base font-bold">{formatInr(totals.total_monthly)}</dd>
               </div>
             </dl>
 
-            <div className="mt-6 border-t border-line pt-6">
+            <div className="rule-dash mt-6 pt-6">
               <Label htmlFor="calc-adspend">Monthly ad spend you plan to run (optional)</Label>
               <Input
                 id="calc-adspend"

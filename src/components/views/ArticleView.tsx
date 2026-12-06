@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
+import { LinkListCard } from '@/components/blocks/Scrap';
 
 import Breadcrumbs from '@/components/blocks/Breadcrumbs';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
@@ -51,7 +52,8 @@ function readingMinutes(a: ArticleData) {
   return Math.max(1, Math.round(text.split(/\s+/).length / 220));
 }
 
-const cardLink = 'block rounded-[var(--radius-card)] shadow-card bg-surface px-6 py-4 font-semibold text-text transition-colors hover:bg-surface-2 hover:text-action-text';
+// Index card link (design B): white card, yellow edge, turns note yellow on hover.
+const cardLink = 'block border-l-4 border-yellow bg-surface px-6 py-4 font-semibold text-text shadow-card transition-colors hover:bg-note';
 
 /** Reading layout for guides, blog posts and policies: breadcrumbs, title, contents, body, related, enquiry step. */
 export default function ArticleView({ article }: { article: ArticleData }) {
@@ -62,42 +64,45 @@ export default function ArticleView({ article }: { article: ArticleData }) {
 
   return (
     <article>
-      <header className="pb-8 lg:pb-16 pt-8 lg:pt-20">
+      <header className="pb-8 pt-8 lg:pb-12 lg:pt-12">
         <div className="site-wrap">
           <Breadcrumbs crumbs={article.crumbs} />
-          <p className="text-small text-muted">{article.label}</p>
-          <h1 className="mt-2 max-w-[24ch] text-4xl lg:text-6xl leading-[1.04]">{article.title}</h1>
+          <p className="pill-label">{article.label}</p>
+          <h1 className="mt-4 max-w-[24ch] text-4xl lg:text-6xl leading-[1.04]">{article.title}</h1>
+          <svg aria-hidden="true" viewBox="0 0 220 14" className="draw mt-3 block h-3.5 w-[180px] sm:w-[220px]"><path d="M3 9 Q50 2 105 8 T217 5" fill="none" stroke="#F06A3A" strokeWidth="3" strokeLinecap="round" /></svg>
           {article.intro && <p className="mt-6 max-w-[62ch] text-base lg:text-xl text-muted">{article.intro}</p>}
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-small text-muted">
             {article.byline && (
               <Link href="/about/rahul-reddy-adelli" className="flex items-center gap-3 text-text hover:text-action-text">
-                <Image src={portrait} alt="" width={32} height={32} className="size-8 rounded-full object-cover" />
+                <Image src={portrait} alt="" width={32} height={32} className="size-9 rounded-full border-2 border-text object-cover" />
                 Rahul Reddy Adelli
               </Link>
             )}
             {published && <span>Published <time dateTime={article.publishedAt}>{published}</time></span>}
             {updated && updated !== published && <span>Updated <time dateTime={article.updatedAt}>{updated}</time></span>}
-            <span>{readingMinutes(article)} min read</span>
+            <span className="bg-note px-2 py-0.5 mono-label text-[10px] text-text">{readingMinutes(article)} min read</span>
           </div>
         </div>
       </header>
 
       {article.heroImage && (
         <div className="site-wrap">
-          <Image src={article.heroImage} alt="" priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[2/1] w-full rounded-[var(--radius-panel)] shadow-card object-cover" />
+          <Image src={article.heroImage} alt="" priority sizes="(max-width: 1240px) 100vw, 1240px" className="aspect-[2/1] w-full border-[10px] border-surface object-cover shadow-card" />
         </div>
       )}
 
-      <div className="site-wrap py-8 lg:py-20">
+      <div className="site-wrap pb-8 pt-4 lg:pb-20 lg:pt-6">
         <div className={showToc ? 'grid gap-8 lg:gap-16 min-[1101px]:grid-cols-[240px_minmax(0,720px)]' : 'mx-auto max-w-[760px]'}>
           {showToc && (
             <aside className="min-[1101px]:sticky min-[1101px]:top-[calc(var(--header-h)+24px)] min-[1101px]:self-start" aria-label="Contents">
-              <details className="rounded-[var(--radius-card)] shadow-card bg-surface p-4 min-[1101px]:hidden">
-                <summary className="cursor-pointer font-semibold text-text">On this page</summary>
+              <details className="relative bg-surface p-4 shadow-card min-[1101px]:hidden">
+                <span aria-hidden="true" className="tape -top-2.5 left-6 -rotate-3" />
+                <summary className="flex min-h-11 cursor-pointer items-center mono-label text-xs text-text">On this page</summary>
                 <TableOfContents items={toc} className="mt-3" />
               </details>
-              <div className="max-[1100px]:hidden">
-                <p className="mb-3 text-small text-muted">On this page</p>
+              <div className="relative -rotate-1 bg-surface px-3 pb-4 pt-5 shadow-card max-[1100px]:hidden">
+                <span aria-hidden="true" className="tape -top-2.5 left-1/2 -ml-9 rotate-2" />
+                <p className="mb-2 px-3 mono-label text-[11px] text-text">On this page</p>
                 <TableOfContents items={toc} />
               </div>
             </aside>
@@ -119,9 +124,9 @@ export default function ArticleView({ article }: { article: ArticleData }) {
                   {s.bodyAfter?.map((p) => <p key={p}>{p}</p>)}
                   {s.quote && <blockquote><p>{s.quote}</p></blockquote>}
                   {s.links && s.links.length > 0 && (
-                    <ul className="not-prose mt-6! grid list-none! gap-2 pl-0!">
-                      {s.links.map((l) => <li key={l.path} className="mt-0!"><Link href={l.path} className={cardLink}>{l.title}</Link></li>)}
-                    </ul>
+                    <div className="not-prose mt-8">
+                      <LinkListCard links={s.links.map((l) => ({ href: l.path, label: l.title }))} />
+                    </div>
                   )}
                 </section>
               ))}
@@ -132,7 +137,8 @@ export default function ArticleView({ article }: { article: ArticleData }) {
             )}
 
             {article.relatedService && (
-              <p className="mt-10 rounded-[var(--radius-card)] shadow-card bg-surface p-6 text-muted">
+              <p className="note relative mt-12 -rotate-1 p-6 text-text">
+                <span aria-hidden="true" className="tape tape-blue -top-2.5 left-8 -rotate-3" />
                 Need this for your business? <Link href={article.relatedService.path} className="font-semibold text-action-text underline underline-offset-4">See {article.relatedService.title}</Link>
               </p>
             )}
@@ -143,17 +149,8 @@ export default function ArticleView({ article }: { article: ArticleData }) {
       {article.related && article.related.length > 0 && (
         <section aria-labelledby="related-reading" className="section-tight">
           <div className="site-wrap">
-            <h2 id="related-reading" className="heading-6">{article.relatedTitle ?? 'Related guides'}</h2>
-            <ul className="mt-4 grid gap-2 min-[761px]:grid-cols-2">
-              {article.related.map((r) => (
-                <li key={r.path}>
-                  <Link href={r.path} className={cardLink}>
-                    {r.title}
-                    {r.note && <span className="mt-1 block text-sm font-normal text-muted">{r.note}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <h2 id="related-reading" className="tag-box lowercase">{article.relatedTitle ?? 'Related guides'}</h2>
+            <LinkListCard className="mt-8 max-w-[760px] rotate-[0.4deg]" links={article.related.map((r) => ({ href: r.path, label: r.title, note: r.note }))} />
           </div>
         </section>
       )}
@@ -163,12 +160,12 @@ export default function ArticleView({ article }: { article: ArticleData }) {
           <div className="site-wrap grid gap-3 min-[761px]:grid-cols-2">
             {article.previous && (
               <Link href={article.previous.path} className={cardLink}>
-                <span className="block text-small font-normal text-muted">Previous</span>{article.previous.title}
+                <span className="block mono-label text-[10px] font-bold text-muted">← Previous</span>{article.previous.title}
               </Link>
             )}
             {article.next && (
               <Link href={article.next.path} className={`${cardLink} min-[761px]:col-start-2`}>
-                <span className="block text-small font-normal text-muted">Next</span>{article.next.title}
+                <span className="block mono-label text-[10px] font-bold text-muted">Next →</span>{article.next.title}
               </Link>
             )}
           </div>

@@ -1,4 +1,5 @@
 import LineIcon from './LineIcon';
+import { Tick } from './Scrap';
 
 import type { Service } from '@/types/database';
 import { formatInr } from '@/lib/money';
@@ -12,23 +13,23 @@ export default function ServiceCardFacts({ service }: { service: Service }) {
   return (
     <>
       <p className="flex items-baseline gap-2">
-        <span className="heading-5 tabular-nums text-text">{formatInr(service.base_price)}</span>
-        <span className="text-small text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
+        <span className="font-display text-[32px] font-bold leading-none tracking-[-0.02em] tabular-nums text-text">{formatInr(service.base_price)}</span>
+        <span className="mono-label text-[11px] text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
       </p>
 
       {(service.includes || service.excludes) && (
         <ul className="mt-4 grid gap-2 text-sm">
           {service.includes && (
-            <li className="flex gap-3"><LineIcon name="check" className="mt-0.5 size-4 flex-none text-action-text" /><span><span className="sr-only">Includes: </span>{service.includes}</span></li>
+            <li className="flex gap-3"><Tick className="-mt-0.5" /><span><span className="sr-only">Includes: </span>{service.includes}</span></li>
           )}
           {service.excludes && (
-            <li className="flex gap-3 text-muted"><LineIcon name="close" className="mt-0.5 size-4 flex-none" /><span><span className="sr-only">Not included: </span>{service.excludes}</span></li>
+            <li className="flex gap-3 text-muted"><LineIcon name="close" className="mx-1 mt-0.5 size-4 flex-none" /><span><span className="sr-only">Not included: </span>{service.excludes}</span></li>
           )}
         </ul>
       )}
 
       {service.delivery_time && (
-        <p className="mt-4 text-small text-muted">Ready in: {service.delivery_time}</p>
+        <p className="rule-soft mt-5 pt-3 mono-label text-[11px] text-muted">Ready in: {service.delivery_time}</p>
       )}
     </>
   );

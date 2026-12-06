@@ -131,7 +131,7 @@ function ProjectCard({ work, index }: { work: Work; index: number }) {
   const client = work.work_type === 'client';
   return (
     <article className="stack-card sticky mb-16" style={{ top: `${72 + index * 40}px` }}>
-      <p aria-hidden="true" className="angle inline-block py-3 pl-5 pr-16 mono-label text-[11px]" style={{ background: look.bg, color: look.fg, marginLeft: look.tab }}>✦ Project {n}</p>
+      <p aria-hidden="true" className="angle inline-block whitespace-nowrap py-3 pl-5 pr-16 mono-label text-[11px]" style={{ background: look.bg, color: look.fg, marginLeft: `min(${look.tab}, calc(100% - 200px))` }}>✦ Project {n}</p>
       <div className="flex flex-wrap items-center gap-10 p-[clamp(24px,4vw,52px)] shadow-[0_-12px_30px_rgb(0_0_0/0.18)]" style={{ background: look.bg, color: look.fg }}>
         <div className="min-w-0 flex-[1_1_320px]">
           <div className="flex flex-wrap items-center gap-3.5">
@@ -262,7 +262,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
               const svc = lowest(item.slugs);
               const look = serviceLook[item.key];
               const [bg, fg] = fills[look.fill];
-              const price = item.key === 'automation' ? 'free with site' : india && svc ? `${svc.billing_type === 'monthly' ? '' : 'from '}${formatInr(svc.base_price)}${svc.billing_type === 'monthly' ? ' a month' : ''}` : 'fixed quote';
+              const price = item.key === 'automation' ? 'included free' : india && svc ? `${svc.billing_type === 'monthly' ? '' : 'from '}${formatInr(svc.base_price)}${svc.billing_type === 'monthly' ? ' a month' : ''}` : 'fixed quote';
               return (
                 <li key={item.key} className="lift rvt" style={{ rotate: look.tilt }}>
                   <Link href={item.href} className="block h-full">
@@ -274,7 +274,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
                       <h3 className="mt-4 font-display text-[26px] font-bold tracking-[-0.02em]">{item.title}</h3>
                       <span className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{item.line}</span>
                       <span className="rule-dash mt-4 flex items-baseline justify-between gap-2 pt-3.5">
-                        <span className="mono-label text-xs">{price}</span>
+                        <span className="whitespace-nowrap mono-label text-xs">{price}</span>
                         <span aria-hidden="true" className="hand whitespace-nowrap text-lg text-[#C9481A]">see more →</span>
                       </span>
                     </span>

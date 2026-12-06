@@ -91,8 +91,26 @@ serif display on paper) disagrees with B, B wins: the owner picked it.
   three promises from Rahul, how it works on three sticky notes, FAQ on one
   numbered sheet with a "still curious" note, and contact (notebook form
   plus the country stamps from the published hubs).
-- Inner pages keep their content order; they inherit the frame, type,
-  labels, cards, buttons, FAQ sheet and closing step from the shared pieces.
+- Inner pages keep their content order but carry the full scrapbook look,
+  not just the frame (owner's word 2026-12-07: "all pages should follow the
+  current design"). `src/components/blocks/Scrap.tsx` holds the shared pieces
+  so every page draws them the same way: `TickList` (ink ticks in a loose
+  accent ring, for every bullet list of facts), `AccentCard` (slanted tab and
+  4px top border, for prices, packages and summary sidebars), `TapedCard`,
+  `StepNotes` (numbered steps as taped sticky notes, body text in Inter) and
+  the `FILLS` accent order (yellow, blue, pink, green, orange). Page heroes
+  draw an orange hand-drawn underline beside the H1 (never inside it, so the
+  H1 text stays plain). Lists of links (common requests, guides on service
+  pages, related reading) use `LinkListCard`: one taped index card, dashed
+  rows, an arrow per link, an optional coloured tab. Single prev/next links
+  are white cards with a yellow left edge that turn note yellow on hover. A
+  boxed `tag-box` label never repeats the heading under it. Contents lists are taped index cards;
+  quotes in articles sit on a yellow note; photos are taped polaroids; choice
+  chips are zigzag stickers; form fields are underlined notebook lines with a
+  boxed message area (scoped to `.site-theme` in globals.css, so /admin keeps
+  its dark inputs). Reading pages (guides, articles, policies, the founder
+  profile) keep plain body text: no stickers between paragraphs. No white or
+  grey bands between sections: every section sits on the ruled paper.
 - Every mock or sample carries a visible "Example" label. No placeholder
   images: a work card without a real picture is text first.
 - Changes to this direction still go through the design skills in

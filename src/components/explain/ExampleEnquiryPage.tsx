@@ -4,15 +4,15 @@ import ExampleLabel from './ExampleLabel';
 export default function ExampleEnquiryPage() {
   return (
     <figure>
-      <div className="rounded-[var(--radius-card)] shadow-card bg-surface p-6 text-text sm:p-6" aria-hidden="true">
+      <div className="bg-surface p-6 text-text shadow-card" aria-hidden="true">
         <p className="text-xs font-medium text-muted">yourbusiness.in</p>
         <p className="mt-3 heading-6">
           Same-day AC repair in your area
         </p>
         <p className="mt-2 text-sm text-muted">Trained technicians, fixed visit charge, open 9 am to 9 pm.</p>
         <div className="mt-4 grid grid-cols-2 gap-2 text-sm font-semibold">
-          <span className="rounded-full bg-action px-3 py-2 text-center text-action-ink">WhatsApp us</span>
-          <span className="rounded-full bg-surface-2 px-3 py-2 text-center">Call now</span>
+          <span className="bg-[#25d366] px-3 py-2 text-center mono-label text-[10px] text-text">WhatsApp us</span>
+          <span className="border-2 border-text px-3 py-2 text-center mono-label text-[10px]">Call now</span>
         </div>
       </div>
       <figcaption className="mt-3 flex items-center gap-2 text-small text-muted">

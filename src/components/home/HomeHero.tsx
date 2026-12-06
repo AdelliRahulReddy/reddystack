@@ -29,28 +29,28 @@ function Arrow({ flip }: { flip?: boolean }) {
 export default function HomeHero({ heading, intro, source, crumbs, pricesHref }: { heading: string; intro: string; source: string; crumbs?: Crumb[]; pricesHref: string }) {
   const cut = heading.lastIndexOf(' ');
   return (
-    <section aria-labelledby="home-title" className="relative overflow-hidden px-6 pb-16 pt-12 text-center lg:pb-20 lg:pt-20">
+    <section aria-labelledby="home-title" className="relative overflow-hidden px-6 pb-16 pt-10 text-center lg:pb-20 lg:pt-10">
       {crumbs && <div className="flex justify-center"><Breadcrumbs crumbs={crumbs} /></div>}
       <p aria-hidden="true" className="hand text-[22px]">hello, we are</p>
       <svg aria-hidden="true" viewBox="0 0 60 10" className="draw mx-auto mt-0.5 block h-2.5 w-[60px]"><path d="M2 6 Q15 0 30 5 T58 4" fill="none" stroke="#141414" strokeWidth="2" /></svg>
 
       <div className="relative mt-5 inline-block">
         <span aria-hidden="true" className="bob absolute -left-[150px] -top-7 -rotate-[4deg] whitespace-nowrap rounded-lg bg-mint px-3 py-2 mono-label text-[11px] shadow-[0_3px_0_rgb(0_0_0/0.12)] max-[860px]:hidden">Fixed prices</span>
-        <span aria-hidden="true" className="bob bob-slow absolute -right-[160px] -top-7 rotate-3 whitespace-nowrap rounded-lg bg-sand px-3 py-2 mono-label text-[11px] shadow-[0_3px_0_rgb(0_0_0/0.12)] max-[860px]:hidden">Live in 7 days</span>
+        <span aria-hidden="true" className="bob bob-slow absolute -right-[160px] -top-7 rotate-3 whitespace-nowrap rounded-lg bg-sand px-3 py-2 mono-label text-[11px] shadow-[0_3px_0_rgb(0_0_0/0.12)] max-[860px]:hidden">SEO + automation</span>
         <Arrow />
         <Arrow flip />
-        <FramedWordmark className="text-[clamp(50px,8.6vw,116px)]" />
+        <FramedWordmark className="text-[clamp(50px,8.6vw,100px)]" />
         <span aria-hidden="true" className="hand bob bob-slow absolute -bottom-12 -left-[110px] -rotate-3 whitespace-nowrap bg-yellow px-3.5 py-1.5 text-[19px] max-[860px]:hidden">websites + ads</span>
         <span aria-hidden="true" className="hand bob absolute -bottom-12 -right-[100px] rotate-2 whitespace-nowrap bg-mint px-3.5 py-1.5 text-[19px] max-[860px]:hidden">Hyderabad, IN</span>
       </div>
 
-      <p className="mt-7 mono-label text-[11px]"><span aria-hidden="true" className="text-blue">● </span>Working with businesses across India and abroad</p>
+      <p className="mt-6 mono-label text-[11px]"><span aria-hidden="true" className="text-blue">● </span>Working with businesses across India and abroad</p>
 
-      <h1 id="home-title" className="mx-auto mt-10 max-w-[18ch] text-balance heading-1 lg:mt-12">
+      <h1 id="home-title" className="mx-auto mt-10 max-w-[18ch] text-balance heading-1 lg:mt-8">
         {heading.slice(0, cut)} <span className="scribble whitespace-nowrap">{heading.slice(cut + 1)}</span>
       </h1>
-      <p className="mx-auto mt-7 max-w-[34rem] text-lead text-muted">{intro}</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
+      <p className="mx-auto mt-5 max-w-[34rem] text-lead text-muted">{intro}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
         <ButtonLink href={`/contact?source=${source}`} className="min-h-12">{primaryCta}</ButtonLink>
         <Link href={pricesHref} className={buttonOutline}>{pricesHref.startsWith('#') ? 'See prices' : 'See our work'}</Link>
       </div>

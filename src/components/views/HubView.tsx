@@ -6,6 +6,7 @@ import PageHero from '@/components/blocks/PageHero';
 import { getSeoPage } from '@/data/SeoPagesData';
 import { getServiceDetail } from '@/data/ServiceDetailData';
 import type { getSeoContext } from '@/components/seo/seoContent';
+import { fillAt, TapedCard } from '@/components/blocks/Scrap';
 
 // Topic hub → the service it supports.
 export const hubService: Record<string, string> = {
@@ -45,20 +46,23 @@ export default function HubView({ ctx }: { ctx: ReturnType<typeof getSeoContext>
       <section id="guides" aria-labelledby="guides-title" className="section pt-0 scroll-mt-[calc(var(--header-h)+16px)]">
         <div className="site-wrap">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="guides-title" className="heading-2">Start with the problem you can see</h2>
-            <form action="/blog" method="get" role="search" className="flex w-full max-w-[360px] items-center gap-2 rounded-full bg-surface p-2 pl-6">
+            <div>
+              <p className="tag-box">guides</p>
+              <h2 id="guides-title" className="mt-4 heading-2">Start with the problem you can see</h2>
+            </div>
+            <form action="/blog" method="get" role="search" className="flex w-full max-w-[360px] items-center gap-2 border-2 border-text bg-surface p-1.5 pl-4">
               <label htmlFor="hub-q" className="sr-only">Search all guides</label>
               <input id="hub-q" type="search" name="q" placeholder="Search all guides" maxLength={120} className="min-w-0 flex-1 bg-transparent text-sm text-text placeholder:text-muted focus:outline-none" />
-              <button type="submit" className="rounded-full bg-surface-2 px-4 py-2 text-sm font-semibold text-text hover:bg-charcoal">Search</button>
+              <button type="submit" className="min-h-10 bg-action px-4 mono-label text-xs text-action-ink hover:bg-[#262626]">Search</button>
             </form>
           </div>
-          <ul className="grid gap-2 min-[761px]:grid-cols-2">
-            {guides.map((g) => {
+          <ul className="grid gap-4 min-[761px]:grid-cols-2">
+            {guides.map((g, i) => {
               const guide = getSeoPage(g.path);
               return (
                 <li key={g.path}>
-                  <Link href={g.path} className="block h-full rounded-[var(--radius-card)] shadow-card bg-surface p-6 transition-colors hover:bg-surface-2 sm:p-6">
-                    <span className="block font-semibold text-text">{g.title}</span>
+                  <Link href={g.path} className="block h-full bg-surface p-6 shadow-card transition-colors hover:bg-note" style={{ borderLeft: `4px solid ${fillAt(i).bg}` }}>
+                    <span className="block font-display text-xl font-bold leading-snug text-text">{g.title}</span>
                     {guide && <span className="mt-1 line-clamp-2 block text-sm text-muted">{guide.description}</span>}
                   </Link>
                 </li>
@@ -71,20 +75,20 @@ export default function HubView({ ctx }: { ctx: ReturnType<typeof getSeoContext>
 
       {otherSections.length > 0 && (
         <section aria-label="How to use these guides" className="section pt-0">
-          <div className="site-wrap grid gap-4 min-[961px]:grid-cols-2">
-            {otherSections.map((s) => (
-              <div key={s.title} className="rounded-[var(--radius-card)] shadow-card bg-surface p-6 lg:p-10">
-                <h2 className="heading-6">{s.title}</h2>
+          <div className="site-wrap grid gap-8 min-[961px]:grid-cols-2">
+            {otherSections.map((s, i) => (
+              <TapedCard key={s.title} className={`p-6 pt-8 lg:p-10 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
+                <h2 className="font-display text-[26px] font-bold leading-tight tracking-[-0.02em]">{s.title}</h2>
                 <div className="prose-studio mt-6 text-base">
                   {s.body.map((p) => <p key={p}>{p}</p>)}
                   {s.bullets && <ul>{s.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
                 </div>
                 {s.links && (
                   <div className="mt-6 flex flex-wrap gap-2">
-                    {s.links.map((l) => <Link key={l.path} href={l.path} className="rounded-full bg-surface-2 px-4 py-2 text-sm transition-colors hover:text-action-text">{l.title}</Link>)}
+                    {s.links.map((l) => <Link key={l.path} href={l.path} className="zig inline-flex min-h-11 items-center bg-surface-2 px-6 mono-label text-[11px] text-text transition-colors hover:bg-yellow">{l.title}</Link>)}
                   </div>
                 )}
-              </div>
+              </TapedCard>
             ))}
           </div>
         </section>

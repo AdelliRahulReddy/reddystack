@@ -19,7 +19,7 @@ export default function ExampleViewer({ title, children }: { title: string; chil
         type="button"
         onClick={() => dialog.current?.showModal()}
         aria-label={`Open example: ${title}`}
-        className="group/ex block h-full w-full rounded-[var(--radius-panel)] bg-surface p-4 text-left transition-transform duration-200 ease-studio hover:-translate-y-0.5 active:scale-[0.99]"
+        className="group/ex block h-full w-full bg-surface p-4 shadow-card text-left transition-transform duration-200 ease-studio hover:-translate-y-0.5 active:scale-[0.99]"
       >
         <div className={s.preview}>{children}</div>
         <span className="mt-3 block px-1 text-sm font-semibold leading-snug text-text">{title}</span>
@@ -33,7 +33,7 @@ export default function ExampleViewer({ title, children }: { title: string; chil
         <div className="p-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <p className="font-semibold text-text">{title}</p>
-          <button type="button" onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium text-text">
+          <button type="button" onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center gap-2 border-2 border-text bg-surface px-4 mono-label text-xs text-text">
             Close
           </button>
         </div>

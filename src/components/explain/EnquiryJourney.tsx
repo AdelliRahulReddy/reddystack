@@ -51,14 +51,14 @@ export default function EnquiryJourney({ className }: { className?: string }) {
       <figcaption className="mb-6 flex flex-wrap items-center gap-3 text-small text-muted">
         <ExampleLabel /> How a customer becomes an enquiry
       </figcaption>
-      <ol className="grid gap-4 min-[760px]:grid-cols-3">
+      <ol className="grid gap-7 min-[760px]:grid-cols-3">
         {journeySteps.map((step, i) => {
           const Stage = stages[i];
           return (
             <li key={step.title} className={cn(s.panel, panelClass[i])}>
               <div className={s.stage}><Stage /></div>
-              <h3 className="mt-4 heading-6">
-                <span className="text-action-text">{i + 1}.</span> {step.title}
+              <h3 className="mt-5 font-display text-[22px] font-bold leading-tight">
+                <span className="text-[#C9481A]">{String(i + 1).padStart(2, '0')}</span> {step.title}
               </h3>
               <p className="mt-1 text-muted">{step.body}</p>
             </li>

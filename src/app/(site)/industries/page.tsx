@@ -51,14 +51,14 @@ const IndustriesPage = () => {
         title="Websites and SEO, explained for your trade"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Industries' }]}
         intro="ReddyStack works with all kinds of businesses. These pages explain the same four services and public prices for one kind of business at a time."
-        actions={<TextLink href="/services">See all services and prices</TextLink>}
+        actions={<TextLink href="/pricing">See all prices</TextLink>}
       />
       <section aria-labelledby="industries-title" className="section pt-0">
         <div className="site-wrap">
           <SectionHead id="industries-title" title="Industry pages" intro="Pick your trade to see what we would do and what it costs." />
-          <div className="grid gap-4 min-[761px]:grid-cols-2">
-          {industryPages.map((page) => (
-            <ServiceCard key={page.path} href={page.path} kicker={page.eyebrow} title={page.navLabel} body={page.fitIntro} />
+          <div className="grid gap-7 min-[761px]:grid-cols-2">
+          {industryPages.map((page, i) => (
+            <ServiceCard key={page.path} index={i} href={page.path} kicker={page.eyebrow} title={page.navLabel} body={page.fitIntro} />
           ))}
           </div>
         </div>

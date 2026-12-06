@@ -1690,7 +1690,9 @@ export function fillPrices(page: IntentLandingPage, services: Service[] | null):
 
 /** The live services a page shows as price cards, in price-list order. */
 export function pageServices(page: IntentLandingPage, services: Service[] | null): Service[] {
-  return (services ?? []).filter((s) => page.priceSlugs?.includes(s.slug));
+  // In the page's own order (the SEO page shows SEO first), not the price list's.
+  const order = page.priceSlugs ?? [];
+  return (services ?? []).filter((s) => order.includes(s.slug)).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 }
 
 function buildHighlightTitle(shortTitle: string): [string, string] {

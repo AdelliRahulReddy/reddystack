@@ -41,7 +41,7 @@ function quoteMessage(result: Result) {
 }
 
 const textareaClass =
-  'mt-2 w-full rounded-2xl border border-input bg-graphite px-4 py-3 text-base text-ivory outline-none placeholder:text-faint focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'mt-2 w-full border-2 border-text bg-surface px-4 py-3 text-base text-text outline-none placeholder:text-[#6b665e] focus-visible:border-blue focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** Saves the ticked items as a quote + enquiry, then offers the WhatsApp send. */
 export default function CalculatorQuoteForm({ selection, hasItems, adSpend, whatsappNumber }: Props) {
@@ -110,11 +110,11 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
   if (result) {
     return (
       <div className="mt-6 grid gap-4">
-        <p className="rounded-2xl border border-action-text/40 bg-lime/10 px-4 py-3 text-sm text-ivory">
+        <p className="border-2 border-text bg-mint px-4 py-3 text-sm text-text">
           Quote saved. Your reference is <span className="tabular-nums">#{result.quote_id.slice(0, 8)}</span>.
         </p>
         <a
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 font-semibold text-lime-ink transition-colors hover:bg-action-hover"
+          className="btn inline-flex min-h-12 items-center justify-center gap-2 border-2 border-text bg-[#25d366] px-6 py-3 mono-label text-xs text-text transition-colors hover:bg-[#1fb757]"
           href={buildWhatsAppLink(whatsappNumber, quoteMessage(result))}
           target="_blank"
           rel="noreferrer"
@@ -150,7 +150,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
         <Label htmlFor="calc-message">Anything else we should know (optional)</Label>
         <textarea id="calc-message" rows={3} value={message} onChange={(e) => setMessage(e.target.value)} className={textareaClass} />
       </div>
-      {error && <p role="alert" className="rounded-2xl border border-coral/40 bg-coral/10 px-4 py-3 text-sm text-ivory">{error}</p>}
+      {error && <p role="alert" className="border-2 border-[#B42318] bg-surface px-4 py-3 text-sm text-ivory">{error}</p>}
       <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
         {submitting ? 'Saving…' : <>Save quote</>}
       </Button>
