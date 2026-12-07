@@ -50,9 +50,10 @@ type Props = {
   initialService: string;
   sourcePage: string;
   whatsappNumber: string;
+  initialMessage?: string;
 };
 
-export default function ContactForm({ choices, initialService, sourcePage, whatsappNumber }: Props) {
+export default function ContactForm({ choices, initialService, sourcePage, whatsappNumber, initialMessage = '' }: Props) {
   const honeypot = useRef<HTMLInputElement>(null);
   const [services, setServices] = useState<string[]>(() => {
     const match = choices.find((c) => c.slug === initialService);
@@ -69,7 +70,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
   const [submitError, setSubmitError] = useState('');
   const [sentRef, setSentRef] = useState<string | null>(null);
 
-  const { register, handleSubmit, reset, control, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema) });
+  const { register, handleSubmit, reset, control, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { message: initialMessage } });
   const messageLength = useWatch({ control, name: 'message' })?.length ?? 0;
   const whatsapp = buildWhatsAppLink(whatsappNumber, 'Hi, I want more enquiries for my business.');
 

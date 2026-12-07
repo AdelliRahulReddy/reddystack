@@ -13,6 +13,8 @@ import FaqBlock from '@/components/blocks/Faq';
 import LineIcon from '@/components/blocks/LineIcon';
 import BillBuilder, { type BillItem } from '@/components/home/BillBuilder';
 import HomeHero from '@/components/home/HomeHero';
+import BusinessCheck from '@/components/home/BusinessCheck';
+import AudienceDeck from '@/components/home/AudienceDeck';
 import OfferSection from '@/components/offer/OfferSection';
 import WorkPicture, { hasWorkImage } from '@/components/work/WorkPicture';
 import HomeEnquiryForm from './HomeEnquiryForm';
@@ -124,15 +126,15 @@ function Tag({ children }: { children: React.ReactNode }) {
 }
 
 /** One stacking project card: client work and our own projects are labelled apart. */
-function ProjectCard({ work, index }: { work: Work; index: number }) {
+function ProjectCard({ work, index, featured }: { work: Work; index: number; featured: boolean }) {
   const look = projectLooks[index % projectLooks.length];
   const n = String(index + 1).padStart(2, '0');
   const host = work.link ? hostOf(work.link) : '';
   const client = work.work_type === 'client';
   return (
-    <article className="stack-card sticky mb-16" style={{ top: `${72 + index * 40}px` }}>
+    <article className={`stack-card sticky mb-16 ${featured ? "max-md:static max-md:mb-7" : "max-md:hidden"}`} style={{ top: `${72 + index * 40}px` }}>
       <p aria-hidden="true" className="angle inline-block whitespace-nowrap py-3 pl-5 pr-16 mono-label text-label" style={{ background: look.bg, color: look.fg, marginLeft: `min(${look.tab}, calc(100% - 200px))` }}>✦ Project {n}</p>
-      <div className="flex flex-wrap items-center gap-10 p-[clamp(24px,4vw,52px)] shadow-[0_-12px_30px_rgb(0_0_0/0.18)]" style={{ background: look.bg, color: look.fg }}>
+      <div className="flex flex-wrap items-center gap-10 p-[clamp(24px,4vw,52px)] max-md:gap-6 shadow-[0_-12px_30px_rgb(0_0_0/0.18)]" style={{ background: look.bg, color: look.fg }}>
         <div className="min-w-0 flex-[1_1_320px]">
           <div className="flex flex-wrap items-center gap-3.5">
             <span aria-hidden="true" className="font-display text-5xl font-bold leading-none tracking-[-0.02em]">{n}</span>
@@ -219,6 +221,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
     .filter((s): s is Service => !!s)
     .map((s) => ({ id: s.slug, name: s.name, price: s.base_price, monthly: s.billing_type === 'monthly' }));
   const projects = [...works.client, ...works.portfolio].slice(0, 4);
+  const featuredProject = projects.find((work) => work.work_type === 'client' && /reels\s*xpress/i.test(`${work.client_name} ${work.title}`)) ?? projects[0];
 
   return (
     <>
@@ -234,8 +237,10 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
         </div>
       </div>
 
+      {!india && <BusinessCheck />}
+
       <section aria-labelledby="about-title" className="section">
-        <div className="site-wrap flex flex-wrap items-center justify-center gap-11">
+        <div className="site-wrap flex flex-wrap items-center justify-center gap-11 max-md:gap-6">
           <figure className="lift rvt relative w-[200px] flex-none -rotate-3 bg-surface p-2.5 pb-3.5 shadow-[0_12px_26px_rgb(0_0_0/0.15)]">
             <span aria-hidden="true" className="tape tape-blue -left-3.5 -top-2.5 w-[62px] -rotate-[35deg]" />
             <Image src={portrait} alt="Rahul Reddy, founder of ReddyStack" sizes="200px" className="aspect-[10/11] w-full object-cover object-[50%_22%]" />
@@ -258,7 +263,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
             <Tag>four things we do</Tag>
             <h2 id="services-title" className="mt-4 heading-2 text-balance">Everything that brings you enquiries</h2>
           </div>
-          <ul className="mx-auto mt-11 grid max-w-[1080px] gap-7 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-4">
+          <ul className="mx-auto mt-11 grid max-w-[1080px] gap-7 max-md:mt-7 max-md:gap-4 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-4">
             {homeServices.map((item) => {
               const svc = lowest(item.slugs);
               const look = serviceLook[item.key];
@@ -268,7 +273,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
                 <li key={item.key} className="lift rvt" style={{ rotate: look.tilt }}>
                   <Link href={item.href} className="block h-full">
                     <span aria-hidden="true" className="angle inline-block py-2.5 pl-3.5 pr-11 mono-label text-micro" style={{ background: bg, color: fg }}>✦ {item.title}</span>
-                    <span className="flex h-[calc(100%-36px)] flex-col bg-surface px-5 pb-5 pt-6 shadow-card" style={{ borderTop: `4px solid ${bg}` }}>
+                    <span className="flex h-[calc(100%-36px)] flex-col bg-surface px-5 pb-5 pt-6 shadow-card max-md:pb-4 max-md:pt-4" style={{ borderTop: `4px solid ${bg}` }}>
                       <span aria-hidden="true" className="grid size-[52px] place-items-center rounded-full border-2 border-text" style={{ background: bg, color: fg }}>
                         <LineIcon name={item.icon} className="size-6" />
                       </span>
@@ -288,7 +293,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
       </section>
 
       <section aria-labelledby="enquiries-title" className="section pt-0 lg:pt-0">
-        <div className="site-wrap flex flex-wrap items-center justify-center gap-16">
+        <div className="site-wrap flex flex-wrap items-center justify-center gap-16 max-md:gap-7">
           <div className="min-w-0 max-w-[480px] flex-[1_1_380px]">
             <Tag>automation</Tag>
             <h2 id="enquiries-title" className="mt-4 heading-2">Every enquiry lands on your phone</h2>
@@ -361,13 +366,13 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
       {projects.length > 0 && (
         <section id="work" aria-labelledby="work-title" className="section">
           <div className="site-wrap">
-            <div className="mb-11 text-center">
+            <div className="mb-11 text-center max-md:mb-7">
               <Tag>selected work</Tag>
               <h2 id="work-title" className="mt-4 heading-2">Real sites. Open them yourself.</h2>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
                 <span className="zig bg-green px-5 py-2 mono-label text-label">Client work</span>
                 <span className="border-2 border-dashed border-text bg-surface px-3.5 py-1.5 mono-label text-label">Our own projects</span>
-                <span aria-hidden="true" className="hand text-xl text-[#C9481A] motion-reduce:hidden">keep scrolling, they stack ↓</span>
+                <span aria-hidden="true" className="hand text-xl text-[#C9481A] max-md:hidden motion-reduce:hidden">keep scrolling, they stack ↓</span>
               </div>
             </div>
             {clientResults.length > 0 && (
@@ -381,7 +386,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
                 ))}
               </ul>
             )}
-            {projects.map((work, i) => <ProjectCard key={work.id} work={work} index={i} />)}
+            {projects.map((work, i) => <ProjectCard key={work.id} work={work} index={i} featured={work.id === featuredProject?.id} />)}
             <p className="text-center"><ButtonLink href="/works">See all work</ButtonLink></p>
           </div>
         </section>
@@ -393,11 +398,10 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
           <h2 id="who-title" className="mx-auto mt-4 max-w-[820px] heading-2 text-balance">Any business that needs <span className="italic shadow-[inset_0_-0.28em_0_#BFE8D2]">more customers</span></h2>
           <p className="mx-auto mt-4 max-w-[560px] text-lg leading-relaxed text-muted">Shop, clinic, startup or one person brand: if people need to find you, trust you and message you, we build it.</p>
         </div>
-        <ul className="site-wrap mt-12 grid max-w-[1120px] gap-8 min-[720px]:grid-cols-2 min-[1060px]:grid-cols-3">
-          {groups.map((g) => {
-            const [bg, fg] = fills[g.fill];
-            return (
-              <li key={g.tag} className="lift rvt" style={{ rotate: g.tilt }}>
+        <AudienceDeck cards={groups.map((g) => {
+          const [bg, fg] = fills[g.fill];
+          return { key: g.tag, name: g.name, tilt: g.tilt, content: (
+            <>
                 <p aria-hidden="true" className="angle inline-block py-2.5 pl-3.5 pr-12 mono-label text-micro" style={{ background: bg, color: fg }}>✦ {g.tag}</p>
                 <div className="relative bg-surface px-5 pb-5 pt-6 shadow-[0_14px_30px_rgb(0_0_0/0.12)]" style={{ borderTop: `4px solid ${bg}` }}>
                   <span aria-hidden="true" className={`tape ${g.tape} -top-3 right-5 w-[68px] rotate-6`} />
@@ -421,11 +425,10 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
                   </ul>
                   <p className="rule-dash mt-4 pt-3 mono-label text-micro">{g.foot}</p>
                 </div>
-              </li>
-            );
-          })}
-        </ul>
-        <div className="marq-wrap mt-16" role="region" aria-label="More business types we build for">
+            </>
+          ) };
+        })} />
+        <div className="marq-wrap mt-16 max-md:mt-9" role="region" aria-label="More business types we build for">
           <TypeRow names={row1} />
           <TypeRow names={row2} reverse />
         </div>
@@ -434,7 +437,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
           <ButtonLink href={`/contact?source=${path}`}>Tell us what you sell</ButtonLink>
         </div>
 
-        <div className="site-wrap mt-24 max-w-[860px]">
+        <div className="site-wrap mt-24 max-w-[860px] max-md:mt-18">
           <div className="rvt relative -rotate-[0.6deg] bg-surface bg-[repeating-linear-gradient(transparent_0_35px,#E3EAF6_35px_36px)] bg-[position:0_18px] px-[clamp(24px,5vw,64px)] pb-10 pt-11 shadow-[0_18px_40px_rgb(0_0_0/0.12)]">
             <span aria-hidden="true" className="tape -top-3 left-11 w-[90px] -rotate-[5deg]" />
             <span aria-hidden="true" className="tape tape-blue -top-3 right-11 w-[90px] rotate-[4deg]" />
@@ -479,16 +482,17 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
             <Tag>how it works</Tag>
             <h2 id="how-title" className="mt-4 heading-2">From first message to first enquiry</h2>
           </div>
-          <ol className="mt-12 flex flex-wrap justify-center gap-8">
-            {howSteps.map((step, i) => (
-              <li key={step.title} className="lift rvt relative flex-[0_1_300px] px-6 py-7 shadow-[0_12px_22px_rgb(0_0_0/0.12)]" style={{ background: notes[i % 3].bg, rotate: notes[i % 3].tilt }}>
+          <AudienceDeck variant="steps" cards={howSteps.map((step, i) => ({
+            key: step.title, name: step.title, background: notes[i % 3].bg, tilt: notes[i % 3].tilt,
+            content: (
+              <>
                 <span aria-hidden="true" className="tape tape-clear -top-2.5 left-[40%] h-5 w-[60px]" />
                 <p aria-hidden="true" className="font-display text-5xl font-bold tracking-[-0.02em]">{String(i + 1).padStart(2, '0')}</p>
                 <h3 className="mt-2.5 font-display text-title font-bold tracking-[-0.015em]">{step.title}</h3>
                 <p className="hand mt-2.5 text-xl leading-snug">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+              </>
+            ),
+          }))} />
         </div>
       </section>
 
@@ -501,7 +505,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
             <p aria-hidden="true" className="hand mt-3.5 text-2xl text-[#C9481A]">so, shall we?</p>
             <h2 id="home-enquiry" className="mx-auto mt-2 max-w-[700px] heading-2 text-balance">Tell us what you sell. Get a plan and a fixed price in one reply.</h2>
           </div>
-          <div className="mt-12 flex flex-wrap items-start justify-center gap-12">
+          <div className="mt-12 flex flex-wrap items-start justify-center gap-12 max-md:mt-8 max-md:gap-8">
             <div className="relative max-w-[560px] flex-[1_1_440px] -rotate-[0.8deg]">
               <p aria-hidden="true" className="angle inline-block bg-orange py-2.5 pl-3.5 pr-12 mono-label text-micro">✦ Free plan request</p>
               <div className="relative bg-surface bg-[repeating-linear-gradient(transparent_0_35px,#E3EAF6_35px_36px)] py-7 pl-[60px] pr-6 shadow-[0_16px_34px_rgb(0_0_0/0.14)] max-[480px]:pl-10">
@@ -532,6 +536,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
               </ul>
               <p className="mt-4 font-mono text-label leading-relaxed text-muted">Each country page shows the same four services, priced in its own currency. Somewhere else? <Link href={`/contact?source=${path}`} className="underline underline-offset-2">Ask for a quote</Link>.</p>
               <p className="mt-6 body-5">Prefer to talk? <TextLink href={whatsapp} external>Chat on WhatsApp</TextLink></p>
+              <p className="body-5 min-[961px]:hidden"><TextLink href={`tel:+${settings.whatsapp_number}`} className="inline-flex min-h-11 items-center">Call Rahul</TextLink></p>
             </div>
           </div>
         </div>

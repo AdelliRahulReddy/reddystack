@@ -12,6 +12,7 @@
   (owner email only). Every admin page and API call also verifies the
   Cf-Access-Jwt-Assertion token itself (src/lib/access.ts), so skipping Access fails.
 - Forms: Cloudflare rate limiter binding FORM_LIMITER (5 posts/min per IP).
+- Business Check: `/api/business-check` sends only the public homepage URL to Google PageSpeed Insights using the server-only `PAGESPEED_API_KEY`. It uses the form rate limiter, keeps successful reports in a bounded per-instance cache for 30 minutes, and does not write to D1.
 - Email: Resend (unchanged). Images: served as uploaded (no resizer).
 - Until DNS is switched, the LIVE reddystack.com is still the old Vercel +
   Supabase build on main. Supabase project lclgzoishrlhgocgfyln stays as the

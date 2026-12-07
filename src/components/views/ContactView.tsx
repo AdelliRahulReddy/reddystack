@@ -23,10 +23,10 @@ const next = [
   { t: 'A clear plan and price', d: 'The main offer, one service from the price list, or an honest "not yet".' },
 ];
 
-type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialService: string; sourcePage: string };
+type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialService: string; sourcePage: string; initialMessage?: string };
 
 /** Contact: the enquiry form, with WhatsApp, phone and email as direct alternatives. */
-export default function ContactView({ choices, settings, initialService, sourcePage }: Props) {
+export default function ContactView({ choices, settings, initialService, sourcePage, initialMessage }: Props) {
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
   const phone = `+${settings.whatsapp_number}`;
 
@@ -43,7 +43,7 @@ export default function ContactView({ choices, settings, initialService, sourceP
             <span aria-hidden="true" className="tape -top-3 left-12 -rotate-3" />
             <span aria-hidden="true" className="tape tape-blue -top-3 right-12 rotate-3" />
             <p aria-hidden="true" className="hand absolute right-6 top-4 rotate-3 text-xl text-[#C9481A]">takes 2 minutes ✓</p>
-            <ContactForm choices={choices} initialService={initialService} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} />
+            <ContactForm choices={choices} initialService={initialService} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} initialMessage={initialMessage} />
           </div>
 
           <aside className="grid content-start gap-8" aria-label="Other ways to reach Rahul">

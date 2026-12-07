@@ -14,6 +14,7 @@ const index = async ({ searchParams }: { searchParams: Promise<Record<string, st
   const [choices, settings] = await Promise.all([listEnquiryChoices(client), getSettings(client)]);
   const initialService = typeof params.service === 'string' ? params.service : '';
   const sourcePage = typeof params.source === 'string' && params.source.length <= 200 && /^\/(?!\/)[a-z0-9/-]*(?![\s\S])/.test(params.source) ? params.source : '';
+  const initialMessage = typeof params.brief === 'string' ? params.brief.slice(0, 650) : '';
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
     { name: 'Contact', path: '/contact' },
@@ -29,7 +30,7 @@ const index = async ({ searchParams }: { searchParams: Promise<Record<string, st
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ContactView key={`${initialService}:${sourcePage}`} choices={choices ?? []} settings={settings ?? DEFAULT_SETTINGS} initialService={initialService} sourcePage={sourcePage} />
+      <ContactView key={`${initialService}:${sourcePage}`} choices={choices ?? []} settings={settings ?? DEFAULT_SETTINGS} initialService={initialService} sourcePage={sourcePage} initialMessage={initialMessage} />
     </>
   );
 };
