@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: "2026-12-03", changeFrequency: "weekly" as const, priority: 0.95 })),
       { path: "/about", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.8 },
       { path: "/service", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
+      { path: "/works", changeFrequency: "monthly", priority: 0.85 },
       { path: "/portfolio", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
       { path: "/blog", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 0.8 },
       { path: "/contact", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.75 },
