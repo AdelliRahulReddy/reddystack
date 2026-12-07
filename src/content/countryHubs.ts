@@ -19,6 +19,8 @@ export type HubCopy = {
   intro: string;
   /** Plain facts shown beside the hero: where we are, time difference, how we work. */
   facts: string;
+  localHeading: string;
+  proofIntro: string;
   localNotes: { title: string; body: string }[];
   faqs: { question: string; answer: string }[];
 };
@@ -95,30 +97,29 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'India',
     currencyName: 'rupees',
     summary: 'Public prices in rupees for businesses anywhere in India.',
-    title: '', description: '', h1: '', intro: '', facts: '', localNotes: [], faqs: [],
+    title: '', description: '', h1: '', intro: '', facts: '', localHeading: '', proofIntro: '', localNotes: [], faqs: [],
   },
   ae: {
     place: 'the UAE',
     currencyName: 'dirhams',
     summary: 'Websites, SEO and Meta ads, with prices in dirhams.',
-    title: 'Website Design and SEO in Dubai and Abu Dhabi | ReddyStack',
-    description:
-      'Website design, SEO and Meta ads for businesses in Dubai, Abu Dhabi and Sharjah. Landing pages from AED 729, websites from AED 1,649, prices fixed upfront.',
-    h1: 'Website design and SEO for businesses in Dubai, Abu Dhabi and Sharjah',
-    intro:
-      'We build your website, help buyers in the UAE find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in dirhams and fixed before any work starts.',
-    facts:
-      'Run remotely from Hyderabad, India, which is 1 hour 30 minutes ahead of the UAE. Updates are written, so you review the work when it suits you.',
+    title: "Website Design & Local SEO in the UAE | ReddyStack",
+    description: "Website design and local SEO for UAE service businesses. Show where you work and make WhatsApp quotes easier. Fixed website prices in AED.",
+    h1: "Website design and local SEO for UAE businesses",
+    intro: "Show customers what you do, which emirates you serve and what to send for a quote. Get a website with clear service pages, local SEO and a WhatsApp enquiry route, priced in dirhams.",
+    facts: "Rahul builds from Hyderabad, India. The UAE is 90 minutes behind India. Scope, prices and review notes stay in writing.",
+    localHeading: "Show where you work and make quotes easier",
+    proofIntro: "See the booking and admin workflow Rahul built for ReelsXpress, a freelance client project in India. The UAE example above is illustrative, not client work.",
     localNotes: [
-      { title: 'Found on google.ae', body: 'We set up Google Search Console for your site, and a Google Business Profile if customers visit you, so you can see which searches bring people in.' },
-      { title: 'A page for each area you serve', body: 'If you serve Dubai, Abu Dhabi or Sharjah, each area you actually serve can have its own page, instead of one page trying to rank everywhere.' },
-      { title: 'WhatsApp when your customers prefer it', body: 'Your site can open a WhatsApp chat with a message that already names the page the customer was reading, so you know what they want before you reply.' },
+      { title: "Show the emirates you serve", body: "Give customers a clear service area and travel limits before they message. Add an area page only when it has useful details, such as a genuine service boundary or a real project." },
+      { title: "Keep your Maps listing and site consistent", body: "If eligible, use your real business name, hours and service information on Google Business Profile. The website and listing should send customers to the right place." },
+      { title: "Example: A car-detailing quote on WhatsApp", body: "A mobile detailer could ask for the car model, emirate and two photos in the first message instead of spending ten messages collecting the basics." },
     ],
     faqs: [
       { question: 'How much does website design cost in Dubai with you?', answer: `A landing page is ${p.ae.landing} and a business website of up to 5 pages is ${p.ae.website}. SEO is ${p.ae.seo} a month and Meta ads management ${p.ae.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Do you have an office in the UAE?', answer: 'No. ReddyStack is run by Rahul Reddy from Hyderabad, India, and works with UAE businesses remotely over WhatsApp, email and scheduled calls.' },
       pricing('dirhams'),
-      { question: 'Can you show work for UAE clients?', answer: 'Not yet. The work on this page is labelled as client work or our own projects, and none of it is from the UAE. We will not invent local case studies.' },
+      { question: "Can the website collect the details I need for a UAE quote?", answer: "Yes. We agree the fields together. A car detailer might start with the car model, emirate and photos through WhatsApp; a business needing a structured brief can use a form." },
       ownership,
     ],
   },
@@ -126,23 +127,22 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the US',
     currencyName: 'US dollars',
     summary: 'Websites, SEO and Meta ads, with prices in US dollars.',
-    title: 'Affordable Web Design, SEO and Meta Ads in the US | ReddyStack',
-    description:
-      'Affordable website design, SEO and Facebook ads for US small businesses. Landing pages from $199, websites from $449, fixed prices in US dollars.',
-    h1: 'Affordable web design, SEO and Meta ads for US businesses',
-    intro:
-      'A fast website, the SEO that helps local customers find you on Google, Facebook and Instagram ads run for you, and every call and form sent straight to your phone. Prices are in US dollars and fixed before we start.',
-    facts:
-      'Run remotely from Hyderabad, India, which is 9 hours 30 minutes to 13 hours 30 minutes ahead of the mainland US, depending on your time zone and the season. Work happens while you sleep, and updates are written.',
+    title: "Web Design & Local SEO for US Service Businesses | ReddyStack",
+    description: "Web design for US service businesses with local SEO, ZIP-code quote forms and clear coverage. Fixed website prices in USD. Built remotely by Rahul.",
+    h1: "Web design and local SEO for US service businesses",
+    intro: "Help customers see what you do, check whether you serve their ZIP code and request an estimate. Get a business website with a clear quote flow and local SEO, priced in US dollars.",
+    facts: "Rahul builds from Hyderabad, India. Send the brief by email; we agree a review window in your US time zone before work begins.",
+    localHeading: "Turn a visit into an estimate request",
+    proofIntro: "ReelsXpress is a real freelance build from India. Its booking and admin tools show how a customer request can reach the team with the details they need. The US example above is not a client case study.",
     localNotes: [
-      { title: 'Found on Google near you', body: 'Search Console, a sitemap and, for businesses customers visit, a Google Business Profile, so you can see the searches that bring calls.' },
-      { title: 'Pages for the cities you serve', body: 'Location pages only for the cities and towns you really cover, written for the people searching there, never copied city by city.' },
-      { title: 'Calls and forms first', body: 'Most US customers call or fill a form, so those buttons come first on your site, and every enquiry tells you which page it came from.' },
+      { title: "Make service coverage clear", body: "Show the towns or ZIP codes you actually serve. Create a dedicated area page only if you can offer details that help buyers in that area decide." },
+      { title: "Show what happens after the form", body: "Tell people whether you’ll email an estimate, call to check the details or schedule an on-site visit. Do not make them guess whether the form went through." },
+      { title: "Example: A ZIP-code quote form", body: "A painting contractor could ask for the ZIP code, rooms to paint and an approximate start date so the team can tell if the job fits before calling." },
     ],
     faqs: [
       { question: 'Are you based in the US?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with US businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('US dollars'),
-      { question: 'Do you have US case studies?', answer: 'Not yet. Every project shown is labelled as client work or our own, and none of it is from the US. We would rather show less than claim more.' },
+      { question: "Can customers request an estimate without calling?", answer: "Yes. We can put the estimate form first and route it to the email address you already use. We agree the fields and the confirmation text before launch." },
       ownership,
     ],
   },
@@ -150,24 +150,23 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the UK',
     currencyName: 'pounds',
     summary: 'Websites, SEO and Meta ads, with prices in pounds.',
-    title: 'Website Design Packages, SEO and Meta Ads in the UK | ReddyStack',
-    description:
-      'Website design packages, SEO and Facebook ads for UK businesses. See the website design cost upfront: landing pages from £159, websites from £359.',
-    h1: 'Website design packages, SEO and Meta ads for UK businesses',
-    intro:
-      'A fast website, the SEO that helps people across the UK find you on Google, Facebook and Instagram ads run for you, and every enquiry sent straight to your phone or inbox. Prices are in pounds and fixed before we start.',
-    facts:
-      'Run remotely from Hyderabad, India, which is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead in summer. Your morning is our afternoon, and updates are written so nothing waits on a call.',
+    title: "Web Design Packages & Local SEO for UK Businesses | ReddyStack",
+    description: "Fixed-price web design in pounds for UK small businesses. Clear service areas, postcode quote forms and local SEO. Work directly with Rahul.",
+    h1: "Fixed-price website design and local SEO for UK businesses",
+    intro: "Give buyers a clear scope, a useful service-area page and an easy way to request a quote. Website design packages are priced in pounds; local SEO and Meta ads are available separately.",
+    facts: "Rahul builds from Hyderabad, India. Send the brief by email and agree a review slot in UK time. Your website, domain and accounts stay yours.",
+    localHeading: "Make the quote and the next step clear",
+    proofIntro: "The live ReelsXpress booking system below is a freelance client build from India. The example for UK trades explains how the same approach could work for a different business.",
     localNotes: [
-      { title: 'Found on google.co.uk', body: 'Search Console, a sitemap and, for businesses customers visit, a Google Business Profile, set up so you can see the searches and pages that bring enquiries.' },
-      { title: 'Pages for the towns you serve', body: 'Location pages only for the places you really cover, written for the people searching there, never copied town by town.' },
-      { title: 'Enquiries in the right inbox', body: 'Forms, calls and WhatsApp messages go to the phone or email address you choose, with the page and campaign that brought each one.' },
+      { title: "Explain what a fixed price covers", body: "List page count, what the buyer supplies and any separate hosting or ongoing costs. Avoid a headline price that leaves the work unclear." },
+      { title: "Give each service area useful details", body: "Show where the team takes jobs and what customers can book. A town page should answer local questions, not repeat the same pitch with a different place name." },
+      { title: "Example: A postcode-first request for a trade", body: "A kitchen fitter could ask for the postcode, whether the work is a refit or a new installation, and when the customer wants to start." },
     ],
     faqs: [
       { question: 'How much does website design cost in the UK?', answer: `With us, a landing page is ${p.uk.landing} and a business website of up to 5 pages is ${p.uk.website}. SEO is ${p.uk.seo} a month and Meta ads management ${p.uk.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Are you based in the UK?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with UK businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('pounds'),
-      { question: 'Do you have UK case studies?', answer: 'Not yet. Every project shown is labelled as client work or our own, and none of it is from the UK. We would rather show less than claim more.' },
+      { question: "Can a UK trade website filter jobs by postcode?", answer: "The form can ask for a postcode and show your service area before someone enquires. If you need automatic eligibility or routing rules, we scope those separately." },
       ownership,
     ],
   },
@@ -175,23 +174,22 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'Canada',
     currencyName: 'Canadian dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Canadian dollars.',
-    title: 'Affordable SEO, Websites and Meta Ads in Canada | ReddyStack',
-    description:
-      'Affordable SEO services, websites and Facebook ads for small businesses across Canada. Landing pages from C$279, SEO from C$279 a month, prices fixed upfront.',
-    h1: 'Affordable SEO, websites and Meta ads for Canadian businesses',
-    intro:
-      'We build a fast website, set up the SEO that helps local customers find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in Canadian dollars and fixed before we start.',
-    facts:
-      'Run remotely from Hyderabad, India, which is 8 to 13 hours 30 minutes ahead of Canada, depending on your province and the season. Work happens while you sleep, and updates are written.',
+    title: "Web Design & Local SEO for Canadian Businesses | ReddyStack",
+    description: "Canadian-dollar website packages for local service businesses. Explain coverage, collect postal codes and route estimate requests. Built remotely by Rahul.",
+    h1: "Web design and local SEO for Canadian businesses",
+    intro: "Show your service area clearly and collect enough detail to quote the right jobs. Get a mobile-friendly website with local SEO and estimate requests, priced in Canadian dollars.",
+    facts: "Rahul builds from Hyderabad, India. Share your brief by email and agree review windows in your Canadian time zone. Prices are fixed in writing.",
+    localHeading: "Make regional coverage clear up front",
+    proofIntro: "See Rahul’s freelance work for ReelsXpress in India: a customer booking website and admin tools. The Canadian service example above is not local client proof.",
     localNotes: [
-      { title: 'Found on google.ca', body: 'Search Console, a sitemap and, for businesses customers visit, a Google Business Profile, so you can see the searches that bring enquiries.' },
-      { title: 'Pages for the places you serve', body: 'If you cover several cities or towns, each one you really serve can have its own page, written for the people searching there.' },
-      { title: 'Calls and forms first', body: 'Customers can call, fill a short form or message you, and every enquiry tells you which page it came from.' },
+      { title: "Set clear coverage by region", body: "List the cities, suburbs or regions you serve and name any travel limits. For a business with more than one branch, show the right contact for each." },
+      { title: "Make service details clear in the language you support", body: "Publish a language version only when you can answer enquiries in it and the copy can be reviewed. A second language is scoped separately." },
+      { title: "Example: A postal-code estimate request", body: "A property maintenance company could ask for the postal code, property type and whether the job is one-off or seasonal before sending the estimate." },
     ],
     faqs: [
       { question: 'Are you based in Canada?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with Canadian businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('Canadian dollars'),
-      { question: 'Do you have Canadian case studies?', answer: 'Not yet. Every project shown is labelled as client work or our own, and none of it is from Canada. We would rather show less than claim more.' },
+      { question: "Can I show different contact details for different branches?", answer: "Yes. We can show the right branch details on its page and route enquiries by location. If you need routing rules behind the form, we quote those separately." },
       ownership,
     ],
   },
@@ -199,24 +197,23 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'Singapore',
     currencyName: 'Singapore dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Singapore dollars.',
-    title: 'Web Design and Local SEO in Singapore, Fixed Prices | ReddyStack',
-    description:
-      'Web design prices for Singapore businesses: landing pages from S$269, websites from S$599, plus local SEO and Meta ads. Fixed prices, agreed before work starts.',
-    h1: 'Web design and local SEO for Singapore businesses, at fixed prices',
-    intro:
-      'We build a website that loads fast on a phone, help people in Singapore find you on Google, run your Facebook and Instagram ads, and send every enquiry to your phone. Prices are in Singapore dollars and fixed before we start.',
-    facts:
-      'Run remotely from Hyderabad, India. Singapore is 2 hours 30 minutes ahead of India, so your afternoon is our working morning. Updates are written, and calls are booked in advance.',
+    title: "Web Design & Local SEO for Singapore SMEs | ReddyStack",
+    description: "Mobile-first web design for Singapore SMEs with local SEO, appointment enquiries and fixed prices in SGD. Work directly with Rahul.",
+    h1: "Mobile-first web design and local SEO for Singapore SMEs",
+    intro: "Make it easy for buyers to check your services, hours and branch details on a phone, then enquire by form or WhatsApp. Website packages are priced in Singapore dollars.",
+    facts: "Rahul builds from Hyderabad, India. Singapore is 2 hours 30 minutes ahead of India. Agree a review window in Singapore time; updates stay in writing.",
+    localHeading: "Help mobile visitors find the right branch",
+    proofIntro: "The ReelsXpress booking and admin tools are a freelance client project from India. The Singapore example above shows a possible setup, not work for a Singapore client.",
     localNotes: [
-      { title: 'Found on google.com.sg', body: 'Search Console and a sitemap from day one, plus a Google Business Profile if customers come to you, so you can see what people search before they enquire.' },
-      { title: 'Fast on a phone', body: 'Pages are built to load quickly on mobile data, and we measure them with Google PageSpeed Insights before launch.' },
-      { title: 'WhatsApp or a form, their choice', body: 'Customers can message you on WhatsApp, call or fill a short form, and every route tells you which page they came from.' },
+      { title: "Show branch hours and directions", body: "Give each branch a consistent name, address and hours. Link to the correct map listing rather than sending every visitor to the head office." },
+      { title: "Keep the next step visible on a phone", body: "Put the form or WhatsApp link next to the service details so visitors don’t have to reopen a menu when they’re ready to enquire." },
+      { title: "Example: Branch and timing for a trial class", body: "A tuition centre could collect the preferred branch, subject and lesson timing, without asking a parent to share sensitive student details in the first message." },
     ],
     faqs: [
-      { question: 'Do you have a team in Singapore?', answer: 'No. ReddyStack is one founder, Rahul Reddy, working from Hyderabad, India, with Singapore businesses remotely over WhatsApp, email and booked calls.' },
+      { question: 'Do you have a team in Singapore?', answer: 'No. ReddyStack is one founder, Rahul Reddy, working remotely from Hyderabad, India. You can reach him by WhatsApp or email.' },
       pricing('Singapore dollars'),
       { question: 'What is the web design price in Singapore?', answer: `With us, a landing page is ${p.sg.landing} and a business website of up to 5 pages is ${p.sg.website}. Local SEO is ${p.sg.seo} a month and Meta ads management ${p.sg.ads} a month, with ad spend paid by you to Meta.` },
-      { question: 'Have you worked with Singapore businesses?', answer: 'Not yet. The projects on this page are labelled as client work or our own, and none is from Singapore. We do not make up local results.' },
+      { question: "Can customers choose a branch before they enquire?", answer: "Yes. A form can collect the preferred branch and service. If you need live availability, online booking or changes to an existing system, we scope those separately." },
       ownership,
     ],
   },

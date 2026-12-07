@@ -82,7 +82,7 @@ export const pageSeo = {
   india: {
     title: "Websites, SEO and Meta Ads for Indian Businesses | ReddyStack",
     description:
-      "Landing pages from ₹5,999, websites, SEO and Meta ads for businesses anywhere in India, with every enquiry sent to your phone. Public prices, one founder.",
+      "Website design and local SEO for Indian businesses. Landing pages from ₹5,999, with WhatsApp and form enquiries. Fixed rupee pricing from ReddyStack.",
     path: "/in",
   },
   about: {

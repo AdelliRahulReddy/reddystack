@@ -32,7 +32,9 @@ assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices'
 assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
 assert.match(india, /aria-label="How we work"/, 'The India hero lists the plain facts');
 // Country hubs (2026-12-04): the four packages priced in local currency, honest about being remote.
-for (const [code, h1, landing] of [['ae', 'Website design and SEO for businesses in Dubai, Abu Dhabi and Sharjah', 'AED 729'], ['us', 'Affordable web design, SEO and Meta ads for US businesses', '$199'], ['uk', 'Website design packages, SEO and Meta ads for UK businesses', '£159'], ['ca', 'Affordable SEO, websites and Meta ads for Canadian businesses', 'C$279'], ['sg', 'Web design and local SEO for Singapore businesses, at fixed prices', 'S$269']]) {
+assert.ok(mainOf(india).includes('PIN code'), 'India: a domestic quote example');
+const localExamples = { ae: 'car-detailing quote', us: 'ZIP-code quote form', uk: 'postcode-first request', ca: 'postal-code estimate request', sg: 'Branch and timing for a trial class' };
+for (const [code, h1, landing] of [['ae', 'Website design and local SEO for UAE businesses', 'AED 729'], ['us', 'Web design and local SEO for US service businesses', '$199'], ['uk', 'Fixed-price website design and local SEO for UK businesses', '£159'], ['ca', 'Web design and local SEO for Canadian businesses', 'C$279'], ['sg', 'Mobile-first web design and local SEO for Singapore SMEs', 'S$269']]) {
   const page = await get(`/${code}`);
   const hub = mainOf(page);
   assert.match(hub, new RegExp(`<h1[^>]*>${h1}</h1>`), `/${code}: hub heading`);
@@ -40,6 +42,12 @@ for (const [code, h1, landing] of [['ae', 'Website design and SEO for businesses
   assert.ok(hub.includes(landing) && !hub.includes('₹'), `/${code}: local prices (${landing}), never rupees`);
   const bar = page.match(/aria-label="Quick contact"[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.ok(bar.includes('Get a quote') && bar.includes(`href="/contact?source=/${code}"`) && !bar.includes('href="/calculator"'), `/${code}: phone bar asks for a quote, not the rupee calculator`);
+  assert.ok(hub.includes(localExamples[code]), `/${code}: country-specific example`);
+  for (const [other, example] of Object.entries(localExamples)) {
+    if (other !== code) assert.ok(!hub.includes(example), `/${code}: must not copy the /${other} example`);
+  }
+  const hero = hub.slice(0, hub.indexOf('id="hub-prices"'));
+  assert.match(hero, ['us', 'uk', 'ca'].includes(code) ? /mailto:/ : /wa\.me/, `/${code}: appropriate secondary contact choice`);
   assert.match(hub, /Hyderabad, India/, `/${code}: says where the work is done`);
   for (const service of ['Landing page', 'Business website', 'SEO', 'Meta ads', 'custom quote']) assert.ok(hub.includes(service), `/${code}: lists ${service}`);
 }

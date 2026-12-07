@@ -89,7 +89,7 @@ export const hero = {
 /** The India page ("/in"): the same promise, with prices in rupees below. */
 export const indiaHero = {
   heading: 'Websites and ads that bring Indian businesses enquiries',
-  intro: 'We build your website, get you found on Google, run your Meta ads and send every enquiry to your phone. Every price is public, in rupees.',
+  intro: 'Websites, local SEO and WhatsApp enquiries for businesses across India, with prices in rupees. Start with a landing page or a business website, then add SEO or Meta ads when you need them.',
 } as const;
 
 /** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */

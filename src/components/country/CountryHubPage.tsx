@@ -21,7 +21,6 @@ import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 const json = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
 
 const hubSteps = [
-  { title: 'Tell us what you need', body: 'Send the short form or a WhatsApp message. Rahul replies with a plan and a fixed price.' },
   { title: 'We build and set it up', body: 'Written updates as the work moves, and you review it at agreed points. No daily calls.' },
   { title: 'Enquiries reach you', body: 'Forms, chats and calls arrive on your phone or inbox, each tagged with the page and campaign behind it.' },
 ];
@@ -42,6 +41,9 @@ export default async function CountryHubPage({ code }: { code: string }) {
   const waHref = buildWhatsAppLink(whatsapp, `Hi Rahul, I run a business in ${copy.place} and want a quote.`);
   const quoteHref = `/contact?source=${path}`;
   const prices = hubPrices[code];
+  const emailFirst = ['us', 'uk', 'ca'].includes(code);
+  const firstMessage = emailFirst ? 'Send the short form with your email address. No local phone number needed.' : 'Send the short form or start a WhatsApp chat.';
+  const steps = [{ title: 'Tell us what you need', body: `${firstMessage} Rahul reviews the brief and replies with the next step.` }, ...hubSteps];
 
   const schemas = [
     hubServiceSchema(code),
@@ -63,7 +65,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
         actions={
           <>
             <ButtonLink href={quoteHref}>Request a quote</ButtonLink>
-            <TextLink href={waHref} external>Chat on WhatsApp</TextLink>
+            {emailFirst ? <TextLink href={`mailto:${(settings ?? DEFAULT_SETTINGS).email}`}>Email Rahul</TextLink> : <TextLink href={waHref} external>Chat on WhatsApp</TextLink>}
           </>
         }
         scene={{ src: heroScene, alt: 'A small shop with a laptop showing its website and a phone receiving customer messages' }}
@@ -120,7 +122,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
 
       <section aria-labelledby="hub-local" className="section">
         <div className="site-wrap">
-          <SectionHead id="hub-local" eyebrow={market.countryName} title="Set up for where your customers search" />
+          <SectionHead id="hub-local" eyebrow={market.countryName} title={copy.localHeading} />
           <ul className="grid gap-8 min-[860px]:grid-cols-3">
             {copy.localNotes.map((n, i) => (
               <TapedCard key={n.title} as="li" className={`p-6 pt-7 ${i % 2 ? 'rotate-1' : '-rotate-1'}`}>
@@ -135,14 +137,14 @@ export default async function CountryHubPage({ code }: { code: string }) {
       <section aria-labelledby="hub-how" className="section">
         <div className="site-wrap">
           <SectionHead id="hub-how" eyebrow="How it works" title="Three steps from first message to first enquiry" />
-          <StepNotes steps={hubSteps} />
+          <StepNotes steps={steps} />
           <p className="mt-10 text-center"><TextLink href="/process">How a project runs, step by step</TextLink></p>
         </div>
       </section>
 
       <section aria-labelledby="hub-proof" className="section">
         <div className="site-wrap">
-          <SectionHead id="hub-proof" eyebrow="Proof" title="Real projects, honestly labelled" intro={`Client work and our own projects, always labelled. None of it is from ${copy.place} yet.`} />
+          <SectionHead id="hub-proof" eyebrow="Proof" title="Real projects, honestly labelled" intro={copy.proofIntro} />
           <WorkShowcase works={groupWorksByType(works ?? [])} />
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
             <TextLink href="/works">See all work</TextLink>
@@ -151,7 +153,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
         </div>
       </section>
 
-      <Faq items={copy.faqs} id="hub-faq" title={`Questions from businesses in ${copy.place}`} whatsappHref={waHref} />
+      <Faq items={copy.faqs} id="hub-faq" title={`Questions from businesses in ${copy.place}`} whatsappHref={emailFirst ? undefined : waHref} />
       <EnquiryStep
         href={quoteHref}
         id="hub-cta"

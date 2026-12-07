@@ -292,7 +292,7 @@ export default function HomeView({ bundle, services, works, faqs, settings, vari
           <div className="min-w-0 max-w-[480px] flex-[1_1_380px]">
             <Tag>automation</Tag>
             <h2 id="enquiries-title" className="mt-4 heading-2">Every enquiry lands on your phone</h2>
-            <p className="mt-4 max-w-[440px] text-lg leading-relaxed text-muted">Forms, calls, WhatsApp chats and Instagram messages arrive in one place, and you see which ad or search brought each one. Free with every website; bigger automations get a fixed quote.</p>
+            <p className="mt-4 max-w-[440px] text-lg leading-relaxed text-muted">{india ? 'Example: A home services business can ask for the customer’s PIN code and the job details up front, then answer by WhatsApp. Larger automations get a fixed quote.' : 'Forms, calls, WhatsApp chats and Instagram messages arrive in one place, and you see which ad or search brought each one. Free with every website; bigger automations get a fixed quote.'}</p>
             <ul className="mt-6 grid max-w-[440px] grid-cols-2 gap-2.5">
               {sources.map((s) => {
                 const [bg, fg] = fills[s.fill];
