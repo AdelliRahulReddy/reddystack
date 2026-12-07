@@ -6,7 +6,7 @@
 - DESIGN.md — look, wording, page shapes.
 - RULES.md — the 10 non-negotiables.
 - TASKS.md + PROGRESS.md — what is done, what is open.
-- `.agents/skills/SOURCES.md` — the 51 installed skills and where each came from.
+- `.agents/skills/SOURCES.md` — the 52 installed skills and where each came from.
 If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices) overrides any older line anywhere in this repo. Since 2026-11-25 the backend is Cloudflare (Workers + D1 + R2 + Access, branch cloudflare-migration) and the site sells to India (public rupee prices on /in) and, since 2026-12-03, through country hubs /ae, /us, /uk, /ca and /sg (since 2026-12-04 each shows the same four packages priced in its own currency; the clinic offer is retired and its /au /nz /ie pages return 404). Since 2026-12-04 the price list is four services (landing page, business website, SEO, Meta ads); the 7 day enquiry plan is switched off and everything else is a custom quote; the public site never says "AI".
 
 ## Authority
@@ -16,11 +16,11 @@ If this file ever disagrees with one of those, the other file wins for its own t
 - Never commit secrets. Env files stay out of Git.
 
 ## Mandatory skills rule
-Skills live in `.agents/skills/` (51 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
+Skills live in `.agents/skills/` (52 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
 - Design / redesign / new page: frontend-design + design-taste-frontend; system choices: ui-ux-pro-max; premium finish: impeccable; shadcn/Tailwind implementation: ui-styling; motion: emil-design-eng; accessibility/UX check: web-design-guidelines; landing page structure, copy and visual system: landing-page-design (DESIGN.md records where the site bends it); work inside Figma: figma-designer.
 - Database / auth: no Cloudflare skill is installed; follow ARCHITECTURE.md and docs/CLOUDFLARE.md (the supabase skills apply only to the old Supabase project).
 - Speed / bloat: next-bundle-optimizer + ponytail (smallest change that fully works; never add a dependency for a few lines).
-- SEO: claude-seo + seo-audit.
+- SEO: claude-seo + seo-audit. For technical SEO release verification, also read `seo` (Addy Osmani's Web Quality Skills).
 - Ads / creative: meta-ads, google-ads, ad-creative; brand: brandkit, canvas-design.
 - Offer / marketing: founder-offer, founder-marketing.
 Never invent a design system, price, SEO rule or ad structure a skill already covers. If no skill covers the task, say so and continue with PRD.md / ARCHITECTURE.md / DESIGN.md / RULES.md.
