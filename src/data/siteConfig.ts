@@ -98,7 +98,7 @@ export const pageSeo = {
     path: "/service",
   },
   portfolio: {
-    title: "Work & Proof | Selected ReddyStack Builds",
+    title: "Personal Builds & Demos | ReddyStack",
     description:
       "Review clearly labelled ReddyStack build work, including websites, product interfaces, and automation projects without invented client or performance claims.",
     path: "/portfolio",
@@ -112,7 +112,7 @@ export const pageSeo = {
   contact: {
     title: "Contact ReddyStack | Get More Enquiries for Your Business",
     description:
-      "Tell Rahul Reddy what you want more of: WhatsApp chats, calls, Instagram DMs or form fills. Fixed public prices, across India, based in Hyderabad.",
+      "Tell Rahul Reddy about your project. Based in Hyderabad, working with businesses in India and abroad. Leave an email address or phone number for a reply.",
     path: "/contact",
   },
   pricing: {
@@ -134,7 +134,7 @@ export const pageSeo = {
     path: "/calculator",
   },
   works: {
-    title: "Work & Proof | ReddyStack",
+    title: "Client Work & Selected Projects | ReddyStack",
     description:
       "ReddyStack work, clearly separated into labelled client work and portfolio projects. No invented results or relabelled demos.",
     path: "/works",

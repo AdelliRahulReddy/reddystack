@@ -91,7 +91,6 @@ try {
   run('network', 'route', '**/api/contact', '--abort');
   run('fill', '#contact-name', 'Browser check');
   run('fill', '#contact-company', 'Example');
-  run('fill', '#contact-phone', '+91 98765 43210');
   run('fill', '#contact-email', 'test@example.test');
   run('fill', '#contact-message', 'Keep this enquiry on a failed send.');
   run('focus', 'button[type="submit"]');
@@ -116,13 +115,13 @@ try {
     window.fetch=async (url, options)=>{if(url!='/api/contact') throw new Error('Unexpected test fetch'); window.enquiryBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,requestId:'test-reference'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
   run('fill', '#contact-name', 'Browser check');
   run('fill', '#contact-company', 'My project');
-  run('fill', '#contact-phone', '+91 98765 43210');
   run('fill', '#contact-email', 'test@example.test');
   run('fill', '#contact-message', 'Discuss the Meta ads scope.');
   run('focus', 'button[type="submit"]');
   run('press', 'Enter');
   run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="contact_form_submit")');
   assert.equal(evaluate('window.enquiryBody.sourcePage'), '/service/meta-ads');
+  assert.equal(evaluate('window.enquiryBody.phone'), '', 'Mobile email-only enquiries leave the phone blank');
   assert.deepEqual(evaluate('window.enquiryBody.services'), ['Meta ads management']);
   assert.equal(evaluate('window.enquiryBody.budget'), 'Under ₹25k', 'Rupee budgets reach the API');
   const lead = evaluate('window.enquiryEvents.find(e=>e[1]==="contact_form_submit")[2]');

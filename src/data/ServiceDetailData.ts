@@ -785,7 +785,7 @@ export const serviceDetailData: ServiceDetail[] = [
     highlightText:
       'Built for brands that need visibility, clarity, and stronger conversion from their online presence.',
     metaTitle: 'SEO-Friendly Website Development | ReddyStack',
-    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress booking platform', path: '/portfolio/reelsxpress' }],
+    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress landing page concept', path: '/portfolio/reelsxpress' }],
     metaDescription:
       'Proof-first website development by ReddyStack for companies that need responsive pages, search-ready structure, performance, tracking, and clear conversion paths.',
     faqItems: [

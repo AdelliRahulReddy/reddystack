@@ -5195,12 +5195,16 @@
       {
         "title": "How to read the portfolio",
         "body": [
-          "The six projects on this website are personal or demo projects. They show development ideas and the decisions described on each page; they are not paid client case studies. ReddyStack has no client results to report at this stage.",
+          "The portfolio shows personal builds and demos. The Works page shows client projects separately, including the live ReelsXpress booking platform and admin tools I built as a freelancer. The ReelsXpress landing-page concept in the portfolio is a separate demo.",
           "You can assess the work by its structure, the user journey and the choices explained. The guides likewise use labelled examples to explain a calculation or workflow. An illustrative budget or conversion rate is not a promise about your campaign."
         ],
         "links": [
           {
-            "title": "View the portfolio",
+            "title": "View client work",
+            "path": "/works"
+          },
+          {
+            "title": "View personal projects and demos",
             "path": "/portfolio"
           },
           {

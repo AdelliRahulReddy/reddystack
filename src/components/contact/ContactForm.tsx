@@ -8,6 +8,7 @@ import LineIcon from '@/components/blocks/LineIcon';
 
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
 import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { contactDetails } from '@/lib/contactDetails';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -29,8 +30,7 @@ const schema = yup
   .object({
     name: yup.string().trim().max(100).required().label('Name'),
     company: yup.string().trim().max(200).required().label('Business name'),
-    phone: yup.string().trim().max(30).matches(/^\+?[0-9][0-9 -]{6,}$/, 'Enter a phone number, e.g. +91 98765 43210').required().label('Phone'),
-    email: yup.string().trim().max(254).email().default('').label('Email'),
+    ...contactDetails,
     message: yup.string().trim().max(4000).required().label('Message'),
   })
   .required();
@@ -128,7 +128,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             <span className="grid size-14 place-items-center rounded-full border-2 border-text bg-green text-text"><LineIcon name="check" className="size-7" /></span>
             <h2 className="text-2xl lg:text-4xl">Message sent.</h2>
             <p className="max-w-[48ch] text-muted-foreground">
-              Thank you. Rahul reads every enquiry himself and will reply on WhatsApp or by phone.
+              Thank you. Rahul reads every enquiry himself and will use the contact details you shared.
               {sentRef && <> Your reference is <span className="tabular-nums text-ivory">{sentRef.slice(0, 8)}</span>.</>}
             </p>
             <Button type="button" variant="ghost" onClick={() => setSentRef(null)}>Send another enquiry</Button>
@@ -155,15 +155,16 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                 <Input id="contact-company" autoComplete="organization" aria-invalid={Boolean(errors.company)} aria-describedby="contact-company-error" {...register('company')} />
                 <FieldError id="contact-company-error" message={errors.company?.message} />
               </div>
+              <p id="contact-method-hint" className="pb-2 text-sm text-muted-foreground min-[641px]:col-span-2">Leave an email address or phone number so Rahul can reply.</p>
               <div>
-                <Label htmlFor="contact-phone">Phone (WhatsApp)</Label>
-                <Input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={Boolean(errors.phone)} aria-describedby="contact-phone-error" {...register('phone')} />
-                <FieldError id="contact-phone-error" message={errors.phone?.message} />
+                <Label htmlFor="contact-email">Email</Label>
+                <Input id="contact-email" type="email" autoComplete="email" spellCheck={false} aria-invalid={Boolean(errors.email)} aria-describedby="contact-method-hint contact-email-error" {...register('email', { deps: 'phone' })} />
+                <FieldError id="contact-email-error" message={errors.email?.message} />
               </div>
               <div>
-                <Label htmlFor="contact-email">Email (optional)</Label>
-                <Input id="contact-email" type="email" autoComplete="email" spellCheck={false} aria-invalid={Boolean(errors.email)} aria-describedby="contact-email-error" {...register('email')} />
-                <FieldError id="contact-email-error" message={errors.email?.message} />
+                <Label htmlFor="contact-phone">Phone (WhatsApp)</Label>
+                <Input id="contact-phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={Boolean(errors.phone)} aria-describedby="contact-method-hint contact-phone-error" {...register('phone')} />
+                <FieldError id="contact-phone-error" message={errors.phone?.message} />
               </div>
             </div>
 

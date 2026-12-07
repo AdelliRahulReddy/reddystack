@@ -19,7 +19,7 @@ const include = [
 
 const next = [
   { t: 'Rahul reads it', d: 'The person who replies is the person who does the work.' },
-  { t: 'A reply on WhatsApp or a call', d: 'To understand your business and how your customers like to get in touch.' },
+  { t: 'A reply by email, WhatsApp or phone', d: 'To understand your business and how your customers like to get in touch.' },
   { t: 'A clear plan and price', d: 'The main offer, one service from the price list, or an honest "not yet".' },
 ];
 
@@ -52,7 +52,7 @@ export default function ContactView({ choices, settings, initialService, sourceP
                 <Image src={portrait} alt="Rahul Reddy Adelli" sizes="64px" className="size-16 rounded-full border-2 border-text object-cover object-[center_25%]" />
                 <div>
                   <p className="font-display text-xl font-bold text-text">Rahul Reddy</p>
-                  <p className="text-small text-muted">Hyderabad, working across India</p>
+                  <p className="text-small text-muted">Based in Hyderabad, working with clients in India and abroad</p>
                 </div>
               </div>
               <a href={whatsapp} target="_blank" rel="noreferrer" className="btn mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 border-2 border-text bg-[#25d366] px-6 mono-label text-xs text-text hover:bg-[#1fb757]">

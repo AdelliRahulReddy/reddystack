@@ -2,14 +2,27 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import vm from 'node:vm';
+import { DatabaseSync } from 'node:sqlite';
 import ts from 'typescript';
 
-// Run the real route with only the external email boundary replaced: never send test enquiries.
+// Run the real route with a local in-memory database and a fake email sender.
 const require = createRequire(import.meta.url);
 // The real attribution checks (pure TypeScript, loaded the same way the unit tests load it).
 const attribution = await import('../src/lib/attribution.ts');
+const contactDetails = await import('../src/lib/contactDetails.ts');
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
-const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const transpile = (source) => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const db = new DatabaseSync(':memory:');
+for (const migration of ['0001_init.sql', '0003_enquiry_attribution.sql']) {
+  db.exec(await readFile(new URL(`../d1/migrations/${migration}`, import.meta.url), 'utf8'));
+}
+const enquiryModule = {
+  exports: {}, crypto,
+  require: (name) => name === './db'
+    ? { run: async (_client, _label, sql, params) => db.prepare(sql).run(...params).changes }
+    : require(name),
+};
+vm.runInNewContext(transpile(await readFile(new URL('../src/lib/enquiries.ts', import.meta.url), 'utf8')), enquiryModule);
 let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
 const env = { RESEND_API_KEY: 'test-only' };
 const context = vm.createContext({
@@ -25,10 +38,11 @@ const context = vm.createContext({
     // Cloudflare's rate limiter decides; the route must honour its answer.
     : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
     : name === '@/lib/attribution' ? attribution
-    : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return 'test-enquiry-uuid'; } }
+    : name === '@/lib/contactDetails' ? contactDetails
+    : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return enquiryModule.exports.insertEnquiry(_client, payload); } }
     : require(name),
 });
-vm.runInContext(code, context);
+vm.runInContext(transpile(source), context);
 const valid = { name: 'Test <person>', phone: '+91 98765 43210', email: 'test@example.test', company: 'Example', message: 'Please discuss a website.', budget: '₹25k–₹50k', services: ['Website (multi-page)'] };
 const post = (body, headers = {}) => context.exports.POST(new Request('https://www.reddystack.com/api/contact', {
   method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.reddystack.com', 'x-vercel-forwarded-for': '192.0.2.1', ...headers },
@@ -42,7 +56,8 @@ assert.equal((await post(valid, { 'content-type': 'text/plain' })).status, 415, 
 assert.equal((await post({ ...valid, services: ['invented service'] })).status, 400, 'Validate service choices');
 assert.equal((await post({ ...valid, budget: '€1,000–€2,000' })).status, 400, 'Validate budget choices');
 assert.equal((await post({ ...valid, budget: 'Under $500' })).status, 400, 'Only the listed INR and USD brackets are accepted');
-assert.equal((await post({ ...valid, phone: '' })).status, 400, 'Phone is required');
+assert.equal((await post({ ...valid, phone: '  ', email: '' })).status, 400, 'One reply method is required');
+assert.equal((await post({ ...valid, phone: '', email: 'not-an-email' })).status, 400, 'Email-only enquiries require a valid address');
 assert.equal((await post({ ...valid, phone: 'call me' })).status, 400, 'Phone must look like a number');
 for (const sourcePage of ['https://spam.example', '//spam.example', '/contact?email=private@example.test', '/service/../contact', '/service\nInjected: value', '/service\n', `/${'a'.repeat(180)}!`]) {
   assert.equal((await post({ ...valid, sourcePage })).status, 400, 'Reject external URLs, query data and malformed source paths');
@@ -87,6 +102,17 @@ limited = false;
 assert.equal((await post(valid)).status, 200, 'Allow requests once the limiter allows them');
 const before = sent.length;
 assert.equal((await post({ ...valid, email: '' })).status, 200, 'Email is optional when phone is given');
+assert.equal((await post({ ...valid, phone: undefined, budget: undefined, sourcePage: '/uk' })).status, 200, 'Email-only enquiries do not need a budget');
+assert.equal(dbInserts.at(-1).email, valid.email);
+assert.equal(dbInserts.at(-1).phone, '', 'Store a blank phone when none was supplied');
+assert.equal(dbInserts.at(-1).attribution.market, 'uk');
+assert.deepEqual(
+  { ...db.prepare('SELECT email, phone, source_page, market FROM enquiries ORDER BY rowid DESC LIMIT 1').get() },
+  { email: valid.email, phone: '', source_page: '/uk', market: 'uk' },
+  'The real insert stores an email-only enquiry and its market in an isolated database',
+);
+assert.equal(sent.at(-1).replyTo, valid.email);
+assert.match(sent.at(-1).text, /Budget: Not specified/);
 assert.equal(sent[before].replyTo, undefined, 'No reply-to address without an email');
 const hostileAt = dbInserts.length;
 assert.equal((await post({ ...valid, phone: '+971 50 123 4567', attribution: { landing_page: 'https://spam.example', channel: 'bought', utm_source: '<script>', market: 'zz' } })).status, 200, 'Bad tracking values never block a real enquiry');

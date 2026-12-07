@@ -12,7 +12,7 @@ export default function PortfolioIndexView() {
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Portfolio notes' }]}
-        title="Our own builds, explained"
+        title="Personal builds and demos"
         intro="What was built, the decisions behind it, and what has not been measured. These are personal and demo projects, not client case studies. For client work, see the Works page."
         actions={
           <>

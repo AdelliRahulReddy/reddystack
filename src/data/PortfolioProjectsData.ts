@@ -313,7 +313,7 @@ export const portfolioProjects: PortfolioProject[] = [
     id: 5,
     slug: 'reelsxpress',
     path: '/portfolio/reelsxpress',
-    title: 'ReelsXpress',
+    title: 'ReelsXpress Landing Page Concept',
     category: 'Social Media',
     year: 2025,
     client: "Personal / demo project",
@@ -322,7 +322,7 @@ export const portfolioProjects: PortfolioProject[] = [
     summary:
       "A service-website demo exploring how offer details, pricing information and contact actions fit into a clear page sequence.",
     heroDescription:
-      "A personal/demo service-website project focused on offer presentation, section order and mobile readability. This portfolio entry does not report paid client work or campaign results.",
+      "A standalone landing-page demo focused on offer presentation, section order and mobile readability. It is separate from the live booking platform and admin tools Rahul built for ReelsXpress as a freelancer. No campaign results are claimed.",
     heroStats: [
       {
         "value": "01",

@@ -16,7 +16,7 @@ const workFaqs = [
   {
     question: 'What is the difference between client work and our own projects?',
     answer:
-      'Client work was built for a paying business. Our own projects are products and sites we built and run ourselves, such as ReelsXpress. Each card is labelled, and a demo is never shown as client work.',
+      'The ReelsXpress booking platform and admin tools were built by Rahul as a freelancer. The ReelsXpress landing-page concept in the portfolio is a separate demo, not client work.',
   },
   {
     question: 'Can I see the live site or talk to a past client?',
@@ -52,9 +52,9 @@ const WorksPage = async () => {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, '\\u003c') }} />
       <PageHero
-        title="Work we have built"
+        title="Client work and selected projects"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Works' }]}
-        intro={<>Client work and our own projects are shown separately and labelled. A demo is never shown as client work.</>}
+        intro={<>Rahul built the ReelsXpress booking platform and admin tools as a freelancer. Client work and independent projects are labelled separately.</>}
       />
       <section aria-label="Client work and our own projects" className="section pt-0">
         <div className="site-wrap">{groups ? <WorkShowcase works={groups} headingLevel={2} /> : <ContentUnavailable />}</div>

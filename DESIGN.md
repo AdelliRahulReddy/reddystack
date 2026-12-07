@@ -9,7 +9,7 @@
   labelled. Testimonials section stays hidden until real ones exist.
 - Mobile-first. Most visitors arrive on phones, from ads. Thumb-reachable
   buttons, WhatsApp button always visible, forms short (name, business,
-  phone, what you need, message).
+  email or phone, what you need, message).
 
 ## Design direction (decided: "B, scrapbook", owner's word 2026-12-06; replaces the 2026-12-04 light purple look)
 The approved prototype is design B (artifact "ReddyStack homepage redesign
