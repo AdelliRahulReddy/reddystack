@@ -47,11 +47,12 @@ internal name is vercel-react-best-practices, same as the ReelsXpress install).
   (Note: ponytail's self-activation uses a SessionStart hook in its plugin
   form; as a plain skill folder it works when invoked by name.)
 
-## SEO (2)
+## SEO (3)
 - claude-seo — AgriciDaniel/claude-seo, skills/ tree (26 sub-skills)
   (Top-level SKILL.md in this folder is a locally written index pointing at
   the sub-skills; sub-skill content is the vendor's original.)
 - seo-audit — coreyhaines31/marketingskills, skills/seo-audit
+- seo — [addyosmani/web-quality-skills, skills/seo](https://github.com/addyosmani/web-quality-skills/tree/afa8da942115f2961fdbfa80807ea0b232ff6c00/skills/seo), v2.0, MIT; read for technical SEO release verification.
 
 ## Core (3)
 - supabase — supabase/agent-skills, skills/supabase
