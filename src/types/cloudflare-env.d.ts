@@ -19,6 +19,24 @@ interface RateLimit {
 
 interface CloudflareEnv {
   DB?: D1Database;
+  ENQUIRY_EMAIL?: {
+    send(message: {
+      from: { email: string; name: string };
+      to: string;
+      replyTo: string;
+      subject: string;
+      text: string;
+      html: string;
+      headers: Record<string, string>;
+      attachments: Array<{
+        filename: string;
+        type: string;
+        disposition: 'inline';
+        contentId: string;
+        content: string;
+      }>;
+    }): Promise<{ messageId: string }>;
+  };
   FORM_LIMITER?: RateLimit;
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;

@@ -13,6 +13,8 @@ import { allowFormPost } from '@/lib/rateLimit';
 import { contactDetails } from '@/lib/contactDetails';
 import { verifyEnquiryTurnstile } from '@/lib/enquiryTurnstile';
 
+import { sendEnquiryReceipt } from '@/lib/enquiryReceipt';
+
 export const runtime = 'nodejs';
 
 const contactSchema = yup
@@ -177,7 +179,7 @@ export async function POST(request: Request) {
     try {
       const db = await getDb();
       if (db) {
-        await insertEnquiry(db, {
+        const enquiryId = await insertEnquiry(db, {
           name: payload.name,
           business_name: payload.company,
           phone: payload.phone,
@@ -187,6 +189,14 @@ export async function POST(request: Request) {
           source: 'website',
           attribution,
         });
+        if (enquiryId && payload.email && process.env.ENQUIRY_RECEIPTS === 'on') {
+          try {
+            await sendEnquiryReceipt(db, payload.name, payload.email, toEmail);
+          } catch {
+            // A receipt failure cannot undo the record or the owner alert.
+            console.error('contact_receipt_failed', { requestId });
+          }
+        }
       }
     } catch {
       console.error('contact_enquiry_insert_failed', { requestId, reason: 'db_unavailable' });

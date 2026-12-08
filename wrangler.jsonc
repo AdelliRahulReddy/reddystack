@@ -24,8 +24,10 @@
     "ADMIN_EMAIL": "rahul@reddystack.com",
     // Where new-enquiry emails go (owner, 2026-11-26)
     "CONTACT_TO_EMAIL": "rahul@reddystack.com",
+    "ENQUIRY_RECEIPTS": "on",
     "TURNSTILE_HOSTNAMES": "reddystack.com,www.reddystack.com"
   },
+  "send_email": [{ "name": "ENQUIRY_EMAIL", "allowed_sender_addresses": ["hello@reddystack.com"] }],
   "d1_databases": [
     {
       "binding": "DB",

@@ -14,7 +14,7 @@ const { verifyEnquiryTurnstile } = await import('../src/lib/enquiryTurnstile.ts'
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
 const transpile = (source) => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const db = new DatabaseSync(':memory:');
-for (const migration of ['0001_init.sql', '0003_enquiry_attribution.sql']) {
+for (const migration of ['0001_init.sql', '0003_enquiry_attribution.sql', '0005_enquiry_receipt_quota.sql']) {
   db.exec(await readFile(new URL(`../d1/migrations/${migration}`, import.meta.url), 'utf8'));
 }
 const enquiryModule = {
@@ -24,6 +24,26 @@ const enquiryModule = {
     : require(name),
 };
 vm.runInNewContext(transpile(await readFile(new URL('../src/lib/enquiries.ts', import.meta.url), 'utf8')), enquiryModule);
+const receipts = [];
+let receiptFailure = false;
+const receiptModule = {
+  exports: {},
+  require: (name) => name === '@opennextjs/cloudflare' ? {
+    getCloudflareContext: async () => ({
+      env: { ENQUIRY_EMAIL: { send: async (message) => {
+        if (receiptFailure) throw new Error('private receipt error');
+        receipts.push(message);
+        return { messageId: 'mock-receipt' };
+      } } },
+    }),
+  } : require(name),
+};
+vm.runInNewContext(transpile(await readFile(new URL('../src/lib/enquiryReceipt.ts', import.meta.url), 'utf8')), receiptModule);
+const fakeDb = {
+  prepare(sql) {
+    return { bind: (...params) => ({ run: async () => ({ meta: db.prepare(sql).run(...params) }) }) };
+  },
+};
 let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
 const env = { RESEND_API_KEY: 'test-only', TURNSTILE_SECRET: 'test-only', TURNSTILE_HOSTNAMES: 'www.reddystack.com' };
 const redeemed = new Set();
@@ -44,12 +64,13 @@ const context = vm.createContext({
   } } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
     : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+', 'Under $1,000', '$1,000–$3,000', '$3,000–$7,500', '$7,500+', 'Under AED 3,500', 'AED 3,500–11,000', 'Under £800', '£6,000+'] }
     : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'not-sure', title: 'Not sure yet' }] }
-    : name === '@/lib/db' ? { getDb: async () => ({ __fakeDb: true }) }
+    : name === '@/lib/db' ? { getDb: async () => fakeDb }
     // Cloudflare's rate limiter decides; the route must honour its answer.
     : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
     : name === '@/lib/attribution' ? attribution
     : name === '@/lib/contactDetails' ? contactDetails
     : name === '@/lib/enquiryTurnstile' ? { verifyEnquiryTurnstile: (...args) => verifyEnquiryTurnstile(...args, siteverify) }
+    : name === '@/lib/enquiryReceipt' ? receiptModule.exports
     : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return enquiryModule.exports.insertEnquiry(_client, payload); } }
     : require(name),
 });
@@ -144,9 +165,42 @@ const afterHomeRows = dbInserts.length;
 assert.equal((await post(home)).status, 403, 'Reject a reused Turnstile token');
 assert.equal(sent.length, afterHome, 'Replay sends no email');
 assert.equal(dbInserts.length, afterHomeRows, 'Replay creates no enquiry');
+assert.equal(receipts.length, 0, 'Receipts are opt-in');
+env.ENQUIRY_RECEIPTS = 'on';
+env.CONTACT_TO_EMAIL = 'owner@example.test';
+assert.equal((await post({ ...valid, challengeToken: undefined })).status, 403);
+assert.equal((await post({ ...valid, email: '' })).status, 200);
+assert.equal(receipts.length, 0, 'No receipt without Turnstile and an email');
+assert.equal((await post({ ...valid, email: 'Rahul@example.test' })).status, 200);
+assert.equal(receipts.length, 1);
+assert.equal(receipts[0].to, 'Rahul@example.test');
+assert.equal(receipts[0].replyTo, 'owner@example.test');
+assert.equal(receipts[0].from.email, 'hello@reddystack.com');
+assert.equal(receipts[0].headers['Auto-Submitted'], 'auto-replied');
+assert.equal(receipts[0].attachments[0].contentId, 'rs-paper-rule');
+assert.equal(receipts[0].attachments[0].disposition, 'inline');
+assert.match(receipts[0].html, /cid:rs-paper-rule/);
+assert.match(receipts[0].text, /Your note is on my desk/);
+assert.match(receipts[0].text, /Hi Test,/);
+assert.match(receipts[0].html, /wa.me\/917032784208/);
+assert.doesNotMatch(receipts[0].html, /Please discuss a website/, 'Never reflect visitor messages into a receipt');
+assert.equal((await post({ ...valid, email: 'rahul@example.test', formAction: 'enquiry_home', challengeToken: 'www.reddystack.com|enquiry_home|receipt', sourcePage: '/' })).status, 200);
+assert.equal(receipts.length, 1, 'Both forms share the case-insensitive daily receipt limit');
+receiptFailure = true;
+const beforeReceiptFailure = dbInserts.length;
+assert.equal((await post({ ...valid, email: 'failed@example.test' })).status, 200, 'Receipt failure does not fail the enquiry');
+assert.equal(dbInserts.length, beforeReceiptFailure + 1);
+assert.match(JSON.stringify(logs), /contact_receipt_failed/);
+assert.doesNotMatch(JSON.stringify(logs), /private receipt error/);
+receiptFailure = false;
+for (let i = 0; i < 42; i++) {
+  await receiptModule.exports.sendEnquiryReceipt(fakeDb, '<unsafe>', `person${i}@example.test`, 'owner@example.test');
+}
+assert.equal(receipts.length, 39, 'At most 40 attempts/day, including a provider failure');
+assert.match(receipts.at(-1).text, /Hi there,/);
 env.TURNSTILE_SECRET = '';
 assert.equal((await post(valid)).status, 503, 'Missing Turnstile secret does not open the form');
 env.RESEND_API_KEY = '';
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));
-console.log('Verified contact validation, body limits, origin, honeypot, escaping, throttling, enquiry attribution and safe failure logs; no email sent.');
+console.log('Verified contact validation, Turnstile, attribution, receipt quota and failure isolation; no email sent.');
