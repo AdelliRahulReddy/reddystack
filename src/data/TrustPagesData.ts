@@ -35,7 +35,7 @@ export const trustPages: Record<TrustPageSlug, TrustPageData> = {
       {
         "title": "How an enquiry reaches ReddyStack",
         "body": [
-          "The website sends validated form submissions through Resend to the ReddyStack contact inbox. The message contains the submitted details, source page, the visit details above and the enquiry reference. A copy of the enquiry, with the same details, is saved in the website's own database on Cloudflare so it can be followed up from the private admin panel.",
+          "The website sends validated form submissions through Cloudflare Email Sending to the ReddyStack contact inbox. If you provide an email address, Cloudflare may also send an acknowledgement to that address. The message contains the submitted details, source page, the visit details above and the enquiry reference. A copy of the enquiry, with the same details, is saved in the website's own database on Cloudflare so it can be followed up from the private admin panel.",
           "The website is hosted on Cloudflare. The form uses Cloudflare's short-lived rate limiter, keyed by your IP address, to limit repeated submissions. Form delivery errors are logged with a reference and error category rather than the full submitted message."
         ]
       },

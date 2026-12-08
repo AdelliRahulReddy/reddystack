@@ -33,7 +33,7 @@ type Props = {
 /**
  * Short homepage enquiry form. Posts to the existing /api/contact endpoint,
  * which validates, rate-limits and records the enquiry (and emails the owner
- * once Resend is configured in production). WhatsApp remains a one-tap option.
+ * once email sending is configured in production). WhatsApp remains a one-tap option.
  */
 export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   const [name, setName] = useState('');

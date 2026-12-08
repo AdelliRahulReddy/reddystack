@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import * as yup from 'yup';
-import { Resend } from 'resend';
+import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { randomUUID } from 'node:crypto';
 
 import { siteConfig } from '@/data/siteConfig';
@@ -48,17 +48,16 @@ export async function POST(request: Request) {
   if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') {
     return NextResponse.json({ error: 'Please send a JSON enquiry.' }, { status: 415 });
   }
-  const resendApiKey = process.env.RESEND_API_KEY;
-
-  if (!resendApiKey) {
-    console.error('contact_send_failed', { requestId, reason: 'not_configured' });
-    return NextResponse.json(
-      { error: 'The form is temporarily unavailable. Please email us or use WhatsApp.', requestId },
-      { status: 503 }
-    );
-  }
-
   try {
+    const { env } = await getCloudflareContext({ async: true });
+    if (!env.ENQUIRY_EMAIL) {
+      console.error('contact_send_failed', { requestId, reason: 'not_configured' });
+      return NextResponse.json(
+        { error: 'The form is temporarily unavailable. Please email us or use WhatsApp.', requestId },
+        { status: 503 },
+      );
+    }
+
     const reader = request.body?.getReader();
     if (!reader) return NextResponse.json({ error: 'An enquiry is required.' }, { status: 400 });
     const decoder = new TextDecoder();
@@ -111,8 +110,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
     }
 
-    const resend = new Resend(resendApiKey);
-
     const attribution = sanitizeAttribution(payload.attribution, payload.sourcePage || '/contact');
     const originLine = `Market: ${attribution.market || 'unknown'} · Channel: ${attribution.channel || 'unknown'} · Landing page: ${attribution.landing_page || 'unknown'}`;
 
@@ -121,10 +118,8 @@ export async function POST(request: Request) {
       : 'Not selected';
 
     const toEmail = process.env.CONTACT_TO_EMAIL || siteConfig.email;
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL || 'ReddyStack <hello@reddystack.com>';
 
-    const subject = `New ReddyStack enquiry from ${payload.name}`;
+    const subject = `New ReddyStack enquiry from ${payload.name.replace(/\s+/g, ' ')}`;
     const text = [
       `Name: ${payload.name}`,
       `Phone: ${payload.phone || 'Not given'}`,
@@ -157,25 +152,27 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    const { error } = await resend.emails.send({
-      from: fromEmail,
-      to: [toEmail],
-      ...(payload.email ? { replyTo: payload.email } : {}),
-      subject,
-      text,
-      html,
-    });
-
-    if (error) {
-      console.error('contact_send_failed', { requestId, reason: error.name });
+    try {
+      await env.ENQUIRY_EMAIL.send({
+        from: { email: 'hello@reddystack.com', name: 'ReddyStack' },
+        to: toEmail,
+        ...(payload.email ? { replyTo: payload.email } : {}),
+        subject,
+        text,
+        html,
+      });
+    } catch (cause) {
+      const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined;
+      const reason = typeof code === 'string' && /^E_[A-Z0-9_]{1,58}$/.test(code) ? code : 'provider_error';
+      console.error('contact_send_failed', { requestId, reason });
       return NextResponse.json(
         { error: 'Unable to send right now. Your form is unchanged; retry or contact us directly.', requestId },
-        { status: 502 }
+        { status: 502 },
       );
     }
 
     // Also record the enquiry in D1 (status 'new', source 'website') so it shows
-    // in /admin. Best-effort: the email has already reached the owner.
+    // in /admin. Best-effort: the email has already been accepted for delivery.
     try {
       const db = await getDb();
       if (db) {

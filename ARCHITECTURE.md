@@ -13,7 +13,7 @@
   Cf-Access-Jwt-Assertion token itself (src/lib/access.ts), so skipping Access fails.
 - Forms: Cloudflare rate limiter binding FORM_LIMITER (5 posts/min per IP).
 - Business Check: `/api/business-check` sends only the public homepage URL to Google PageSpeed Insights using the server-only `PAGESPEED_API_KEY`. It uses the form rate limiter, keeps successful reports in a bounded per-instance cache for 30 minutes, and does not write to D1.
-- Email: Resend (unchanged). Images: served as uploaded (no resizer).
+- Email: Cloudflare Email Sending through the ENQUIRY_EMAIL Worker binding. Images: served as uploaded (no resizer).
 - Until DNS is switched, the LIVE reddystack.com is still the old Vercel +
   Supabase build on main. Supabase project lclgzoishrlhgocgfyln stays as the
   rollback until the owner says to retire it. Never the ReddyWatch or ReelsXpress projects.
@@ -63,7 +63,7 @@ is a 404. No pair is marked yet.
 
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).
-- Secrets (wrangler secret put): RESEND_API_KEY, optional CONTACT_TO_EMAIL, RESEND_FROM_EMAIL.
+- Requires the ENQUIRY_EMAIL Worker binding; CONTACT_TO_EMAIL overrides the owner inbox.
 - Local: npm run dev (uses the remote D1; to work on a local copy, set
   "remote": false on both D1 bindings and never commit that).
   npm run preview runs the real Worker locally.

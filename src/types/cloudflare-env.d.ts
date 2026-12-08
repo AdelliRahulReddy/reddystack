@@ -23,12 +23,12 @@ interface CloudflareEnv {
     send(message: {
       from: { email: string; name: string };
       to: string;
-      replyTo: string;
+      replyTo?: string;
       subject: string;
       text: string;
       html: string;
-      headers: Record<string, string>;
-      attachments: Array<{
+      headers?: Record<string, string>;
+      attachments?: Array<{
         filename: string;
         type: string;
         disposition: 'inline';

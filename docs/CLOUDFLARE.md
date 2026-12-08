@@ -22,7 +22,7 @@ Run `npx wrangler login` in the project folder and approve in the browser.
    one result cell as `supabase-export.json` in the project folder (it is gitignored).
 3. `node scripts/supabase-to-d1.mjs supabase-export.json d1-import.sql`
 4. `npx wrangler d1 execute reddystack --remote --file d1-import.sql`
-5. `npx wrangler secret put RESEND_API_KEY` (you paste the key when asked).
+5. Enable Cloudflare Email Sending for reddystack.com and keep the ENQUIRY_EMAIL binding. Existing inbound mail routing is independent.
 
 ## 5. Staging deploy (agent, on your word)
 `npm run deploy:staging` publishes to `https://reddystack.<your-subdomain>.workers.dev`.

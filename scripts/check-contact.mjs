@@ -44,8 +44,8 @@ const fakeDb = {
     return { bind: (...params) => ({ run: async () => ({ meta: db.prepare(sql).run(...params) }) }) };
   },
 };
-let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
-const env = { RESEND_API_KEY: 'test-only', TURNSTILE_SECRET: 'test-only', TURNSTILE_HOSTNAMES: 'www.reddystack.com' };
+let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, emailConfigured = true, limited = false, now = Date.now();
+const env = { TURNSTILE_SECRET: 'test-only', TURNSTILE_HOSTNAMES: 'www.reddystack.com' };
 const redeemed = new Set();
 let nonce = 0;
 const siteverify = async (_url, { body }) => {
@@ -59,9 +59,16 @@ const context = vm.createContext({
   exports: {}, process: { env }, Request, Response, URL, TextDecoder, Uint8Array,
   Date: class extends Date { static now() { return now; } },
   console: { error: (...args) => logs.push(args) },
-  require: (name) => name === 'resend' ? { Resend: class {
-    emails = { send: async (message) => { sent.push(message); if (providerThrows) throw new Error('private provider detail'); return { error: providerError }; } };
-  } } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
+  require: (name) => name === '@opennextjs/cloudflare' ? {
+    getCloudflareContext: async () => ({
+      env: { ENQUIRY_EMAIL: emailConfigured ? { send: async (message) => {
+        sent.push(message);
+        if (providerThrows) throw new Error('private provider detail');
+        if (providerError) throw providerError;
+        return { messageId: 'mock-owner-alert' };
+      } } : undefined },
+    }),
+  } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
     : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+', 'Under $1,000', '$1,000–$3,000', '$3,000–$7,500', '$7,500+', 'Under AED 3,500', 'AED 3,500–11,000', 'Under £800', '£6,000+'] }
     : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'not-sure', title: 'Not sure yet' }] }
     : name === '@/lib/db' ? { getDb: async () => fakeDb }
@@ -106,6 +113,9 @@ const accepted = await post({ ...valid, sourcePage: '/service/seo-websites', att
 assert.equal(accepted.status, 200);
 const receipt = await accepted.json();
 assert.match(receipt.requestId, /^[a-f0-9-]{36}$/, 'Return an enquiry reference after provider acceptance');
+assert.equal(sent[0].from.email, 'hello@reddystack.com');
+assert.equal(sent[0].to, 'hello@example.test');
+assert.equal(sent[0].subject, 'New ReddyStack enquiry from Test <person>');
 assert.ok(sent[0].text.includes(receipt.requestId), 'Use the same reference in the enquiry email');
 assert.match(sent[0].text, /Source page: \/service\/seo-websites/);
 assert.equal(dbInserts.length, 1, 'Record the enquiry in the database alongside the email');
@@ -120,9 +130,9 @@ assert.deepEqual(dbInserts[0].attribution, {
 }, 'Store where the enquiry came from');
 assert.match(sent[0].text, /Market: ae · Channel: google-ads · Landing page: \/ae/, 'Show where it came from in the email');
 assert.match(sent[0].html, /Test &lt;person&gt;/, 'Escape email HTML');
-providerError = { name: 'validation_error', message: 'private email detail', statusCode: 422 };
+providerError = { code: 'E_INVALID_MESSAGE', message: 'private email detail' };
 assert.equal((await post(valid)).status, 502, 'Report provider failure');
-assert.ok(logs.some((entry) => JSON.stringify(entry).includes('validation_error')), 'Log provider failure type');
+assert.ok(logs.some((entry) => JSON.stringify(entry).includes('E_INVALID_MESSAGE')), 'Log provider failure type');
 assert.ok(!JSON.stringify(logs).includes('private email detail'), 'Do not log provider messages or enquiry content');
 providerError = null;
 providerThrows = true;
@@ -200,7 +210,7 @@ assert.equal(receipts.length, 39, 'At most 40 attempts/day, including a provider
 assert.match(receipts.at(-1).text, /Hi there,/);
 env.TURNSTILE_SECRET = '';
 assert.equal((await post(valid)).status, 503, 'Missing Turnstile secret does not open the form');
-env.RESEND_API_KEY = '';
+emailConfigured = false;
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));
 console.log('Verified contact validation, Turnstile, attribution, receipt quota and failure isolation; no email sent.');

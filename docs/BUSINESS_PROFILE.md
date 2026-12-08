@@ -38,4 +38,4 @@ Address guidance: https://support.google.com/business/answer/2853879
 
 ## Website contact configuration
 
-Public email, telephone, WhatsApp links, schema and llms.txt derive from `src/data/siteConfig.ts`. The contact form defaults to the public email unless the deployment sets `CONTACT_TO_EMAIL`; that override must use the intended recipient. The Resend sender must remain an authorized sending-domain address, not a Gmail address.
+Public email, telephone, WhatsApp links, schema and llms.txt derive from `src/data/siteConfig.ts`. The contact form defaults to the public email unless the deployment sets `CONTACT_TO_EMAIL`; that override must use the intended recipient. Cloudflare Email Sending uses hello@reddystack.com; replies to owner alerts go to the enquiry email if one was given.

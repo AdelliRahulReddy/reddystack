@@ -60,15 +60,15 @@ Every service has an animated SVG illustration (`ServiceIllustrations.tsx`); the
 
 ## Contact and analytics
 
-`src/components/contact/ContactForm.tsx` (react-hook-form + yup, shadcn fields) validates required fields and POSTs JSON to `/api/contact`. The Node.js handler validates again, escapes HTML and sends via Resend. Budgets are offered in INR, or in USD when the enquiry is about a USD market (`?source=/ae` etc., else the page the visit started on; `marketCurrency` in MarketConfig); the API accepts exactly the listed values.
+`src/components/contact/ContactForm.tsx` (react-hook-form + yup, shadcn fields) validates required fields and POSTs JSON to `/api/contact`. The Node.js handler validates again, escapes HTML and sends via the Cloudflare ENQUIRY_EMAIL binding. Budgets are offered in INR, or in USD when the enquiry is about a USD market (`?source=/ae` etc., else the page the visit started on; `marketCurrency` in MarketConfig); the API accepts exactly the listed values.
 
-- Required settings: `RESEND_API_KEY`; optional `CONTACT_TO_EMAIL`, `RESEND_FROM_EMAIL`. Never commit credentials.
+- Required binding: `ENQUIRY_EMAIL`; `CONTACT_TO_EMAIL` overrides the owner inbox. Never commit credentials.
 - Maximums: name 100, email 254, company 200, message 4000 characters; up to nine services; actual request body 24 KiB. Budget/services must match known choices.
 - Same-origin browser requests, JSON content type and an empty honeypot are enforced.
 - Application throttling: three validated send attempts per client per ten minutes, and twenty per instance. Only Vercel's overwritten client-IP header is trusted; other hosts share the conservative client bucket. IP keys are hashed and expired entries removed.
 - These limits are per process and reset on cold starts. They are not a distributed quota; configure a shared edge limiter if traffic scales or abuse spans instances.
 - Errors log an event, request ID and failure category without email addresses, message text, API keys or raw provider messages. The response includes the request ID for investigation.
-- Failed sends retain form values and expose a direct email fallback. No enquiry is persisted in a database or browser storage. Resend acceptance is not proof of final mailbox delivery; monitor provider delivery events.
+- Failed sends retain form values and expose a direct email fallback. Successful sends are recorded in D1 on a best-effort basis. Cloudflare acceptance is not proof of final mailbox delivery; monitor provider delivery events.
 - Google Analytics requires `NEXT_PUBLIC_GA_MEASUREMENT_ID` and runs only on the production ReddyStack hostnames. It tracks page views and contact actions. Production delivery/analytics must be checked separately from local rendering.
 - Service and intent-page quote links pass an editable service choice and a source pathname to `/contact`; query variants retain the `/contact` canonical. External URLs and query strings are excluded from source attribution.
 - Accepted enquiries include a shared request ID in the response and email. `contact_form_submit` carries `lead_id`, `source_page`, service and budget, without the name, email or message. This means provider acceptance, not a qualified lead, delivered email or sale. Contact-link clicks are weaker intent signals.
@@ -78,7 +78,7 @@ Every service has an animated SVG illustration (`ServiceIllustrations.tsx`); the
 - In the Reddystack GA4 property, mark `contact_form_submit` as a key event and register `source_page` and `selected_services` as event-scoped custom dimensions. Do not register the unique `lead_id` as a high-cardinality reporting dimension.
 - Keep a private lead sheet outside this public repository with columns: enquiry reference, date, service, source page, qualified, quote amount/currency, status (new/quoted/won/lost), won revenue/currency. Update it from real enquiries and outcomes; do not label clicks or accepted forms as revenue.
 - Review Google organic impressions/clicks in Search Console separately from GA4 organic sessions and enquiries. Compare landing pages by qualified leads and won revenue, not impressions alone.
-- Before relying on production delivery, confirm `CONTACT_TO_EMAIL` is `rahul@reddystack.com` (or absent, using the site default), keep `RESEND_FROM_EMAIL` on a verified sending domain, and inspect Resend delivery events. Local tests do not prove mailbox delivery.
+- Before relying on production delivery, confirm `CONTACT_TO_EMAIL` is `rahul@reddystack.com` (or absent, using the site default), keep the sender on the verified domain, and inspect Cloudflare Email Sending events. Local tests do not prove mailbox delivery.
 - Hosting changes on 2026-09-14: apex `reddystack.com` now uses a 308 redirect to `www.reddystack.com`; `CONTACT_TO_EMAIL` was corrected from `hello@reddystack.com` to `rahul@reddystack.com` for all environments. The sender remains `Reddystack <hello@reddystack.com>`. Environment changes require a new deployment.
 
 ## Verification
