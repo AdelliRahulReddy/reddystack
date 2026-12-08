@@ -23,7 +23,8 @@
     "ACCESS_AUD": "eb57aaf001f54e43571a547d7cad9370d8bec2739e451c62af7e5160c402b7c6",
     "ADMIN_EMAIL": "rahul@reddystack.com",
     // Where new-enquiry emails go (owner, 2026-11-26)
-    "CONTACT_TO_EMAIL": "rahul@reddystack.com"
+    "CONTACT_TO_EMAIL": "rahul@reddystack.com",
+    "TURNSTILE_HOSTNAMES": "reddystack.com,www.reddystack.com"
   },
   "d1_databases": [
     {
@@ -61,7 +62,8 @@
         "ACCESS_TEAM_DOMAIN": "reddystack.cloudflareaccess.com",
         "ACCESS_AUD": "eb57aaf001f54e43571a547d7cad9370d8bec2739e451c62af7e5160c402b7c6",
         "ADMIN_EMAIL": "rahul@reddystack.com",
-        "CONTACT_TO_EMAIL": "rahul@reddystack.com"
+        "CONTACT_TO_EMAIL": "rahul@reddystack.com",
+        "TURNSTILE_HOSTNAMES": "localhost,127.0.0.1"
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "reddystack", "database_id": "07c8da4e-2362-495e-b1ba-a1802c80133c", "remote": true }

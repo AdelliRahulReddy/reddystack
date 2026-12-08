@@ -11,6 +11,7 @@ import { insertEnquiry } from '@/lib/enquiries';
 import { sanitizeAttribution } from '@/lib/attribution';
 import { allowFormPost } from '@/lib/rateLimit';
 import { contactDetails } from '@/lib/contactDetails';
+import { verifyEnquiryTurnstile } from '@/lib/enquiryTurnstile';
 
 export const runtime = 'nodejs';
 
@@ -82,17 +83,30 @@ export async function POST(request: Request) {
       stripUnknown: true,
     });
 
+    if (!(await allowFormPost(request, 'contact'))) {
+      return NextResponse.json({ error: 'Too many enquiries. Please try again in a minute or contact us directly.' }, {
+        status: 429, headers: { 'Retry-After': '60' },
+      });
+    }
+
+    const secret = process.env.TURNSTILE_SECRET;
+    const hostnames = process.env.TURNSTILE_HOSTNAMES;
+    if (!secret || !hostnames) {
+      console.error('contact_send_failed', { requestId, reason: 'turnstile_not_configured' });
+      return NextResponse.json(
+        { error: 'The security check is temporarily unavailable. Please email us or use WhatsApp.' },
+        { status: 503 },
+      );
+    }
+    if (!(await verifyEnquiryTurnstile(body.challengeToken, body.formAction, new URL(request.url).hostname, { secret, hostnames }))) {
+      return NextResponse.json({ error: 'The security check didn’t pass. Please try again.' }, { status: 403 });
+    }
+
     // Service choices come from the same rows as the price list. If the database
     // is unreachable, accept the enquiry rather than lose it.
     const choices = await listEnquiryChoices(await getDb());
     if (choices && payload.services.some((title) => !choices.some((choice) => choice.title === title))) {
       return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
-    }
-
-    if (!(await allowFormPost(request, 'contact'))) {
-      return NextResponse.json({ error: 'Too many enquiries. Please try again in a minute or contact us directly.' }, {
-        status: 429, headers: { 'Retry-After': '60' },
-      });
     }
 
     const resend = new Resend(resendApiKey);

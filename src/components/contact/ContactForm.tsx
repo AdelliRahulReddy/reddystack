@@ -1,5 +1,7 @@
 'use client';
 
+import { EnquiryTurnstile } from '@/components/contact/EnquiryTurnstile';
+
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -67,6 +69,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
     () => budgetHub(marketFromPath(sourcePage)),
   );
   const [submitting, setSubmitting] = useState(false);
+  const [token, setToken] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [submitError, setSubmitError] = useState('');
   const [sentRef, setSentRef] = useState<string | null>(null);
 
@@ -79,6 +83,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
 
   const onSubmit = async (data: FormData) => {
     if (submitting) return;
+    if (!token) {
+      setSubmitError('Please complete the security check before sending.');
+      return;
+    }
     setSubmitError('');
     setSubmitting(true);
     const budgetValue = budget ?? 'Not specified';
@@ -88,6 +96,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          challengeToken: token,
+          formAction: 'enquiry_contact',
           ...data,
           website: honeypot.current?.value || '',
           budget: budgetValue,
@@ -115,6 +125,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Unable to send the message right now.');
     } finally {
+      setToken('');
+      setAttempt((count) => count + 1);
       setSubmitting(false);
     }
   };
@@ -240,6 +252,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
             )}
 
             <div className="flex flex-wrap items-center gap-6">
+              <EnquiryTurnstile key={attempt} action="enquiry_contact" onToken={setToken} />
               <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
                 {submitting ? 'Sending…' : <>Send enquiry</>}
               </Button>

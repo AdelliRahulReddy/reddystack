@@ -1,5 +1,7 @@
 'use client';
 
+import { EnquiryTurnstile } from '@/components/contact/EnquiryTurnstile';
+
 import { useState } from 'react';
 
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -41,12 +43,18 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   const [message, setMessage] = useState('');
   const [need, setNeed] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [token, setToken] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (submitting) return;
+    if (!token) {
+      setError('Please complete the security check before sending.');
+      return;
+    }
     setSubmitting(true);
     setError('');
     try {
@@ -55,6 +63,8 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          challengeToken: token,
+          formAction: 'enquiry_home',
           name,
           phone,
           email,
@@ -87,6 +97,8 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send right now.');
     } finally {
+      setToken('');
+      setAttempt((count) => count + 1);
       setSubmitting(false);
     }
   };
@@ -161,6 +173,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
         </p>
       )}
 
+      <EnquiryTurnstile key={attempt} action="enquiry_home" onToken={setToken} />
       <button type="submit" disabled={submitting} aria-busy={submitting} className={submitClass}>
         <span aria-hidden="true" className="btn-ic">↗</span>{submitting ? 'Sending' : primaryCta}
       </button>

@@ -10,6 +10,7 @@ const require = createRequire(import.meta.url);
 // The real attribution checks (pure TypeScript, loaded the same way the unit tests load it).
 const attribution = await import('../src/lib/attribution.ts');
 const contactDetails = await import('../src/lib/contactDetails.ts');
+const { verifyEnquiryTurnstile } = await import('../src/lib/enquiryTurnstile.ts');
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
 const transpile = (source) => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const db = new DatabaseSync(':memory:');
@@ -24,7 +25,16 @@ const enquiryModule = {
 };
 vm.runInNewContext(transpile(await readFile(new URL('../src/lib/enquiries.ts', import.meta.url), 'utf8')), enquiryModule);
 let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, limited = false, now = Date.now();
-const env = { RESEND_API_KEY: 'test-only' };
+const env = { RESEND_API_KEY: 'test-only', TURNSTILE_SECRET: 'test-only', TURNSTILE_HOSTNAMES: 'www.reddystack.com' };
+const redeemed = new Set();
+let nonce = 0;
+const siteverify = async (_url, { body }) => {
+  const [hostname, action] = body.get('response').split('|');
+  const token = body.get('response');
+  const success = !redeemed.has(token) && Boolean(action);
+  redeemed.add(token);
+  return Response.json({ success, hostname, action });
+};
 const context = vm.createContext({
   exports: {}, process: { env }, Request, Response, URL, TextDecoder, Uint8Array,
   Date: class extends Date { static now() { return now; } },
@@ -39,6 +49,7 @@ const context = vm.createContext({
     : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
     : name === '@/lib/attribution' ? attribution
     : name === '@/lib/contactDetails' ? contactDetails
+    : name === '@/lib/enquiryTurnstile' ? { verifyEnquiryTurnstile: (...args) => verifyEnquiryTurnstile(...args, siteverify) }
     : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return enquiryModule.exports.insertEnquiry(_client, payload); } }
     : require(name),
 });
@@ -46,7 +57,7 @@ vm.runInContext(transpile(source), context);
 const valid = { name: 'Test <person>', phone: '+91 98765 43210', email: 'test@example.test', company: 'Example', message: 'Please discuss a website.', budget: '₹25k–₹50k', services: ['Website (multi-page)'] };
 const post = (body, headers = {}) => context.exports.POST(new Request('https://www.reddystack.com/api/contact', {
   method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://www.reddystack.com', 'x-vercel-forwarded-for': '192.0.2.1', ...headers },
-  body: typeof body === 'string' ? body : JSON.stringify(body),
+  body: typeof body === 'string' ? body : JSON.stringify({ challengeToken: 'www.reddystack.com|enquiry_contact|' + (++nonce), formAction: 'enquiry_contact', ...body }),
 }));
 
 assert.equal((await post({ ...valid, message: 'x'.repeat(4001) })).status, 400, 'Reject overlong fields before email');
@@ -64,7 +75,11 @@ for (const sourcePage of ['https://spam.example', '//spam.example', '/contact?em
 }
 assert.equal((await post({ ...valid, website: 'spam.example' })).status, 400, 'Reject filled honeypot');
 assert.equal((await post({ ...valid, padding: 'x'.repeat(25000) })).status, 413, 'Bound actual body bytes, even without Content-Length');
+assert.equal((await post({ ...valid, challengeToken: undefined })).status, 403, 'Block requests without Turnstile');
+assert.equal((await post({ ...valid, formAction: 'enquiry_home' })).status, 403, 'Reject a token for the other form');
+assert.equal((await post({ ...valid, challengeToken: 'localhost|enquiry_contact|1' })).status, 403, 'Reject a local token on production');
 assert.equal(sent.length, 0, 'Invalid requests must never send email');
+assert.equal(dbInserts.length, 0, 'Failed checks must not write to D1');
 now += 600001;
 const accepted = await post({ ...valid, sourcePage: '/service/seo-websites', attribution: { landing_page: '/ae', channel: 'google-ads', utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'ae-website' } });
 assert.equal(accepted.status, 200);
@@ -122,6 +137,15 @@ assert.equal((await post({ ...valid, budget: 'AED 3,500–11,000', sourcePage: '
 assert.equal(dbInserts.at(-1).attribution.market, 'ae', 'A hub enquiry records its intended market');
 assert.equal((await post({ ...valid, attribution: { utm_campaign: 'x'.repeat(201) } })).status, 400, 'Bound tracking field sizes');
 assert.equal((await post({ ...valid, attribution: 'not an object' })).status, 400, 'Tracking must be an object');
+const home = { ...valid, formAction: 'enquiry_home', challengeToken: 'www.reddystack.com|enquiry_home|one', sourcePage: '/' };
+assert.equal((await post(home)).status, 200, 'Send a homepage enquiry with the right action');
+const afterHome = sent.length;
+const afterHomeRows = dbInserts.length;
+assert.equal((await post(home)).status, 403, 'Reject a reused Turnstile token');
+assert.equal(sent.length, afterHome, 'Replay sends no email');
+assert.equal(dbInserts.length, afterHomeRows, 'Replay creates no enquiry');
+env.TURNSTILE_SECRET = '';
+assert.equal((await post(valid)).status, 503, 'Missing Turnstile secret does not open the form');
 env.RESEND_API_KEY = '';
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));
