@@ -251,8 +251,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
               </p>
             )}
 
+            <EnquiryTurnstile key={attempt} action="enquiry_contact" onToken={setToken} />
             <div className="flex flex-wrap items-center gap-6">
-              <EnquiryTurnstile key={attempt} action="enquiry_contact" onToken={setToken} />
               <Button type="submit" size="lg" disabled={submitting} aria-busy={submitting}>
                 {submitting ? 'Sending…' : <>Send enquiry</>}
               </Button>
