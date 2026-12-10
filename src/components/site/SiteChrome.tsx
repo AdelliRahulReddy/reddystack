@@ -23,8 +23,6 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <SiteFooter />
       </div>
-      {/* Room for the phone bottom bar so it never covers the footer. */}
-      <div aria-hidden="true" className="h-[76px] min-[961px]:hidden" />
       <WhatsAppButton />
       <PhoneActionBar />
       <RevealObserver />

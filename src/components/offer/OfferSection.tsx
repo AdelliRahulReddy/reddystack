@@ -56,7 +56,7 @@ export default function OfferSection({ bundle, id = 'offer', showPromise = true,
               )}
             </div>
 
-            <div className="band-light card-soft rotate-1 p-6 lg:p-10">
+            <div className="band-light card-soft rounded-2xl border border-white/[0.09] p-6 lg:p-10">
               <p className="caption-1 text-muted">One time price</p>
               <p className="mt-2 heading-2 tabular-nums">{price}</p>
               <p className="mt-3 body-6 text-muted">Ad spend is extra, paid directly to Meta.</p>

@@ -58,7 +58,7 @@ export default function EnquiryJourney({ className }: { className?: string }) {
             <li key={step.title} className={cn(s.panel, panelClass[i])}>
               <div className={s.stage}><Stage /></div>
               <h3 className="mt-5 font-display text-title font-bold leading-tight">
-                <span className="text-[#C9481A]">{String(i + 1).padStart(2, '0')}</span> {step.title}
+                <span className="text-muted">{String(i + 1).padStart(2, '0')}</span> {step.title}
               </h3>
               <p className="mt-1 text-muted">{step.body}</p>
             </li>

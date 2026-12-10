@@ -34,14 +34,10 @@ export default function PageHero({ title, intro, actions, aside, scene, crumbs, 
       <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
         <div className="min-w-0">
           {crumbs && <Breadcrumbs crumbs={crumbs} />}
-          {note && <p aria-hidden="true" className="hand mb-1 -rotate-2 text-title text-[#C9481A]">{note}</p>}
+          {note && <p aria-hidden="true" className="mb-2 mono-label text-label text-muted">{note}</p>}
           <h1 className={cn('max-w-[680px] text-balance', size === 'lg' ? 'heading-1' : 'heading-2')}>
             {title}
           </h1>
-          {/* Drawn underline beside the heading, not inside it, so the H1 text stays plain. */}
-          <svg aria-hidden="true" viewBox="0 0 220 14" className="draw mt-3 block h-3.5 w-[180px] sm:w-[220px]">
-            <path d="M3 9 Q50 2 105 8 T217 5" fill="none" stroke="#F06A3A" strokeWidth="3" strokeLinecap="round" />
-          </svg>
           {intro && (
             <div className="mt-5 max-w-[680px] text-lead text-muted [&_strong]:font-semibold [&_strong]:text-text">
               {intro}
@@ -53,10 +49,8 @@ export default function PageHero({ title, intro, actions, aside, scene, crumbs, 
         {side && (
           <div className={cn('min-w-0', scene && 'max-[960px]:mx-auto max-[960px]:w-full max-[960px]:max-w-[520px]')}>
             {scene && (
-              <figure className="relative rotate-[1.5deg] bg-surface p-3 pb-4 shadow-card">
-                <span aria-hidden="true" className="tape -top-3 left-8 -rotate-6" />
-                <span aria-hidden="true" className="tape tape-blue -top-3 right-8 rotate-6" />
-                <Image src={scene.src} alt={scene.alt} priority sizes="(min-width: 961px) 45vw, 100vw" className="w-full bg-ground" />
+              <figure className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface p-2 shadow-card">
+                <Image src={scene.src} alt={scene.alt} priority sizes="(min-width: 961px) 45vw, 100vw" className="w-full rounded-xl bg-ground" />
               </figure>
             )}
             {aside && <div className={cn(scene && 'relative -mt-10')}>{aside}</div>}

@@ -51,9 +51,9 @@ export const primaryCta = 'Get my free plan';
 
 /** How working with us goes, in three steps. The advance percentage comes from settings. */
 export const howSteps = [
-  { title: 'Tell us about your business', body: 'Fill a two minute form or message us on WhatsApp. Rahul replies with a plan and a fixed price.' },
-  { title: 'We build and go live', body: 'Pay the advance and we build what you picked: a landing page goes live in 5 to 7 days. The rest is paid on delivery.' },
-  { title: 'Enquiries reach your phone', body: 'Customers message, call or fill the form. Every week you get a plain report on what came in.' },
+  { title: 'Tell us what you need', body: 'Message on WhatsApp or send the form. Rahul replies with a fixed price.' },
+  { title: 'We build & launch', body: 'Pay the advance and we build it—5 to 7 days for a landing page.' },
+  { title: 'Enquiries hit your phone', body: 'Leads arrive straight to your phone with a plain weekly report.' },
 ] as const;
 
 /**
@@ -83,13 +83,13 @@ export const defaultFaqs = [
 /** The global homepage ("/"). */
 export const hero = {
   heading: 'Websites and ads that bring you enquiries',
-  intro: 'We build your website, get you found on Google, run your Meta ads and send every enquiry to your phone.',
+  intro: 'Websites, SEO, Meta ads, and WhatsApp enquiries—fixed price.',
 } as const;
 
 /** The India page ("/in"): the same promise, with prices in rupees below. */
 export const indiaHero = {
   heading: 'Websites and ads that bring Indian businesses enquiries',
-  intro: 'Websites, local SEO and WhatsApp enquiries for businesses across India, with prices in rupees. Start with a landing page or a business website, then add SEO or Meta ads when you need them.',
+  intro: 'Websites, local SEO, and Meta ads for Indian businesses, priced in rupees.',
 } as const;
 
 /** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */
@@ -108,8 +108,8 @@ export const globalFaqs = [
  * free with every website (bigger automations are a custom quote).
  */
 export const homeServices = [
-  { key: 'website', icon: 'page', title: 'Website', line: 'A fast website or landing page that turns visitors into enquiries.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
-  { key: 'seo', icon: 'google', title: 'SEO', line: 'Show up on Google when buyers search for what you sell.', slugs: ['seo'], href: '/seo-services' },
-  { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook and Instagram ads that bring messages and calls, not just likes.', slugs: ['meta-ads'], href: '/service/meta-ads' },
-  { key: 'automation', icon: 'bell', title: 'Automation', line: 'Every WhatsApp, call and form reaches your phone, with the ad that brought it.', slugs: [], href: '/pricing' },
+  { key: 'website', icon: 'page', title: 'Website', line: 'Landing pages & business sites.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
+  { key: 'seo', icon: 'google', title: 'SEO', line: 'Rank higher on Google search.', slugs: ['seo'], href: '/seo-services' },
+  { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook & Instagram lead ads.', slugs: ['meta-ads'], href: '/service/meta-ads' },
+  { key: 'automation', icon: 'bell', title: 'Automation', line: 'Leads sent straight to WhatsApp.', slugs: [], href: '/pricing' },
 ] as const;

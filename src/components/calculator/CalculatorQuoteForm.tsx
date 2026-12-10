@@ -114,7 +114,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
           Quote saved. Your reference is <span className="tabular-nums">#{result.quote_id.slice(0, 8)}</span>.
         </p>
         <a
-          className="btn inline-flex min-h-12 items-center justify-center gap-2 border-2 border-text bg-[#25d366] px-6 py-3 mono-label text-xs text-text transition-colors hover:bg-[#1fb757]"
+          className="btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-action px-6 py-3 mono-label text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover"
           href={buildWhatsAppLink(whatsappNumber, quoteMessage(result))}
           target="_blank"
           rel="noreferrer"

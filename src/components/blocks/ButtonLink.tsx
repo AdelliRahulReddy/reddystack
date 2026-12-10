@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 
 /** Shared look of the primary button (design B): ink, mono caps, a blue arrow square that turns on hover. */
 export const buttonInk =
-  'btn inline-flex min-h-11 items-center justify-center gap-3 bg-action py-2 pl-2 pr-5 mono-label text-xs text-action-ink transition-[background-color,transform] hover:bg-[#262626] active:scale-[0.98]';
+  'btn inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full bg-action py-1.5 pl-4 pr-1.5 text-sm font-semibold text-action-ink transition-[background-color,transform] duration-200 hover:bg-action-hover active:scale-[0.98]';
 
 /** The arrow square that sits at the start of every primary button. */
 export function ButtonArrow() {
@@ -19,15 +19,15 @@ export function ButtonArrow() {
 export function ButtonLink({ className, children, ...props }: ComponentProps<typeof Link>) {
   return (
     <Link className={cn(buttonInk, className)} {...props}>
+      <span>{children}</span>
       <ButtonArrow />
-      {children}
     </Link>
   );
 }
 
-/** Secondary button: a 2px ink outline on white. */
+/** Secondary button: rounded pill outline on dark surface. */
 export const buttonOutline =
-  'inline-flex min-h-11 items-center justify-center border-2 border-text bg-surface px-4 py-2 mono-label text-xs text-text transition-colors hover:bg-sand';
+  'inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-surface px-5 py-2 text-sm font-medium text-text transition-[border-color,background-color,transform] duration-200 hover:border-white/35 hover:bg-surface-2 active:scale-[0.98]';
 
 /** Quiet secondary action: an underlined link, so a section never shows two competing buttons. */
 export function TextLink({ className, external, ...props }: ComponentProps<'a'> & { external?: boolean }) {

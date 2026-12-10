@@ -38,25 +38,23 @@ export default function ContactView({ choices, settings, initialService, sourceP
         intro={<>Fill the short form, or message Rahul on WhatsApp. An enquiry does not start paid work.</>}
       />
       <section className="section pt-0">
-        <div className="site-wrap grid gap-8 lg:gap-16 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
-          <div className="relative bg-surface p-6 pt-12 shadow-card lg:p-12 lg:pt-14">
-            <span aria-hidden="true" className="tape -top-3 left-12 -rotate-3" />
-            <span aria-hidden="true" className="tape tape-blue -top-3 right-12 rotate-3" />
-            <p aria-hidden="true" className="hand absolute right-6 top-4 rotate-3 text-xl text-[#C9481A]">takes 2 minutes ✓</p>
+        <div className="site-wrap grid gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+          <div className="bento-surface relative rounded-3xl border border-white/[0.09] bg-surface p-6 pt-10 shadow-card lg:p-10 lg:pt-12">
+            <p aria-hidden="true" className="mono-label text-right text-[10px] text-muted">takes 2 minutes ✓</p>
             <ContactForm choices={choices} initialService={initialService} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} initialMessage={initialMessage} />
           </div>
 
-          <aside className="grid content-start gap-8" aria-label="Other ways to reach Rahul">
-            <div className="rotate-1 bg-surface p-6 shadow-card" style={{ borderTop: '4px solid #1FA76A' }}>
+          <aside className="grid content-start gap-6" aria-label="Other ways to reach Rahul">
+            <div className="bento-surface rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card">
               <div className="flex items-center gap-4">
-                <Image src={portrait} alt="Rahul Reddy Adelli" sizes="64px" className="size-16 rounded-full border-2 border-text object-cover object-[center_25%]" />
+                <Image src={portrait} alt="Rahul Reddy Adelli" sizes="64px" className="size-16 rounded-2xl border border-white/15 object-cover object-[center_25%] grayscale contrast-125" />
                 <div>
                   <p className="font-display text-xl font-bold text-text">Rahul Reddy</p>
                   <p className="text-small text-muted">Based in Hyderabad, working with clients in India and abroad</p>
                 </div>
               </div>
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="btn mt-6 inline-flex min-h-12 w-full items-center justify-center gap-3 border-2 border-text bg-[#25d366] px-6 mono-label text-xs text-text hover:bg-[#1fb757]">
-                Chat on WhatsApp
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="btn mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-action px-6 mono-label text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover">
+                Chat on WhatsApp <span aria-hidden="true">↗</span>
               </a>
               <p className="mt-4 grid gap-1 text-sm">
                 <TextLink href={`tel:${phone}`}>Call {formatPhone(phone)}</TextLink>
@@ -64,19 +62,18 @@ export default function ContactView({ choices, settings, initialService, sourceP
               </p>
             </div>
 
-            <div className="note relative -rotate-1 p-6">
-              <span aria-hidden="true" className="tape tape-clear -top-2.5 left-[40%] h-5 w-[60px]" />
-              <h2 className="font-display text-xl font-bold">Worth including</h2>
+            <div className="bento-surface rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card">
+              <h2 className="font-display text-xl font-bold text-text">Worth including</h2>
               <TickList items={include} className="mt-3 gap-2 text-sm" />
-              <p className="mt-3 text-small text-text">You do not need to know which service you need first.</p>
+              <p className="mt-3 text-small text-muted">You do not need to know which service you need first.</p>
             </div>
 
-            <TapedCard className="rotate-1 p-6 pt-7">
-              <h2 className="font-display text-xl font-bold">What happens next</h2>
+            <TapedCard className="p-6">
+              <h2 className="font-display text-xl font-bold text-text">What happens next</h2>
               <ol className="mt-3 grid gap-3">
                 {next.map((n, i) => (
                   <li key={n.t} className="grid grid-cols-[auto_1fr] gap-3">
-                    <span className="font-display text-2xl font-bold leading-none" style={{ color: ['#C9481A', '#2D5BE3', '#137A4C'][i] }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mono-label pt-0.5 text-xs font-bold text-muted">{String(i + 1).padStart(2, '0')}</span>
                     <span><span className="block font-semibold text-text">{n.t}</span><span className="text-sm text-muted">{n.d}</span></span>
                   </li>
                 ))}

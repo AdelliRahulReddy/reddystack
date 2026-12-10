@@ -29,16 +29,13 @@ export default function EnquiryStep({
   return (
     <section aria-labelledby={id} className="section">
       <div className="site-wrap">
-        <div className="relative mx-auto max-w-[880px] -rotate-[0.6deg] bg-surface px-6 py-12 text-center shadow-card sm:px-14">
-          <span aria-hidden="true" className="tape -top-3 left-10 w-[90px] -rotate-6" />
-          <span aria-hidden="true" className="tape tape-blue -top-3 right-10 w-[90px] rotate-[4deg]" />
-          <div aria-hidden="true" className="absolute -top-6 right-4 hidden size-[86px] rotate-12 place-items-center rounded-full border-[3px] border-double border-orange bg-surface text-center text-[#C9481A] sm:grid">
-            <span><span className="block font-display text-xl font-bold leading-none">FREE</span><span className="mt-1 block mono-label text-micro leading-tight tracking-normal">no obligation</span></span>
+        <div className="bento-surface relative mx-auto max-w-[880px] overflow-hidden rounded-3xl border border-white/[0.09] bg-surface px-6 py-12 text-center shadow-card sm:px-14">
+          <div aria-hidden="true" className="mx-auto mb-3 flex items-center justify-center gap-2 text-muted">
+            <span className="text-xs">✦</span>
+            <span className="pill-label">Let&apos;s talk</span>
           </div>
-          <p className="tag-box">let&apos;s talk</p>
-          <p className="hand mt-3 text-2xl text-[#C9481A]">so, shall we?</p>
           <h2 id={id} className="mx-auto mt-2 max-w-[18ch] heading-2 text-balance">{title}</h2>
-          <p className="mx-auto mt-5 max-w-[46ch] text-lead text-muted">{body}</p>
+          <p className="mx-auto mt-4 max-w-[46ch] text-lead text-muted">{body}</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <ButtonLink href={href} className="min-h-12">{label}</ButtonLink>
             <TextLink href={buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.')} external>

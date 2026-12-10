@@ -36,16 +36,18 @@ export default function PricingView({ bundle, services, faqs }: Props) {
 
       {bundle && <OfferSection bundle={bundle} />}
 
-      <section aria-labelledby="pricing-services" className="section">
-        <div className="site-wrap">
-          {/* The hero already says "prices": a small label here keeps the cards in the first screen. */}
-          <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <h2 id="pricing-services" className="tag-box lowercase">Every service, priced</h2>
-            <p className="body-5 text-muted">Each one shows what is included, what is not, and how long it takes.</p>
+      {services.length > 0 && (
+        <section aria-labelledby="pricing-services" className="section">
+          <div className="site-wrap">
+            {/* The hero already says "prices": a small label here keeps the cards in the first screen. */}
+            <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <h2 id="pricing-services" className="tag-box lowercase">Every service, priced</h2>
+              <p className="body-5 text-muted">Each one shows what is included, what is not, and how long it takes.</p>
+            </div>
           </div>
-        </div>
-        <ServicesPricingView services={services} />
-      </section>
+          <ServicesPricingView services={services} />
+        </section>
+      )}
 
       {faqs.length > 0 && (
         <FaqBlock items={faqs.map((f) => ({ id: f.id, question: f.question, answer: f.answer }))} title="Questions about prices" id="pricing-faq" />

@@ -6,7 +6,7 @@ import styles from './AudienceDeck.module.css';
 
 type Card = { key: string; name: string; tilt: string; background?: string; content: ReactNode };
 const subscribe = () => () => {};
-const arrow = 'grid size-11 place-items-center border-2 border-text bg-surface text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-action-text';
+const arrow = 'grid size-10 place-items-center rounded-full border border-white/15 bg-surface text-text transition-colors hover:border-white/35 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring';
 
 export default function AudienceDeck({ cards, variant = 'audience' }: { cards: Card[]; variant?: 'audience' | 'steps' }) {
   const steps = variant === 'steps';
@@ -58,7 +58,7 @@ export default function AudienceDeck({ cards, variant = 'audience' }: { cards: C
         }}
       >
         {cards.map((card, index) => (
-          <li key={card.key} data-current={index === active} className={steps ? "lift rvt relative flex-[0_1_300px] px-6 py-7 shadow-[0_12px_22px_rgb(0_0_0/0.12)]" : "lift rvt"} style={{ rotate: card.tilt, background: card.background }}>
+          <li key={card.key} data-current={index === active} className={steps ? "lift rvt relative flex-[0_1_300px] rounded-2xl border border-white/10 bg-surface p-6 shadow-card" : "lift rvt"}>
             {card.content}
           </li>
         ))}
@@ -72,9 +72,9 @@ export default function AudienceDeck({ cards, variant = 'audience' }: { cards: C
             <p aria-live="polite" aria-atomic="true" className="mono-label text-label">
               <span className="sr-only">{cards[active]?.name}, {steps ? "step" : "card"} </span>{active + 1} / {cards.length}
             </p>
-            <p aria-hidden="true" className="hand text-lg leading-tight text-muted">{steps ? "swipe through the steps" : "swipe to see more"}</p>
+            <p aria-hidden="true" className="text-xs text-muted">{steps ? "Swipe steps" : "Swipe cards"}</p>
           </div>
-          <button type="button" className={arrow + ' bg-yellow'} aria-label={steps ? "Next step" : "Next business type"} onClick={() => turn(1)}>
+          <button type="button" className={arrow + ' bg-surface-2'} aria-label={steps ? "Next step" : "Next business type"} onClick={() => turn(1)}>
             <LineIcon name="arrowRight" className="size-4" />
           </button>
         </div>

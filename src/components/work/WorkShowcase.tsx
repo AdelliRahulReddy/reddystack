@@ -2,7 +2,6 @@ import type { Work } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import LineIcon from '@/components/blocks/LineIcon';
 import WorkPicture, { hasWorkImage } from './WorkPicture';
-import { tiltAt } from '@/components/blocks/Scrap';
 
 const GROUPS = {
   client: { title: 'Client work', note: 'Paid work for real businesses.' },
@@ -15,16 +14,18 @@ const hostOf = (link: string) => {
   try { return new URL(link).host.replace(/^www./, ''); } catch { return ''; }
 };
 
-function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide?: boolean; index: number }) {
+function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: boolean; index: number }) {
   const Title = level === 3 ? 'h3' : 'h4';
   const picture = hasWorkImage(work);
   const host = work.link ? hostOf(work.link) : '';
   const client = work.work_type === 'client';
-  // Client work is a green zigzag sticker; our own projects a dashed outline (as on the homepage).
-  const label = <p className={client ? 'zig inline-block bg-green px-5 py-1.5 mono-label text-label text-text' : 'inline-block border-2 border-dashed border-text px-3 py-1 mono-label text-label'}>{client ? 'Client work' : 'Our own project'}</p>;
-  const card = { borderTop: `4px solid ${client ? '#1FA76A' : '#2D5BE3'}`, rotate: tiltAt(index) };
+  const label = (
+    <p className={client ? 'inline-flex rounded-full border border-white/15 bg-surface-2 px-3 py-1 mono-label text-label text-text' : 'inline-flex rounded-full border border-dashed border-white/25 bg-[#18181c] px-3 py-1 mono-label text-label text-muted'}>
+      {client ? 'Client work' : 'Our own project'}
+    </p>
+  );
   const link = work.link && (
-    <a href={work.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 mono-label text-xs text-text underline underline-offset-4 hover:text-action-text">
+    <a href={work.link} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 mono-label text-xs text-text underline underline-offset-4 hover:text-white">
       Visit {host || 'the live site'} <span aria-hidden="true">↗</span>
     </a>
   );
@@ -32,12 +33,12 @@ function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide
   // Without a real picture the card is text first: what it is, who it was for, what was built.
   if (!picture) {
     return (
-      <article className="relative flex flex-col bg-surface p-6 shadow-card lg:p-8" style={card}>
+      <article className="bento-surface lift relative flex flex-col rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card lg:p-8">
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-6" /></span>
+          <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-5" /></span>
           {label}
         </div>
-        <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
+        <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-text">{work.title}</Title>
         {work.client_name && <p className="mt-1 mono-label text-label text-muted">{work.client_name}</p>}
         {work.description && <p className="mt-3 max-w-[60ch] flex-1 body-3 text-muted">{work.description}</p>}
         {link && <p className="rule-dash mt-6 pt-3">{link}</p>}
@@ -46,11 +47,11 @@ function WorkItem({ work, level, wide, index }: { work: Work; level: 3 | 4; wide
   }
 
   return (
-    <article className={wide ? 'grid items-center gap-x-8 bg-surface p-4 shadow-card min-[700px]:col-span-2 min-[700px]:grid-cols-2' : 'bg-surface p-4 shadow-card'} style={card}>
+    <article className={wide ? 'bento-surface lift grid items-center gap-x-8 rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card min-[700px]:col-span-2 min-[700px]:grid-cols-2' : 'bento-surface lift rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card'}>
       <WorkPicture work={work} />
       <div className={wide ? 'px-2 pb-2 pt-6 min-[700px]:pt-0' : 'px-2 pb-2 pt-6'}>
         {label}
-        <Title className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{work.title}</Title>
+        <Title className="mt-4 font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-text">{work.title}</Title>
         {work.client_name && <p className="mt-1 body-6 text-muted">{work.client_name}</p>}
         {work.description && <p className="mt-3 max-w-[48ch] body-3 text-muted">{work.description}</p>}
         {link && <p className="mt-4">{link}</p>}

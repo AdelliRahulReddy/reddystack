@@ -8,7 +8,6 @@ import { TextLink } from '@/components/blocks/ButtonLink';
 import { blogCategories, blogPosts } from '@/data/BlogPostsData';
 import { seoPages } from '@/data/SeoPagesData';
 import { cn } from '@/lib/utils';
-import { fillAt, tiltAt } from '@/components/blocks/Scrap';
 
 type Result = { title: string; path: string; note?: string; kind: string };
 
@@ -99,12 +98,12 @@ export default function BlogIndexView(props: Props) {
       <section aria-labelledby="topics-title" className="section pt-0">
         <div className="site-wrap">
           <SectionHead id="topics-title" title="Guide collections" intro={`${guideCount} guides and checklists, grouped by topic.`} />
-          <ul className="grid gap-7 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
-            {hubs.map((h, i) => (
-              <li key={h.path} style={{ rotate: tiltAt(i) }} className="lift">
-                <Link href={h.path} className="block h-full bg-surface p-6 shadow-card transition-colors hover:bg-note" style={{ borderTop: `4px solid ${fillAt(i).bg}` }}>
+          <ul className="grid gap-5 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
+            {hubs.map((h) => (
+              <li key={h.path} className="lift">
+                <Link href={h.path} className="bento-surface block h-full rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card transition-colors hover:border-white/25">
                   <span className="block font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-text">{h.title}</span>
-                  <span className="rule-dash mt-4 flex items-baseline justify-between pt-3"><span className="mono-label text-label">{guidesOf(h.path).length} guides</span><span aria-hidden="true" className="hand text-lg text-[#C9481A]">open →</span></span>
+                  <span className="rule-dash mt-4 flex items-baseline justify-between pt-3"><span className="mono-label text-label text-muted">{guidesOf(h.path).length} guides</span><span aria-hidden="true" className="mono-label text-xs text-muted">open →</span></span>
                 </Link>
               </li>
             ))}
@@ -116,17 +115,16 @@ export default function BlogIndexView(props: Props) {
         <div className="site-wrap">
           <SectionHead id="articles-title" title="Articles" intro="Longer reads on websites, products and automation." />
           <div className="mb-8"><CategoryLinks /></div>
-          <ul className="grid gap-8 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
-            {blogPosts.map((p, i) => (
-              <li key={p.slug} style={{ rotate: tiltAt(i) }}>
-                <Link href={p.path} className="lift group/p relative flex h-full flex-col bg-surface p-3 pb-5 shadow-card">
-                  <span aria-hidden="true" className={`tape ${i % 2 ? 'tape-blue' : ''} -top-2.5 left-1/2 -ml-9 -rotate-2`} />
+          <ul className="grid gap-6 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
+            {blogPosts.map((p) => (
+              <li key={p.slug}>
+                <Link href={p.path} className="bento-surface lift group/p relative flex h-full flex-col rounded-2xl border border-white/[0.09] bg-surface p-4 pb-5 shadow-card transition-colors hover:border-white/25">
                   {/* Covers are 1200x630: the box matches so the title text on them is never cropped. */}
-                  <div className="relative aspect-[40/21] overflow-hidden bg-surface-2">
+                  <div className="relative aspect-[40/21] overflow-hidden rounded-xl bg-surface-2">
                     <Image src={p.cardImage} alt="" fill sizes="(max-width: 760px) 100vw, (max-width: 1180px) 50vw, 33vw" className="object-cover" />
                   </div>
                   <span className="mt-4 px-1 mono-label text-micro text-muted">{p.categoryLabel}, {p.readTime}</span>
-                  <span className="mt-1.5 px-1 font-display text-xl font-bold leading-snug text-text group-hover/p:text-action-text">{p.title}</span>
+                  <span className="mt-1.5 px-1 font-display text-xl font-bold leading-snug text-text group-hover/p:text-white">{p.title}</span>
                 </Link>
               </li>
             ))}
@@ -142,7 +140,7 @@ export default function BlogIndexView(props: Props) {
           </div>
           <div className="grid gap-2">
             {hubs.map((h, i) => (
-              <details key={h.path} open={i === 0} className="bg-surface px-6 shadow-card" style={{ borderLeft: `4px solid ${fillAt(i).bg}` }}>
+              <details key={h.path} open={i === 0} className="rounded-2xl border border-white/[0.09] bg-surface px-6 shadow-card">
                 <summary className="flex min-h-12 cursor-pointer items-center py-3 font-display text-lg font-bold text-text">{h.title} ({guidesOf(h.path).length})</summary>
                 <ul className="grid gap-x-8 gap-y-2 pb-6 text-sm min-[641px]:grid-cols-2">
                   {guidesOf(h.path).map((g) => <li key={g.path}><Link href={g.path} className="text-muted hover:text-action-text">{g.title}</Link></li>)}
