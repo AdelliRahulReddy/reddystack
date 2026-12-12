@@ -77,3 +77,6 @@ deploy-to-vercel (2) — the skills' own local lookup/verify scripts.
   gradients, no eyebrow pills, Tailwind-only sizes, Geist/Manrope/Poppins,
   max weight bold) differ from the owner's 2026-11-15 agency look; DESIGN.md
   wins for this site. Use Part A of landing-page-design for structure and copy.)
+
+## Runtime reference studies
+- reverse-engineer-anything — [morluto/rea](https://github.com/morluto/rea/tree/64e4cb45c6af27ee45336efaf9adcfdefd87d397/.agents/skills/reverse-engineer-anything), pinned MIT Markdown skill and references only. No REA runtime or MCP registration. For third-party design references, scope work to publicly observable visual behaviour; do not run the upstream setup commands from project guidance.
