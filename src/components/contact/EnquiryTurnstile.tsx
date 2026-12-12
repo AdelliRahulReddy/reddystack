@@ -7,7 +7,7 @@ type Api = {
   render: (element: HTMLElement, options: {
     sitekey: string;
     action: string;
-    size: 'flexible';
+    size: 'flexible' | 'compact';
     appearance: 'interaction-only';
     callback: (token: string) => void;
     'expired-callback': () => void;
@@ -17,48 +17,75 @@ type Api = {
 };
 
 export function EnquiryTurnstile({ action, onToken }: {
-  action: 'enquiry_home' | 'enquiry_contact';
+  action: 'enquiry_home' | 'enquiry_contact' | 'wall_post' | 'wall_report';
   onToken: (token: string) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
-  const widget = useRef<{ api: Api; id: string } | null>(null);
+  const [requested, setRequested] = useState(action !== 'enquiry_home');
+  useEffect(() => {
+    if (requested) return;
+    const form = container.current?.closest('form');
+    if (!form || !('IntersectionObserver' in window)) {
+      setRequested(true);
+      return;
+    }
+    const start = () => setRequested(true);
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+    }, { rootMargin: '600px' });
+    observer.observe(form);
+    form.addEventListener('focusin', start);
+    return () => {
+      observer.disconnect();
+      form.removeEventListener('focusin', start);
+    };
+  }, [requested]);
+  const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
-  useEffect(() => () => {
-    if (widget.current) widget.current.api.remove(widget.current.id);
-    widget.current = null;
-  }, []);
-
-  const reportError = () => {
-    onToken('');
-    setUnavailable(true);
-  };
-
-  function render() {
-    if (!container.current || widget.current) return;
+  useEffect(() => {
+    const node = container.current;
     const api = (window as Window & { turnstile?: Api }).turnstile;
-    if (!api) return reportError();
-    widget.current = {
-      api,
-      id: api.render(container.current, {
+    if (!node || !ready || !api) return;
+    let id: string | undefined;
+    let compact: boolean | undefined;
+    function render(element: HTMLElement, turnstile: Api) {
+      const small = element.clientWidth < 300;
+      if (!element.clientWidth || compact === small) return;
+      compact = small;
+      if (id !== undefined) {
+        turnstile.remove(id);
+        onToken('');
+      }
+      id = turnstile.render(element, {
         sitekey: '0x4AAAAAAGmjI2Fyi1Hpc2a6',
         action,
-        size: 'flexible',
+        size: small ? 'compact' : 'flexible',
         appearance: 'interaction-only',
-        callback: (token) => {
+        callback: token => {
           setUnavailable(false);
           onToken(token);
         },
         'expired-callback': () => onToken(''),
-        'error-callback': reportError,
-      }),
+        'error-callback': () => {
+          onToken('');
+          setUnavailable(true);
+        },
+      });
+    }
+    render(node, api);
+    const observer = new ResizeObserver(() => render(node, api));
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      if (id !== undefined) api.remove(id);
     };
-  }
+  }, [action, onToken, ready]);
 
   return (
-    <div>
-      <Script id="enquiry-turnstile-script"
+    <div className="min-w-0">
+      {requested && <Script id="enquiry-turnstile-script"
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        strategy="afterInteractive" onReady={render} onError={reportError} />
+        strategy="afterInteractive" onReady={() => setReady(true)} onError={() => { onToken(''); setUnavailable(true); }} />}
       <div ref={container} />
       {unavailable && <p role="status" className="text-sm text-muted-foreground">
         The security check couldn’t load. Refresh the page or contact us directly.

@@ -1,6 +1,7 @@
 import type { Work } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import LineIcon from '@/components/blocks/LineIcon';
+import ProjectPreview from './ProjectPreview';
 import WorkPicture, { hasWorkImage } from './WorkPicture';
 
 const GROUPS = {
@@ -8,10 +9,10 @@ const GROUPS = {
   portfolio: { title: 'Our own projects', note: 'Demos and personal work, labelled as such. Never shown as client results.' },
 } as const;
 
-const isAd = (work: Work) => /(ad|ads|campaign)/i.test(`${work.title} ${work.description}`);
+const isAd = (work: Work) => /\b(ad|ads|campaign)\b/i.test(`${work.title} ${work.description}`);
 
 const hostOf = (link: string) => {
-  try { return new URL(link).host.replace(/^www./, ''); } catch { return ''; }
+  try { return new URL(link).host.replace(/^www\./, ''); } catch { return ''; }
 };
 
 function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: boolean; index: number }) {
@@ -41,6 +42,7 @@ function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: bool
         <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-text">{work.title}</Title>
         {work.client_name && <p className="mt-1 mono-label text-label text-muted">{work.client_name}</p>}
         {work.description && <p className="mt-3 max-w-[60ch] flex-1 body-3 text-muted">{work.description}</p>}
+        {client && host === 'reelsxpress.com' && <ProjectPreview />}
         {link && <p className="rule-dash mt-6 pt-3">{link}</p>}
       </article>
     );

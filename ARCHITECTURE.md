@@ -78,3 +78,30 @@ is a 404. No pair is marked yet.
 - d1/migrations: the D1 schema (0001) and the USD clinic packages (0002).
   supabase/migrations: the old Postgres record, removed 2026-12-03 (still in Git history).
 - scripts/supabase-export.sql + scripts/supabase-to-d1.mjs: the one-time data move.
+
+## Community preview (2026-12-12)
+
+The public /community page combines D1 practice briefs and six publisher feeds.
+RSS is revalidated on demand every 30 minutes. An open, visible feed refreshes
+on that interval. The Daily view covers 24 hours. Reading lists and preferences
+stay on the device. No paid feed or external scheduler is configured.
+
+Apply D1 migrations 0006 and 0007 in order before release. Only the isolated
+local preview was migrated. Never publish a local preview build.
+
+The /api/community endpoint validates numeric stroke data, checks the alias
+and note for spam, detects duplicate text and rendered sketches, and limits posts.
+Low-risk text can publish automatically. Optional OPENAI_API_KEY enables
+server-side text and PNG screening. Without the key, sketches remain private.
+Provider failures and flags go to review. The loopback preview skips Turnstile.
+Live deployment needs the existing Turnstile settings and rate limiter.
+The wall supports guest cookies. Optional GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+enable Google login with /api/community/account as the redirect path. Register
+the full callback URL on each origin. New signed-in posts earn points separately
+from guest activity. Sessions last 30 days. No Google email or token is stored.
+
+The /admin/community page uses Access checks on reads and writes. Admins can
+approve, hide, block, unblock, dismiss reports and award or remove badges.
+Blocking excludes all posts and points for that identity. Guest blocks are
+browser-specific and can be evaded by clearing cookies. Admin panels check
+counts every minute while visible. Notifications and the digest stay on-site.

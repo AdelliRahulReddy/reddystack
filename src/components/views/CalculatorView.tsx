@@ -13,8 +13,8 @@ import CalculatorSprintCard from '@/components/calculator/CalculatorSprintCard';
 import CalculatorSummaryBar from '@/components/calculator/CalculatorSummaryBar';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { fillAt } from '@/components/blocks/Scrap';
-import { Wordmark } from '@/components/site/Wordmark';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
+
 
 type Props = {
   bundles: Bundle[];
@@ -43,10 +43,14 @@ export default function CalculatorView({ bundles, services, options, settings, i
   );
   const totals = useMemo(() => computeQuoteTotals(items), [items]);
 
+  const adsId = services.find(service => service.slug === 'meta-ads')?.id;
+  const hasAds = adsId && selectedServices.includes(adsId);
+
   const toggleService = (id: string) => {
     const next = toggle(selectedServices, id);
     setSelectedServices(next);
     if (!next.includes(id)) {
+      if (id === adsId) setAdSpend(0);
       const tied = options.filter((o) => o.service_id === id).map((o) => o.id);
       setSelectedOptions((opts) => opts.filter((o) => !tied.includes(o)));
     }
@@ -67,32 +71,27 @@ export default function CalculatorView({ bundles, services, options, settings, i
           {services.map((service) => {
             const on = selectedServices.includes(service.id);
             const serviceOptions = options.filter((o) => o.service_id === service.id);
-            const f = fillAt(services.indexOf(service));
             return (
               <article
                 key={service.id}
                 id={`pick-${service.slug}`}
-                className="scroll-mt-[calc(var(--header-h)+16px)] bg-surface p-6 shadow-card transition-[background-color,border-color] sm:p-8"
-                style={{ borderTop: `4px solid ${f.bg}`, background: on ? f.tint : undefined }}
+                className="bento-surface rounded-3xl border border-white/10 bg-surface scroll-mt-[calc(var(--header-h)+16px)] px-4 sm:px-5"
+                style={{ borderColor: on ? '#aaa' : undefined }}
               >
-                <button type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className="flex w-full items-start gap-4 text-left">
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      'grid size-7 flex-none place-items-center border-2 border-text text-sm font-bold leading-none transition-colors',
-                      on ? 'bg-yellow text-text' : 'bg-surface text-transparent',
-                    )}
-                  >
-                    ✓
-                  </span>
+                <button type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className="flex w-full items-center justify-between gap-3 pt-4 pb-1 text-left">
                   <span>
-                    <span className="font-display text-2xl font-bold leading-tight tracking-[-0.02em]">{service.name}</span>
-                    <span className="mt-1 block text-muted-foreground">{service.description}</span>
+                    <span className="block text-base font-semibold sm:text-lg">{service.name}</span>
+                    <span className="block text-sm tabular-nums text-muted">{formatInr(service.base_price)} {service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
+                  </span>
+                  <span className={cn('shrink-0 rounded-full border border-white/20 px-3 py-2 text-xs font-semibold', on && 'bg-white text-black')}>
+                    {on ? '✓ Selected' : '+ Add'}
                   </span>
                 </button>
-                <div className="mt-6">
-                  <ServiceCardFacts service={service} />
-                </div>
+                <details className="pb-2 text-sm">
+                  <summary className="cursor-pointer py-2 text-muted hover:text-text">Service details</summary>
+                  <p className="text-muted">{service.description}</p>
+                  <ServiceCardFacts service={service} showPrice={false} />
+                </details>
                 {serviceOptions.length > 0 && on && (
                   <div className="rule-dash mt-6 grid gap-2 pt-6">
                     {serviceOptions.map((option) => {
@@ -132,41 +131,50 @@ export default function CalculatorView({ bundles, services, options, settings, i
         </div>
 
         <aside id="calc-quote" className="h-fit scroll-mt-[calc(var(--header-h)+16px)] min-[961px]:sticky min-[961px]:top-[calc(var(--header-h)+24px)]">
-          <div className="relative -rotate-1 bg-surface p-6 pt-8 shadow-[0_16px_34px_rgb(0_0_0/0.14)] sm:p-8 sm:pt-9">
-            <span aria-hidden="true" className="tape tape-green -top-2.5 left-1/2 -ml-10 w-20" />
-            <p className="text-center text-xl"><Wordmark /></p>
-            <h2 className="mt-1 text-center mono-label text-label text-muted">Your quote, prices in INR</h2>
-            {items.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>}
-            <dl className="rule-dash mt-5 grid gap-3 pt-5 font-mono text-xs uppercase tracking-[0.04em]">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted-foreground">One time</dt>
-                <dd className="text-base font-bold">{formatInr(totals.total_one_time)}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-muted-foreground">Monthly</dt>
-                <dd className="text-base font-bold">{formatInr(totals.total_monthly)}</dd>
-              </div>
-            </dl>
+          <div className="bento-surface rounded-3xl border border-white/10 bg-surface p-4 sm:p-7">
+            <h2 className="text-xl font-semibold">Your estimate</h2>
+            {items.length === 0 && <p className="mt-3 text-sm text-muted">Choose a service with + Add to see your total here.</p>}
+            {items.length > 0 && (
+              <>
+                <p className="mt-2 text-sm text-muted-foreground">{items.map((i) => i.name).join(', ')}</p>
+                <dl aria-live="polite" className="rule-dash mt-5 grid gap-3 pt-5 font-mono text-xs uppercase tracking-[0.04em]">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">One time</dt>
+                    <dd key={totals.total_one_time} className="quote-value text-base font-bold">{formatInr(totals.total_one_time)}</dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <dt className="text-muted-foreground">Monthly</dt>
+                    <dd key={totals.total_monthly} className="quote-value text-base font-bold">{formatInr(totals.total_monthly)}</dd>
+                  </div>
+                </dl>
 
-            <div className="rule-dash mt-6 pt-6">
-              <Label htmlFor="calc-adspend">Monthly ad spend you plan to run (optional)</Label>
-              <Input
-                id="calc-adspend"
-                type="number"
-                min={0}
-                step={500}
-                inputMode="numeric"
-                value={adSpend || ''}
-                onChange={(e) => setAdSpend(Number(e.target.value) || 0)}
-              />
-              <p className="pt-2 text-xs text-faint">{AD_SPEND_HINT}</p>
-            </div>
+                {hasAds && <div className="rule-dash mt-6 pt-6">
+                  <Label htmlFor="calc-adspend">Monthly ad budget (optional)</Label>
+                  <Input
+                    id="calc-adspend"
+                    type="number"
+                    min={0}
+                    step={500}
+                    inputMode="numeric"
+                    value={adSpend || ''}
+                    onChange={(e) => setAdSpend(Number(e.target.value) || 0)}
+                  />
+                  <p className="pt-2 text-xs text-faint">{AD_SPEND_HINT}</p>
+                </div>}
 
-            <CalculatorQuoteForm selection={selection} hasItems={items.length > 0} adSpend={adSpend} whatsappNumber={settings.whatsapp_number} />
+                <a className="mt-4 flex min-h-11 items-center justify-center rounded-full border border-white/20 text-sm"
+                  href={buildWhatsAppLink(settings.whatsapp_number, `Please send me a plan for ${items.map(item => item.name).join(', ')}. One time ${formatInr(totals.total_one_time)}, monthly ${formatInr(totals.total_monthly)}. Ad spend separate.`)}
+                  target="_blank" rel="noreferrer">Discuss this quote on WhatsApp ↗</a>
+                <details className="mt-3">
+                  <summary className="cursor-pointer py-3 text-center text-sm text-muted hover:text-text">Save this quote</summary>
+                  <CalculatorQuoteForm selection={selection} hasItems adSpend={adSpend} whatsappNumber={settings.whatsapp_number} />
+                </details>
+              </>
+            )}
           </div>
         </aside>
       </div>
-      <CalculatorSummaryBar totals={totals} count={items.length} />
+      {items.length > 0 && <CalculatorSummaryBar totals={totals} count={items.length} />}
     </section>
   );
 }

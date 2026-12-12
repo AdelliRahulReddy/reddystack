@@ -39,9 +39,8 @@ const schema = yup
 
 const MESSAGE_MAX = 4000;
 
-// Zigzag sticker choices (design B): paper grey off, accent fill on, ink text on both.
 const chip =
-  'zig min-h-11 px-6 py-2 mono-label text-xs normal-case tracking-normal text-text transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'min-h-11 cursor-pointer rounded-full border border-white/15 bg-surface-2 px-4 py-2 text-sm font-medium text-text transition-colors hover:border-white/50 aria-pressed:bg-action aria-pressed:text-action-ink';
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return <p id={id} role="alert" className="min-h-5 pt-2 text-xs text-coral">{message}</p>;
@@ -56,6 +55,7 @@ type Props = {
 };
 
 export default function ContactForm({ choices, initialService, sourcePage, whatsappNumber, initialMessage = '' }: Props) {
+  const interactive = useSyncExternalStore(noop, () => true, () => false);
   const honeypot = useRef<HTMLInputElement>(null);
   const [services, setServices] = useState<string[]>(() => {
     const match = choices.find((c) => c.slug === initialService);
@@ -148,6 +148,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
           </div>
         ) : (
           <form
+            aria-busy={!interactive || submitting}
             noValidate
             onSubmit={(event) => { void handleSubmit(onSubmit)(event); }}
             className="grid gap-10"
@@ -192,9 +193,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                       <button
                         key={c.slug}
                         type="button"
+                        disabled={!interactive}
                         aria-pressed={on}
                         onClick={() => toggleService(c.title)}
-                        className={cn(chip, on ? 'bg-yellow' : 'bg-surface-2 hover:bg-sand')}
+                        className={chip}
                       >
                         {c.title}
                       </button>
@@ -233,9 +235,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
                     <button
                       key={o.id}
                       type="button"
+                      disabled={!interactive}
                       aria-pressed={on}
                       onClick={() => setBudget(on ? null : o.title)}
-                      className={cn(chip, on ? 'bg-green' : 'bg-surface-2 hover:bg-sand')}
+                      className={chip}
                     >
                       {o.title}
                     </button>

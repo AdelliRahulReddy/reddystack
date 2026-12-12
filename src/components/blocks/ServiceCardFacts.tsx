@@ -9,13 +9,13 @@ import { formatInr } from '@/lib/money';
  * (each a single TEXT line) and delivery time. Used by the services cards and
  * the calculator so both read the same DB row the same way.
  */
-export default function ServiceCardFacts({ service }: { service: Service }) {
+export default function ServiceCardFacts({ service, showPrice = true }: { service: Service; showPrice?: boolean }) {
   return (
     <>
-      <p className="flex items-baseline gap-2">
+      {showPrice && <p className="flex items-baseline gap-2">
         <span className="font-display text-4xl font-bold leading-none tracking-[-0.02em] tabular-nums text-text">{formatInr(service.base_price)}</span>
         <span className="mono-label text-label text-muted">{service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
-      </p>
+      </p>}
 
       {(service.includes || service.excludes) && (
         <ul className="mt-4 grid gap-2 text-sm">

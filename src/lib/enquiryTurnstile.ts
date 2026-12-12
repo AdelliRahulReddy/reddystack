@@ -5,8 +5,15 @@ export async function verifyEnquiryTurnstile(
   token: unknown, action: unknown, hostname: string,
   config: { secret: string; hostnames: string }, send: typeof fetch = fetch,
 ): Promise<boolean> {
+  if (typeof action !== 'string' || !actions.has(action)) return false;
+  return verifyChallenge(token, action, hostname, config, send);
+}
+
+export async function verifyChallenge(
+  token: unknown, action: string, hostname: string,
+  config: { secret: string; hostnames: string }, send: typeof fetch = fetch,
+): Promise<boolean> {
   if (!config.secret || !hostname || !config.hostnames.split(',').map((host) => host.trim()).includes(hostname)
-    || typeof action !== 'string' || !actions.has(action)
     || typeof token !== 'string' || !token || token.length > 2048) return false;
 
   try {

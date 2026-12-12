@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 
 import AdminLogout from '@/components/admin/AdminLogout';
+import WallAlerts from '@/components/admin/WallAlerts';
 import AdminNav from '@/components/admin/AdminNav';
 import { getAdminEmail } from '@/lib/admin';
 
@@ -41,7 +42,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-[1120px] px-5 py-8">{children}</main>
+      <main className="mx-auto max-w-[1120px] px-5 py-8"><WallAlerts />{children}</main>
     </div>
   );
 }

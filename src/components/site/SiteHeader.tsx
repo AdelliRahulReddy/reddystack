@@ -8,7 +8,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTri
 import { useSettings } from '@/lib/useSettings';
 import { cn } from '@/lib/utils';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { enquireAction, isActivePath, primaryNav } from './navigation';
+import { enquireAction, hubHref, isActivePath, primaryNav } from './navigation';
 import { BrandSymbol } from './BrandSymbol';
 import { Wordmark } from './Wordmark';
 
@@ -41,6 +41,7 @@ const mobileMenuLinks = [
   { title: 'Calculator', href: '/calculator' },
   { title: 'Process', href: '/process' },
   { title: 'FAQ', href: '/faq' },
+  { title: 'Community', href: '/community' },
   { title: 'Contact', href: '/contact' },
 ] as const;
 
@@ -48,23 +49,24 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const settings = useSettings();
   const [open, setOpen] = useState(false);
+  const [paused, setPaused] = useState(false);
   const step = 35;
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0b]/90 backdrop-blur-md">
-      <div className="site-wrap flex min-h-[64px] items-center justify-between gap-4">
+    <header className="studio-header sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0b]/90 backdrop-blur-md">
+      <div className="site-wrap flex min-h-16 lg:min-h-20 items-center justify-between gap-4">
         <Mark />
-        <nav aria-label="Main" className="hidden items-center gap-6 min-[1024px]:flex">
+        {pathname !== '/community' && <nav aria-label="Main" className="hidden items-center gap-7 xl:gap-12 min-[1024px]:flex">
           {primaryNav.filter((l) => l.href !== enquireAction.href).map((l) => {
             const active = isActivePath(pathname, l.href);
             return (
               <Link
                 key={l.href}
-                href={l.href}
+                href={hubHref(pathname, l.href)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-10 items-center text-sm transition-colors',
+                  'inline-flex min-h-10 items-center text-sm xl:text-base transition-colors',
                   active ? 'font-semibold text-white' : 'font-medium text-white/55 hover:text-white',
                 )}
               >
@@ -72,20 +74,27 @@ export default function SiteHeader() {
               </Link>
             );
           })}
-        </nav>
+        </nav>}
         <div className="flex items-center gap-2">
-          <Link href={enquireAction.href} className={freePlan}>
+          <button type="button" className="motion-toggle grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-white/75 hover:text-white motion-reduce:hidden"
+            aria-label={paused ? 'Resume animations' : 'Pause animations'} title={paused ? 'Resume animations' : 'Pause animations'}
+            data-paused={paused} onClick={() => setPaused(value => !value)}>
+            <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+              <path d={paused ? 'M4 2L14 8L4 14Z' : 'M4 2H6.5V14H4ZM9.5 2H12V14H9.5Z'} />
+            </svg>
+          </button>
+          {pathname === '/community' ? <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-text">&larr; Studio</Link> : <Link href={hubHref(pathname, enquireAction.href)} className={freePlan}>
             Free plan
-          </Link>
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger aria-label="Open menu" className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-surface text-text min-[1024px]:hidden">
+          </Link>}
+          {pathname !== '/community' && <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger aria-label="Open menu" className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-surface text-text min-[1024px]:hidden">
               <ToggleLines />
             </SheetTrigger>
             <SheetContent side="top" showCloseButton={false} className="site-theme inset-0 h-dvh max-h-dvh gap-0 overflow-y-auto border-0 bg-[#0a0a0b]" style={{ padding: 0 }}>
               <div className="flex h-full w-full flex-col bg-[#0a0a0b]">
                 <div className="site-wrap flex min-h-[68px] w-full items-center justify-between border-b border-white/[0.08]">
                   <SheetClose asChild><Mark /></SheetClose>
-                  <SheetClose aria-label="Close menu" className="inline-flex size-10 items-center justify-center rounded-full border border-white/15 bg-surface text-text">
+                  <SheetClose aria-label="Close menu" className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-surface text-text">
                     <ToggleLines open />
                   </SheetClose>
                 </div>
@@ -102,7 +111,7 @@ export default function SiteHeader() {
                     return (
                       <SheetClose asChild key={l.href}>
                         <Link
-                          href={l.href}
+                          href={hubHref(pathname, l.href)}
                           aria-current={active ? 'page' : undefined}
                           style={{ animationDelay: `${i * step}ms` }}
                           className={cn(
@@ -120,7 +129,7 @@ export default function SiteHeader() {
                 </nav>
                 <div className="mx-auto mt-auto grid w-full max-w-[420px] gap-3 px-5 pb-28 min-[961px]:pb-8">
                   <SheetClose asChild>
-                    <Link href={enquireAction.href} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-semibold text-action-ink">
+                    <Link href={hubHref(pathname, enquireAction.href)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-semibold text-action-ink">
                       Get my free plan <span aria-hidden="true">↗</span>
                     </Link>
                   </SheetClose>
@@ -130,7 +139,7 @@ export default function SiteHeader() {
                 </div>
               </div>
             </SheetContent>
-          </Sheet>
+          </Sheet>}
         </div>
       </div>
     </header>

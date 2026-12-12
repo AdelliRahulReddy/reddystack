@@ -3,81 +3,68 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-import { Wordmark } from '@/components/site/Wordmark';
+import { formatInr } from '@/lib/money';
+import { buildWhatsAppLink } from '@/lib/whatsapp';
 
-export type BillItem = { id: string; name: string; price: number; monthly: boolean };
+export type BillItem = { id: string; name: string; price: number; monthly: boolean; includes: string; cta?: string };
 
-// Sticker fills with the text colour that passes 4.5:1 on each (design B).
-const FILLS = [
-  ['#F2C230', '#141414'],
-  ['#1FA76A', '#141414'],
-  ['#F2508F', '#141414'],
-  ['#2D5BE3', '#FFFFFF'],
-];
-const TILTS = ['-2deg', '1deg', '-1deg', '2deg'];
+type Props = { items: BillItem[]; source: string; currencyPrefix?: string; whatsappNumber: string };
 
-const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
-
-/**
- * "Build your bill" (India page): tap a service sticker and the receipt adds
- * it, with one time and monthly totals kept apart. Prices come from the
- * services table. Automation is free with a website; bigger ones are quoted.
- * Without JavaScript the stickers and receipt still show the starting choice.
- */
-export default function BillBuilder({ items, source }: { items: BillItem[]; source: string }) {
-  const [on, setOn] = useState<Record<string, boolean>>(() => Object.fromEntries(items.map((it, i) => [it.id, i === 1 || i === 3])));
-  const chosen = items.filter((it) => on[it.id]);
-  const total = (monthly: boolean) => chosen.filter((it) => it.monthly === monthly).reduce((sum, it) => sum + it.price, 0);
-  const label = (it: BillItem) => `${inr(it.price)}${it.monthly ? ' a month' : ''}`;
+export default function BillBuilder({ items, source, currencyPrefix, whatsappNumber }: Props) {
+  const [selected, setSelected] = useState<string[]>(['landing-page-basic']);
+  const chosen = items.filter(item => selected.includes(item.id));
+  const format = (value: number) => currencyPrefix ? currencyPrefix + value.toLocaleString('en-US') : formatInr(value);
+  const total = (monthly: boolean) => format(chosen.reduce((sum, item) =>
+    item.monthly === monthly ? sum + item.price : sum, 0));
+  const brief = chosen.length
+    ? `Please send me a plan for ${chosen.map(item => item.name).join(', ')}. One time ${total(false)}, monthly ${total(true)}. Ad spend separate.`
+    : 'Please help me choose a service for my business.';
+  const contact = `/contact?source=${source}&brief=${encodeURIComponent(brief)}${chosen.length === 1 && chosen[0].cta ? `&service=${chosen[0].id}` : ''}`;
 
   return (
-    <div className="flex flex-wrap items-start justify-center gap-14">
-      <div className="flex max-w-[520px] flex-[1_1_380px] flex-col items-start gap-3.5">
-        {items.map((it, i) => {
-          const pressed = !!on[it.id];
-          const [bg, fg] = FILLS[i % FILLS.length];
+    <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-3">
+        {items.map(item => {
+          const on = selected.includes(item.id);
           return (
-            <button
-              key={it.id}
-              type="button"
-              aria-pressed={pressed}
-              onClick={() => setOn((s) => ({ ...s, [it.id]: !s[it.id] }))}
-              className="zig lift flex min-h-14 cursor-pointer flex-wrap items-center gap-x-3.5 gap-y-1 px-8 py-4 text-left text-lg font-bold sm:text-xl"
-              style={{ background: pressed ? bg : '#EDEAE3', color: pressed ? fg : '#141414', rotate: TILTS[i % TILTS.length] }}
-            >
-              <span aria-hidden="true" className="grid size-5 place-items-center border-2 border-current text-sm">{pressed ? '✓' : ''}</span>
-              {it.name}
-              <span className="mono-label text-xs">{label(it)}</span>
-            </button>
+            <div key={item.id} className="card-soft overflow-hidden has-[button[aria-pressed=true]]:border-white/50">
+              <button type="button" aria-pressed={on}
+                onClick={() => setSelected(prev => prev.includes(item.id) ? prev.filter(id => id !== item.id) : [...prev, item.id])}
+                className="flex min-h-20 w-full cursor-pointer items-center gap-3 p-4 text-left sm:p-5">
+                <span aria-hidden="true" className={`grid size-6 flex-none place-items-center rounded-full border border-white/30 ${on ? 'bg-white text-black' : ''}`}>{on ? '✓' : '+'}</span>
+                <span className="flex flex-1 flex-wrap items-center justify-between gap-2">
+                  <span className="font-semibold">{item.name}</span>
+                  <span className="text-sm font-medium tabular-nums text-text">{format(item.price)} {item.monthly ? '/ month' : 'once'}</span>
+                </span>
+              </button>
+              {item.includes && <details className="px-5 pb-3 text-sm text-muted">
+                <summary className="cursor-pointer py-2">What’s included</summary>
+                <p className="whitespace-pre-line py-2">{item.includes}</p>
+                {item.cta && <Link href={`/contact?source=${source}&service=${item.id}`} className="inline-flex min-h-11 items-center text-text underline underline-offset-4">{item.cta} ↗</Link>}
+              </details>}
+            </div>
           );
         })}
-        <p className="mt-2 font-mono text-label leading-relaxed text-muted">
-          Meta ad spend is paid to Meta, never part of our fee. Basic WhatsApp, call and form alerts are free with every website; bigger automations get a fixed quote.
-        </p>
       </div>
-
-      <div className="relative w-full max-w-[340px] flex-[0_1_340px] -rotate-[1.5deg] bg-surface px-6 pb-6 pt-7 shadow-[0_16px_34px_rgb(0_0_0/0.14)]">
-        <span aria-hidden="true" className="tape tape-green -top-2.5 left-1/2 -ml-10 w-20" />
-        <p className="text-center text-xl"><Wordmark /></p>
-        <p className="mt-1 text-center mono-label text-micro font-normal text-muted">your bill, prices in INR</p>
-        <div className="rule-dash my-4" />
-        <ul aria-live="polite">
-          {chosen.map((it) => (
-            <li key={it.id} className="flex justify-between gap-4 py-1.5 font-mono text-xs uppercase tracking-[0.04em]">
-              <span>{it.name}</span><span className="font-bold">{label(it)}</span>
-            </li>
+      <aside className="bento-surface rounded-3xl border border-white/10 bg-surface p-5 sm:p-7 md:sticky md:top-24">
+        <h3 className="text-xl font-semibold">Your estimate</h3>
+        <p className="mt-2 text-sm text-muted">{chosen.map(item => item.name).join(' + ') || 'Choose a service to get started.'}</p>
+        <dl aria-live="polite" aria-atomic="true" className="my-5 grid gap-3 border-y border-dashed border-white/20 py-5">
+          {[false, true].map(monthly => (
+            <div key={String(monthly)} className="flex flex-wrap items-center justify-between gap-2">
+              <dt className="text-sm text-muted">{monthly ? 'Every month' : 'One time'}</dt>
+              <dd key={total(monthly)} className="quote-value text-2xl font-semibold tabular-nums">{total(monthly)}</dd>
+            </div>
           ))}
-          {chosen.length === 0 && <li className="hand py-2.5 text-center text-lg text-muted">tap a sticker to add it</li>}
-        </ul>
-        <div className="rule-dash my-4" />
-        {[['One time', inr(total(false))], ['Every month', inr(total(true))], ['Hidden fees', '₹0']].map(([k, v]) => (
-          <p key={k} className="flex justify-between py-1 font-mono text-xs uppercase tracking-[0.04em]"><span>{k}</span><span className="font-bold">{v}</span></p>
-        ))}
-        <Link href={`/contact?source=${source}`} className="btn mt-5 flex min-h-12 items-center justify-center gap-3 bg-action mono-label text-xs text-action-ink">
-          Send me this as a plan <span aria-hidden="true">↗</span>
+        </dl>
+        <p className="text-sm leading-relaxed text-muted">{selected.includes('meta-ads') ? 'Ad spend is separate and paid directly to Meta.' : 'This is an estimate. You can change your selection at any time.'}</p>
+        <Link href={contact} prefetch={false} className="btn mt-5 flex min-h-12 items-center justify-center bg-action text-sm text-action-ink">
+          {chosen.length ? 'Get this plan' : 'Help me choose'} ↗
         </Link>
-        <p aria-hidden="true" className="hand mt-3 text-center text-lg">thank you, come again ♥</p>
-      </div>
+        <a href={buildWhatsAppLink(whatsappNumber, brief)} target="_blank" rel="noreferrer" className="mt-2 flex min-h-11 items-center justify-center rounded-full border border-white/20 text-sm">
+          Ask Rahul on WhatsApp ↗
+        </a>
+      </aside>
     </div>
   );
 }

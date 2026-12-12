@@ -7,7 +7,7 @@ import SiteFooter from './SiteFooter';
 import SiteHeader from './SiteHeader';
 import WhatsAppButton from './WhatsAppButton';
 
-/** Site frame for every public page: the paper sheet (header, page, footer) on the desk, and the contact bar or button. */
+/** Shared public navigation, content, motion and contact controls. */
 export default function SiteChrome({ children }: { children: ReactNode }) {
   return (
     <div className="site-theme">
@@ -17,7 +17,6 @@ export default function SiteChrome({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      {/* Design B: every page is one paper sheet on the grid desk. */}
       <div className="sheet">
         <SiteHeader />
         <main id="main">{children}</main>

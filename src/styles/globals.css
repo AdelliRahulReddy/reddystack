@@ -1,11 +1,8 @@
-/* ReddyStack design system.
-   Public site (branch design-aashuu-bento): dark monochrome bento inspired by
-   aashuu.me — near-black canvas #0a0a0b, card surface #121214, elevated #1a1a1e,
-   crisp white #f5f5f7, muted #a1a1aa, hairline specular borders, Inter + script
-   accents. `/admin` keeps its own values. */
+/* Public bento theme uses monochrome surfaces. Admin keeps its own tokens. */
 
-@import 'tailwindcss';
+@import 'tailwindcss' source('../');
 @import 'tw-animate-css';
+@import './studio.css';
 
 /* Only /admin is separate; the public site uses `.site-theme`. */
 @custom-variant dark (&:where(html:not(:has(.site-theme)), html:not(:has(.site-theme)) *));
@@ -149,36 +146,12 @@
   color-scheme: dark;
 }
 
-.band-dark {
-  --color-ground: #0a0a0b;
-  --color-surface: #121214;
-  --color-surface-2: #1a1a1e;
-  --color-text: #f5f5f7;
-  --color-muted: #a1a1aa;
-  --color-action: #f5f5f7;
-  --color-action-hover: #ffffff;
-  --color-action-ink: #0a0a0b;
-  --color-action-text: #f5f5f7;
-  --color-highlight: #ffffff;
-  --color-edge: rgb(255 255 255 / 0.1);
-}
-.band-brand,
-.band-light,
-.band-lime {
+.band-dark { --color-ground: #0a0a0b; }
+.band-brand, .band-light, .band-lime {
   --color-ground: #121214;
   --color-surface: #18181c;
   --color-surface-2: #202026;
-  --color-text: #f5f5f7;
-  --color-muted: #a1a1aa;
-  --color-action: #f5f5f7;
-  --color-action-hover: #ffffff;
-  --color-action-ink: #0a0a0b;
-  --color-action-text: #f5f5f7;
-  --color-highlight: #ffffff;
-  --color-edge: rgb(255 255 255 / 0.12);
-  --ring: #f5f5f7;
 }
-.band-dark { --ring: var(--color-highlight); }
 
 @layer components {
   .band-dark, .band-brand, .band-lime, .band-light {
@@ -246,7 +219,7 @@
   --color-sky: #171a22;
   --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --container-site: 1120px;
-  --ring: #f5f5f7;
+  --ring: var(--color-highlight);
   --radius-card: 16px;
   --radius-panel: 24px;
   --site-radius-sm: 10px;
@@ -353,7 +326,7 @@
     border-radius: 6px;
   }
   ::selection { background: var(--color-lime); color: var(--color-lime-ink); }
-  .site-theme ::selection { background: #f5f5f7; color: #0a0a0b; }
+  .site-theme ::selection { background: var(--color-highlight); color: #0a0a0b; }
 }
 
 @layer components {
@@ -389,7 +362,7 @@
     gap: 6px;
     border-radius: 9999px;
     border: 1px solid rgb(255 255 255 / 0.14);
-    background: #161619;
+    background: var(--color-surface);
     color: var(--color-muted);
     padding: 4px 12px;
     font-family: var(--font-mono);
@@ -405,7 +378,7 @@
     gap: 6px;
     border-radius: 9999px;
     border: 1px solid rgb(255 255 255 / 0.14);
-    background: #161619;
+    background: var(--color-surface);
     color: var(--color-muted);
     padding: 4px 12px;
     font-family: var(--font-mono);
@@ -423,7 +396,7 @@
     height: 44px;
     border-radius: 9999px;
     border: 1px solid rgb(255 255 255 / 0.14);
-    background: #1a1a1e;
+    background: var(--color-surface-2);
     color: var(--color-text);
   }
   .mono-label {
@@ -444,7 +417,7 @@
   .rule-soft { border-top: 1px solid rgb(255 255 255 / 0.08); }
   .tilt-l, .tilt-r { rotate: 0deg; }
   .stack-mark { display: inline-block; line-height: 1; font-style: normal; color: var(--color-muted); padding: 0 0.04em; }
-  .btn-ic { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 9999px; background: #0a0a0b; color: #f5f5f7; transition: rotate 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .btn-ic { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 9999px; background: #0a0a0b; color: var(--color-text); transition: rotate 200ms cubic-bezier(0.23, 1, 0.32, 1); }
   .btn:has(.faq-plus):hover .btn-ic, .btn:has(.faq-plus):focus-visible .btn-ic { rotate: 0deg; }
   .btn:hover .btn-ic, .btn:focus-visible .btn-ic { rotate: 45deg; }
   .eyebrow {
@@ -478,15 +451,6 @@
   .prose-studio > section:first-child > h2:first-child { margin-top: 0; }
 }
 
-.reveal-on .site-theme .section > .site-wrap > * {
-  transition: transform 420ms var(--ease-studio);
-}
-.reveal-on .site-theme .section > .site-wrap > *:not(.is-revealed) {
-  transform: translateY(10px);
-}
-.reveal-on .site-theme .rvt { transition: transform 420ms var(--ease-studio); }
-.reveal-on .site-theme .rvt:not(.is-revealed) { transform: translateY(12px); }
-
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .bob { animation: rs-pop 600ms var(--ease-studio) both; }
@@ -508,11 +472,11 @@
     animation: rs-border-sweep 3.2s linear infinite;
   }
   .shimmer-chip {
-    background: linear-gradient(110deg, #a1a1aa 35%, #ffffff 50%, #a1a1aa 65%);
+    background: linear-gradient(110deg, var(--color-muted) 35%, var(--color-highlight) 50%, var(--color-muted) 65%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
-    color: #f5f5f7;
+    color: var(--color-text);
     -webkit-text-fill-color: transparent;
     animation: rs-shimmer 3.2s linear infinite;
   }
@@ -521,6 +485,30 @@
 }
 .bento-surface {
   background-image: radial-gradient(520px circle at 12% 0%, rgb(255 255 255 / 0.045), transparent 58%);
+}
+
+/* Keep the wider profile, header and service grid aligned on both homepages. */
+.site-theme:has(#home-title) {
+  --container-site: 1216px;
+  --gutter: clamp(1rem, 5vw, 2rem);
+  --color-surface: #141414;
+  --color-surface-2: #242424;
+  --color-muted: #adadaf;
+}
+.site-theme:has(#home-title) .bento-surface {
+  background-image: linear-gradient(130deg, #232323, #181818 58%, #121212);
+  border-color: rgb(255 255 255 / 0.055);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.025);
+}
+.hero-links > a {
+  background: linear-gradient(125deg, #242424, #141414);
+  outline: 1px dashed rgb(255 255 255 / 0.24);
+  outline-offset: -6px;
+}
+.hero-links > a:focus-visible { outline: 2px solid var(--color-highlight); outline-offset: 3px; }
+.hero-links > a > svg { width: 1.1em; height: 1.1em; }
+@media (max-width: 379px) {
+  .hero-links > a > svg { display: none; }
 }
 .marq { display: flex; width: max-content; }
 .marq-mask {
@@ -578,12 +566,12 @@
   .wa-hello { animation: rs-pop 400ms var(--ease-studio) both; transform-origin: bottom right; }
 }
 
-/* Shared form controls on the public site: dark monochrome bento inputs. */
+/* Shared form controls on the public site: dark bento inputs. */
 .site-theme [data-slot=label] { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .site-theme [data-slot=input] { border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.14); background: #18181c; color: var(--color-text); padding: 10px 14px; box-shadow: none; font-size: var(--text-base); }
 .site-theme [data-slot=textarea] { border-radius: 12px; border: 1px solid rgb(255 255 255 / 0.14); background: #18181c; color: var(--color-text); padding: 10px 14px; box-shadow: none; }
 .site-theme [data-slot=input]:hover, .site-theme [data-slot=textarea]:hover { border-color: rgb(255 255 255 / 0.28); }
-.site-theme [data-slot=input]:focus-visible, .site-theme [data-slot=textarea]:focus-visible { border-color: #f5f5f7; box-shadow: 0 0 0 1px #f5f5f7; }
-.site-theme [data-slot=input][aria-invalid=true], .site-theme [data-slot=textarea][aria-invalid=true] { border-color: #ff6b6b; }
-.site-theme [data-slot=input]::placeholder, .site-theme [data-slot=textarea]::placeholder { color: #71717a; }
+.site-theme [data-slot=input]:focus-visible, .site-theme [data-slot=textarea]:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 1px var(--ring); }
+.site-theme [data-slot=input][aria-invalid=true], .site-theme [data-slot=textarea][aria-invalid=true] { border-color: var(--color-danger); }
+.site-theme [data-slot=input]::placeholder, .site-theme [data-slot=textarea]::placeholder { color: #ac9fa9; }
 .site-theme button[data-slot=button], .site-theme a[data-slot=button] { border-radius: 9999px; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.02em; }

@@ -34,12 +34,7 @@ const CalculatorPage = async ({ searchParams }: { searchParams: Promise<Record<s
       <PageHero
         title="Work out your price"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Calculator' }]}
-        intro={
-          <>
-            Tick the main offer, or just the services you need. One time and monthly totals are shown separately, and ad
-            spend is always separate, <strong>paid directly to Meta, not to us</strong>.
-          </>
-        }
+        intro="Select services to see one-time and monthly costs in rupees. No contact details needed to calculate."
       />
       {services && options && settings ? (
         <CalculatorView bundles={(bundles ?? []).map((b) => ({ ...b, name: planLabel }))} services={services} options={options} settings={settings} initialPick={initialPick} />

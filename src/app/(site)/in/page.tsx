@@ -42,7 +42,7 @@ const IndiaHome = async () => {
   // Same list HomeView shows on /in: database answers, else the approved defaults.
   const faqItems = faqs && faqs.length > 0 ? faqs : defaultFaqs;
   const homeFaqSchema = buildFAQPageSchema(
-    faqItems.map((faq) => ({ question: faq.question, answer: faq.answer })),
+    faqItems.slice(0, 4).map((faq) => ({ question: faq.question, answer: faq.answer })),
     '/in',
   );
 

@@ -10,17 +10,17 @@ export default function CalculatorSummaryBar({ totals, count }: { totals: QuoteT
   return (
     <div className="fixed inset-x-0 bottom-0 z-[95] border-t-2 border-text bg-surface pb-[env(safe-area-inset-bottom,0px)] min-[961px]:hidden">
       <div className="site-wrap flex items-center justify-between gap-4 py-3">
-        <dl className="grid grid-cols-2 gap-x-6 text-xs text-muted-foreground" aria-live="polite">
+        <dl className="grid grid-cols-2 gap-x-3 text-xs text-muted-foreground" aria-live="polite">
           <div>
             <dt>One time</dt>
-            <dd className="font-display text-lg font-semibold text-ivory">{formatInr(totals.total_one_time)}</dd>
+            <dd className="font-display text-sm sm:text-lg font-semibold text-ivory">{formatInr(totals.total_one_time)}</dd>
           </div>
           <div>
             <dt>Monthly</dt>
-            <dd className="font-display text-lg font-semibold text-ivory">{formatInr(totals.total_monthly)}</dd>
+            <dd className="font-display text-sm sm:text-lg font-semibold text-ivory">{formatInr(totals.total_monthly)}</dd>
           </div>
         </dl>
-        <a href="#calc-quote" className="inline-flex min-h-11 items-center border-2 border-text bg-yellow px-6 mono-label text-xs text-text">
+        <a href="#calc-quote" className="inline-flex min-h-11 items-center rounded-full bg-action px-4 mono-label text-xs text-action-ink">
           {count > 0 ? `See quote (${count})` : 'See quote'}
         </a>
       </div>

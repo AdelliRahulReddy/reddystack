@@ -11,7 +11,7 @@ import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 const labelClass = 'block mono-label text-label text-muted';
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-white/14 bg-[#18181c] px-3.5 py-2.5 font-sans text-sm font-medium text-text outline-offset-2 transition-colors placeholder:text-[#71717a] focus-visible:border-white focus-visible:outline-none';
+  'mt-1.5 w-full rounded-xl border border-white/14 bg-[#18181c] px-3.5 py-2.5 font-sans text-base sm:text-sm font-medium text-text outline-offset-2 transition-colors placeholder:text-muted focus-visible:border-white focus-visible:outline-none';
 const submitClass =
   'btn mt-2 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-action px-4 py-2 text-sm font-semibold text-action-ink transition-[background-color,transform] duration-200 hover:bg-action-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
 const needs: [string, string, string][] = [
@@ -24,7 +24,7 @@ const needs: [string, string, string][] = [
 
 type Props = {
   whatsappNumber: string;
-  /** The page the form sits on ("/" or "/in"), so the enquiry records where it came from. */
+  emailFirst?: boolean;
   sourcePage: string;
 };
 
@@ -33,9 +33,12 @@ type Props = {
  * which validates, rate-limits and records the enquiry (and emails the owner
  * once email sending is configured in production). WhatsApp remains a one-tap option.
  */
-export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
+export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst = false }: Props) {
+  const international = sourcePage !== '/' && sourcePage !== '/in';
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [phoneTouched, setPhoneTouched] = useState(false);
+  const invalidPhone = phoneTouched && (!emailFirst || !!phone) && !/^\+?[0-9][0-9 -]{6,}$/.test(phone);
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
@@ -64,7 +67,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
           challengeToken: token,
           formAction: 'enquiry_home',
           name,
-          phone,
+          phone: phone || undefined,
           email,
           company,
           message: need ? `Interested in: ${need}\n${message}` : message,
@@ -88,6 +91,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
       setSent(true);
       setName('');
       setPhone('');
+      setPhoneTouched(false);
       setEmail('');
       setCompany('');
       setMessage('');
@@ -105,7 +109,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
     return (
       <div role="status" className="grid justify-items-center gap-3 py-9 text-center">
         <h3 className="font-display text-3xl font-bold tracking-[-0.02em] text-text">Thanks!</h3>
-        <p className="max-w-[34ch] text-sm text-muted">Rahul reads every enquiry himself and replies on WhatsApp or by phone.</p>
+        <p className="max-w-[34ch] text-sm text-muted">Rahul reads every enquiry himself and replies {emailFirst ? 'by email' : 'on WhatsApp or by phone'}.</p>
         <button type="button" onClick={() => setSent(false)} className="min-h-11 rounded-full border border-white/15 px-4 text-xs font-medium text-text hover:border-white/35">
           Send another enquiry
         </button>
@@ -114,34 +118,36 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-1 grid gap-4">
-      <div className="grid gap-4 min-[641px]:grid-cols-2">
+    <form onSubmit={onSubmit} className="mt-1 grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-name" className={labelClass}>Your name</label>
-          <input id="home-name" className={fieldClass} placeholder="Priya" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+          <input id="home-name" className={fieldClass} placeholder="Priya" maxLength={100} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </div>
         <div>
           <label htmlFor="home-company" className={labelClass}>Business name</label>
-          <input id="home-company" className={fieldClass} placeholder="Smile Dental" required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
+          <input id="home-company" className={fieldClass} placeholder="Smile Dental" maxLength={200} required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
         </div>
       </div>
-      <div className="grid gap-4 min-[641px]:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2">
         <div>
-          <label htmlFor="home-phone" className={labelClass}>Phone (WhatsApp)</label>
-          <input id="home-phone" className={fieldClass} placeholder="+91" type="tel" inputMode="tel" required pattern="\+?[0-9][0-9 \-]{6,}" title="A phone number, e.g. +91 98765 43210" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
+          <label htmlFor="home-phone" className={labelClass}>Phone {emailFirst ? '(optional)' : '(WhatsApp)'}</label>
+          <input id="home-phone" className={fieldClass} placeholder={international ? 'Include country code' : '+91'} type="tel" inputMode="tel" required={!emailFirst} pattern="\+?[0-9][0-9 \-]{6,}" title="Enter your phone number with country code" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel"
+            onBlur={() => setPhoneTouched(true)} aria-invalid={invalidPhone} aria-describedby={invalidPhone ? 'home-phone-hint' : undefined} />
+          {invalidPhone && <p id="home-phone-hint" className="mt-2 text-sm text-danger" role="status">Enter your number including the country code.</p>}
         </div>
         <div>
-          <label htmlFor="home-email" className={labelClass}>Email (optional)</label>
-          <input id="home-email" className={fieldClass} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+          <label htmlFor="home-email" className={labelClass}>Email{!emailFirst && ' (optional)'}</label>
+          <input id="home-email" className={fieldClass} type="email" required={emailFirst} value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
         </div>
       </div>
-      <fieldset>
+      <fieldset className="min-w-0">
         <legend className={labelClass}>What you need</legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {needs.map(([name, bg, fg]) => {
             const on = need === name;
             return (
-              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="min-h-9 cursor-pointer rounded-full border border-dashed px-3.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]" style={{ borderColor: on ? '#f5f5f7' : 'rgb(255 255 255 / 0.18)', background: on ? bg : '#121214', color: on ? fg : '#f5f5f7' }}>
+              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="min-h-11 cursor-pointer rounded-full border border-dashed px-3.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]" style={{ borderColor: on ? '#f5f5f7' : 'rgb(255 255 255 / 0.18)', background: on ? bg : '#121214', color: on ? fg : '#f5f5f7' }}>
                 {on && <span aria-hidden="true">✓ </span>}{name}
               </button>
             );
@@ -149,14 +155,15 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage }: Props) {
         </div>
       </fieldset>
       <div>
-        <label htmlFor="home-message" className={labelClass}>Anything else?</label>
+        <label htmlFor="home-message" className={labelClass}>{need ? 'Anything else? (optional)' : 'Project details'}</label>
         <textarea
           id="home-message"
           rows={2}
-          required
+          required={!need}
+          maxLength={3900}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="We want more bookings from Google, in Pune."
+          placeholder={international ? 'We want more bookings from Google.' : 'We want more bookings from Google, in Pune.'}
           className={`${fieldClass} resize-y`}
         />
       </div>

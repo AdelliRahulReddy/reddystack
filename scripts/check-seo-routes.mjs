@@ -46,7 +46,7 @@ const linkedFrom = new Set();
 const CLINIC_WORDS = /clinics?|patient enquir|cosmetic dental|aesthetic clinic/i;
 for (const url of urls) {
   assert.ok(url.startsWith(`${origin}/`), `Wrong sitemap origin: ${url}`);
-  const path = new URL(url).pathname;
+  const path = new URL(url).pathname + new URL(url).search;
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
   assert.equal(response.status, 200, `${path}: status`);
   const html = await response.text();
@@ -71,6 +71,10 @@ for (const url of urls) {
   for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
     const target = `${origin}${href === '/' ? '/' : href.replace(/\/$/, '')}`;
     if (target !== url) linkedFrom.add(target);
+  }
+  for (const view of ['learn','stack']) {
+    const route = '/community?view=' + view;
+    if (path !== route && html.includes('href="' + route + '"')) linkedFrom.add(origin + route);
   }
   assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html), `${path}: noindex`);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
@@ -106,6 +110,15 @@ for (const url of urls) {
   assert.ok(!organization.makesOffer, `${path}: OfferCatalog is not an Offer`);
   assert.equal(organization.founder.url, `${origin}/about/rahul-reddy-adelli`, `${path}: founder profile`);
 }
+for (const path of ['/community', '/community?view=learn', '/community?view=stack']) {
+  assert.ok(urls.includes(origin+path), path+' missing from sitemap');
+}
+for(const path of ['/community?view=wall','/community?view=leaders']) {
+  const response = await fetch(base+path);
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /name="robots" content="noindex/);
+  assert.ok(!urls.includes(origin+path));
+}
 // Every sitemap page is reachable through a crawlable link from another page.
 for (const url of urls) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
 assert.doesNotMatch(await (await fetch(`${base}/llms.txt`)).text(), CLINIC_WORDS, 'llms.txt: retired clinic offer');
@@ -121,7 +134,7 @@ for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   if (Object.keys(tags).length) sitemapTags[block.match(/<loc>([^<]+)<\/loc>/)[1]] = tags;
 }
 for (const url of urls) {
-  const head = (await (await fetch(`${base}${new URL(url).pathname}`)).text()).split('</head>')[0];
+  const head = (await (await fetch(`${base}${new URL(url).pathname+new URL(url).search}`)).text()).split('</head>')[0];
   const tags = tagsOf(head);
   if (Object.keys(tags).length) htmlTags[url] = tags;
 }

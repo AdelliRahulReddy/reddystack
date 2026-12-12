@@ -20,7 +20,7 @@ export const trustPages: Record<TrustPageSlug, TrustPageData> = {
   "privacy-policy": {
     slug: "privacy-policy",
     title: "Privacy Policy",
-    subtitle: "Website data handling · Updated 23 September 2026",
+    subtitle: "Website data handling · Updated 13 December 2026",
     metaKey: "privacyPolicy",
     intro:
       "This page explains the information used when you browse ReddyStack or contact Rahul through the website, email or WhatsApp. It describes the current website workflow; any additional data handling for a project should be discussed as part of that project's scope.",
@@ -40,8 +40,18 @@ export const trustPages: Record<TrustPageSlug, TrustPageData> = {
         ]
       },
       {
+        "title": "Builders wall and optional sign-in",
+        "body": [
+          "Your chosen alias, topic, note and optional drawing are stored with your contribution. Published work can appear on the wall, contributor pages and the Builders home page. Avoid private details. Anyone can read or copy public posts.",
+          "A guest cookie lasting up to a year links contributions from this browser. Optional Google sign-in uses a hashed account identifier to recognise future contributions across devices. The session cookie lasts up to 30 days. Signing out does not remove published work or merge earlier guest posts.",
+          "When screening is configured, the server sends the alias, note and any rendered sketch to OpenAI for moderation. Drawings stay private if screening is unavailable. Reports, moderation decisions and contributor restrictions are stored to help manage abuse. To ask about a post or request removal, contact Rahul with its link."
+        ]
+      },
+      {
         "title": "Analytics and contact-action measurement",
         "body": [
+          "Builders keeps saved articles, tools, notes and learning progress in this browser. Clearing site data removes these collections. Where analytics is enabled, Builders records actions such as saves, completions, use of tools and successful wall submissions without including the content in those events.",
+          "The visitor wall estimates visits from distinct browsers on our home and country pages. We save your visitor number in local storage to avoid counting the same browser again. The counter stores only the total. Clearing site data can cause another visit to count.",
           "The website uses Google Analytics 4 to understand page visits, traffic sources, device information and recorded interactions. It records actions such as contact-link clicks and successful form submissions. A contact-link click is a navigation action, not proof that a conversation or sale occurred.",
           "The site's form-submission events (contact, homepage and quote forms, sent only after the enquiry or quote is saved) include the form, source page, first page of the visit, market and enquiry or quote reference, and on the contact form the selected services and budget. Taps on WhatsApp, call or email links are recorded as contact clicks, not as enquiries. It does not intentionally include the submitted name, email or message. Analytics and hosting providers process technical information under their own arrangements; avoid placing sensitive information in a page URL or query string."
         ]

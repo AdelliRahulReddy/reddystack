@@ -1,3 +1,5 @@
+import { publishedHubs } from '@/data/MarketConfig';
+
 // One menu for every public page. The header, the phone menu and the footer
 // all read from here, so a visitor sees the same structure everywhere.
 export const primaryNav = [
@@ -7,6 +9,7 @@ export const primaryNav = [
   { title: 'Works', href: '/works' },
   { title: 'Process', href: '/process' },
   { title: 'FAQ', href: '/faq' },
+  { title: 'Community', href: '/community' },
   { title: 'Contact', href: '/contact' },
 ] as const;
 
@@ -30,6 +33,19 @@ export const enquireAction = { title: 'Enquire', href: '/contact' } as const;
 /** True when `href` is the current page or a section of it. Home matches only itself. */
 export function isActivePath(pathname: string | null, href: string) {
   if (!pathname) return false;
-  if (href === '/') return pathname === '/';
+  if (href === '/') return pathname === '/' || pathname === '/in';
   return pathname === href || pathname.startsWith(href + '/');
+}
+
+/** Keep country visitors on their local calculator and quote form. */
+export function hubHref(pathname: string | null, href: string) {
+  if (!publishedHubs().some(hub => hub.code !== 'in' && pathname === '/' + hub.code)) return href;
+  switch (href) {
+    case '/pricing':
+    case '/calculator': return '#prices';
+    case '/service': return '#services';
+    case '/faq': return '#home-faq';
+    case '/contact': return `/contact?source=${pathname}`;
+    default: return href;
+  }
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 import { ButtonLink } from '@/components/blocks/ButtonLink';
 import LineIcon from '@/components/blocks/LineIcon';
@@ -9,7 +10,7 @@ import { siteConfig } from '@/data/siteConfig';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink, formatPhone } from '@/lib/whatsapp';
 import CurrentYear from './CurrentYear';
-import { legalNav, moreNav, primaryNav } from './navigation';
+import { hubHref, legalNav, moreNav, primaryNav } from './navigation';
 import { Wordmark } from './Wordmark';
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
@@ -22,6 +23,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 }
 
 export default function SiteFooter() {
+  const pathname = usePathname();
   const settings = useSettings();
   const phone = `+${settings.whatsapp_number}`;
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
@@ -38,7 +40,7 @@ export default function SiteFooter() {
               Websites, SEO, and Meta ads that bring real enquiries. Based in Hyderabad, India.
             </p>
             <div className="mt-5">
-              <ButtonLink href="/contact">Get my free plan</ButtonLink>
+              <ButtonLink href={hubHref(pathname, "/contact")}>Get my free plan</ButtonLink>
             </div>
             <ul className="mt-5 grid gap-0.5 text-sm text-muted">
               <li><a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center font-medium text-text hover:underline">Chat on WhatsApp</a></li>
@@ -48,17 +50,17 @@ export default function SiteFooter() {
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 min-[640px]:grid-cols-4">
             <Column title="Website">
-              {primaryNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
+              {primaryNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.title}</Link></li>)}
             </Column>
             <Column title="More">
-              {moreNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
+              {moreNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.title}</Link></li>)}
             </Column>
             <Column title="Countries">
               <li><Link href="/">Global</Link></li>
               {publishedHubs().map((m) => <li key={m.code}><Link href={marketHref(m.code)} hrefLang={m.hreflang}>{m.countryName}</Link></li>)}
             </Column>
             <Column title="Policies">
-              {legalNav.map((l) => <li key={l.href}><Link href={l.href}>{l.title}</Link></li>)}
+              {legalNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.title}</Link></li>)}
             </Column>
           </div>
         </div>

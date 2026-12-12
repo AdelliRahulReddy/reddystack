@@ -1,5 +1,23 @@
 # ReddyStack — DESIGN
 
+## Dark bento design in the current source (2026-12-13)
+
+The site uses a near-black canvas, raised graphite cards, white actions,
+Inter headings and body, Space Mono labels, Gochi Hand feature titles and an
+italic Fraunces signature. Keep the portrait, pricing and main heading visible
+on first paint. The India hub shows INR prices from D1. The global home links
+to country pricing. The five international hubs share the India bento layout,
+using approved local prices from countryHubs.ts and local enquiry links. Only use real project imagery. The ReelsXpress desktop
+and phone previews show the public booking page captured on 2026-12-12.
+
+Use the shared rules in src/styles/globals.css and src/styles/studio.css.
+Header controls allow visitors to pause motion. Reduced motion, a coarse
+pointer or an inactive tab should skip unnecessary effects. Offer tap and
+keyboard alternatives for every gesture. Keep admin styling independent.
+ReddyStack Builders lives at /community and uses a single Studio navigation link, four views (Discover, Learn, Stack and Wall),
+a monochrome design and a coloured sketch pad. Keep sales overlays out of it.
+The scrapbook details below describe the deployed version until release.
+
 ## Principles (decided — these do not change with a redesign)
 - Simple plain English. A business owner with no marketing knowledge must
   understand every page in one read. No jargon without a plain explanation.

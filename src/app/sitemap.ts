@@ -14,11 +14,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routeConfig: Array<{
     path: string;
     lastModified?: string;
-    changeFrequency: "weekly" | "monthly" | "yearly";
+    changeFrequency: "daily" | "weekly" | "monthly" | "yearly";
     priority: number;
   }> = [
       { path: "", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 1 },
       ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: "2026-12-07", changeFrequency: "weekly" as const, priority: 0.95 })),
+      { path: "/community", changeFrequency: "daily", priority: 0.65 },
+      { path: "/community?view=learn", changeFrequency: "weekly", priority: 0.65 },
+      { path: "/community?view=stack", changeFrequency: "monthly", priority: 0.65 },
       { path: "/about", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.8 },
       { path: "/service", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
       { path: "/works", changeFrequency: "monthly", priority: 0.85 },
@@ -30,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: "/calculator", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.7 },
       { path: "/process", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.65 },
       { path: "/faq", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.65 },
-      { path: "/privacy-policy", lastModified: "2026-09-23", changeFrequency: "yearly", priority: 0.3 },
+      { path: "/privacy-policy", lastModified: "2026-12-13", changeFrequency: "yearly", priority: 0.3 },
       { path: "/terms", lastModified: sitemapLastModified, changeFrequency: "yearly", priority: 0.3 },
       { path: "/revision-policy", lastModified: sitemapLastModified, changeFrequency: "yearly", priority: 0.3 },
       ...serviceDetailData.map((service) => ({ path: service.path, lastModified: service.updatedAt || sitemapLastModified, changeFrequency: "monthly" as const, priority: 0.8 })),

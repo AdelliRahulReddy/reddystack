@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import LineIcon from '@/components/blocks/LineIcon';
 
 import { marketCurrency } from '@/data/MarketConfig';
@@ -27,18 +27,37 @@ export default function PhoneActionBar() {
     () => marketFromPath(pathname) || marketFromPath(new URLSearchParams(window.location.search).get('source') ?? '') || marketFromPath(readAttribution().landing_page ?? ''),
     () => marketFromPath(pathname),
   );
-  if (pathname === '/calculator' || pathname === '/' || pathname === '/in') return null;
+  const home = pathname === '/' || pathname === '/in';
+  const hub = !!market && pathname === '/' + market;
+  const dock = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = dock.current;
+    if ((!home && !hub) || !bar || !('IntersectionObserver' in window)) return;
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      bar.hidden = visible.size > 0;
+    });
+    document.querySelectorAll('.home-intro, #prices, section[aria-labelledby="home-enquiry"], footer').forEach(el => io.observe(el));
+    return () => { io.disconnect(); bar.hidden = false; };
+  }, [home, hub, pathname]);
+  if (pathname === '/calculator' || pathname === '/community') return null;
   const quote = marketCurrency(market) === 'USD';
-  const actionHref = market === 'in' ? '/calculator' : quote ? `/contact?source=/${market}` : '/contact';
-  const actionLabel = market === 'in' ? 'Price calculator' : quote ? 'Get a quote' : 'Free plan';
+  const actionHref = home ? (pathname === '/in' ? '/calculator' : '/pricing') : market === 'in' ? '/calculator' : quote ? `/contact?source=/${market}` : '/contact';
+  const actionLabel = home ? 'See prices' : market === 'in' ? 'Price calculator' : quote ? 'Get a quote' : 'Free plan';
 
   const cell = 'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full text-xs font-semibold transition-transform duration-150 active:scale-[0.98]';
   return (
     <>
-      <div aria-hidden="true" className="h-[76px] min-[961px]:hidden" />
+      {!home && <div aria-hidden="true" className="h-[76px] min-[961px]:hidden" />}
       <nav
+        ref={dock}
+        hidden={home}
         aria-label="Quick contact"
-        className="fixed inset-x-0 bottom-0 z-[95] border-t border-white/10 bg-[#0a0a0b]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md min-[961px]:hidden"
+        className="phone-dock fixed inset-x-0 bottom-0 z-[95] border-t border-white/10 bg-[#0a0a0b]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md min-[961px]:hidden"
       >
         <div className="site-wrap flex gap-2.5 py-2.5">
           <a
@@ -49,7 +68,7 @@ export default function PhoneActionBar() {
           >
             <LineIcon name="whatsapp" className="size-4" /> WhatsApp
           </a>
-          <Link href={actionHref} className={`${cell} bg-action text-action-ink`}>
+          <Link href={actionHref} className={`${cell} bg-white text-black`}>
             {actionLabel}
           </Link>
         </div>

@@ -6,7 +6,7 @@
 - DESIGN.md — look, wording, page shapes.
 - RULES.md — the 10 non-negotiables.
 - TASKS.md + PROGRESS.md — what is done, what is open.
-- `.agents/skills/SOURCES.md` — the 52 installed skills and where each came from.
+- `.agents/skills/SOURCES.md` — the installed skills and where each came from.
 If this file ever disagrees with one of those, the other file wins for its own topic. The 2026-10-25 India-first direction (India-wide target, public prices) overrides any older line anywhere in this repo. Since 2026-11-25 the backend is Cloudflare (Workers + D1 + R2 + Access, branch cloudflare-migration) and the site sells to India (public rupee prices on /in) and, since 2026-12-03, through country hubs /ae, /us, /uk, /ca and /sg (since 2026-12-04 each shows the same four packages priced in its own currency; the clinic offer is retired and its /au /nz /ie pages return 404). Since 2026-12-04 the price list is four services (landing page, business website, SEO, Meta ads); the 7 day enquiry plan is switched off and everything else is a custom quote; the public site never says "AI".
 
 ## Authority
@@ -16,7 +16,7 @@ If this file ever disagrees with one of those, the other file wins for its own t
 - Never commit secrets. Env files stay out of Git.
 
 ## Mandatory skills rule
-Skills live in `.agents/skills/` (52 folders). Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
+Skills live in `.agents/skills/`. Before starting any build, fix, redesign or audit task, read the matching skill(s) first and follow them:
 - Design / redesign / new page: frontend-design + design-taste-frontend; system choices: ui-ux-pro-max; premium finish: impeccable; shadcn/Tailwind implementation: ui-styling; motion: emil-design-eng; accessibility/UX check: web-design-guidelines; landing page structure, copy and visual system: landing-page-design (DESIGN.md records where the site bends it); work inside Figma: figma-designer.
 - Database / auth: no Cloudflare skill is installed; follow ARCHITECTURE.md and docs/CLOUDFLARE.md (the supabase skills apply only to the old Supabase project).
 - Speed / bloat: next-bundle-optimizer + ponytail (smallest change that fully works; never add a dependency for a few lines).
@@ -26,10 +26,11 @@ Skills live in `.agents/skills/` (52 folders). Before starting any build, fix, r
 Never invent a design system, price, SEO rule or ad structure a skill already covers. If no skill covers the task, say so and continue with PRD.md / ARCHITECTURE.md / DESIGN.md / RULES.md.
 
 ## Stack (detail in ARCHITECTURE.md)
+- Current source design (2026-12-13). The dark bento section of DESIGN.md supersedes the legacy scrapbook styling below. Shared motion CSS lives in `src/styles/studio.css`, with pointer lighting and visibility tracking in RevealObserver. Keep motion optional. When `REDDYSTACK_LOCAL_PREVIEW_CONFIG` points to the isolated local Wrangler config, dev uses local data. Never infer a deployment from local changes.
 - Next.js 16 App Router, React 19, TypeScript; build uses webpack (`next build --webpack`).
 - Tailwind CSS v4 + shadcn/ui primitives; Phosphor icon paths inline (`LineIcon`); motion is CSS only (keyframes in `src/styles/globals.css`, scroll fade-ins from `RevealObserver`, smooth in-page scrolling), all off under reduced motion. The `gsap`, `lenis` and `motion` packages are still installed but nothing imports them.
 - Cloudflare as the only backend: Workers (OpenNext) + D1 + R2 + Zero Trust Access for /admin. Deploy and DNS changes only on the owner's word. Live on reddystack.com (Worker custom domains) since 2026-11-26; Access protects only /admin and /api/admin. The old Vercel project stays deployed for rollback only (DNS no longer points to it). `npm run dev` and builds read and write the production D1.
-- The public site uses design B, "scrapbook" (owner decision 2026-12-06, replacing the 2026-12-04 light purple look): each page is a ruled paper sheet on a grey grid desk, ink text and buttons, Fraunces headlines, Inter body, Space Mono labels, Gochi Hand notes (the only four fonts, /admin included; every font size is a token from the one scale in globals.css, never a pixel value), taped white cards, zigzag stickers, accent yellow, green, pink, blue and orange (DESIGN.md has the hexes, the text on fill rule and the motion rules); tokens in `src/styles/globals.css` scoped by `.site-theme` (the alias names stay because /admin shares them; `.card-soft`, `.pill-label`, `SectionHead`, `ButtonLink` and the pieces in `src/components/blocks/Scrap.tsx` carry the full look to every inner page, not only the frame). Phosphor icons inline in `LineIcon`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
+- The previous public theme used design B, "scrapbook" (owner decision 2026-12-06, replacing the 2026-12-04 light purple look): each page is a ruled paper sheet on a grey grid desk, ink text and buttons, Fraunces headlines, Inter body, Space Mono labels, Gochi Hand notes (the only four fonts, /admin included; every font size is a token from the one scale in globals.css, never a pixel value), taped white cards, zigzag stickers, accent yellow, green, pink, blue and orange (DESIGN.md has the hexes, the text on fill rule and the motion rules); tokens in `src/styles/globals.css` scoped by `.site-theme` (the alias names stay because /admin shares them; `.card-soft`, `.pill-label`, `SectionHead`, `ButtonLink` and the pieces in `src/components/blocks/Scrap.tsx` carry the full look to every inner page, not only the frame). Phosphor icons inline in `LineIcon`. /admin keeps its own dark look. No theme toggle, Bootstrap, jQuery, Font Awesome or template CSS; do not reintroduce them.
 
 ## Quality bar
 - Work at a senior level across design, frontend, backend, security, accessibility, SEO, performance, and deployment. Do not claim expertise or verification without evidence.

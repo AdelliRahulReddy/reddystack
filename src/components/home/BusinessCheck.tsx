@@ -11,7 +11,7 @@ const action = buttonInk + ' cursor-pointer disabled:opacity-60';
 const field = 'min-h-11 w-full min-w-0 rounded-xl border border-white/14 bg-[#18181c] px-4 py-2 text-sm text-text placeholder:text-[#71717a] focus-visible:border-white focus-visible:outline-none';
 
 export default function BusinessCheck({ compact = false, embedded = false }: { compact?: boolean; embedded?: boolean }) {
-  const [mode, setMode] = useState<'new' | 'existing' | null>(null);
+  const [mode, setMode] = useState<'new' | 'existing' | null>(embedded ? 'existing' : null);
   const [business, setBusiness] = useState<keyof typeof businessExamples>('detailing');
   const [goal, setGoal] = useState<BusinessGoal | null>(null);
   const [outcome, setOutcome] = useState<keyof typeof businessOutcomes | ''>('');
@@ -74,7 +74,7 @@ export default function BusinessCheck({ compact = false, embedded = false }: { c
   }
 
   const card = (
-    <div id={embedded ? 'business-check' : undefined} className="bento-surface relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-7">
+    <div id={embedded ? 'business-check' : undefined} className="bento-surface relative flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-7">
       <svg aria-hidden="true" viewBox="0 0 140 140" className="pointer-events-none absolute -right-4 -top-4 w-32 text-white/[0.04]" fill="none" stroke="currentColor" strokeWidth="1.2">
         <circle cx="70" cy="70" r="54" strokeDasharray="3 4" />
         <circle cx="70" cy="70" r="34" />
@@ -89,7 +89,7 @@ export default function BusinessCheck({ compact = false, embedded = false }: { c
         <h2 id="business-check-title" className="text-2xl font-bold tracking-[-0.02em] text-text sm:text-3xl">
           Find what to <span className="text-muted">improve.</span>
         </h2>
-        <p className="mt-2 max-w-[38ch] text-sm text-muted">Check your current website speed &amp; leaks, or map a new site.</p>
+        <p className="mt-2 max-w-[38ch] text-sm text-muted">Check your homepage speed or plan a new website.</p>
 
         <fieldset className="mt-5">
           <legend className="sr-only">Do you have a website?</legend>
@@ -163,7 +163,7 @@ export default function BusinessCheck({ compact = false, embedded = false }: { c
               </div>
             </fieldset>
             {next && <p aria-live="polite" className="text-xs text-muted"><strong className="text-text">Start here:</strong> {next.next}</p>}
-            <ButtonLink href={'/contact?' + contact.toString()} className="justify-self-start !min-h-10 !text-xs">Send me a fix plan</ButtonLink>
+            <ButtonLink href={'/contact?' + contact.toString()} className="justify-self-start !min-h-10 !text-xs">{mode === 'new' ? 'Get my website plan' : 'Send me a fix plan'}</ButtonLink>
           </div>
         )}
       </div>

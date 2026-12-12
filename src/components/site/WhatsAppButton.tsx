@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -9,6 +10,7 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
  */
 export default function WhatsAppButton() {
   const settings = useSettings();
+  if (usePathname() === '/community') return null;
   const href = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
 
   return (

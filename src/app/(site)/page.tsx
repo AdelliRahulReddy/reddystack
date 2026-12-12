@@ -37,7 +37,7 @@ const MainHome = async () => {
 
   // The global FAQ HomeView shows on "/" (the database answers are India's, shown on /in).
   const homeFaqSchema = buildFAQPageSchema(
-    globalFaqs.map((faq) => ({ question: faq.question, answer: faq.answer })),
+    globalFaqs.slice(0, 4).map((faq) => ({ question: faq.question, answer: faq.answer })),
     '/',
   );
 

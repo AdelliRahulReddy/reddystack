@@ -10,6 +10,7 @@ const LINKS = [
   { title: 'Services', href: '/admin/services' },
   { title: 'Enquiries', href: '/admin/enquiries' },
   { title: 'Works', href: '/admin/works' },
+  { title: 'Community', href: '/admin/community' },
   { title: 'Content', href: '/admin/content' },
   { title: 'Settings', href: '/admin/settings' },
 ] as const;

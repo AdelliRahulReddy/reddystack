@@ -3,7 +3,12 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 // Gives `next dev` and the build the Cloudflare bindings (D1) from wrangler.jsonc,
 // via its "build" environment (the env var also reaches Next's build workers).
 process.env.NEXT_DEV_WRANGLER_ENV ??= 'build';
-initOpenNextCloudflareForDev();
+const previewConfig = process.env.REDDYSTACK_LOCAL_PREVIEW_CONFIG;
+initOpenNextCloudflareForDev(previewConfig ? {
+  configPath: previewConfig,
+  persist: { path: '.wrangler/home-layout-state/v3' },
+  remoteBindings: false,
+} : undefined);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

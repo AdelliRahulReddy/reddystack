@@ -9,10 +9,11 @@ import {
 import type { Metadata } from "next";
 import { Fraunces, Gochi_Hand, Inter, Space_Mono } from "next/font/google";
 
-// The only four fonts (design B; /admin uses Inter and Space Mono): Fraunces and Inter preload, labels and notes load after.
+// The only four fonts (design B; /admin uses Inter and Space Mono): Preload Inter only. Other faces load where used.
 const fraunces = Fraunces({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: "italic",
+  preload: false,
   axes: ["opsz"],
   display: "swap",
   variable: "--font-fraunces",

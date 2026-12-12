@@ -20,6 +20,20 @@ const contrast = (fg, bg) => String.raw`(() => {
 // Launch without captured pipes so detached Chrome cannot keep a Windows stdout pipe open.
 execFileSync(browser, ['--session', 'reddystack-regression', 'open', base], { stdio: 'ignore', timeout: 45000 });
 try {
+  // The regression browser never writes real leads. The successful paths below
+  // provide their own fetch responses. The failed contact attempt hits this guard.
+  run('network', 'route', '**/api/contact', '--abort');
+  run('network', 'route', '**/api/calculator', '--abort');
+  const local = ['localhost', '127.0.0.1'].includes(new URL(base).hostname);
+  if (local) {
+    // Test only the UI callback on loopback. check-contact.mjs exercises server verification.
+    run('network', 'route', 'https://challenges.cloudflare.com/turnstile/**', '--body',
+      "window.turnstile={render:(el,opts)=>{opts.callback('local-test-only');el.dataset.fixture='ready';return 'mock'},remove:()=>{}}");
+  }
+  const waitForForm = () => {
+    run('wait', 'form[aria-busy=false]');
+    if (local) run('wait', '--fn', 'Boolean(document.querySelector("[data-fixture=ready]"))');
+  };
   run('set', 'viewport', '1440', '1000');
 
   // Content must be readable before (or without) JavaScript: nothing hidden behind scripts.
@@ -49,6 +63,7 @@ try {
 
   // FAQ answers stay in the page and expose their state. The homepage hides its FAQ while the faqs table is empty.
   run('open', `${base}/service/meta-ads`);
+  run('wait', '--load', 'networkidle');
   assert.ok(evaluate(`(() => { const d = document.querySelectorAll('#main details')[1]; d.querySelector('summary').click(); return d.open; })()`), 'FAQ items must open');
   run('open', base);
   run('wait', '--load', 'networkidle');
@@ -76,19 +91,25 @@ try {
   }
   run('open', base);
   assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile home must not overflow');
+  run('wait', '--fn', 'Boolean(document.querySelector("main .offscreen, main .is-revealed"))');
   run('find', 'role', 'button', 'click', '--name', 'Open menu');
   run('wait', '[role="dialog"]');
   run('press', 'Escape');
   run('wait', '--fn', '!document.querySelector("[role=dialog]")');
 
+  // On the homepage verification should start near the form or on keyboard focus.
+  const challengeScript = 'Boolean(document.querySelector("script[src*=turnstile]"))';
+  assert.equal(evaluate(challengeScript), false, 'Defer verification while the form is offscreen');
+  evaluate('document.getElementById("home-name").focus({preventScroll:true})');
+  run('wait', '--fn', challengeScript);
+
   // Contact form: focus and errors, and a failed send keeps the enquiry.
   run('open', `${base}/contact`);
+  waitForForm();
   run('click', 'button[type="submit"]');
   run('wait', '--fn', 'document.activeElement && document.activeElement.id === "contact-name"');
   assert.equal(evaluate('["name","company","phone","message"].filter(f => document.getElementById(`contact-${f}-error`).textContent).length'), 4);
   assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Mobile contact must not overflow');
-  // Stub the network boundary so checking a failed send cannot email anyone.
-  run('network', 'route', '**/api/contact', '--abort');
   run('fill', '#contact-name', 'Browser check');
   run('fill', '#contact-company', 'Example');
   run('fill', '#contact-email', 'test@example.test');
@@ -97,7 +118,6 @@ try {
   run('press', 'Enter');
   run('wait', '--fn', 'Boolean(document.querySelector("form p[role=alert] a[target=_blank]"))');
   assert.equal(evaluate('document.getElementById("contact-message").value'), 'Keep this enquiry on a failed send.');
-  run('network', 'unroute', '**/api/contact');
 
   // Service pages: a quote link is visible without scrolling on a small phone and carries context.
   run('set', 'viewport', '360', '800');
@@ -105,7 +125,8 @@ try {
   const earlyCta = 'main a[href^="/contact?service="]';
   assert.ok(evaluate(`document.querySelector('${earlyCta}').getBoundingClientRect().bottom <= innerHeight`), 'Mobile quote link must be visible without scrolling');
   run('click', earlyCta);
-  run('wait', '--fn', 'Boolean(document.querySelector("fieldset button[aria-pressed=true]"))');
+  waitForForm();
+  run('wait', '--fn', 'Boolean(document.querySelector("form[aria-busy=false] fieldset button[aria-pressed=true]:enabled"))');
   assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), 'Meta ads management');
   run('click', 'fieldset button[aria-pressed=true]');
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Preselected service remains editable');
@@ -141,9 +162,11 @@ try {
   run('open', `${base}/in`);
   run('open', `${base}/calculator`);
   run('wait', '[id^="pick-"] button');
+  run('wait', '--load', 'networkidle');
   run('click', '[id^="pick-"] button');
   evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
     window.fetch=async (url, options)=>{if(url!='/api/calculator') throw new Error('Unexpected test fetch'); window.quoteBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,quote_id:'test-quote',totals:{total_one_time:1,total_monthly:0},items_summary:'Test'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
+  run('click', '#calc-quote summary');
   run('fill', '#calc-name', 'Browser check');
   run('fill', '#calc-business', 'My business');
   run('fill', '#calc-phone', '+91 98765 43210');
