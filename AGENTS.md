@@ -52,6 +52,7 @@ node scripts/check-ui-contracts.mjs
 node scripts/check-browser.mjs
 npm audit
 ```
+Production builds copy `.env` and `.env.local` into the Worker (`.open-next/cloudflare/next-env.mjs`). Before an approved deploy, build and deploy with `.env.local` held outside the tree and `NEXT_PUBLIC_GA_MEASUREMENT_ID` set in the shell, check that next-env.mjs is empty, and keep server keys in Worker secrets. `npm run deploy:staging` deploys to the live reddystack.com.
 `SEO_CHECK_BASE` points the SEO and UI checks at a server (staging: the workers.dev URL). The browser check needs the `agent-browser` CLI. Contact and browser checks do not send email. Also inspect screenshots of changed pages at 1440px and 390px, with motion on and with reduced motion.
 
 Keep this file current: when a change makes something here wrong, update this file in the same change.

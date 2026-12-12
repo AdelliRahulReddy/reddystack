@@ -24,8 +24,8 @@ Run `npx wrangler login` in the project folder and approve in the browser.
 4. `npx wrangler d1 execute reddystack --remote --file d1-import.sql`
 5. Enable Cloudflare Email Sending for reddystack.com and keep the ENQUIRY_EMAIL binding. Existing inbound mail routing is independent.
 
-## 5. Staging deploy (agent, on your word)
-`npm run deploy:staging` publishes to `https://reddystack.<your-subdomain>.workers.dev`.
+## 5. Deploy (agent, on your word)
+`npm run deploy:staging` now deploys the live Worker for reddystack.com and www (workers.dev is off since 2026-11-26). Hold `.env.local` out of the build first (see AGENTS.md).
 
 ## 6. Lock the admin (you)
 Zero Trust > Settings: pick a team name (gives `<team>.cloudflareaccess.com`).
