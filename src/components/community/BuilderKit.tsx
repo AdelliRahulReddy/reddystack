@@ -65,7 +65,7 @@ export function Directory() {
   const matches=tools.filter(item=>(!saved || collection.includes(item[0])) &&
     (category==='All'||category===item[1]) && item.join(' ').toLowerCase().includes(query.toLowerCase().trim()));
   return <section id="directory" className="bk-section">
-    <div className="bk-row"><h2>Tool directory</h2><button className="bk-mark" aria-pressed={saved} onClick={()=>setSaved(!saved)}>My stack · {tools.filter(t=>collection.includes(t[0])).length}</button></div>
+    <div className="bk-row"><h2>Tool directory</h2><button className="bk-mark" aria-pressed={saved} onClick={()=>setSaved(!saved)}>Saved · {tools.filter(t=>collection.includes(t[0])).length}</button></div>
     <p className="bk-copy">Free ways to start. Saved tools stay in this browser.</p>
     <div className="my-5 flex flex-wrap gap-2">
       <input className="bk-input min-w-0 flex-1" type="search" placeholder="Search tools…" aria-label="Search tools" value={query} onChange={e=>setQuery(e.target.value)}/>
@@ -111,6 +111,7 @@ export function Learn({lessons,day,week}:{lessons:Lesson[];day:number;week:numbe
     <p className="bk-copy">Lessons and challenges are tracked on this device. Start anywhere.</p>
     <nav aria-label="Jump to a learning section" className="mt-4 flex flex-wrap gap-x-5 text-sm">
       <a className="py-3 hover:underline" href="#lessons">Lessons ({quick.length})</a>
+      <a className="py-3 hover:underline" href="#paths">Paths ({paths.length})</a>
       <a className="py-3 hover:underline" href="#challenges">Challenges ({lessons.length})</a>
       <a className="py-3 hover:underline" href="#notes">Build Notes ({notes.length})</a>
     </nav>
@@ -122,6 +123,7 @@ export function Learn({lessons,day,week}:{lessons:Lesson[];day:number;week:numbe
         </details>;
       })}
     </section>
+    <section className="bk-section" id="paths"><h2 className="mb-5">Step-by-step paths</h2><Paths/></section>
     <section className="bk-section" id="challenges"><h2>Build challenges</h2>
       {lessons.map((_,i)=><Brief key={lessons[(featured+i)%lessons.length].slug} item={lessons[(featured+i)%lessons.length]} weekly={!i}/>)}
     </section>

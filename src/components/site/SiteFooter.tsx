@@ -25,11 +25,26 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
 export default function SiteFooter() {
   const pathname = usePathname();
   const settings = useSettings();
+  if (pathname === '/community') {
+    return (
+      <footer className="site-wrap pb-8 pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 py-4 text-sm text-muted">
+          <Link href="/community" className="inline-flex min-h-11 items-center font-semibold text-text">ReddyStack Builders</Link>
+          <nav aria-label="Builders footer" className="flex flex-wrap gap-x-5 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a:hover]:text-white">
+            <Link href="/">Visit Studio</Link>
+            <Link href="/about">About Rahul</Link>
+            {legalNav.map(l => <Link key={l.href} href={l.href}>{l.title}</Link>)}
+          </nav>
+        </div>
+      </footer>
+    );
+  }
+
   const phone = `+${settings.whatsapp_number}`;
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
 
   return (
-    <footer className="site-wrap pb-8 pt-6">
+    <footer className="studio-footer site-wrap pb-8 pt-6">
       <div className="rounded-3xl border border-white/[0.09] bg-surface p-6 shadow-[inset_0_1px_0_rgb(255_255_255/0.07)] sm:p-10">
         <div className="grid gap-10 min-[960px]:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
           <div>
@@ -49,11 +64,11 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 min-[640px]:grid-cols-4">
-            <Column title="Website">
+            <Column title="Studio">
               {primaryNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.title}</Link></li>)}
             </Column>
             <Column title="More">
-              {moreNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.title}</Link></li>)}
+              {moreNav.map((l) => <li key={l.href}><Link href={hubHref(pathname, l.href)}>{l.href === "/calculator" && pathname === "/" ? "India calculator" : l.title}</Link></li>)}
             </Column>
             <Column title="Countries">
               <li><Link href="/">Global</Link></li>

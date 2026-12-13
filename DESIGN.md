@@ -14,9 +14,12 @@ Use the shared rules in src/styles/globals.css and src/styles/studio.css.
 Header controls allow visitors to pause motion. Reduced motion, a coarse
 pointer or an inactive tab should skip unnecessary effects. Offer tap and
 keyboard alternatives for every gesture. Keep admin styling independent.
-ReddyStack Builders lives at /community and uses a single Studio navigation link, four views (Discover, Learn, Stack and Wall),
+ReddyStack Builders lives at /community and uses a single Studio navigation link, four views (Discover: this week's news plus one lesson and one tool; Learn: lessons, paths, challenges and notes; Tools: the tool directory and playground, URL ?view=stack; Wall), each with a one-line purpose under the tabs,
 a monochrome design and a coloured sketch pad. Keep sales overlays out of it.
-The scrapbook details below describe the deployed version until release.
+Studio menus call the community Builders. Keep the invitation to share work
+after the enquiry form. On the global home, pricing opens the country selector.
+Builders uses a compact footer with a Visit Studio link and no sales buttons.
+The scrapbook details below are historical.
 
 ## Principles (decided — these do not change with a redesign)
 - Simple plain English. A business owner with no marketing knowledge must

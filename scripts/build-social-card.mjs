@@ -1,60 +1,44 @@
-import assert from "node:assert/strict";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-import sharp from "sharp";
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import sharp from 'sharp';
 
-const root = fileURLToPath(new URL("../", import.meta.url));
-const destination = path.join(
-  root,
-  "public/assets/img/social/reddystack-proof-first.png",
-);
-const logoPath = path.join(
-  root,
-  "public/assets/img/logo/reddystack-symbol.svg",
-);
+// Use the same three paths as the monochrome site header.
+const folder = new URL('../public/assets/img/', import.meta.url);
+const symbol = await readFile(new URL('logo/reddystack-symbol.svg', folder), 'utf8');
+const paths = [...symbol.matchAll(/<path [^>]*d="([^"]+)"/g)].map(match => match[1]);
+assert.equal(paths.length, 3);
 
-const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F7F4EB"/>
-  <circle cx="1125" cy="55" r="185" fill="#E8E1FF" opacity="0.72"/>
-  <circle cx="1085" cy="600" r="165" fill="#E9F7B8" opacity="0.72"/>
+function mark(x, y, size, fills) {
+  return `<g transform="translate(${x} ${y}) scale(${size / 1000}) translate(-125 -125)">
+    ${paths.map((d, i) => `<path fill="${fills[i]}" d="${d}"/>`).join('')}
+  </g>`;
+}
 
-  <g font-family="Arial, Helvetica, sans-serif" fill="#302F35">
-    <text x="148" y="102" font-size="40" font-weight="800" letter-spacing="-1">ReddyStack</text>
-    <text x="148" y="132" font-size="15" font-weight="700" letter-spacing="2.2">PROOF-FIRST DIGITAL GROWTH STUDIO</text>
+const cards = [
+  ['studio', 'Studio', 'Websites, SEO', 'and Meta ads', 'For businesses that want more enquiries.', 'reddystack.com'],
+  ['builders', 'Builders', 'Learn by building.', 'Share your work.', 'Free lessons, tools and weekly challenges.', 'reddystack.com/community'],
+];
 
-    <text x="70" y="262" font-size="70" font-weight="800" letter-spacing="-3">One Problem.</text>
-    <text x="70" y="335" font-size="70" font-weight="800" letter-spacing="-3">One Connected Stack.</text>
-    <text x="70" y="398" font-size="34" font-weight="800" fill="#7654E8">Proof Before Scale.</text>
-
-    <text x="70" y="558" font-size="21" font-weight="700">Built by Rahul Reddy</text>
-    <text x="285" y="558" font-size="21" fill="#8D8992">•</text>
-    <text x="310" y="558" font-size="21">Hyderabad · Worldwide</text>
-    <text x="70" y="590" font-size="18" fill="#7654E8">reddystack.com</text>
-  </g>
-
-  <g font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" letter-spacing="1.8">
-    <rect x="872" y="128" width="252" height="78" rx="22" fill="#302F35"/>
-    <text x="902" y="177" fill="#FFFFFF">DIAGNOSE</text>
-
-    <rect x="846" y="222" width="278" height="78" rx="22" fill="#7654E8"/>
-    <text x="876" y="271" fill="#FFFFFF">BUILD</text>
-
-    <rect x="820" y="316" width="304" height="78" rx="22" fill="#D2ED7A"/>
-    <text x="850" y="365" fill="#302F35">PROVE</text>
-
-    <rect x="794" y="410" width="330" height="78" rx="22" fill="#FF8068"/>
-    <text x="824" y="459" fill="#302F35">SCALE</text>
-  </g>
-</svg>`);
-
-const logo = await sharp(logoPath).resize(60, 60).png().toBuffer();
-await sharp(card)
-  .composite([{ input: logo, left: 70, top: 58 }])
-  .png()
-  .toFile(destination);
-
-const metadata = await sharp(destination).metadata();
-assert.equal(metadata.width, 1200);
-assert.equal(metadata.height, 630);
-assert.equal(metadata.format, "png");
-console.log("Built and verified the 1200 × 630 proof-first social card.");
+for (const [slug, section, headline, second, detail, url] of cards) {
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <rect width="1200" height="630" fill="#0a0a0b"/>
+    <rect x="734" y="52" width="414" height="526" rx="48" stroke="#39393d" fill="#19191c"/>
+    ${mark(60, 59, 58, ['white','#999','#ddd'])}
+    <g font-family="Arial, sans-serif" fill="white">
+      <text x="130" y="102" font-size="38" font-weight="bold" letter-spacing="-1">ReddyStack <tspan fill="#babac0">${section}</tspan></text>
+      <g font-size="76" letter-spacing="-3" font-weight="bold">
+        <text x="62" y="268">${headline}</text>
+        <text x="62" y="352" fill="#c3c3c8">${second}</text>
+      </g>
+      <text x="65" y="423" font-size="29" fill="#dfdfe3">${detail}</text>
+      <text x="65" y="554" font-family="monospace" font-size="24" fill="#b5b5be">${url}</text>
+    </g>
+    ${slug === 'studio' ? mark(752,126,378,['white','#8b8b94','#c5c5cb']) :
+      Array.from({ length: 32 }, (_,i) => `<ellipse cx="941" cy="315" rx="163" ry="71" transform="rotate(${i*5.625} 941 315)" fill="none" stroke="#fafafa" stroke-opacity="${0.24 + i/48}" stroke-width="1.7"/>`).join('')}
+  </svg>`;
+  const file = fileURLToPath(new URL(`social/reddystack-${slug}.png`, folder));
+  const info = await sharp(Buffer.from(art)).png().toFile(file);
+  assert.deepEqual([info.width,info.height,info.format], [1200,630,'png']);
+  console.log('Verified', slug, info.size, 'bytes');
+}

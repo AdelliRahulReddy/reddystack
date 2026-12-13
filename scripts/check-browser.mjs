@@ -160,16 +160,22 @@ try {
   run('open', `${base}/in`);
   run('eval', 'sessionStorage.clear()');
   run('open', `${base}/in`);
+  run('wait', '--load', 'networkidle');
   run('open', `${base}/calculator`);
   run('wait', '[id^="pick-"] button');
   run('wait', '--load', 'networkidle');
-  run('click', '[id^="pick-"] button');
+  run('focus', '[id^="pick-"] button');
+  run('press', 'Enter');
+  run('wait', '[id^="pick-"] button[aria-pressed=true]');
   evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
     window.fetch=async (url, options)=>{if(url!='/api/calculator') throw new Error('Unexpected test fetch'); window.quoteBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,quote_id:'test-quote',totals:{total_one_time:1,total_monthly:0},items_summary:'Test'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
-  run('click', '#calc-quote summary');
+  run('focus', '#calc-quote summary');
+  run('press', 'Enter');
+  run('wait', '#calc-quote details[open] #calc-name');
   run('fill', '#calc-name', 'Browser check');
   run('fill', '#calc-business', 'My business');
   run('fill', '#calc-phone', '+91 98765 43210');
+  run('wait', '#calc-quote button[type="submit"]:enabled');
   run('focus', 'form button[type="submit"]');
   run('press', 'Enter');
   run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="quote_form_submit")');
@@ -181,6 +187,71 @@ try {
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Unknown service must not select a category');
   assert.equal(evaluate('document.querySelector("link[rel=canonical]").href'), 'https://www.reddystack.com/contact', 'Context must not create a separate canonical URL');
   console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, rupee budgets, lead analytics (leads vs taps) and the mobile quote flow. No email sent and no quote saved.');
+
+  // A correct hash alone can hide a scroll interrupted by the closing menu.
+  function openMobileMenu() {
+    run('find', 'role', 'button', 'click', '--name', 'Open menu');
+    run('wait', '[role=dialog]');
+    run('wait', '--fn', `document.querySelector('[role=dialog]').getAnimations({subtree:true})
+      .every(a => a.effect.getComputedTiming().endTime === Infinity || a.playState === 'finished')`);
+  }
+  for (const [path, target] of [['/', '#local-pricing'], ['/us', '#prices']]) {
+    run('open', base + path);
+    run('wait', '--load', 'networkidle');
+    openMobileMenu();
+    run('click', `[role="dialog"] a[href="${target}"]`);
+    run('wait', '--fn', `!document.querySelector('[role=dialog]') && document.activeElement === document.querySelector('${target}')`);
+    const top = evaluate(`document.querySelector('${target}').getBoundingClientRect().top`);
+    assert.ok(top >= 0 && top < 350, `${path} mobile pricing should be visible, got ${top}`);
+  }
+  console.log('Verified mobile pricing jumps and keyboard focus.');
+
+  if (local) {
+    // Exercise the real links and browser storage without posting to the wall.
+    openMobileMenu();
+    run('click', '[role=dialog] a[href="/community"]');
+    run('wait', '.club-nav');
+    run('click', '.club-nav a[href*="view=learn"]');
+    run('wait', '#lessons');
+    const lesson = '#lessons details:first-of-type';
+    const mark = lesson + ' .bk-mark';
+    run('click', lesson + ' summary');
+    const initial = evaluate(`document.querySelector('${mark}').ariaPressed`);
+    run('click', mark);
+    run('wait', '--fn', `document.querySelector('${mark}').ariaPressed !== "${initial}"`);
+    run('reload');
+    run('wait', '--load', 'networkidle');
+    assert.notEqual(evaluate(`document.querySelector('${mark}').ariaPressed`), initial, 'Lesson progress survives reload');
+    if (!evaluate(`document.querySelector('${lesson}').open`)) run('click', lesson + ' summary');
+    run('click', mark);
+    run('click', '.club-nav a[href*="view=stack"]');
+    run('wait', '#directory');
+    run('fill', '#directory input', 'zz-no-tool-matches');
+    run('wait', '#directory [role=status]');
+    run('click', '#directory [role=status] button');
+    run('wait', '#directory article');
+    run('click', '#playground [role=group] button:last-child');
+    run('wait', '#playground textarea');
+    run('click', '.club-nav a[href*="view=wall"]');
+    run('wait', '.wall-pad');
+    run('wait', '--load', 'networkidle');
+    const [x, y] = evaluate(`(() => {
+      const pad = document.querySelector('.wall-pad');
+      pad.scrollIntoView({block:'center',behavior:'instant'});
+      const rect = pad.getBoundingClientRect();
+      return [Math.round(rect.left + rect.width / 3), Math.round(rect.top + rect.height / 2)];
+    })()`);
+    run('mouse', 'move', String(x), String(y));
+    run('mouse', 'down', 'left');
+    run('mouse', 'move', String(x + 40), String(y + 20));
+    run('mouse', 'up', 'left');
+    run('wait', '.wall-pad polyline');
+    run('find', 'role', 'button', 'click', '--name', 'Undo');
+    run('wait', '--fn', '!document.querySelector(".wall-pad polyline")');
+    run('click', 'header a[href="/"]:not([aria-label])');
+    run('wait', '#home-title');
+    console.log('Verified Builders navigation, local lesson progress, tool search recovery, playground and sketch undo.');
+  }
 
   // Reduced motion: everything visible immediately, SVG animations paused, no smooth-scroll hijack.
   run('set', 'viewport', '1440', '1000');

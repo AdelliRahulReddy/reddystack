@@ -59,10 +59,10 @@ export default function VisitorWallLink() {
     <Link href="/community?view=wall#post" prefetch={false}
       className="visitor-link inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-dashed border-white/25 bg-surface px-3 py-1 text-xs text-text sm:gap-3 sm:pl-4">
       <span className="font-mono font-medium tabular-nums text-muted">
-        {position === null ? 'Visitor wall' : <>You&rsquo;re the {position.toLocaleString('en-US')}{suffix[ordinal.select(position)]} visitor</>}
+        {position === null ? 'Builders Wall' : <>You&rsquo;re the {position.toLocaleString('en-US')}{suffix[ordinal.select(position)]} visitor</>}
       </span>
       <span className="visitor-action inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/10 px-2.5 py-1.5 font-semibold">
-        Post to wall
+        Share a post
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M16.6 9.5A7 7 0 1 1 10.5 3" />
           <path className="visitor-arrow" d="M9 11l8-8m-5 0h5v5" />

@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import Study from '@/components/community/Study';
-import { Brief, Directory, Learn, Paths, Tool } from '@/components/community/BuilderKit';
+import { Brief, Directory, Learn, Tool } from '@/components/community/BuilderKit';
 import Playground from '@/components/community/Playground';
+import TabHint from '@/components/community/TabHint';
 import { extras, notes, quick, tools } from '@/components/community/library';
 import Feed from '@/components/community/Feed';
 import Composer from '@/components/community/Composer';
@@ -11,11 +12,11 @@ import { builderCalendar, entries, leaders, lessons, localCommunity, updates } f
 import { googleReady, signedIn } from '@/lib/wallIdentity';
 import { getDb } from '@/lib/db';
 import { topics } from '@/lib/community';
-import { buildCanonicalUrl, buildOpenGraph, buildTwitterCard } from '@/data/siteConfig';
+import { buildCanonicalUrl, buildOpenGraph, buildSeoImage, buildTwitterCard } from '@/data/siteConfig';
 import './community.css';
 
 const pages = {
-  discover: ['Builders | ReddyStack', 'Read developer updates, discover free tools and take a weekly build challenge. Share what you learn with other designers, developers and founders.'],
+  discover: ['Free web design lessons, tools and challenges | ReddyStack Builders', 'Read developer updates, discover free tools and take a weekly build challenge. Share what you learn with other designers, developers and founders.'],
   learn: ['Web development lessons and build challenges | ReddyStack', 'Practise web design, coding and model testing through short lessons, hands-on projects and notes from building ReddyStack. Track progress in your browser.'],
   stack: ['Free developer tools and design playground | ReddyStack', 'Find tools for design, automation and web development. Check colour contrast, create a CSS gradient or preview a search result in your browser.'],
   wall: ['Builder wall | ReddyStack', 'Share a sketch, explain a project or read what other builders learned. Guests can contribute without an account.'],
@@ -28,11 +29,12 @@ export async function generateMetadata({searchParams}: Params) {
   const {view} = await searchParams;
   const key = view === 'learn' || view === 'stack' || view === 'wall' || view === 'leaders' ? view : 'discover';
   const [title,description] = pages[key];
+  const card = buildSeoImage('/assets/img/social/reddystack-builders.png', 'ReddyStack Builders — Free lessons, tools and weekly challenges.');
   const url = buildCanonicalUrl('/community' + (key === 'discover' ? '' : '?view=' + key));
   return {
-    title, description, alternates: {canonical: url},
-    openGraph: buildOpenGraph({title,description,url}),
-    twitter: buildTwitterCard({title,description}),
+    title, description, keywords: ['ReddyStack Builders', 'web development lessons', 'design tools', 'build challenges'], alternates: {canonical: url},
+    openGraph: buildOpenGraph({title,description,url,images:[card]}),
+    twitter: buildTwitterCard({title,description,images:[card.url]}),
     ...(key === 'wall' || key === 'leaders' ? {robots:{index:false,follow:true,googleBot:{index:false,follow:true}}} : {}),
   };
 }
@@ -40,8 +42,15 @@ export async function generateMetadata({searchParams}: Params) {
 const links = [
   ['Discover', '/community'],
   ['Learn', '/community?view=learn'],
-  ['Stack', '/community?view=stack'],
+  ['Tools', '/community?view=stack'],
   ['Wall', '/community?view=wall'],
+];
+// One sentence per tab, so each says what lives there and nothing else does.
+const purpose = [
+  '',
+  'Five-minute lessons, step-by-step paths, build challenges and Rahul’s notes.',
+  'Free tools for design, development and automation, plus a playground that runs in your browser.',
+  'Share a sketch or one thing you learned. Guests can post without an account.',
 ];
 const unavailable = <p role="status">This section is temporarily unavailable. Please try again later.</p>;
 
@@ -76,8 +85,8 @@ function Discover() {
     <section className="club-feature">
       <div className="relative z-10">
         <span className="bk-kicker">ReddyStack Builders</span>
-        <h2>Stay curious.<br/><span className="text-muted">Keep building.</span></h2>
-        <p className="bk-copy max-w-[39ch]">Pick up a skill, try a new tool or show other builders what you made.</p>
+        <h2>Learn by building.<br/><span className="text-muted">Share your work.</span></h2>
+        <p className="bk-copy max-w-[39ch]">Try a five-minute lesson, explore free tools or post a sketch on the Wall. Catch up on this week’s developer news below.</p>
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <Link prefetch={false} className="club-button" href="/community?view=learn">Start learning ↗</Link>
           <Link prefetch={false} className="py-3 hover:underline" href="/community?view=stack">Explore tools →</Link>
@@ -96,8 +105,8 @@ function Discover() {
     <section className="bk-section">
       <h2>Rahul&rsquo;s picks</h2>
       <div className="bk-grid mt-5">
-        <Link prefetch={false} className="bk-tile bk-shortcut" href="/community?view=stack#playground"><span className="bk-kicker">Design</span><strong>Check a colour pair</strong><p className="bk-copy">Test the text on your primary button before you ship.</p></Link>
-        <Link prefetch={false} className="bk-tile bk-shortcut" href="/community?view=learn#challenges"><span className="bk-kicker">Practice</span><strong>Build after work</strong><p className="bk-copy">Try a brief small enough to finish in one sitting.</p></Link>
+        <Link prefetch={false} className="bk-tile bk-shortcut" href="/community?view=stack#playground"><span className="bk-kicker">In Tools</span><strong>Check a colour pair</strong><p className="bk-copy">Test the text on your primary button before you ship.</p></Link>
+        <Link prefetch={false} className="bk-tile bk-shortcut" href="/community?view=learn#challenges"><span className="bk-kicker">In Learn</span><strong>Build after work</strong><p className="bk-copy">Try a brief small enough to finish in one sitting.</p></Link>
         <a className="bk-tile bk-shortcut" href="https://pagespeed.web.dev/" target="_blank" rel="noreferrer"><span className="bk-kicker">Performance</span><strong>PageSpeed Insights ↗</strong><p className="bk-copy">Compare one page before and after optimising its largest image.</p></a>
       </div>
     </section>
@@ -107,9 +116,7 @@ function Discover() {
 
 function Stack() {
   return <>
-    <h2 className="mb-5">What do you want to do?</h2>
-    <Paths/>
-    <nav className="bk-row mt-5 text-sm" aria-label="Stack shortcuts"><a href="#directory">Browse tools ↓</a><a href="#playground">Open playground ↓</a></nav>
+    <nav className="bk-row text-sm" aria-label="Tools shortcuts"><a className="py-3" href="#directory">Browse tools ↓</a><a className="py-3" href="#playground">Open playground ↓</a></nav>
     <Directory/>
     <Playground/>
   </>;
@@ -178,15 +185,15 @@ export default async function Community({searchParams}: Params) {
     <header className="bk-head">
       <h1>Builders<span className="sr-only"> · {links[index][0]}</span></h1>
       <nav className="club-nav" aria-label="Builders">
-        {links.map(([label,href],i) => <Link key={href} href={href} prefetch={false} aria-current={index===i ? 'page' : undefined}>{label}</Link>)}
+        {links.map(([label,href],i) => <Link key={href} href={href} prefetch={false} aria-current={index===i ? 'page' : undefined}>{label}<TabHint/></Link>)}
       </nav>
     </header>
+    {purpose[index] && view!=='leaders' && <p className="bk-copy -mt-2 mb-6 sm:-mt-4">{purpose[index]}</p>}
+    {/* No view-wide fallback: the view must arrive in the first HTML, not swapped in later (it held LCP back). */}
     <div id={view==='wall' && !page && !params.by ? 'post' : undefined} className="scroll-mt-24">
-      <Suspense key={view || 'discover'} fallback={<p role="status" className="min-h-screen py-8 text-muted">Loading {links[index][0].toLowerCase()}…</p>}>
-        {view==='wall' ? <Wall by={params.by} failed={params.login === 'failed'} page={page} topic={params.topic} /> :
-          view==='leaders' ? <Ranking month={params.period !== 'all'} /> :
-          view==='stack' ? <Stack/> : view==='learn' ? <Practice learn/> : <Discover/>}
-      </Suspense>
+      {view==='wall' ? <Wall by={params.by} failed={params.login === 'failed'} page={page} topic={params.topic} /> :
+        view==='leaders' ? <Ranking month={params.period !== 'all'} /> :
+        view==='stack' ? <Stack/> : view==='learn' ? <Practice learn/> : <Discover/>}
     </div>
   </div>;
 }

@@ -1,5 +1,7 @@
 import { publishedHubs } from '@/data/MarketConfig';
 
+export const buildersLink = { title: 'Builders', href: '/community' } as const;
+
 // One menu for every public page. The header, the phone menu and the footer
 // all read from here, so a visitor sees the same structure everywhere.
 export const primaryNav = [
@@ -9,7 +11,7 @@ export const primaryNav = [
   { title: 'Works', href: '/works' },
   { title: 'Process', href: '/process' },
   { title: 'FAQ', href: '/faq' },
-  { title: 'Community', href: '/community' },
+  buildersLink,
   { title: 'Contact', href: '/contact' },
 ] as const;
 
@@ -39,6 +41,7 @@ export function isActivePath(pathname: string | null, href: string) {
 
 /** Keep country visitors on their local calculator and quote form. */
 export function hubHref(pathname: string | null, href: string) {
+  if (pathname === '/' && href === '/pricing') return '#local-pricing';
   if (!publishedHubs().some(hub => hub.code !== 'in' && pathname === '/' + hub.code)) return href;
   switch (href) {
     case '/pricing':

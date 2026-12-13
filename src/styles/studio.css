@@ -190,7 +190,7 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 
 /* Defer layout of distant panels. Remember the real height after the first visit. */
 @media (max-width: 639px) {
-  .site-theme .sheet > footer,
+    .site-theme .sheet > .studio-footer,
   .home-intro ~ :is(#who,#contact),
   .club-discover section.bk-section {
     content-visibility: auto;

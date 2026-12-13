@@ -8,6 +8,7 @@
     "start": "next start",
     "clean": "rm -rf node_modules yarn.lock package-lock.json .next",
     "lint": "eslint .",
+    "check:size": "node scripts/check-file-size.mjs",
     "test": "node --test \"src/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "cf:build": "opennextjs-cloudflare build",

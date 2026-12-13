@@ -46,7 +46,7 @@ export default function PhoneActionBar() {
   }, [home, hub, pathname]);
   if (pathname === '/calculator' || pathname === '/community') return null;
   const quote = marketCurrency(market) === 'USD';
-  const actionHref = home ? (pathname === '/in' ? '/calculator' : '/pricing') : market === 'in' ? '/calculator' : quote ? `/contact?source=/${market}` : '/contact';
+  const actionHref = home ? (pathname === '/in' ? '/calculator' : '#local-pricing') : market === 'in' ? '/calculator' : quote ? `/contact?source=/${market}` : '/contact';
   const actionLabel = home ? 'See prices' : market === 'in' ? 'Price calculator' : quote ? 'Get a quote' : 'Free plan';
 
   const cell = 'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full text-xs font-semibold transition-transform duration-150 active:scale-[0.98]';

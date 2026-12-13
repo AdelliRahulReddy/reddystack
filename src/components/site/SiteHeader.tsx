@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useSettings } from '@/lib/useSettings';
 import { cn } from '@/lib/utils';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
-import { enquireAction, hubHref, isActivePath, primaryNav } from './navigation';
+import { buildersLink, enquireAction, hubHref, isActivePath, primaryNav } from './navigation';
 import { BrandSymbol } from './BrandSymbol';
 import { Wordmark } from './Wordmark';
 
@@ -41,7 +41,7 @@ const mobileMenuLinks = [
   { title: 'Calculator', href: '/calculator' },
   { title: 'Process', href: '/process' },
   { title: 'FAQ', href: '/faq' },
-  { title: 'Community', href: '/community' },
+  buildersLink,
   { title: 'Contact', href: '/contact' },
 ] as const;
 
@@ -49,6 +49,7 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const settings = useSettings();
   const [open, setOpen] = useState(false);
+  const sectionLink = useRef('');
   const [paused, setPaused] = useState(false);
   const step = 35;
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
@@ -83,14 +84,26 @@ export default function SiteHeader() {
               <path d={paused ? 'M4 2L14 8L4 14Z' : 'M4 2H6.5V14H4ZM9.5 2H12V14H9.5Z'} />
             </svg>
           </button>
-          {pathname === '/community' ? <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-text">&larr; Studio</Link> : <Link href={hubHref(pathname, enquireAction.href)} className={freePlan}>
+          {pathname === '/community' ? <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-text">&larr; Visit Studio</Link> : <Link href={hubHref(pathname, enquireAction.href)} className={freePlan}>
             Free plan
           </Link>}
           {pathname !== '/community' && <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Open menu" className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-surface text-text min-[1024px]:hidden">
               <ToggleLines />
             </SheetTrigger>
-            <SheetContent side="top" showCloseButton={false} className="site-theme inset-0 h-dvh max-h-dvh gap-0 overflow-y-auto border-0 bg-[#0a0a0b]" style={{ padding: 0 }}>
+            <SheetContent side="top" showCloseButton={false} className="site-theme inset-0 h-dvh max-h-dvh gap-0 overflow-y-auto border-0 bg-[#0a0a0b]" style={{ padding: 0 }}
+              onCloseAutoFocus={(event) => {
+                // Restoring focus to the menu button can interrupt a jump down the page.
+                const hash = sectionLink.current;
+                sectionLink.current = '';
+                if (!hash || location.hash !== hash) return;
+                const target = document.getElementById(hash.slice(1));
+                if (!target) return;
+                event.preventDefault();
+                if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+                target.scrollIntoView({ behavior: 'instant' });
+              }}>
               <div className="flex h-full w-full flex-col bg-[#0a0a0b]">
                 <div className="site-wrap flex min-h-[68px] w-full items-center justify-between border-b border-white/[0.08]">
                   <SheetClose asChild><Mark /></SheetClose>
@@ -108,10 +121,14 @@ export default function SiteHeader() {
                 <nav aria-label="Main" className="mx-auto mt-6 grid w-full max-w-[420px] grid-cols-2 gap-3 px-5">
                   {mobileMenuLinks.map((l, i) => {
                     const active = isActivePath(pathname, l.href);
+                    const href = hubHref(pathname, l.href);
+                    // Let the browser follow in-page anchors as the sheet closes.
+                    const MenuLink = href.startsWith('#') ? 'a' : Link;
                     return (
                       <SheetClose asChild key={l.href}>
-                        <Link
-                          href={hubHref(pathname, l.href)}
+                        <MenuLink
+                          href={href}
+                          onClick={() => { sectionLink.current = href.startsWith('#') ? href : ''; }}
                           aria-current={active ? 'page' : undefined}
                           style={{ animationDelay: `${i * step}ms` }}
                           className={cn(
@@ -121,8 +138,8 @@ export default function SiteHeader() {
                               : 'border-white/12 bg-surface text-text hover:border-white/30',
                           )}
                         >
-                          {l.title}
-                        </Link>
+                          {l.href === '/calculator' && pathname === '/' ? 'India calculator' : l.title}
+                        </MenuLink>
                       </SheetClose>
                     );
                   })}

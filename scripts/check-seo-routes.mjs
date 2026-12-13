@@ -56,6 +56,11 @@ for (const url of urls) {
   for (const [attribute, tag] of [['property', 'og:image'], ['name', 'twitter:image']]) {
     const image = html.match(new RegExp(`<meta ${attribute}="${tag}" content="([^"]+)"`))?.[1];
     assert.ok(image?.startsWith(`${origin}/`), `${path}: ${tag} must use an absolute site image URL`);
+    assert.ok(!image.includes('reddystack-proof-first'), `${path}: retired social image`);
+    if (path === '/' || path === '/in' || path.startsWith('/community')) {
+      const brand = path.startsWith('/community') ? 'builders' : 'studio';
+      assert.equal(image, `${origin}/assets/img/social/reddystack-${brand}.png`, `${path}: ${tag} card`);
+    }
     assert.ok(!image.includes('/hero/hero-img.png'), `${path}: ${tag} still uses the Diego portrait`);
     assert.doesNotMatch(image, /reddystack-share-v[123]/, `${path}: ${tag} still uses a retired brand card`);
   }
@@ -121,7 +126,19 @@ for(const path of ['/community?view=wall','/community?view=leaders']) {
 }
 // Every sitemap page is reachable through a crawlable link from another page.
 for (const url of urls) assert.ok(linkedFrom.has(url), `${new URL(url).pathname}: no internal link points here`);
-assert.doesNotMatch(await (await fetch(`${base}/llms.txt`)).text(), CLINIC_WORDS, 'llms.txt: retired clinic offer');
+const summary = await (await fetch(`${base}/llms.txt`)).text();
+assert.doesNotMatch(summary, CLINIC_WORDS, 'llms.txt: retired clinic offer');
+assert.doesNotMatch(summary, /proof-first/i, 'Retired positioning in llms.txt');
+for (const url of urls.filter(url => url.startsWith(origin + '/community'))) {
+  assert.ok(summary.includes('(' + url + ')'), `Missing Builders link in llms.txt: ${url}`);
+}
+for (const brand of ['studio', 'builders']) {
+  const response = await fetch(`${base}/assets/img/social/reddystack-${brand}.png`, {redirect:'manual'});
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type') ?? '', /^image\/png/);
+  const png = Buffer.from(await response.arrayBuffer());
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], brand + ' social card size');
+}
 // Country routing (2026-12-04): every hub is live, unknown country paths are 404.
 for (const path of ['/in', '/ae', '/us', '/uk', '/ca', '/sg']) assert.ok(urls.includes(`${origin}${path}`), `${path} must be in the sitemap`);
 for (const path of ['/au', '/nz', '/ie']) assert.ok(!urls.includes(`${origin}${path}`), `${path}: removed clinic page must leave the sitemap`);

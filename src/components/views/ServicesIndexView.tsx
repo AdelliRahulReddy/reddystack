@@ -5,7 +5,8 @@ import SectionHead from '@/components/blocks/SectionHead';
 import ServiceCard from '@/components/blocks/ServiceCard';
 import { LinkListCard } from '@/components/blocks/Scrap';
 import { intentLandingPages } from '@/data/IntentLandingPagesData';
-import { primaryServices, primaryServiceSlugs, serviceDetailData } from '@/data/ServiceDetailData';
+import { engagementOffers } from '@/data/siteConfig';
+import { serviceDetailData } from '@/data/ServiceDetailData';
 
 // Request pages sorted into three cards by what the visitor is after (place and trade pages first, as they also mention SEO).
 const groupOf = (label: string) =>
@@ -17,28 +18,28 @@ const requestGroups = ['Websites', 'Google, ads and local', 'Apps and software']
 
 /** Every service page and common request page, in one place, so none is reachable only by guessing. */
 export default function ServicesIndexView() {
-  const extended = serviceDetailData.filter((s) => !primaryServiceSlugs.includes(s.slug));
+  const extended = serviceDetailData.filter((s) => !engagementOffers.some(offer => offer.path === s.path));
 
   return (
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'All service pages' }]}
-        title="Every service, explained"
-        intro="Each page says what the work is, what is included, and how it runs. For prices, see the pricing page."
+        title="Websites, SEO and Meta ads"
+        intro="Pay once for a landing page or business website. SEO and Meta ads management are monthly. You pay ad spend directly to Meta."
         actions={
           <>
-            <ButtonLink href="/pricing">See prices</ButtonLink>
-            <TextLink href="/contact?source=/service">Not sure what you need? Ask us</TextLink>
+            <ButtonLink href="/pricing">See India prices</ButtonLink>
+            <TextLink href="/#local-pricing">Choose another country</TextLink>
           </>
         }
       />
 
       <section aria-labelledby="core-title" className="section pt-0">
         <div className="site-wrap">
-          <SectionHead id="core-title" title="Getting more customers" intro="Pages, ads, ad images and getting found on Google." />
-          <div className="grid gap-7 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
-            {primaryServices.map((s, i) => (
-              <ServiceCard key={s.slug} index={i} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary} />
+          <SectionHead id="core-title" title="Four packages" intro="Choose the work you need. Every website includes WhatsApp, call and enquiry form buttons." />
+          <div className="grid gap-7 min-[761px]:grid-cols-2">
+            {engagementOffers.map(offer => (
+              <ServiceCard key={offer.path} href={offer.path} kicker={offer.billing} title={offer.name} body={offer.description} />
             ))}
           </div>
         </div>
@@ -46,8 +47,8 @@ export default function ServicesIndexView() {
 
       <section aria-labelledby="ext-title" className="section">
         <div className="site-wrap">
-          <SectionHead id="ext-title" title="When you need software" intro="Apps, first versions of a product, and automations." />
-          <div className="grid gap-7 min-[961px]:grid-cols-3">
+          <SectionHead id="ext-title" title="Guides and custom work" intro="Explore related services. For work outside the four packages, ask Rahul for a custom quote." />
+          <div className="grid gap-7 min-[761px]:grid-cols-2 min-[1181px]:grid-cols-3">
             {extended.map((s, i) => (
               <ServiceCard key={s.slug} index={i + 2} href={s.path} kicker={s.subtitle} title={s.title} body={s.introPrimary}/>
             ))}

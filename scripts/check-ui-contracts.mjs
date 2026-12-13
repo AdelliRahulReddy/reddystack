@@ -23,6 +23,9 @@ assert.ok(!/tp-theme|theme-toggle/.test(home), 'The light/dark toggle was remove
 assert.match(home, /Our own projects/, 'Homepage work must keep our own projects in their own group');
 // Global homepage and India hub (2026-12-03): "/" shows no single-country prices, "/in" keeps the rupee page.
 const mainOf = (html) => html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
+assert.match(home, /<a [^>]*href="\/community"[^>]*>Builders<\/a>/, 'Studio names the Builders destination');
+assert.doesNotMatch(home, /href="\/pricing"/, 'Global pricing starts at the country selector');
+assert.match(mainOf(home), /id="home-enquiry"[\s\S]*?href="\/community\?view=wall#post"/, 'The wall follows the Studio enquiry');
 assert.ok(!mainOf(home).includes('₹'), 'The global homepage must not show rupee prices');
 assert.match(mainOf(home), /href="\/in"/, 'The global homepage links to the India page');
 assert.match(home, /href="\/contact\?source=\/"/, 'The global homepage records "/" as its source');
@@ -76,6 +79,15 @@ for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-
   assert.match(await get(`/portfolio/${slug}`), /Personal \/ demo/, `${slug}: must be labelled personal / demo`);
 }
 
+const servicesPage = mainOf(await get('/service'));
+const packagesSection = servicesPage.match(/<section aria-labelledby="core-title"[\s\S]*?<\/section>/)?.[0] ?? '';
+assert.deepEqual([...packagesSection.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(m => m[1]),
+  ['Landing page', 'Business website', 'SEO', 'Meta ads management'], 'Only the four standard packages lead the service directory');
+assert.equal((packagesSection.match(/>One time</g) ?? []).length, 2);
+assert.equal((packagesSection.match(/>Monthly</g) ?? []).length, 2);
+assert.match(servicesPage, /href="\/#local-pricing"/, 'International visitors can choose their market');
+assert.match(servicesPage, /href="\/service\/google-ads"/, 'Existing guides remain linked');
+
 // Contact: rupee budgets and service choices, without JavaScript-only content.
 const hubContact = mainOf(await get('/contact?source=/ae'));
 assert.ok(hubContact.includes('Under AED 3,500') && hubContact.includes('In dirhams') && !hubContact.includes('₹') && !hubContact.includes('Under $1,000'), 'A UAE enquiry offers dirham budgets, never rupees or dollars');
@@ -98,6 +110,9 @@ for (const [path, expected] of [
   const html = await get(path);
   assert.ok(html.includes(expected), path+' must render useful content on the server');
   assert.ok(html.includes('aria-label="Builders"'), path+' needs the Builders navigation');
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)?.at(-1) ?? '';
+  assert.match(footer, /href="\/"[^>]*>Visit Studio</, path+' must link back to Studio');
+  assert.doesNotMatch(footer, /href="\/contact|wa\.me/, path+' keeps the sales menu out of Builders');
   assert.ok(!html.includes('aria-label="Quick contact"'), path+' must not overlay the studio dock');
 }
 

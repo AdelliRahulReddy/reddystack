@@ -2,63 +2,25 @@ import Link from 'next/link';
 
 import { defaultFaqs, globalFaqs, homeServices, howSteps, indiaHero, hero } from '@/content/plainOffer';
 import { hubCopy, hubPackages, hubPrices } from '@/content/countryHubs';
-import { getMarketPlan, marketHref, publishedHubs } from '@/data/MarketConfig';
-import type { AppSettings, Bundle, Faq, Service, Work } from '@/types/database';
+import { getMarketPlan, marketHref } from '@/data/MarketConfig';
+import type { AppSettings, Bundle, Faq, Service } from '@/types/database';
 import type { WorkGroups } from '@/lib/works';
 import { formatInr } from '@/lib/money';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import FaqBlock from '@/components/blocks/Faq';
 import LineIcon from '@/components/blocks/LineIcon';
 import BillBuilder, { type BillItem } from '@/components/home/BillBuilder';
+import VisitorWallLink from '@/components/home/VisitorWallLink';
 import HomeHero from '@/components/home/HomeHero';
 import BusinessCheck from '@/components/home/BusinessCheck';
 import AudienceDeck from '@/components/home/AudienceDeck';
 import { SlideToWhatsApp } from '@/components/home/HeroMotion';
 import OfferSection from '@/components/offer/OfferSection';
-import ProjectPreview from '@/components/work/ProjectPreview';
-import WorkPicture, { hasWorkImage } from '@/components/work/WorkPicture';
+import ProjectCard from '@/components/home/ProjectCard';
+import LocalPricing from '@/components/home/LocalPricing';
+import ServiceArt from '@/components/home/ServiceArt';
+import { groups, marqueeRows, promises } from '@/content/homeSections';
 import HomeEnquiryForm from './HomeEnquiryForm';
-
-function ServiceArt({ service }: { service: typeof homeServices[number]['key'] }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 180 100" fill="none" stroke="currentColor"
-      className="service-art mx-auto my-2 h-auto w-full max-w-48 text-white/80" strokeLinecap="round" strokeLinejoin="round">
-      {service === 'website' && (
-        <g transform="translate(30 14) skewY(-5)">
-          <path pathLength="1" opacity=".35" d="M-7 9v69h112M-14 16v69H94" />
-          <rect width="114" height="71" rx="7" fill="#1b1b1d" />
-          <path pathLength="1" d="M0 15h114M9 8h1m5 0h1m5 0h1M12 29h38M12 36h26M12 50h20" />
-          <g className="art-detail"><rect x="61" y="24" width="43" height="37" rx="4" />
-            <path pathLength="1" d="M62 54l12-14 9 8 8-9 12 13" /><circle cx="89" cy="32" r="3" /></g>
-        </g>
-      )}
-      {service === 'seo' && (
-        <>
-          <path pathLength="1" opacity=".25" d="M20 17h140M20 39h140M20 61h140M20 83h140M45 8v84M90 8v84M135 8v84" />
-          <path pathLength="1" strokeWidth="2" d="M20 80Q49 75 60 56T90 48T119 38L152 11M137 12l15-1-2 15" />
-          <g className="art-detail"><circle cx="89" cy="48" r="23" fill="#202022" fillOpacity=".6" />
-            <path pathLength="1" strokeWidth="4" d="M106 65l20 19" /><circle cx="89" cy="48" r="4" fill="white" /></g>
-        </>
-      )}
-      {service === 'ads' && (
-        <>
-          <path pathLength="1" d="M15 50C15 -8 66 17 90 50S165 108 165 50S114 -8 90 50S15 108 15 50Z" />
-          <path pathLength="1" opacity=".4" d="M23 50C23 6 63 18 90 50S157 94 157 50S117 6 90 50S23 94 23 50Z" />
-          <g className="art-detail" fill="#252527"><circle cx="90" cy="50" r="17" />
-            <path pathLength="1" fill="white" d="M86 43v14l11-7Z" /><circle cx="149" cy="16" r="4" /><circle cx="25" cy="77" r="4" /></g>
-        </>
-      )}
-      {service === 'automation' && (
-        <>
-          <rect x="107" y="7" width="46" height="86" rx="8" />
-          <path pathLength="1" d="M123 14h14M125 86h10M15 39h24m-15 9h15m-9 9h9" />
-          <g className="art-detail"><path pathLength="1" fill="#242426" d="M50 28h80a7 7 0 017 7v24a7 7 0 01-7 7h-8v10l-13-10H50a7 7 0 01-7-7V35a7 7 0 017-7Z" />
-            <path pathLength="1" d="M55 42h36M55 51h23m27-4 6 6 12-14" /></g>
-        </>
-      )}
-    </svg>
-  );
-}
 
 type Props = {
   works: WorkGroups;
@@ -67,116 +29,6 @@ type Props = {
   | { variant: 'global' | 'india'; bundle: Bundle | null; services: Service[]; faqs: Faq[] }
   | { variant: 'country'; countryCode: string }
 );
-
-const groups: { tag: string; name: string; icon: string; items: { name: string; href?: string }[]; foot: string }[] = [
-  {
-    tag: 'Local businesses', name: 'Shops, clinics & services',
-    icon: 'M4 9l1-5h14l1 5 M4 9h16v11H4z M9 20v-6h6v6',
-    items: [{ name: 'Dentists', href: '/industries/dentists' }, { name: 'Contractors', href: '/industries/contractors' }, { name: 'Clinics' }, { name: 'Salons' }, { name: 'Restaurants' }, { name: 'Gyms' }],
-    foot: 'Calls, bookings & visits',
-  },
-  {
-    tag: 'Brands & startups', name: 'Products & online stores',
-    icon: 'M6 2l-2 5v13h16V7l-2-5z M4 7h16 M16 11a4 4 0 0 1-8 0',
-    items: [{ name: 'D2C brands' }, { name: 'Online stores' }, { name: 'SaaS' }, { name: 'App launches' }, { name: 'Manufacturers' }, { name: 'Exporters' }],
-    foot: 'Sales, sign ups & leads',
-  },
-  {
-    tag: 'Professionals', name: 'Portfolios & solo brands',
-    icon: 'M12 3a4 4 0 1 0 0 8a4 4 0 1 0 0-8z M4 21c1-4 4-6 8-6s7 2 8 6',
-    items: [{ name: 'Portfolios' }, { name: 'Consultants' }, { name: 'Doctors' }, { name: 'Lawyers' }, { name: 'Architects' }, { name: 'Creators' }],
-    foot: 'Trust, enquiries & clients',
-  },
-];
-
-const promises = [
-  { title: 'Price agreed before we start', line: 'Written fixed quote. Ad spend is always separate.' },
-  { title: 'You own everything', line: 'Domain, website, and ad accounts stay in your name.' },
-  { title: 'Landing page live in 7 days', line: '7 days from advance; full sites in 2 to 3 weeks.' },
-];
-
-const marqueeRows = [
-  ['Landing Pages', 'Business Websites', 'Local SEO', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Zero Retainer Lock-in'],
-  ['Dental Clinics', 'Contractors', 'D2C Brands', 'Consultants', 'Restaurants', 'Gyms & Fitness', 'Manufacturers', 'Solo Founders'],
-] as const;
-
-const hostOf = (link: string) => {
-  try { return new URL(link).host.replace(/^www\./, ''); } catch { return ''; }
-};
-
-function LocalPricing() {
-  return (
-    <div id="local-pricing" className="site-wrap my-6">
-      <p className="mono-label text-xs text-muted">Local pricing</p>
-      <ul className="mt-2.5 flex flex-wrap gap-1.5">
-        {publishedHubs().map((hub) => (
-          <li key={hub.code}>
-            <Link
-              href={marketHref(hub.code)}
-              hrefLang={hub.hreflang}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-white/20 bg-[#18181c] px-3 py-1 text-xs text-muted transition-colors hover:border-white/45 hover:text-text"
-            >
-              <span className="font-mono font-bold uppercase text-text">{hub.code}</span>
-              <span>{hub.countryName}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function ProjectCard({ work, index }: { work: Work; index: number }) {
-  const n = String(index + 1).padStart(2, '0');
-  const host = work.link ? hostOf(work.link) : '';
-  const client = work.work_type === 'client';
-  return (
-    <article id={'project-' + work.id} className="bento-surface flex h-full min-w-0 flex-col justify-between rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-7">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="h-4 w-px bg-white/20" />
-            <span className="text-xs text-muted">✦</span>
-            <span className="pill-label">{client ? 'Client work' : 'Our own projects'}</span>
-          </div>
-          <span className="mono-label text-micro text-muted">{n}</span>
-        </div>
-
-        <h3 className="mt-4 text-2xl font-bold tracking-[-0.02em] text-text sm:text-3xl">{work.title}</h3>
-        {work.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{work.description}</p>}
-
-        {!hasWorkImage(work) && client && host === 'reelsxpress.com' && <ProjectPreview />}
-        {hasWorkImage(work) && (
-          <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-ground">
-            <div className="flex items-center gap-1.5 border-b border-white/[0.08] bg-surface-2 px-3 py-2">
-              <span aria-hidden="true" className="size-2 rounded-full bg-white/25" />
-              <span aria-hidden="true" className="size-2 rounded-full bg-white/25" />
-              <span aria-hidden="true" className="size-2 rounded-full bg-white/25" />
-              {host && <span className="ml-2 truncate font-mono text-micro text-muted">{host}</span>}
-            </div>
-            <WorkPicture work={work} />
-          </div>
-        )}
-      </div>
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-white/[0.08] pt-4">
-        {work.link ? (
-          <a
-            href={work.link}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-dashed border-white/25 bg-[#18181c] px-3 text-xs font-medium text-text transition-colors hover:border-white/50"
-          >
-            Visit {host || 'live site'} <span aria-hidden="true">↗</span>
-          </a>
-        ) : <span className="text-xs text-muted">{work.client_name}</span>}
-        <Link href="/works" className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-muted hover:text-text">
-          View all work ↗
-        </Link>
-      </div>
-    </article>
-  );
-}
 
 /** Shared layout for the global homepage and all published country hubs. */
 export default function HomeView(props: Props) {
@@ -256,7 +108,7 @@ export default function HomeView(props: Props) {
             {homeServices.map((item) => {
               const svc = lowest(item.slugs);
               const price = item.key === 'automation'
-                ? 'Included free'
+                ? 'Included with websites'
                 : prices
                   ? item.key === 'website' ? `From ${prices.landing}` : `${prices[item.key]}/mo`
                 : india && svc
@@ -265,7 +117,7 @@ export default function HomeView(props: Props) {
               return (
                 <li key={item.key}>
                   <Link
-                    href={country ? "#prices" : item.href}
+                    href={country ? "#prices" : variant === "global" && item.href === "/pricing" ? "#local-pricing" : item.href}
                     className="bento-surface lift group flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-surface p-3 shadow-card transition-colors hover:border-white/25 min-[380px]:p-4 sm:p-5"
                   >
                     <div>
@@ -533,6 +385,14 @@ export default function HomeView(props: Props) {
           </div>
         </div>
       </section>
+
+      <aside aria-label="ReddyStack Builders" className="site-wrap flex flex-wrap items-center justify-between gap-4 py-6">
+        <div>
+          <Link href="/community" prefetch={false} className="inline-flex min-h-11 items-center font-semibold hover:underline">ReddyStack Builders ↗</Link>
+          <p className="text-sm text-muted">Learn web design, try free tools and share what you build.</p>
+        </div>
+        <VisitorWallLink />
+      </aside>
     </>
   );
 }

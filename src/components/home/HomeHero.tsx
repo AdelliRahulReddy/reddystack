@@ -2,7 +2,6 @@ import '@/styles/mobile-textures.css';
 import Image from 'next/image';
 import Link from 'next/link';
 
-import VisitorWallLink from './VisitorWallLink';
 import portrait from '@/assets/img/hero/rahul-profile.webp';
 import avatar from '@/assets/img/hero/rahul-avatar.webp';
 import LineIcon from '@/components/blocks/LineIcon';
@@ -52,10 +51,9 @@ export default function HomeHero({
       aria-labelledby="home-title"
       className="home-intro site-wrap pb-9 pt-4 lg:pt-6"
     >
-      <div className="intro-line mb-4 flex flex-wrap items-center justify-center gap-2 text-center lg:mb-5">
-        {countryName && <nav aria-label="Breadcrumb" className="text-xs text-muted"><Link prefetch={false} href="/">Home</Link> / <span aria-current="page">{countryName}</span></nav>}
-        <VisitorWallLink />
-      </div>
+      {countryName && <div className="intro-line mb-4 flex flex-wrap items-center justify-center gap-2 text-center lg:mb-5">
+        <nav aria-label="Breadcrumb" className="text-xs text-muted"><Link prefetch={false} href="/">Home</Link> / <span aria-current="page">{countryName}</span></nav>
+      </div>}
 
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
         {/* Left column: Monochrome portrait beside bio + stealth 2C Labs style card */}
@@ -89,7 +87,7 @@ export default function HomeHero({
                 <div className="flex flex-wrap items-center gap-x-1.5">
                   <span className="text-sm font-semibold text-text sm:text-base">ReddyStack Studio</span>
                   <span aria-hidden="true" className="text-xs text-muted">✦</span>
-                  <span className="hidden text-sm text-muted sm:inline">Agency</span>
+                  <span className="hidden text-sm text-muted sm:inline">For businesses</span>
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <Link prefetch={false}
@@ -207,11 +205,11 @@ export default function HomeHero({
         <Link prefetch={false} href={local ? "#services" : "/service"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="page" className="size-3.5" /> Services
         </Link>
-        <Link prefetch={false} href={countryName ? "#local-pricing" : "/pricing"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        <Link prefetch={false} href="#local-pricing" className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="chart" className="size-3.5" /> {countryName ? "Markets" : "Pricing"}
         </Link>
-        <Link prefetch={false} href={countryName ? "#prices" : "/calculator"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
-          <LineIcon name="form" className="size-3.5" /> Estimate
+        <Link prefetch={false} href={countryName ? "#prices" : "/contact?source=/"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-semibold text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+          <LineIcon name="form" className="size-3.5" /> {countryName ? "Estimate" : "Get a quote"}
         </Link>
 
         <a

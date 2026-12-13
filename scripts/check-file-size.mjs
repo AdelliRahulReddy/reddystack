@@ -23,7 +23,7 @@ export function ceilingFor(filePath) {
 }
 
 function main() {
-  const tracked = execFileSync("git", ["ls-files", "--", SRC_ROOT], {
+  const tracked = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard", "--", SRC_ROOT], {
     encoding: "utf8",
   })
     .split("\n")

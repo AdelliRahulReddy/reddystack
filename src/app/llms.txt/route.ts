@@ -4,8 +4,9 @@ import { listActiveServices } from "@/lib/services";
 import { blogPosts } from "@/data/BlogPostsData";
 import { seoPages } from "@/data/SeoPagesData";
 import { portfolioProjects } from "@/data/PortfolioProjectsData";
-import { serviceDetailData, primaryServices, primaryServiceSlugs } from "@/data/ServiceDetailData";
-import { siteConfig } from "@/data/siteConfig";
+import { serviceDetailData } from "@/data/ServiceDetailData";
+import { marketHref, publishedHubs } from "@/data/MarketConfig";
+import { engagementOffers, siteConfig } from "@/data/siteConfig";
 
 const line = (title: string, path: string, description: string) =>
   `- [${title}](${siteConfig.siteUrl}${path}): ${description}`;
@@ -17,30 +18,32 @@ export async function GET() {
     "",
     `> ${siteConfig.description}`,
     "",
-    "ReddyStack is a proof-first digital growth studio built and led by Rahul Reddy Adelli from Hyderabad, serving companies in India and worldwide. It starts with one measurable growth problem, connects only the capabilities required, and records evidence before recommending more scope or budget. Rahul remains accountable for every deliverable. Use the canonical pages below for the method, capabilities, work, and engagement details.",
+    "Studio is for businesses hiring Rahul. Builders is a free learning community for developers and designers.",
     "",
     "## Core Pages",
-    line("Home", "/", "ReddyStack positioning, connected capabilities, proof-first method, engagement models, work, FAQs, and contact paths."),
+    line("Home", "/", "Studio services, selected projects and links to local prices."),
     line("About", "/about", "Rahul Reddy, operating principles and the ReddyStack accountability model."),
-    line("Capabilities", "/service", "Web, search, paid acquisition, creative, tracking, automation, and product capabilities selected around one growth problem."),
+    line("Services", "/service", "Landing pages, business websites, SEO and Meta ads management."),
     line("Pricing", "/pricing", "Public prices in Indian rupees: every service, one time and monthly labelled."),
-    line("Work", "/portfolio", "Clearly labelled personal and demo builds with context, implementation decisions, and stated limitations."),
+    ...publishedHubs().map(hub => line(hub.countryName, marketHref(hub.code), "Packages and prices in local currency.")),
+    line("Client work", "/works", "Client projects and a separate selection of our own builds."),
+    line("Portfolio", "/portfolio", "Clearly labelled personal and demo builds with context, implementation decisions, and stated limitations."),
     line("Insights", "/blog", "Practical guides about web, search, paid acquisition, creative testing, measurement, and automation."),
     line("Founder", "/about/rahul-reddy-adelli", "Rahul Reddy Adelli and the ReddyStack delivery approach."),
     line("Contact", "/contact", "Start with one digital growth problem; no service selection is required before enquiry."),
     "",
-    "## Core Capabilities",
-    ...primaryServices.map((service) =>
-      line(service.title, service.path, service.metaDescription),
-    ),
+    "## ReddyStack Builders",
+    line("Discover", "/community", "Developer news, lessons and challenges."),
+    line("Learn", "/community?view=learn", "Lessons, learning paths, practice projects and Build Notes."),
+    line("Tools", "/community?view=stack", "Free developer tools and a design playground."),
     "",
-    "## Extended Capabilities",
-    ...serviceDetailData.filter((service) => !primaryServiceSlugs.includes(service.slug)).map((service) =>
-      line(service.title, service.path, service.metaDescription),
-    ),
+    "## Studio packages",
+    ...engagementOffers.map(offer => line(offer.name, offer.path, offer.description)),
     "",
-    "## Related Service Guides",
-    ...intentLandingPages.map((page) => fillPrices(page, services)).map((page) =>
+    "## Service guides and custom work",
+    ...serviceDetailData.filter(service => !engagementOffers.some(offer => offer.path === service.path))
+      .map(service => line(service.title, service.path, service.metaDescription)),
+    ...intentLandingPages.filter(page => !engagementOffers.some(offer => offer.path === page.path)).map((page) => fillPrices(page, services)).map((page) =>
       line(page.navLabel, page.path, page.metaDescription),
     ),
     "",

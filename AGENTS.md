@@ -39,6 +39,7 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 - Respect `prefers-reduced-motion` everywhere. Content must be visible without JavaScript. Protect LCP: no full-screen loaders, never fade hero text from opacity 0, hero headings server-rendered.
 - Find and fix observable issues before handing back. If the standard cannot be reached, stop that part and say exactly what is missing.
 - Report only what was actually verified. A passing build does not prove visual quality, delivery, rankings, or performance.
+- Speed claims come from PageSpeed Insights on the live URL (median of three runs). Local headless Lighthouse on this machine uses a software GPU and a far-away Cloudflare route, so its scores are not evidence either way.
 
 ## Verification (from the repo root, before any push or deploy)
 ```sh

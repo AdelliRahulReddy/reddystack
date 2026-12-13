@@ -42,13 +42,18 @@ enquiry in the database and offers WhatsApp send. Works are split into
 "Client work" (ReelsXpress, Manamantha) and "Portfolio" (Asli, demos) —
 never mixed, never relabelled.
 
+## ReddyStack Builders
+Builders at /community helps developers and designers learn, try tools and share
+work. Discover, Learn, Tools and Wall have distinct purposes. Keep the Studio
+sales journey separate. Visitors can return to Studio through a clear link.
+
 ## Admin panel (live, /admin, owner only)
 Dashboard counts; services + options + prices editing; enquiries pipeline
 (new → contacted → quoted → won → lost) with notes + follow-up date; works
 manager; site content + FAQ editing (CMS inside admin); settings editing.
 Admin edits appear on the public site + calculator with no code change.
 
-## Next builds (their tables already exist in the database)
+## Possible future builds (verify D1 schema before planning)
 Client report portal UI, rank-tracking UI, visitor-analytics UI, payments /
 invoices UI, blog engine.
 
