@@ -27,6 +27,7 @@ export type CreateQuoteResult = {
 export async function createQuote(client: Db | null, input: CreateQuoteInput): Promise<CreateQuoteResult | null> {
   if (!client) return null;
   const quoteId = crypto.randomUUID();
+  const enquiryId = crypto.randomUUID();
   const e = input.enquiry;
 
   // quote_items has no bundle column, so a bundle line is stored price-only; its name is in items_summary.
@@ -45,18 +46,18 @@ export async function createQuote(client: Db | null, input: CreateQuoteInput): P
   try {
     await client.batch([
       client
-        .prepare('INSERT INTO quotes (id, total_one_time, total_monthly, ad_spend_estimate, items_summary) VALUES (?, ?, ?, ?, ?)')
-        .bind(quoteId, input.totals.total_one_time, input.totals.total_monthly, input.ad_spend_estimate, input.lines.map((l) => l.name).join(', ')),
+        .prepare('INSERT INTO quotes (id, enquiry_id, total_one_time, total_monthly, ad_spend_estimate, items_summary) VALUES (?, ?, ?, ?, ?, ?)')
+        .bind(quoteId, enquiryId, input.totals.total_one_time, input.totals.total_monthly, input.ad_spend_estimate, input.lines.map((l) => l.name).join(', ')),
       ...items,
       client
         .prepare(
           `INSERT INTO enquiries (id, name, business_name, phone, email, service_interest, message, source, quote_id, status, landing_page, source_page, market, channel, utm_source, utm_medium, utm_campaign)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?, ?, ?, ?, ?, ?)`,
         )
-        .bind(crypto.randomUUID(), e.name, e.business_name, e.phone, e.email, e.service_interest, e.message, e.source, quoteId, ...attributionValues(e.attribution)),
+        .bind(enquiryId, e.name, e.business_name, e.phone, e.email, e.service_interest, e.message, e.source, quoteId, ...attributionValues(e.attribution)),
     ]);
-  } catch (error) {
-    console.error('quote_insert_failed', { reason: error instanceof Error ? error.message : String(error) });
+  } catch {
+    console.error('quote_insert_failed', { quoteId });
     return null;
   }
   return { quote_id: quoteId };

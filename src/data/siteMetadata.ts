@@ -31,8 +31,8 @@ export const siteConfig = {
   "Hyderabad"
 ],
   email: "rahul@reddystack.com",
-  phoneDisplay: "+91 7207022577",
-  phoneHref: "+917207022577",
+  phoneDisplay: "+91 70327 84208",
+  phoneHref: "+917032784208",
   location: "Hyderabad, India",
   mapUrl: "https://www.google.com/maps/search/Hyderabad%2C%20India",
   businessStructure: "Web design and marketing studio run by Rahul Reddy Adelli",
@@ -51,7 +51,7 @@ export const siteConfig = {
 ],
   socialLinks: {
     email: "mailto:rahul@reddystack.com",
-    whatsapp: "https://wa.me/917207022577",
+    whatsapp: "https://wa.me/917032784208",
     google: "https://www.google.com/search?q=reddystack",
     instagram: "https://www.instagram.com/reddy.stack/",
     x: "https://x.com/reddystack",

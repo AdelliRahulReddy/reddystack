@@ -21,7 +21,10 @@ const calculatorSchema = yup
     ad_spend_estimate: yup.number().integer().min(0).max(100000000).default(0),
     name: yup.string().trim().max(100).required(),
     business_name: yup.string().trim().max(200).required(),
-    phone: yup.string().trim().max(30).required(),
+    phone: yup.string().trim().max(30).matches(/^\+?[\d ()-]+$/).test('digits', 'Invalid phone', (value) => {
+      const count = value?.replace(/\D/g, '').length ?? 0;
+      return count >= 7 && count <= 15;
+    }).required(),
     email: yup.string().trim().email().max(254).default(''),
     message: yup.string().trim().max(4000).default(''),
     website: yup.string().max(0).default(''),
@@ -54,9 +57,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
   }
 
-  if (payload.website) {
-    return NextResponse.json({ success: true, quote_id: null });
-  }
   if (!(await allowFormPost(request, 'calculator'))) {
     return NextResponse.json({ error: 'Too many quotes. Please try again in a minute.' }, { status: 429, headers: { 'Retry-After': '60' } });
   }
@@ -87,6 +87,12 @@ export async function POST(request: Request) {
 
   if (lines.every((line) => line.kind === 'option')) {
     return NextResponse.json({ error: 'Pick at least one service to build a quote.' }, { status: 400 });
+  }
+
+  const requestedCount = [payload.bundle_ids, payload.service_ids, payload.option_ids]
+    .reduce((sum, ids) => sum + new Set(ids).size, 0);
+  if (lines.length !== requestedCount) {
+    return NextResponse.json({ error: 'A selected item is unavailable. Refresh the calculator and check your selection.' }, { status: 409 });
   }
 
   const totals = computeQuoteTotals(pricedItems);

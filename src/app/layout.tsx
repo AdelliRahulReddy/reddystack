@@ -1,5 +1,4 @@
 import "../styles/globals.css";
-import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import {
   siteConfig,
   siteSeo,
@@ -84,7 +83,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
-        <GoogleAnalytics />
         {children}
       </body>
     </html>

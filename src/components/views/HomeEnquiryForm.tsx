@@ -79,7 +79,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
         }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send right now.');
+      if (!response.ok || result?.success !== true || typeof result.requestId !== 'string' || !result.requestId.trim()) throw new Error(result?.error || 'Unable to send right now.');
       trackLeadEvent('contact_form_submit', {
         contact_method: 'form',
         form_location: 'home',

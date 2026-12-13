@@ -10,8 +10,8 @@ export const attributionValues = (a: Attribution) =>
 export async function insertEnquiry(
   client: Db | null,
   payload: NewEnquiry & { quote_id?: string | null },
+  id: string,
 ): Promise<string | null> {
-  const id = crypto.randomUUID();
   const changed = await run(
     client,
     'enquiry_insert',

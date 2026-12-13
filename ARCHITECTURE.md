@@ -62,7 +62,18 @@ is a 404. No pair is marked yet.
 
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).
-- Requires the ENQUIRY_EMAIL Worker binding; CONTACT_TO_EMAIL overrides the owner inbox.
+- Studio contact validates and checks Turnstile before saving to D1. The
+  enquiry ID doubles as the public reference and owner email reference.
+  ENQUIRY_EMAIL sends the owner alert. CONTACT_TO_EMAIL overrides the inbox.
+  A validated enquiry succeeds if D1 stores it or the email provider accepts
+  the alert. Check contact_enquiry_insert_failed and contact_send_failed
+  logs for partial failures by reference. A receipt is optional and requires
+  both channels. No automatic email retry. Calculator saves use a single D1
+  batch with links in both directions and no automatic owner email.
+- Count unique website enquiry IDs and calculator quote IDs separately.
+  The quote has a corresponding enquiry and counts once. Browser analytics
+  deduplicate a repeated reference within a page session. Keep contact taps
+  separate and exclude internal test records when calculating lead totals.
 - Bare dev and build commands use remote D1. For isolated development set
   REDDYSTACK_LOCAL_PREVIEW_CONFIG to the absolute path of the ignored
   .wrangler/home-layout.json. For packaged tests follow the isolated

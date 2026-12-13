@@ -44,6 +44,7 @@ const fakeDb = {
     return { bind: (...params) => ({ run: async () => ({ meta: db.prepare(sql).run(...params) }) }) };
   },
 };
+let dbFailure = false;
 let sent = [], dbInserts = [], logs = [], providerError = null, providerThrows = false, emailConfigured = true, limited = false, now = Date.now();
 const env = { TURNSTILE_SECRET: 'test-only', TURNSTILE_HOSTNAMES: 'www.reddystack.com' };
 const redeemed = new Set();
@@ -78,7 +79,11 @@ const context = vm.createContext({
     : name === '@/lib/contactDetails' ? contactDetails
     : name === '@/lib/enquiryTurnstile' ? { verifyEnquiryTurnstile: (...args) => verifyEnquiryTurnstile(...args, siteverify) }
     : name === '@/lib/enquiryReceipt' ? receiptModule.exports
-    : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload) => { dbInserts.push(payload); return enquiryModule.exports.insertEnquiry(_client, payload); } }
+    : name === '@/lib/enquiries' ? { insertEnquiry: async (_client, payload, id) => {
+      dbInserts.push(payload);
+      if (dbFailure === 'throw') throw new Error('private database detail');
+      return dbFailure ? null : enquiryModule.exports.insertEnquiry(_client, payload, id);
+    } }
     : require(name),
 });
 vm.runInContext(transpile(source), context);
@@ -130,15 +135,20 @@ assert.deepEqual(dbInserts[0].attribution, {
 }, 'Store where the enquiry came from');
 assert.match(sent[0].text, /Market: ae · Channel: google-ads · Landing page: \/ae/, 'Show where it came from in the email');
 assert.match(sent[0].html, /Test &lt;person&gt;/, 'Escape email HTML');
+assert.match(db.prepare('SELECT message FROM enquiries WHERE id=?').get(receipt.requestId).message, /Budget: ₹25k/, 'Email reference resolves to a budget in admin');
 providerError = { code: 'E_INVALID_MESSAGE', message: 'private email detail' };
-assert.equal((await post(valid)).status, 502, 'Report provider failure');
+const fallback = await post(valid);
+assert.equal(fallback.status, 200, 'An owner alert failure must not lose a saved enquiry');
+assert.ok(db.prepare('SELECT id FROM enquiries WHERE id=?').get((await fallback.json()).requestId));
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('E_INVALID_MESSAGE')), 'Log provider failure type');
 assert.ok(!JSON.stringify(logs).includes('private email detail'), 'Do not log provider messages or enquiry content');
 providerError = null;
+dbFailure = 'throw';
 providerThrows = true;
 assert.equal((await post(valid)).status, 502, 'Handle transport failure');
 assert.ok(!JSON.stringify(logs).includes('private provider detail'));
 providerThrows = false;
+dbFailure = false;
 limited = true;
 const throttled = await post(valid);
 assert.equal(throttled.status, 429, 'A post the rate limiter refuses must be throttled');
@@ -208,9 +218,92 @@ for (let i = 0; i < 42; i++) {
 }
 assert.equal(receipts.length, 39, 'At most 40 attempts/day, including a provider failure');
 assert.match(receipts.at(-1).text, /Hi there,/);
+dbFailure = true;
+assert.equal((await post(valid)).status, 200, 'Email can retain a lead if D1 returns null');
+assert.match(JSON.stringify(logs), /contact_enquiry_insert_failed/);
+assert.doesNotMatch(JSON.stringify(logs), /private database detail/);
+emailConfigured = false;
+assert.equal((await post(valid)).status, 503, 'Neither channel available');
+dbFailure = false;
+assert.equal((await post(valid)).status, 200, 'Missing email binding still saves validated leads');
 env.TURNSTILE_SECRET = '';
 assert.equal((await post(valid)).status, 503, 'Missing Turnstile secret does not open the form');
 emailConfigured = false;
 assert.equal((await post(valid)).status, 503, 'Report unavailable email configuration');
 assert.ok(logs.some((entry) => JSON.stringify(entry).includes('not_configured')));
 console.log('Verified contact validation, Turnstile, attribution, receipt quota and failure isolation; no email sent.');
+
+// A saved calculator quote must be resolvable from either side without
+// matching on contact details. Execute the actual D1 statements in SQLite.
+const quoteModule = {
+  exports: {}, crypto, console: { error: (...args) => logs.push(args) },
+  require: (name) => name === './enquiries' ? enquiryModule.exports : require(name),
+};
+vm.runInNewContext(transpile(await readFile(new URL('../src/lib/quotes.ts', import.meta.url), 'utf8')), quoteModule);
+const quoteDb = {
+  ...fakeDb,
+  async batch(statements) {
+    db.exec('BEGIN');
+    try {
+      for (const statement of statements) await statement.run();
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  },
+};
+const quote = await quoteModule.exports.createQuote(quoteDb, {
+  lines: [{ kind: 'bundle', bundle_id: 'fixture', name: 'Example', price: 100 }],
+  totals: { total_one_time: 100, total_monthly: 0 }, ad_spend_estimate: 0,
+  enquiry: {
+    name: valid.name, business_name: valid.company, phone: valid.phone, email: valid.email,
+    service_interest: 'Example', message: '', source: 'calculator',
+    attribution: attribution.sanitizeAttribution({ landing_page: '/in' }, '/calculator'),
+  },
+});
+assert.ok(quote?.quote_id);
+const linked = db.prepare(`SELECT e.source_page, e.landing_page, i.price
+  FROM quotes q JOIN enquiries e ON e.id = q.enquiry_id AND e.quote_id = q.id
+  JOIN quote_items i ON i.quote_id = q.id WHERE q.id = ?`).all(quote.quote_id);
+assert.deepEqual(linked.map(row => ({ ...row })), [{ source_page: '/calculator', landing_page: '/in', price: 100 }]);
+// Exercise the actual calculator endpoint, including rollback on a late insert error.
+const catalogueId = crypto.randomUUID();
+const pricing = await import('../src/lib/quote.ts');
+const selection = await import('../src/lib/quoteSelection.ts');
+const calculator = {
+  exports: {}, URL,
+  require: (name) => ({
+    '@/lib/db': { getDb: async () => quoteDb },
+    '@/lib/bundles': { listBundles: async () => [{ id: catalogueId, name: 'Fixture', fixed_price: 5999, is_active: true }] },
+    '@/lib/services': { listActiveServices: async () => [], listServiceOptions: async () => [] },
+    '@/lib/quotes': quoteModule.exports,
+    '@/lib/attribution': attribution,
+    '@/lib/rateLimit': { allowFormPost: async () => !limited },
+    '@/lib/quote': pricing,
+    '@/lib/quoteSelection': selection,
+    '@/content/plainOffer': { planLabel: 'Fixture' },
+  })[name] ?? require(name),
+};
+vm.runInNewContext(transpile(await readFile(new URL('../src/app/api/calculator/route.ts', import.meta.url), 'utf8')), calculator);
+const calculate = (extra = {}) => calculator.exports.POST(new Request('https://www.reddystack.com/api/calculator', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ name: valid.name, phone: valid.phone, business_name: valid.company, bundle_ids: [catalogueId], ...extra }),
+}));
+assert.equal((await calculate({ phone: 'wrong' })).status, 400);
+assert.equal((await calculate({ website: 'filled' })).status, 400);
+assert.equal((await calculate({ bundle_ids: [] })).status, 400);
+assert.equal((await calculate({ service_ids: [crypto.randomUUID()] })).status, 409);
+limited = true;
+assert.equal((await calculate()).status, 429);
+limited = false;
+const priced = await (await calculate({ price: 1, total_one_time: 1 })).json();
+assert.equal(priced.totals.total_one_time, 5999);
+assert.equal(db.prepare('SELECT total_one_time FROM quotes WHERE id=?').get(priced.quote_id).total_one_time, 5999);
+const counts = () => db.prepare('SELECT (SELECT COUNT(*) FROM enquiries) e, (SELECT COUNT(*) FROM quotes) q, (SELECT COUNT(*) FROM quote_items) i').get();
+const beforeFailure = counts();
+db.exec("CREATE TRIGGER fail_enquiry BEFORE INSERT ON enquiries BEGIN SELECT RAISE(ABORT, 'mock write failure'); END");
+assert.equal((await calculate()).status, 502);
+assert.deepEqual(counts(), beforeFailure, 'A failed enquiry cannot leave an orphan quote or item');
+db.close();
+console.log('Verified bidirectional quote and enquiry linkage in memory.');

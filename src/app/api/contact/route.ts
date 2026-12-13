@@ -50,14 +50,6 @@ export async function POST(request: Request) {
   }
   try {
     const { env } = await getCloudflareContext({ async: true });
-    if (!env.ENQUIRY_EMAIL) {
-      console.error('contact_send_failed', { requestId, reason: 'not_configured' });
-      return NextResponse.json(
-        { error: 'The form is temporarily unavailable. Please email us or use WhatsApp.', requestId },
-        { status: 503 },
-      );
-    }
-
     const reader = request.body?.getReader();
     if (!reader) return NextResponse.json({ error: 'An enquiry is required.' }, { status: 400 });
     const decoder = new TextDecoder();
@@ -105,7 +97,8 @@ export async function POST(request: Request) {
 
     // Service choices come from the same rows as the price list. If the database
     // is unreachable, accept the enquiry rather than lose it.
-    const choices = await listEnquiryChoices(await getDb());
+    const db = await getDb();
+    const choices = await listEnquiryChoices(db);
     if (choices && payload.services.some((title) => !choices.some((choice) => choice.title === title))) {
       return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
     }
@@ -152,6 +145,33 @@ export async function POST(request: Request) {
       </div>
     `;
 
+    // Save before notifying. Either channel can retain a validated enquiry during an outage.
+    let saved = false;
+    try {
+      saved = Boolean(db && await insertEnquiry(db, {
+        name: payload.name,
+        business_name: payload.company,
+        phone: payload.phone,
+        email: payload.email,
+        service_interest: selectedServices,
+        message: payload.budget === 'Not specified' ? payload.message : [`Budget: ${payload.budget}`, payload.message].join(' · '),
+        source: 'website',
+        attribution,
+      }, requestId));
+    } catch {
+      // Continue to the owner email even when the database write throws.
+    }
+    if (!saved) console.error('contact_enquiry_insert_failed', { requestId, reason: 'db_unavailable' });
+
+    if (!env.ENQUIRY_EMAIL) {
+      console.error('contact_send_failed', { requestId, reason: 'not_configured', saved });
+      if (saved) return NextResponse.json({ success: true, requestId });
+      return NextResponse.json(
+        { error: 'The form is temporarily unavailable. Please email us or use WhatsApp.', requestId },
+        { status: 503 },
+      );
+    }
+
     try {
       await env.ENQUIRY_EMAIL.send({
         from: { email: 'hello@reddystack.com', name: 'ReddyStack' },
@@ -164,39 +184,20 @@ export async function POST(request: Request) {
     } catch (cause) {
       const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined;
       const reason = typeof code === 'string' && /^E_[A-Z0-9_]{1,58}$/.test(code) ? code : 'provider_error';
-      console.error('contact_send_failed', { requestId, reason });
+      console.error('contact_send_failed', { requestId, reason, saved });
+      if (saved) return NextResponse.json({ success: true, requestId });
       return NextResponse.json(
         { error: 'Unable to send right now. Your form is unchanged; retry or contact us directly.', requestId },
         { status: 502 },
       );
     }
 
-    // Also record the enquiry in D1 (status 'new', source 'website') so it shows
-    // in /admin. Best-effort: the email has already been accepted for delivery.
-    try {
-      const db = await getDb();
-      if (db) {
-        const enquiryId = await insertEnquiry(db, {
-          name: payload.name,
-          business_name: payload.company,
-          phone: payload.phone,
-          email: payload.email,
-          service_interest: selectedServices,
-          message: payload.message,
-          source: 'website',
-          attribution,
-        });
-        if (enquiryId && payload.email && process.env.ENQUIRY_RECEIPTS === 'on') {
-          try {
-            await sendEnquiryReceipt(db, payload.name, payload.email, toEmail);
-          } catch {
-            // A receipt failure cannot undo the record or the owner alert.
-            console.error('contact_receipt_failed', { requestId });
-          }
-        }
+    if (saved && db && payload.email && process.env.ENQUIRY_RECEIPTS === 'on') {
+      try {
+        await sendEnquiryReceipt(db, payload.name, payload.email, toEmail);
+      } catch {
+        console.error('contact_receipt_failed', { requestId });
       }
-    } catch {
-      console.error('contact_enquiry_insert_failed', { requestId, reason: 'db_unavailable' });
     }
 
     return NextResponse.json({ success: true, requestId });

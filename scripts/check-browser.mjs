@@ -155,6 +155,7 @@ try {
   evaluate(`window.enquiryEvents=[]; const a=document.createElement('a'); a.href='https://wa.me/910000000000'; a.addEventListener('click', (e) => e.preventDefault()); document.body.append(a); a.click(); a.remove();`);
   const tap = evaluate('window.enquiryEvents.find(e=>e[1]==="contact_whatsapp_click")?.[2]');
   assert.equal(tap?.event_category, 'contact_click', 'WhatsApp taps must not be counted as leads');
+  assert.ok(!('link_url' in tap), 'Contact events must not include phone numbers or messages');
 
   // Quote flow on a phone, arriving on the India page: the saved quote carries the landing page; nothing is saved.
   run('open', `${base}/in`);

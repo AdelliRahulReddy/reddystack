@@ -82,17 +82,19 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
         }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Unable to save the quote right now.');
-      if (data.quote_id) {
-        trackLeadEvent('quote_form_submit', {
-          contact_method: 'form',
-          form_location: 'calculator',
-          source_page: '/calculator',
-          landing_page: attribution.landing_page,
-          market: marketFromPath(attribution.landing_page ?? ''),
-          lead_id: data.quote_id,
-        });
+      if (!response.ok || data?.success !== true || typeof data.quote_id !== 'string' || !data.quote_id.trim()
+        || !Number.isFinite(data.totals?.total_one_time) || !Number.isFinite(data.totals?.total_monthly)
+        || typeof data.items_summary !== 'string') {
+        throw new Error(data?.error || 'Unable to confirm the quote. Please contact us for help.');
       }
+      trackLeadEvent('quote_form_submit', {
+        contact_method: 'form',
+        form_location: 'calculator',
+        source_page: '/calculator',
+        landing_page: attribution.landing_page,
+        market: marketFromPath(attribution.landing_page ?? ''),
+        lead_id: data.quote_id,
+      });
       setResult({
         quote_id: data.quote_id,
         items_summary: data.items_summary,

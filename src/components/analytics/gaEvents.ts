@@ -8,7 +8,6 @@ export type LeadEventName =
 
 type LeadEventParams = {
   contact_method?: string;
-  link_url?: string;
   form_location?: string;
   selected_services?: string;
   selected_budget?: string;
@@ -18,6 +17,8 @@ type LeadEventParams = {
   lead_id?: string;
 };
 
+const reportedLeads = new Set<string>();
+
 export const trackLeadEvent = (
   eventName: LeadEventName,
   params: LeadEventParams = {},
@@ -26,9 +27,15 @@ export const trackLeadEvent = (
     return;
   }
 
-  window.gtag("event", eventName, {
-    // Only a send the server confirmed (with a reference) is a lead; a tap on WhatsApp, call or email is only intent.
-    event_category: eventName === "contact_form_submit" || eventName === "quote_form_submit" ? "lead" : "contact_click",
-    ...params,
-  });
+  const lead = eventName === "contact_form_submit" || eventName === "quote_form_submit";
+  if (lead && (!params.lead_id?.trim() || reportedLeads.has(params.lead_id))) return;
+  try {
+    window.gtag("event", eventName, {
+      event_category: lead ? "lead" : "contact_click",
+      ...params,
+    });
+    if (lead && params.lead_id) reportedLeads.add(params.lead_id);
+  } catch {
+    // Analytics failures must never prompt a second submission.
+  }
 };

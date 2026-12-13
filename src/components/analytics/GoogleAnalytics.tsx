@@ -1,8 +1,9 @@
 "use client";
 
 import Script from "next/script";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { analyticsPage } from "./analyticsPage";
 import { trackLeadEvent } from "./gaEvents";
 import { isTrackingOffInBrowser } from "./trackingOptOut";
 
@@ -27,7 +28,7 @@ declare global {
 }
 
 const GoogleAnalytics = () => {
-  const pathname = usePathname();
+  const { path, location } = analyticsPage(usePathname(), useSearchParams());
   const analyticsEnabled = useSyncExternalStore(
     subscribeToAnalyticsEnvironment,
     getAnalyticsEnabled,
@@ -37,7 +38,7 @@ const GoogleAnalytics = () => {
   const lastPageView = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!analyticsEnabled || lastPageView.current === pathname) {
+    if (!analyticsEnabled || lastPageView.current === path) {
       return;
     }
 
@@ -46,16 +47,17 @@ const GoogleAnalytics = () => {
         return false;
       }
 
-      if (lastPageView.current === pathname) {
+      if (lastPageView.current === path) {
         return true;
       }
 
+      const page = { page_path: path, page_location: window.location.origin + location };
+      window.gtag("set", page);
       window.gtag("event", "page_view", {
-        page_path: pathname,
-        page_location: window.location.href,
+        ...page,
         page_title: document.title,
       });
-      lastPageView.current = pathname;
+      lastPageView.current = path;
       return true;
     };
 
@@ -64,11 +66,9 @@ const GoogleAnalytics = () => {
     }
 
     const handleReady = () => {
-      sendPageView();
+      if (sendPageView()) window.clearInterval(retry);
     };
-    const retry = window.setInterval(() => {
-      sendPageView();
-    }, 100);
+    const retry = window.setInterval(handleReady, 100);
     const timeout = window.setTimeout(() => {
       window.clearInterval(retry);
     }, 10000);
@@ -80,7 +80,7 @@ const GoogleAnalytics = () => {
       window.clearInterval(retry);
       window.clearTimeout(timeout);
     };
-  }, [analyticsEnabled, pathname]);
+  }, [analyticsEnabled, path, location]);
 
   useEffect(() => {
     const handleContactLinkClick = (event: MouseEvent) => {
@@ -95,7 +95,6 @@ const GoogleAnalytics = () => {
       if (href.startsWith("mailto:")) {
         trackLeadEvent("contact_email_click", {
           contact_method: "email",
-          link_url: href,
         });
         return;
       }
@@ -103,7 +102,6 @@ const GoogleAnalytics = () => {
       if (href.startsWith("tel:")) {
         trackLeadEvent("contact_phone_click", {
           contact_method: "phone",
-          link_url: href,
         });
         return;
       }
@@ -111,7 +109,6 @@ const GoogleAnalytics = () => {
       if (href.includes("wa.me") || href.includes("whatsapp.com")) {
         trackLeadEvent("contact_whatsapp_click", {
           contact_method: "whatsapp",
-          link_url: href,
         });
         return;
       }
@@ -119,7 +116,6 @@ const GoogleAnalytics = () => {
       if (href.includes("t.me/")) {
         trackLeadEvent("contact_telegram_click", {
           contact_method: "telegram",
-          link_url: href,
         });
       }
     };
@@ -150,6 +146,7 @@ const GoogleAnalytics = () => {
             "function gtag(){window.dataLayer.push(arguments);}",
             "window.gtag = gtag;",
             "gtag('js', new Date());",
+            "gtag('set', {page_location: window.location.origin + " + JSON.stringify(location) + "});",
             "gtag('config', '" + GA_MEASUREMENT_ID + "', { send_page_view: false });",
             "window.dispatchEvent(new Event('reddystack:analytics-ready'));",
           ].join("\n"),

@@ -17,7 +17,7 @@ async function call(action: string, ...args: unknown[]): Promise<boolean> {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ args }),
     });
-    return res.ok;
+    return res.ok && !res.redirected && (await res.json())?.ok === true;
   } catch {
     return false;
   }

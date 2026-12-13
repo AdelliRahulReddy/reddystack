@@ -7,7 +7,7 @@ Business identity draft. Google Business Profile creation is on hold: the owner 
 - Name: Reddystack
 - Owner: Rahul Reddy Adelli
 - Website: https://www.reddystack.com
-- Phone: +91 7207022577
+- Phone: +91 70327 84208
 - Contact email / intended management account: rahul@reddystack.com
 - Suggested primary category: Internet marketing service (confirm availability and fit in Google's category selector)
 - Other relevant categories to consider: Website designer, Advertising agency

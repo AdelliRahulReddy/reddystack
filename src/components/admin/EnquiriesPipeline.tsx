@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import type { Enquiry, EnquiryStatus } from '@/types/database';
@@ -60,13 +60,27 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
   const [followUp, setFollowUp] = useState(enquiry.follow_up_date ?? '');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const pending = useRef(Promise.resolve(true));
+  const unsaved = useRef<Partial<Enquiry>>({});
 
   const persist = async (patch: Partial<Enquiry>) => {
     setSaving(true);
-    const ok = await updateEnquiry(enquiry.id, patch);
+    setSaved(false);
+    // A blur and a status change can arrive together. Retry any unsaved fields in order.
+    const write = pending.current.then(async () => {
+      const changes = { ...unsaved.current, ...patch };
+      const ok = await updateEnquiry(enquiry.id, changes);
+      unsaved.current = ok ? {} : changes;
+      return ok;
+    });
+    pending.current = write;
+    const ok = await write;
+    if (pending.current !== write) return;
     setSaving(false);
     setSaved(ok);
-    router.refresh();
+    setFailed(!ok);
+    if (ok) router.refresh();
   };
 
   const onStatusChange = (next: EnquiryStatus) => {
@@ -80,7 +94,7 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
         <div>
           <h2 className="font-display text-lg font-semibold">{enquiry.name}</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {enquiry.business_name} · {formatIst(enquiry.created_at)} · <span className="font-mono text-xs">{enquiry.source}</span>
+            {enquiry.business_name} · {formatIst(enquiry.created_at)} · <span className="font-mono text-xs">{enquiry.source} #{(enquiry.quote_id || enquiry.id).slice(0, 8)}</span>
           </p>
         </div>
         <label className="sr-only" htmlFor={`status-${enquiry.id}`}>Status</label>
@@ -148,6 +162,7 @@ function EnquiryRow({ enquiry }: { enquiry: Enquiry }) {
             {saving ? 'Saving…' : 'Save'}
           </Button>
         </div>
+        {failed && <p role="alert" className="text-sm text-ivory">Changes could not be saved. Check your connection and sign-in, then try Save again.</p>}
         {saved && <p className="text-sm text-lime">Saved.</p>}
       </div>
     </article>
