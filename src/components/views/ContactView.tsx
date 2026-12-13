@@ -23,10 +23,10 @@ const next = [
   { t: 'A clear plan and price', d: 'The main offer, one service from the price list, or an honest "not yet".' },
 ];
 
-type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialService: string; sourcePage: string; initialMessage?: string };
+type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialServices: string[]; estimate: boolean; sourcePage: string; initialMessage?: string };
 
 /** Contact: the enquiry form, with WhatsApp, phone and email as direct alternatives. */
-export default function ContactView({ choices, settings, initialService, sourcePage, initialMessage }: Props) {
+export default function ContactView({ choices, settings, initialServices, estimate, sourcePage, initialMessage }: Props) {
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
   const phone = `+${settings.whatsapp_number}`;
 
@@ -41,7 +41,7 @@ export default function ContactView({ choices, settings, initialService, sourceP
         <div className="site-wrap grid gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
           <div className="bento-surface relative rounded-3xl border border-white/[0.09] bg-surface p-6 pt-10 shadow-card lg:p-10 lg:pt-12">
             <p aria-hidden="true" className="mono-label text-right text-[10px] text-muted">takes 2 minutes ✓</p>
-            <ContactForm choices={choices} initialService={initialService} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} initialMessage={initialMessage} />
+            <ContactForm choices={choices} initialServices={initialServices} estimate={estimate} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} initialMessage={initialMessage} />
           </div>
 
           <aside className="grid content-start gap-6" aria-label="Other ways to reach Rahul">

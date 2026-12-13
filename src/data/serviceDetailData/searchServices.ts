@@ -6,13 +6,16 @@ const sharedImages = { heroImage: serviceThumbnail };
 export const searchServices: ServiceDetail[] = [
 {
   "slug": "seo-local-seo",
+  "contactService": "seo",
+  "priceSlugs": ["seo"],
+  "currencyLinks": true,
   "heading": "Affordable local SEO services for small businesses.",
   "path": "/service/seo-local-seo",
-  "updatedAt": "2026-09-26",
+  "updatedAt": "2026-12-14",
   "subtitle": "Website Optimisation & Local Visibility",
   "title": "SEO & Local SEO",
   "introPrimary": "Make it easier for customers to find your services and send an enquiry. Start with a review of your website, search visibility, and Google Business Profile where your business is eligible.",
-  "introSecondary": "Work directly with Rahul Reddy Adelli, based in Hyderabad and supporting businesses across India and worldwide. We agree the pages, locations, deliverables, and reporting before work starts.",
+  "introSecondary": "Local SEO is {price:seo} a month in India. Work directly with Rahul Reddy Adelli, based in Hyderabad and supporting businesses across India and worldwide. We agree the pages, locations, deliverables, and reporting before work starts.",
   "overviewPrimary": "We review your website, services, target locations, and existing search presence. Priorities are based on the gaps that affect how customers find and understand your business.",
   "overviewSecondary": "Local SEO can include accurate business information, profile updates, service information, and a practical review-request process. Work is scoped around your actual locations and business details.",
   "features": [
@@ -53,15 +56,23 @@ export const searchServices: ServiceDetail[] = [
       "path": "/blog/seo-local-seo/service-area-business-seo"
     },
     {
-      "title": "Local SEO costs and scope",
+      "title": "SEO packages and the monthly price in India",
+      "path": "/seo-services"
+    },
+    {
+      "title": "Local SEO costs and how to compare quotes",
       "path": "/blog/seo-local-seo/local-seo-cost-india"
+    },
+    {
+      "title": "Local SEO services in Hyderabad",
+      "path": "/website-and-seo-services-hyderabad"
     },
     {
       "title": "Meet Rahul Reddy Adelli",
       "path": "/about/rahul-reddy-adelli"
     }
   ],
-  "metaDescription": "Affordable local SEO services for small businesses: Google Business Profile, service pages, technical fixes and a plain monthly report, from one founder.",
+  "metaDescription": "Local SEO for small businesses: Google Business Profile, service pages, technical fixes and a plain monthly report from one founder. {price:seo} a month in India.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
@@ -113,8 +124,8 @@ export const searchServices: ServiceDetail[] = [
       ]
     }
   ],
-  "pricingTitle": "A quote based on your website and locations",
-  "pricingText": "Scope depends on the number of pages and genuine business locations, the condition of the website, access, and whether you need an audit, implementation, or ongoing support. Your quote states deliverables, exclusions, revisions, timing, and any separate tool costs. Advertising spend and paid campaigns are separate from this SEO service.",
+  "pricingTitle": "Monthly price, scope and what is extra",
+  "pricingText": "Local SEO is {price:seo} a month in India, with the monthly work listed on the SEO packages page. Scope depends on the number of pages and genuine business locations, the condition of the website and access, so the written reply states deliverables, exclusions, timing and any separate tool costs. Advertising spend and paid campaigns are separate from this SEO service.",
   "processTitle": "From the first review to implementation",
   "processSteps": [
     {
@@ -142,7 +153,7 @@ export const searchServices: ServiceDetail[] = [
     },
     {
       "question": "Is this an audit or an ongoing monthly service?",
-      "answer": "It can be an audit, agreed implementation work, or ongoing support. The quote identifies the pages and profiles covered, who makes each change, and the reporting schedule. A new website or paid advertising campaign is scoped separately.",
+      "answer": "The standard package is ongoing monthly work at {price:seo} a month in India. An audit or agreed implementation work can be quoted instead. The written reply identifies the pages and profiles covered, who makes each change, and the reporting schedule. A new website or paid advertising campaign is scoped separately.",
       "some_features": [
         "Defined Deliverables",
         "Implementation Scope",
@@ -173,7 +184,7 @@ export const searchServices: ServiceDetail[] = [
   heroImage: serviceThumbnail
 },
   {
-    pricingText: "The estimate depends on page types, content readiness, integrations, migration and support. Domain, hosting, paid tools and maintenance should be visible in the proposal. A smaller first release can be sensible when it covers a complete customer journey; removing essential form checks or accessibility is not a useful cost saving.",
+    pricingText: "A business website with up to five pages is {price:website} one time in India. Beyond that, the estimate depends on page types, content readiness, integrations, migration and support. Domain, hosting, paid tools and maintenance should be visible in the proposal. A smaller first release can be sensible when it covers a complete customer journey; removing essential form checks or accessibility is not a useful cost saving.",
     pricingTitle: "Quote the functionality as well as the pages",
     processSteps: [
       {
@@ -227,7 +238,10 @@ export const searchServices: ServiceDetail[] = [
       }
     ],
     slug: 'seo-websites',
-    updatedAt: '2026-09-26',
+    contactService: 'website',
+    priceSlugs: ['website'],
+    currencyLinks: true,
+    updatedAt: '2026-12-14',
     heading: 'SEO-friendly website development.',
     path: '/service/seo-websites',
     subtitle: 'Business Websites, Online Stores & Landing Pages',
@@ -260,7 +274,7 @@ export const searchServices: ServiceDetail[] = [
     highlightText:
       'Built for brands that need visibility, clarity, and stronger conversion from their online presence.',
     metaTitle: 'SEO-Friendly Website Development | ReddyStack',
-    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress landing page concept', path: '/portfolio/reelsxpress' }],
+    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'One page or five: website prices in India', path: '/how-much-does-a-website-cost-in-india' }, { title: 'Client work and labelled projects', path: '/works' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress landing page concept', path: '/portfolio/reelsxpress' }],
     metaDescription:
       'Website development by ReddyStack for companies that need responsive pages, search-ready structure, performance, tracking, and clear conversion paths.',
     faqItems: [

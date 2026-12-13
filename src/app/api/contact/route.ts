@@ -6,9 +6,10 @@ import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/data/siteConfig';
 import { contactBudgetTitles } from '@/data/contactOptions';
 import { listEnquiryChoices } from '@/lib/enquiryChoices';
+import { CUSTOM_INTENT_SLUGS, mergeServices } from '@/lib/customIntents';
 import { getDb } from '@/lib/db';
 import { insertEnquiry } from '@/lib/enquiries';
-import { sanitizeAttribution } from '@/lib/attribution';
+import { enquiryMarket, sanitizeAttribution } from '@/lib/attribution';
 import { allowFormPost } from '@/lib/rateLimit';
 import { contactDetails } from '@/lib/contactDetails';
 import { verifyEnquiryTurnstile } from '@/lib/enquiryTurnstile';
@@ -25,6 +26,8 @@ const contactSchema = yup
     message: yup.string().trim().max(4000).required(),
     budget: yup.string().oneOf(['Not specified', ...contactBudgetTitles]).default('Not specified'),
     services: yup.array().max(12).of(yup.string().trim().max(120).required()).default([]).required(),
+    // Allowlisted custom requests; the label is derived on the server, never taken from the visitor.
+    customIntents: yup.array().max(6).of(yup.string().oneOf(CUSTOM_INTENT_SLUGS).required()).default([]).required(),
     website: yup.string().max(0).default(''),
     sourcePage: yup.string().max(200).matches(/^\/(?!\/)[a-z0-9/-]*(?![\s\S])/, { excludeEmptyString: true }).default(''),
     // Checked field by field in sanitizeAttribution; bad values become '' instead of failing the enquiry.
@@ -99,15 +102,17 @@ export async function POST(request: Request) {
     // is unreachable, accept the enquiry rather than lose it.
     const db = await getDb();
     const choices = await listEnquiryChoices(db);
-    if (choices && payload.services.some((title) => !choices.some((choice) => choice.title === title))) {
+    const services = mergeServices(payload.services, payload.customIntents, choices && choices.map((choice) => choice.title));
+    if (!services) {
       return NextResponse.json({ error: 'Please complete all required fields correctly.' }, { status: 400 });
     }
 
-    const attribution = sanitizeAttribution(payload.attribution, payload.sourcePage || '/contact');
+    const source = payload.sourcePage || '/contact';
+    const attribution = sanitizeAttribution({ ...payload.attribution, market: enquiryMarket(payload.attribution, source) }, source);
     const originLine = `Market: ${attribution.market || 'unknown'} · Channel: ${attribution.channel || 'unknown'} · Landing page: ${attribution.landing_page || 'unknown'}`;
 
-    const selectedServices = payload.services.length
-      ? payload.services.join(', ')
+    const selectedServices = services.length
+      ? services.join(', ')
       : 'Not selected';
 
     const toEmail = process.env.CONTACT_TO_EMAIL || siteConfig.email;

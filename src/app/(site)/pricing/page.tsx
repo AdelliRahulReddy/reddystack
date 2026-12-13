@@ -5,8 +5,12 @@ import { listFaqs } from '@/lib/faqs';
 import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { getDb } from '@/lib/db';
+import { fillPriceText } from '@/lib/priceText';
 
-export const metadata = buildPageMetadata('pricing');
+// Prices in the description come from the live price list, like the cards below.
+export async function generateMetadata() {
+  return fillPriceText(buildPageMetadata('pricing'), await listActiveServices(await getDb()));
+}
 
 const PricingRoute = async () => {
   const client = await getDb();

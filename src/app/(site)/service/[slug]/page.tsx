@@ -16,6 +16,21 @@ import {
   buildServiceSchema,
   buildTwitterCard,
 } from '@/data/siteConfig';
+import { loadActiveServices } from '@/lib/pricedIntentPage';
+import { fillPriceText } from '@/lib/priceText';
+
+/** The service with {price:slug} filled from the price list, plus the price cards it lists. */
+async function loadPricedService(slug: string) {
+  const base = getServiceDetail(slug);
+  if (!base) return null;
+  if (!base.priceSlugs) return { service: base, prices: [] };
+  const services = await loadActiveServices();
+  const order = base.priceSlugs;
+  return {
+    service: fillPriceText(base, services),
+    prices: (services ?? []).filter((s) => order.includes(s.slug)).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug)),
+  };
+}
 
 type ServiceDetailPageProps = {
   params: Promise<{
@@ -33,7 +48,7 @@ export async function generateMetadata({
   params,
 }: ServiceDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceDetail(slug);
+  const service = (await loadPricedService(slug))?.service;
 
   if (!service) {
     return {
@@ -69,11 +84,12 @@ export async function generateMetadata({
 
 const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
   const { slug } = await params;
-  const service = getServiceDetail(slug);
+  const priced = await loadPricedService(slug);
 
-  if (!service) {
+  if (!priced) {
     notFound();
   }
+  const { service, prices } = priced;
 
   const { previousService, nextService } = getAdjacentServices(slug);
 
@@ -81,7 +97,7 @@ const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
     notFound();
   }
 
-  const serviceSchema = buildServiceSchema(service);
+  const serviceSchema = buildServiceSchema(service, prices);
   const faqSchema = buildFAQPageSchema(service.faqItems, service.path);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -109,7 +125,7 @@ const ServiceDetailPage = async ({ params }: ServiceDetailPageProps) => {
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <ServiceDetailView service={service} previous={previousService} next={nextService} />
+      <ServiceDetailView service={service} previous={previousService} next={nextService} prices={prices} />
     </>
   );
 };

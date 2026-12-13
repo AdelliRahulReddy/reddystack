@@ -9,7 +9,7 @@ import * as yup from 'yup';
 import LineIcon from '@/components/blocks/LineIcon';
 
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
-import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { enquiryMarket, readAttribution } from '@/lib/attribution';
 import { contactDetails } from '@/lib/contactDetails';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { contactBudgetOptions, hubBudgetOptions } from '@/data/contactOptions';
 import { hubCopy } from '@/content/countryHubs';
+import { CUSTOM_INTENTS, isCustomIntent } from '@/lib/customIntents';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
@@ -48,25 +49,26 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 type Props = {
   choices: EnquiryChoice[];
-  initialService: string;
+  initialServices: string[];
+  estimate: boolean;
   sourcePage: string;
   whatsappNumber: string;
   initialMessage?: string;
 };
 
-export default function ContactForm({ choices, initialService, sourcePage, whatsappNumber, initialMessage = '' }: Props) {
+export default function ContactForm({ choices, initialServices, estimate, sourcePage, whatsappNumber, initialMessage = '' }: Props) {
   const interactive = useSyncExternalStore(noop, () => true, () => false);
   const honeypot = useRef<HTMLInputElement>(null);
-  const [services, setServices] = useState<string[]>(() => {
-    const match = choices.find((c) => c.slug === initialService);
-    return match ? [match.title] : [];
-  });
+  const [selected, setSelected] = useState(initialServices);
+  const services = choices.filter(c => selected.includes(c.slug)).map(c => c.title);
+  const customOptions = initialServices.filter(isCustomIntent).filter(slug => !choices.some(c => c.slug === slug));
+  const customIntents = customOptions.filter(slug => selected.includes(slug));
   const [budget, setBudget] = useState<string | null>(null);
   // Budget brackets follow the intended market: the page that sent the visitor here, else the page their visit started on.
   const hub = useSyncExternalStore(
     noop,
-    () => budgetHub(marketFromPath(sourcePage) || marketFromPath(readAttribution().landing_page ?? '')),
-    () => budgetHub(marketFromPath(sourcePage)),
+    () => budgetHub(enquiryMarket(readAttribution(), sourcePage)),
+    () => budgetHub(enquiryMarket(undefined, sourcePage)),
   );
   const [submitting, setSubmitting] = useState(false);
   const [token, setToken] = useState('');
@@ -74,12 +76,17 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
   const [submitError, setSubmitError] = useState('');
   const [sentRef, setSentRef] = useState<string | null>(null);
 
-  const { register, handleSubmit, reset, control, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { message: initialMessage } });
+  const { register, handleSubmit, reset, control, getValues, setValue, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { message: initialMessage } });
   const messageLength = useWatch({ control, name: 'message' })?.length ?? 0;
   const whatsapp = buildWhatsAppLink(whatsappNumber, 'Hi, I want more enquiries for my business.');
 
-  const toggleService = (title: string) =>
-    setServices((prev) => (prev.includes(title) ? prev.filter((s) => s !== title) : [...prev, title]));
+  const toggleService = (slug: string) => {
+    setSelected(prev => prev.includes(slug) ? prev.filter(s => s !== slug) : [...prev, slug]);
+    // An estimate is specific to the original selection. Never erase a buyer's edits.
+    if (estimate && getValues('message') === initialMessage) {
+      setValue('message', '', { shouldDirty: true });
+    }
+  };
 
   const onSubmit = async (data: FormData) => {
     if (submitting) return;
@@ -90,7 +97,8 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
     setSubmitError('');
     setSubmitting(true);
     const budgetValue = budget ?? 'Not specified';
-    const attribution = readAttribution();
+    const landing = readAttribution();
+    const attribution = { ...landing, market: enquiryMarket(landing, sourcePage) };
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -102,6 +110,7 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
           website: honeypot.current?.value || '',
           budget: budgetValue,
           services,
+          customIntents,
           sourcePage,
           attribution,
         }),
@@ -113,10 +122,10 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
         contact_method: 'form',
         form_location: 'contact_page',
         selected_budget: budgetValue,
-        selected_services: services.join(', '),
+        selected_services: [...services, ...customIntents.map(slug => CUSTOM_INTENTS[slug])].join(', '),
         source_page: sourcePage || '/contact',
         landing_page: attribution.landing_page,
-        market: marketFromPath(attribution.landing_page ?? '') || marketFromPath(sourcePage || ''),
+        market: attribution.market,
         lead_id: result.requestId,
       });
       setSentRef(result.requestId ?? '');
@@ -182,27 +191,33 @@ export default function ContactForm({ choices, initialService, sourcePage, whats
               </div>
             </div>
 
-            {choices.length > 0 && (
+            {(choices.length > 0 || customOptions.length > 0) && (
               <fieldset>
                 <legend className="font-display text-2xl font-bold">What do you need?</legend>
                 <p className="mt-1 text-sm text-muted-foreground">Optional. Pick any that fit.</p>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   {choices.map((c) => {
-                    const on = services.includes(c.title);
+                    const on = selected.includes(c.slug);
                     return (
                       <button
                         key={c.slug}
                         type="button"
                         disabled={!interactive}
                         aria-pressed={on}
-                        onClick={() => toggleService(c.title)}
+                        onClick={() => toggleService(c.slug)}
                         className={chip}
                       >
                         {c.title}
                       </button>
                     );
                   })}
+                  {customOptions.map(slug => (
+                    <button key={slug} type="button" disabled={!interactive} aria-pressed={selected.includes(slug)} onClick={() => toggleService(slug)} className={chip}>
+                      {CUSTOM_INTENTS[slug]}
+                    </button>
+                  ))}
                 </div>
+                {customIntents.map(slug => <p key={slug} className="mt-3 text-sm text-muted-foreground">{CUSTOM_INTENTS[slug]} is quoted after Rahul reads your message. There is no fixed price. Tap it again to remove it.</p>)}
               </fieldset>
             )}
 

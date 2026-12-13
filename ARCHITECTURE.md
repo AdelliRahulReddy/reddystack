@@ -25,6 +25,9 @@ in src/content/countryHubs.ts, with the hub prices in local currency: the D1
 currency column allows only INR and USD). Intent pages that quote rupee prices
 write `{price:<slug>}` in their text and load through src/lib/pricedIntentPage.ts,
 so the figure always comes from D1.
+Guides in src/data/seo-pages.json and the /service/[slug] pages fill the same tokens
+from D1 (metadata stays token-free). Each hub's buyer answer (one priced example per
+market) lives in src/content/hubFocus.ts, using the hub prices or, for /in, D1.
 - Public reads: services, service_options, bundles, works, faqs, site_content, settings.
 - Public writes: enquiries, quotes, quote_items (through /api/contact and /api/calculator only).
 - Admin writes: /api/admin/<action> (src/app/api/admin/[action]/route.ts), Access-verified.
@@ -43,9 +46,17 @@ enquiries also store landing_page, source_page, market, channel and
 utm_source/medium/campaign. The browser keeps the first page, a channel name
 and UTM tags in sessionStorage (src/lib/attribution.ts, captured by
 AttributionCapture in SiteChrome); /api/contact and /api/calculator re-check
-every value with sanitizeAttribution. `market` is the intended market, not the
-visitor's country: explicit choice, then landing page's market, then form
-page's market, else blank (the phone number is stored on its own). Analytics:
+every value with sanitizeAttribution. /api/contact also accepts `customIntents` (requests
+with a page but no package, such as Google Ads) only from the allowlist in
+src/lib/customIntents.ts, which sets the stored and emailed label on the server;
+`?service=` links resolve there too (old seo-websites and seo-local-seo slugs map
+to the website and SEO packages). The package calculator sends repeated
+`service` keys. The form deduplicates resolved slugs and clears an untouched
+generated estimate when its selection changes. A buyer's edited brief is retained.
+For contact enquiries, `market` follows the explicit market, then the originating
+offer's market, then the landing market. The original landing page, channel
+and campaign remain available for acquisition reporting. The separate quote
+endpoint retains its existing attribution order. Analytics:
 only server-confirmed form sends (contact_form_submit, quote_form_submit) carry
 event_category "lead"; WhatsApp, call and email taps are "contact_click".
 Apply 0003 to the remote D1 before deploying code that writes these columns.

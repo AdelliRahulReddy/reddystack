@@ -10,6 +10,7 @@ const require = createRequire(import.meta.url);
 // The real attribution checks (pure TypeScript, loaded the same way the unit tests load it).
 const attribution = await import('../src/lib/attribution.ts');
 const contactDetails = await import('../src/lib/contactDetails.ts');
+const customIntents = await import('../src/lib/customIntents.ts');
 const { verifyEnquiryTurnstile } = await import('../src/lib/enquiryTurnstile.ts');
 const source = await readFile(new URL('../src/app/api/contact/route.ts', import.meta.url), 'utf8');
 const transpile = (source) => ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -71,7 +72,8 @@ const context = vm.createContext({
     }),
   } : name === '@/data/siteConfig' ? { siteConfig: { email: 'hello@example.test' } }
     : name === '@/data/contactOptions' ? { contactBudgetTitles: ['Under ₹25k', '₹25k–₹50k', '₹50k–₹1L', '₹1L–₹2.5L', '₹2.5L+', 'Under $1,000', '$1,000–$3,000', '$3,000–$7,500', '$7,500+', 'Under AED 3,500', 'AED 3,500–11,000', 'Under £800', '£6,000+'] }
-    : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'not-sure', title: 'Not sure yet' }] }
+    : name === '@/lib/enquiryChoices' ? { listEnquiryChoices: async () => [{ slug: 'enquiry-sprint', title: 'Enquiry Sprint' }, { slug: 'website', title: 'Website (multi-page)' }, { slug: 'seo', title: 'SEO' }, { slug: 'not-sure', title: 'Not sure yet' }] }
+    : name === '@/lib/customIntents' ? customIntents
     : name === '@/lib/db' ? { getDb: async () => fakeDb }
     // Cloudflare's rate limiter decides; the route must honour its answer.
     : name === '@/lib/rateLimit' ? { allowFormPost: async () => !limited }
@@ -136,6 +138,42 @@ assert.deepEqual(dbInserts[0].attribution, {
 assert.match(sent[0].text, /Market: ae · Channel: google-ads · Landing page: \/ae/, 'Show where it came from in the email');
 assert.match(sent[0].html, /Test &lt;person&gt;/, 'Escape email HTML');
 assert.match(db.prepare('SELECT message FROM enquiries WHERE id=?').get(receipt.requestId).message, /Budget: ₹25k/, 'Email reference resolves to a budget in admin');
+// Custom requests: the trusted label is derived from the allowlist and reaches the saved row and the owner alert.
+const intentLabels = { 'google-ads': 'Google Ads management', 'ad-creatives': 'Ad creatives', 'ugc-videos': 'UGC-style video ads', applications: 'Web and mobile applications', 'mvp-builds': 'MVP build', 'business-automation': 'Business automation' };
+const brief = 'Synthetic brief typed by the buyer, not generated.';
+for (const [slug, label] of Object.entries(intentLabels)) {
+  const sentBefore = sent.length, rowsBefore = dbInserts.length;
+  const res = await post({ ...valid, services: [], customIntents: [slug], message: brief, sourcePage: '/ae', attribution: { landing_page: '/ae', channel: 'google-ads' } });
+  assert.equal(res.status, 200, slug + ' is accepted');
+  const { requestId } = await res.json();
+  assert.equal(dbInserts[rowsBefore].service_interest, label, slug + ': saved label comes from the allowlist');
+  assert.match(sent[sentBefore].text, new RegExp('Services: ' + label + '\\n'), slug + ': owner alert names it');
+  assert.match(sent[sentBefore].text, new RegExp('Message:\\n' + brief), slug + ': buyer message stays separate');
+  assert.equal(dbInserts[rowsBefore].attribution.market, 'ae');
+  assert.match(db.prepare('SELECT message, service_interest FROM enquiries WHERE id=?').get(requestId).message, /Synthetic brief/);
+}
+const pair = await post({ ...valid, services: ['Website (multi-page)', 'SEO'], sourcePage: '/ca',
+  attribution: { landing_page: '/in', channel: 'google-organic', utm_campaign: 'first-touch' } });
+assert.equal(pair.status, 200);
+assert.equal(dbInserts.at(-1).service_interest, 'Website (multi-page), SEO');
+assert.equal(dbInserts.at(-1).attribution.market, 'ca');
+assert.equal(dbInserts.at(-1).attribution.utm_campaign, 'first-touch');
+assert.match(sent.at(-1).text, /Market: ca · Channel: google-organic · Landing page: \/in/);
+assert.ok(sent.at(-1).text.includes('Services: Website (multi-page), SEO'));
+const mixed = await post({ ...valid, services: ['Website (multi-page)'], customIntents: ['google-ads'] });
+assert.equal(mixed.status, 200);
+assert.equal(dbInserts.at(-1).service_interest, 'Website (multi-page), Google Ads management', 'A package and a custom request can travel together');
+assert.match(sent.at(-1).text, /Services: Website \(multi-page\), Google Ads management\n/);
+const removed = await post({ ...valid, services: [], customIntents: [] });
+assert.equal(removed.status, 200);
+assert.equal(dbInserts.at(-1).service_interest, 'Not selected', 'A removed request is not saved');
+assert.ok(!/Google Ads|MVP/.test(sent.at(-1).text), 'A removed request is not in the owner alert');
+for (const bad of [{ customIntents: ['made-up'] }, { customIntents: ['Google Ads management'] }, { customIntents: ['constructor'] }, { services: ['Google Ads management'] }, { customIntents: 'google-ads' }, { customIntents: Array(7).fill('google-ads') }]) {
+  const rows = dbInserts.length, mails = sent.length;
+  assert.equal((await post({ ...valid, services: [], ...bad })).status, 400, 'Unknown or label-shaped custom input is rejected: ' + JSON.stringify(bad));
+  assert.equal(dbInserts.length, rows); assert.equal(sent.length, mails);
+}
+assert.equal((await post({ ...valid, message: '', services: [], customIntents: ['google-ads'] })).status, 400, 'A custom request never replaces the required buyer message');
 providerError = { code: 'E_INVALID_MESSAGE', message: 'private email detail' };
 const fallback = await post(valid);
 assert.equal(fallback.status, 200, 'An owner alert failure must not lose a saved enquiry');
@@ -150,10 +188,11 @@ assert.ok(!JSON.stringify(logs).includes('private provider detail'));
 providerThrows = false;
 dbFailure = false;
 limited = true;
+const sentBeforeThrottle = sent.length;
 const throttled = await post(valid);
 assert.equal(throttled.status, 429, 'A post the rate limiter refuses must be throttled');
 assert.ok(Number(throttled.headers.get('retry-after')) > 0);
-assert.equal(sent.length, 3, 'A throttled post sends no email');
+assert.equal(sent.length, sentBeforeThrottle, 'A throttled post sends no email');
 limited = false;
 assert.equal((await post(valid)).status, 200, 'Allow requests once the limiter allows them');
 const before = sent.length;

@@ -19,6 +19,8 @@ import OfferSection from '@/components/offer/OfferSection';
 import ProjectCard from '@/components/home/ProjectCard';
 import LocalPricing from '@/components/home/LocalPricing';
 import ServiceArt from '@/components/home/ServiceArt';
+import HubLocal from '@/components/country/HubLocal';
+import { hubFocus } from '@/content/hubFocus';
 import { groups, marqueeRows, promises } from '@/content/homeSections';
 import HomeEnquiryForm from './HomeEnquiryForm';
 
@@ -67,6 +69,9 @@ export default function HomeView(props: Props) {
     .filter((s): s is Service => !!s)
     .map((s) => ({ id: s.slug, name: s.name, price: s.base_price, includes: s.includes, monthly: s.billing_type === 'monthly' }));
   const landingPage = bySlug('landing-page-basic');
+  const indiaPrices = india && ['landing-page-basic', 'website', 'seo', 'meta-ads'].every(bySlug)
+    ? { landing: formatInr(bySlug('landing-page-basic')!.base_price), website: formatInr(bySlug('website')!.base_price), seo: formatInr(bySlug('seo')!.base_price), ads: formatInr(bySlug('meta-ads')!.base_price) } : undefined;
+  const focus = (prices ?? indiaPrices) && hubFocus(code, (prices ?? indiaPrices)!);
   const projects = [...works.client, ...works.portfolio].slice(0, 3);
   const featuredProject = projects.find((work) => work.work_type === 'client' && /reels\s*xpress/i.test(`${work.client_name} ${work.title}`)) ?? projects[0];
   const portfolioProject = works.portfolio[0];
@@ -208,24 +213,7 @@ export default function HomeView(props: Props) {
         <LocalPricing />
       )}
 
-      {country && (
-        <section aria-labelledby="hub-local" className="section">
-          <div className="site-wrap">
-            <span className="pill-label">{getMarketPlan(code)?.countryName}</span>
-            <h2 id="hub-local" className="mt-3 heading-2">{country.localHeading}</h2>
-            <p className="mt-3 max-w-prose text-muted">{country.facts}</p>
-            <ul className="mt-6 grid gap-4 md:grid-cols-3">
-              {country.localNotes.map((note, i) => (
-                <li key={note.title} className="bento-surface rounded-3xl border border-white/10 p-6">
-                  <span className="font-mono text-xs text-muted">0{i + 1}</span>
-                  <h3 className="mt-5 text-xl font-semibold">{note.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{note.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
+      {code && <HubLocal code={code} focus={focus} source={path} />}
 
       {india && bundle && <OfferSection bundle={bundle} showPromise={false} source={path} dark risks={risks} examples={false} />}
 

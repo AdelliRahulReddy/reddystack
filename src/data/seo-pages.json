@@ -171,6 +171,13 @@
         ]
       },
       {
+        "title": "What ReddyStack charges and what you pay Meta",
+        "body": [
+          "ReddyStack’s Meta ads management is {price:meta-ads} a month. It covers campaign setup, ad images, weekly optimisation and a weekly written report. Your ad budget is separate: you choose it and pay Meta directly from your own ad account, so it never passes through us and stays in your name.",
+          "Use the earlier sections to decide the ad budget first, then add the management fee to see the full monthly cost. A website or landing page that sends enquiries to your phone is a separate one-time cost if you do not have one yet."
+        ]
+      },
+      {
         "title": "A lower lead price can cost more overall",
         "body": [
           "Imagine two tests costing ₹10,000 each. The first brings 100 enquiries, of which five are suitable. The second brings 40 enquiries, of which ten are suitable. Raw lead costs are ₹100 and ₹250; suitable-lead costs are ₹2,000 and ₹1,000. The second test also asks the sales team to process fewer unsuitable enquiries.",
@@ -190,13 +197,23 @@
             "path": "/blog/meta-ads/facebook-ads-budget-small-business"
           },
           {
-            "title": "Meta Ads services",
+            "title": "Facebook and Instagram ads management",
             "path": "/service/meta-ads"
+          },
+          {
+            "title": "Compare all four India packages",
+            "path": "/in"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-14",
+    "cta": {
+      "title": "Planning a Meta ads budget?",
+      "body": "Tell us your offer and the monthly ad budget you have in mind. Rahul replies with what the management fee covers and what to expect.",
+      "label": "Ask about Meta ads management",
+      "service": "meta-ads"
+    }
   },
   {
     "path": "/blog/meta-ads/facebook-ads-budget-small-business",
@@ -2923,7 +2940,7 @@
       {
         "title": "Separate three questions",
         "body": [
-          "Is the presenter or scene synthetic? Is the message an advertisement or sponsored endorsement? Does the content imply a real person had an experience? These questions can require different explanations; one small “AI” label does not automatically resolve all of them."
+          "Is the presenter or scene synthetic? Is the message an advertisement or sponsored endorsement? Does the content imply a real person had an experience? These questions can require different explanations; one short disclosure label does not automatically resolve all of them."
         ],
         "bullets": [
           "Do not invent a customer review or present a synthetic speaker as a satisfied customer.",
@@ -3475,12 +3492,45 @@
     "path": "/blog/website-development/landing-page-cost-india",
     "parent": "/blog/website-development",
     "kind": "guide",
-    "title": "Landing Page Cost in India: Compare the Scope",
-    "description": "Compare landing page quotes in India by scope: copy, design, build, tracking and launch. Our own fixed landing page price is on the website cost page.",
+    "title": "Landing Page Cost in India: What the Price Covers",
+    "description": "What a landing page costs in India, what the price covers and what changes it. See a one-page example and how it compares with a five-page business website.",
     "subtitle": "Website development guides · ReddyStack · Updated 22 September 2026",
-    "intro": "Landing-page pricing depends on the message, design, implementation and conversion journey. A fair comparison states what the page must achieve and which assets already exist.",
+    "intro": "A ReddyStack landing page costs {price:landing-page-basic}, one time. It is one page built to get one action. This guide shows what that covers, what sits outside it and when a five-page website at {price:website} is the better fit, so you can compare any quote on the same basis.",
     "publishedAt": "2026-09-12",
     "sections": [
+      {
+        "title": "What {price:landing-page-basic} covers",
+        "body": [
+          "The price is for one fast page with one job: turn visitors into enquiries. It is paid once and the build is usually ready in 5 to 7 days after the advance is paid and we have your business details.",
+          "Illustrative example, not a client project: a kitchen design studio running one ad. The page shows the offer, photos of finished kitchens and a form to request a consultation, with call and WhatsApp buttons at the top."
+        ],
+        "bullets": [
+          "A headline and offer written around the one action you want.",
+          "WhatsApp, call and form buttons, with every enquiry sent to your phone.",
+          "SEO basics and speed optimisation.",
+          "One round of small text changes within 7 days of launch."
+        ]
+      },
+      {
+        "title": "What the one-time price does not include",
+        "body": [
+          "The domain and hosting are paid to your provider separately. A content dashboard you can edit yourself is a custom quote, and so is a payment or booking workflow, which should be specified rather than assumed to be a button.",
+          "Ads are separate too. Meta ad spend is paid by you directly to Meta, and campaign management is a monthly service at {price:meta-ads} a month, not part of the page."
+        ]
+      },
+      {
+        "title": "One page or a five-page website",
+        "body": [
+          "Page count is not the only difference. A landing page answers one question for one campaign. A business website with up to five pages costs {price:website} and suits a business with two or more services that each need a page customers can share. If customers need booking, a deposit or sign-in, ask for a custom quote.",
+          "You can start with the page and add pages later; ask for a revised quote that names what can be reused."
+        ],
+        "links": [
+          {
+            "title": "Compare one-page and five-page website prices in India",
+            "path": "/how-much-does-a-website-cost-in-india"
+          }
+        ]
+      },
       {
         "title": "Separate the deliverables",
         "body": [
@@ -3532,6 +3582,14 @@
         "body": [],
         "links": [
           {
+            "title": "Landing page development for lead generation",
+            "path": "/landing-page-development-for-lead-generation"
+          },
+          {
+            "title": "Measure landing page enquiries with conversion tracking",
+            "path": "/blog/website-development/landing-page-conversion-tracking"
+          },
+          {
             "title": "Compare one-page and five-page website prices in India",
             "path": "/how-much-does-a-website-cost-in-india"
           },
@@ -3544,13 +3602,23 @@
             "path": "/blog/website-development/business-website-launch-checklist"
           },
           {
-            "title": "Website development",
+            "title": "Business website development",
             "path": "/website-development"
+          },
+          {
+            "title": "All ReddyStack prices in rupees",
+            "path": "/pricing"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-14",
+    "cta": {
+      "title": "Tell us the one action your page must get",
+      "body": "Share your offer, the action you want visitors to take and any copy or photos you already have. Rahul replies with what the first version covers and the exact price.",
+      "label": "Get a landing page quote",
+      "service": "landing-page-basic"
+    }
   },
   {
     "path": "/blog/website-development/website-redesign-checklist",
@@ -4057,12 +4125,37 @@
     "path": "/blog/seo-local-seo/local-seo-cost-india",
     "parent": "/blog/seo-local-seo",
     "kind": "guide",
-    "title": "Local SEO Cost in India: Compare Deliverables",
-    "description": "Compare local SEO costs in India by locations, website condition, deliverables, and reporting. Ask useful questions before agreeing to a monthly fee.",
+    "title": "Local SEO Cost in India: What a Monthly Fee Buys",
+    "description": "What monthly local SEO covers in India, which costs sit outside the fee and how to compare proposals by deliverables and reporting, not ranking promises.",
     "subtitle": "SEO and Local SEO guides · ReddyStack · Updated 22 September 2026",
-    "intro": "Local SEO pricing should reflect the business’s locations, website condition and ongoing work. Compare the defined deliverables and reporting, not a promise to rank first for a monthly fee.",
+    "intro": "ReddyStack’s monthly SEO package costs {price:seo} a month. This guide shows what that buys, which costs sit outside it and how to compare any local SEO quote by the work done each month, not by a promise to rank first.",
     "publishedAt": "2026-09-12",
     "sections": [
+      {
+        "title": "What {price:seo} a month buys",
+        "body": [
+          "The package starts with your Google Business Profile and the pages that should bring enquiries, then repeats each month. The first month sets up or cleans up the profile and fixes those pages. First movement usually shows in 4 to 8 weeks, and competitive searches take longer. No Google position is promised."
+        ],
+        "bullets": [
+          "Google Business Profile: categories, services, photos and business details checked and kept current.",
+          "On-page SEO: titles, headings, page text and internal links on the pages that should bring enquiries.",
+          "Technical checks: speed, mobile layout and indexing problems shown in Search Console, fixed where we have access to the site.",
+          "Rank tracking for the searches that matter to your business, checked every month.",
+          "A plain monthly report: what was done, where you rank and what comes next."
+        ]
+      },
+      {
+        "title": "Which costs sit outside the monthly fee",
+        "body": [
+          "Keep these visible when you compare quotes. None of them is part of the {price:seo} package:"
+        ],
+        "bullets": [
+          "Domain and hosting, paid to your provider separately.",
+          "Paid ads and ad spend. Meta ads management is its own monthly service at {price:meta-ads} a month, and the ad budget is paid by you directly to Meta.",
+          "A new website, if you do not have one: a landing page is {price:landing-page-basic} and a business website with up to five pages is {price:website}, one time.",
+          "Any paid tool you choose to use."
+        ]
+      },
       {
         "title": "Define what the quote covers",
         "body": [
@@ -4079,7 +4172,7 @@
       {
         "title": "Compare proposals line by line",
         "body": [
-          "Use a worksheet with task, quantity, owner, frequency and acceptance criteria. An illustrative proposal to edit one profile should not be compared directly with a proposal that also repairs a website and produces original content. Separate one-time fixes, monthly work and any third-party fees. This guide does not claim a market-average price or a fixed ReddyStack package."
+          "Use a worksheet with task, quantity, owner, frequency and acceptance criteria. An illustrative proposal to edit one profile should not be compared directly with a proposal that also repairs a website and produces original content. Separate one-time fixes, monthly work and any third-party fees, then put the monthly list above next to each quote. Tell us how many business locations you have and which pages matter; the reply confirms what the package covers for you."
         ]
       },
       {
@@ -4106,13 +4199,17 @@
         "title": "Define deliverables you can inspect",
         "body": [
           "Useful acceptance points include a corrected published listing, a tested contact route, a completed page revision and a report that explains the evidence behind the next action. A ranking promise is not a substitute for those deliverables because search outcomes are not fully controlled by the provider.",
-          "For a new business, spend on clear services, accurate identity and a working enquiry process before buying large quantities of content or directory submissions. ReddyStack quotes the actual scope. The proposal should identify responsibilities, exclusions and review points so you can compare it with another offer on the same basis."
+          "For a new business, spend on clear services, accurate identity and a working enquiry process before buying large quantities of content or directory submissions. The ReddyStack package lists its monthly work in advance. Ask any other provider for the same detail, with responsibilities, exclusions and review points, so you can compare the offers on the same basis."
         ]
       },
       {
         "title": "Related reading and services",
         "body": [],
         "links": [
+          {
+            "title": "SEO packages in India with the monthly scope",
+            "path": "/seo-services"
+          },
           {
             "title": "Local SEO for a Small Business: Where to Start",
             "path": "/blog/seo-local-seo/local-seo-for-small-business"
@@ -4122,13 +4219,27 @@
             "path": "/blog/seo-local-seo/google-business-profile-optimization-checklist"
           },
           {
-            "title": "SEO and Local SEO services",
+            "title": "Google Business Profile and local SEO services",
             "path": "/service/seo-local-seo"
+          },
+          {
+            "title": "Local SEO services in Hyderabad",
+            "path": "/website-and-seo-services-hyderabad"
+          },
+          {
+            "title": "All ReddyStack prices in rupees",
+            "path": "/pricing"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-14",
+    "cta": {
+      "title": "Get the first month of local SEO planned",
+      "body": "Tell us your business, your city and the searches you want to show up for. Rahul replies with what the first month will cover.",
+      "label": "Request my local SEO plan",
+      "service": "seo"
+    }
   },
   {
     "path": "/blog/seo-local-seo/local-citations-guide",

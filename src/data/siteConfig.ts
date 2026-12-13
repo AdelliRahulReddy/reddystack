@@ -17,6 +17,7 @@ export const schemaIds = {
   organization: `${siteConfig.siteUrl}/#organization`,
   website: `${siteConfig.siteUrl}/#website`,
   offerCatalog: `${siteConfig.siteUrl}/#offer-catalog`,
+  founder: `${siteConfig.siteUrl}/about/rahul-reddy-adelli#person`,
 } as const;
 
 export const engagementOffers = [
@@ -64,11 +65,19 @@ export const organizationSchema = {
   description: siteSeo.defaultDescription,
   founder: {
     "@type": "Person",
+    "@id": schemaIds.founder,
     name: siteConfig.ownerName,
+    jobTitle: "Founder",
     url: buildCanonicalUrl("/about/rahul-reddy-adelli"),
     sameAs: founderProfileLinks,
   },
   email: siteConfig.email,
+  telephone: siteConfig.phoneHref,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
   contactPoint: {
     "@type": "ContactPoint",
     telephone: siteConfig.phoneHref,
@@ -134,6 +143,7 @@ export const aboutPageSchema = {
   },
   mainEntity: {
     "@type": "Person",
+    "@id": schemaIds.founder,
     name: siteConfig.ownerName,
     jobTitle: "Founder",
     worksFor: {
@@ -229,6 +239,7 @@ export const buildBlogPostingSchema = (article: {
   },
   author: {
     "@type": "Person",
+    "@id": schemaIds.founder,
     name: article.author.name,
     description: article.author.bio,
     jobTitle: article.author.role,
@@ -246,7 +257,7 @@ export const buildServiceSchema = (service: {
   path: string;
   categories: string[];
   heroImage: SeoImageInput;
-}) => ({
+}, prices: Array<{ name: string; base_price: number; currency: string; billing_type: string }> = []) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": `${buildCanonicalUrl(service.path)}#service`,
@@ -265,6 +276,19 @@ export const buildServiceSchema = (service: {
     name: siteSeo.siteName,
   },
   slogan: service.subtitle,
+  ...(prices.length
+    ? {
+        offers: prices.map((p) => ({
+          "@type": "Offer",
+          name: p.name,
+          price: p.base_price,
+          priceCurrency: p.currency,
+          ...(p.billing_type === "monthly"
+            ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.base_price, priceCurrency: p.currency, unitText: "MONTH" } }
+            : {}),
+        })),
+      }
+    : {}),
 });
 
 export const buildCreativeWorkSchema = (project: {

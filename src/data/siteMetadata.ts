@@ -84,9 +84,9 @@ export const pageSeo = {
     path: "/in",
   },
   about: {
-    title: "About Rahul Reddy, Founder of ReddyStack | ReddyStack",
+    title: "About ReddyStack and Founder Rahul Reddy Adelli | ReddyStack",
     description:
-      "Meet Rahul Reddy, the founder behind ReddyStack: websites, SEO and Meta ads that bring enquiries, built from Hyderabad for businesses in India and abroad.",
+      "ReddyStack is a Hyderabad studio run by founder Rahul Reddy Adelli: landing pages, business websites, monthly SEO and Meta ads at public prices, for businesses in India and abroad.",
     path: "/about",
   },
   services: {
@@ -109,14 +109,13 @@ export const pageSeo = {
   },
   contact: {
     title: "Contact ReddyStack | Get More Enquiries for Your Business",
-    description:
-      "Tell Rahul Reddy about your project. Based in Hyderabad, working with businesses in India and abroad. Leave an email address or phone number for a reply.",
+    description: `Tell Rahul Reddy Adelli about your website, SEO or Meta ads project. Based in Hyderabad: call or WhatsApp ${siteConfig.phoneDisplay}, or send the form.`,
     path: "/contact",
   },
   pricing: {
     title: "Pricing: Websites, SEO and Meta Ads in Rupees | ReddyStack",
     description:
-      "Public prices: landing page ₹5,999, business website ₹19,999, SEO ₹9,999 a month and Meta ads ₹14,999 a month, with one time and monthly clearly labelled.",
+      "Public prices: landing page {price:landing-page-basic}, business website {price:website}, SEO {price:seo} a month and Meta ads {price:meta-ads} a month. Ad spend is paid to Meta.",
     path: "/pricing",
   },
   industries: {

@@ -168,6 +168,12 @@ export const startupWebsites: IntentLandingPage[] = [
         some_features: ["Google Business Profile", "On-page SEO", "Monthly Report"],
       },
       {
+        question: "What is not included in the SEO package?",
+        answer:
+          "Paid ads and ad spend, a new website, domain and hosting, and any paid tool you choose are separate. Meta ads management is {price:meta-ads} a month, and a landing page is {price:landing-page-basic} or a business website {price:website}, one time.",
+        some_features: ["Exclusions", "Ad Spend"],
+      },
+      {
         question: "How long does SEO take to work?",
         answer:
           "First movement usually shows in 4 to 8 weeks. Competitive searches take longer. No one can guarantee a ranking, and we do not.",
@@ -190,8 +196,16 @@ export const startupWebsites: IntentLandingPage[] = [
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "reelsxpress",
     priceSlugs: ["seo", "meta-ads"],
+    contactService: "seo",
+    currencyLinks: true,
     areaServed: "India",
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "Google Business Profile and local SEO work in detail", path: "/service/seo-local-seo" },
+      { title: "How to compare local SEO quotes in India", path: "/blog/seo-local-seo/local-seo-cost-india" },
+      { title: "Local SEO services in Hyderabad", path: "/website-and-seo-services-hyderabad" },
+      { title: "Google Business Profile checklist", path: "/blog/seo-local-seo/google-business-profile-optimization-checklist" },
+    ],
     keywords: [
       "SEO packages India",
       "SEO price in India",

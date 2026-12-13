@@ -1,8 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import {
+  blocksIndexing, canonicalProblems, canonicalsOf, clickPaths, crawlableLinks, duplicateCodes,
+  googlebotDirectives, hreflangPairs, parseRobotsTxt, robotsAllows,
+} from '../src/lib/seoChecks.ts';
+import { CUSTOM_INTENTS } from '../src/lib/customIntents.ts';
 
 const base = process.env.SEO_CHECK_BASE || 'http://localhost:3187';
 const origin = 'https://www.reddystack.com';
+const failures = [];
+/** Collects a problem without stopping, so one run reports every failing URL. */
+const check = (ok, message) => { if (!ok) failures.push(message); };
 const socialRedirect = await fetch(`${base}/social-media-marketing`, { redirect: 'manual' });
 assert.equal(socialRedirect.status, 308, 'Legacy social marketing URL must redirect permanently');
 assert.equal(new URL(socialRedirect.headers.get('location'), base).pathname, '/service', 'Redirect to the relevant service overview');
@@ -11,11 +19,21 @@ assert.equal(robotsResponse.status, 200, 'Robots must load');
 const robots = await robotsResponse.text();
 assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`), 'Robots must point to the canonical sitemap');
 assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/im, 'Robots must allow public crawling');
+const robotsRules = parseRobotsTxt(robots);
+assert.deepEqual(robotsRules.sitemaps, [`${origin}/sitemap.xml`], 'Robots must advertise only the canonical sitemap');
+// Intentional private exclusions stay blocked for every crawler group.
+for (const agent of ['Googlebot', 'Bingbot', 'GPTBot']) {
+  for (const path of ['/admin', '/admin/community', '/api/contact']) assert.ok(!robotsAllows(robotsRules, agent, path), `robots.txt must keep ${path} private from ${agent}`);
+}
 const sitemapResponse = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200, 'Sitemap must load');
 const xml = await sitemapResponse.text();
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.equal(new Set(urls).size, urls.length, 'Duplicate sitemap URLs');
+for (const url of urls) {
+  const { pathname, search } = new URL(url);
+  for (const agent of ['Googlebot', 'Bingbot']) check(robotsAllows(robotsRules, agent, pathname + search), `${pathname + search}: robots.txt blocks ${agent}`);
+}
 for (const path of ['/blog/meta-ads', '/blog/meta-ads/facebook-ads-audit-checklist', '/about/rahul-reddy-adelli']) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
   assert.equal(response.status, 200, `${path} must resolve`);
@@ -50,17 +68,43 @@ for (const page of pages) {
   }
 }
 const h1s = new Map();
-const tagsOf = (block) => Object.fromEntries([...block.matchAll(/<(?:link|xhtml:link) rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], new URL(m[2]).href]));
+// Duplicate codes are checked before the pairs fold into a map (a map would hide them).
+const tagsOf = (source, where, xml = false) => {
+  const pairs = hreflangPairs(source, { xml });
+  assert.deepEqual(duplicateCodes(pairs), [], `${where}: duplicate hreflang codes`);
+  return Object.fromEntries(pairs);
+};
 const htmlTags = {}, sitemapTags = {};
 const linkedFrom = new Set();
+const linkGraph = new Map();
+const linkOrigins = [origin, new URL(base).origin];
+/** Buttons pressed inside the "What do you need?" fieldset only, so a pressed budget never counts. */
+const pressedServices = (html) => {
+  const start = html.indexOf('What do you need?');
+  const fieldset = start < 0 ? '' : html.slice(start, html.indexOf('</fieldset>', start));
+  return [...fieldset.matchAll(/<button\b[^>]*aria-pressed="true"[^>]*>([^<]*)</g)].map((m) => m[1]);
+};
+/** Every first-party contact link with ?service=, counted per anchor (the link graph dedupes per page). */
+const serviceAnchors = [];
 const CLINIC_WORDS = /clinics?|patient enquir|cosmetic dental|aesthetic clinic/i;
 for (const url of urls) {
   assert.ok(url.startsWith(`${origin}/`), `Wrong sitemap origin: ${url}`);
   const path = new URL(url).pathname + new URL(url).search;
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
   assert.equal(response.status, 200, `${path}: status`);
+  check(/^text\/html\b/i.test(response.headers.get('content-type') ?? ''), `${path}: content type ${response.headers.get('content-type')}`);
   const html = await response.text();
-  const tags = tagsOf(html.split('</head>', 1)[0]);
+  linkGraph.set(url, crawlableLinks(html, url, linkOrigins));
+  for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*)"/gi)) {
+    try {
+      const link = new URL(href.replace(/&amp;/g, '&'), url);
+      if (link.pathname === '/contact' && link.searchParams.has('service')) serviceAnchors.push({ page: url, slugs: link.searchParams.getAll('service') });
+    } catch { /* not a URL */ }
+  }
+  const directives = googlebotDirectives(html, response.headers.get('x-robots-tag'));
+  check(!blocksIndexing(directives), `${path}: Googlebot may not index (${directives.join(', ')})`);
+  for (const problem of canonicalProblems(canonicalsOf(html, response.headers.get('link')), url)) check(false, `${path}: ${problem}`);
+  const tags = tagsOf(html, path);
   if (Object.keys(tags).length) htmlTags[url] = tags;
   // Font Awesome was removed with the template: no icon classes may depend on it.
   assert.ok(![...html.matchAll(/class="([^"]*)"/g)].some((m) => m[1].split(/\s+/).some((n) => /^fa-/.test(n))), `${path}: Font Awesome class without its stylesheet`);
@@ -87,17 +131,10 @@ for (const url of urls) {
   assert.doesNotMatch(html, CLINIC_WORDS, `${path}: retired clinic offer`);
   const crumbs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).find((x) => x['@type'] === 'BreadcrumbList');
   if (crumbs) assert.match(html, /<nav aria-label="Breadcrumb"/, `${path}: breadcrumb schema without visible breadcrumbs`);
-  for (const [, href] of html.matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
-    const target = `${origin}${href === '/' ? '/' : href.replace(/\/$/, '')}`;
-    if (target !== url) linkedFrom.add(target);
+  // Inbound links from real anchors: the exact target (Builders views stay distinct) and its page without a query.
+  for (const target of linkGraph.get(url)) {
+    for (const page of [target, target.split('?')[0]]) if (page !== url) linkedFrom.add(page);
   }
-  for (const view of ['learn','stack']) {
-    const route = '/community?view=' + view;
-    if (path !== route && html.includes('href="' + route + '"')) linkedFrom.add(origin + route);
-  }
-  assert.ok(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(html), `${path}: noindex`);
-  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-  assert.equal(canonical && new URL(canonical).href, new URL(url).href, `${path}: canonical`);
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
   assert.ok(title, `${path}: title missing`);
   assert.match(title, /ReddyStack/, `${path}: title must identify the brand`);
@@ -148,7 +185,7 @@ for (const path of ['/community', '/community?view=learn', '/community?view=stac
 for(const path of ['/community?view=wall','/community?view=leaders']) {
   const response = await fetch(base+path);
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /name="robots" content="noindex/);
+  assert.ok(blocksIndexing(googlebotDirectives(await response.text(), response.headers.get('x-robots-tag'))), `${path}: must be noindex`);
   assert.ok(!urls.includes(origin+path));
 }
 // Every sitemap page is reachable through a crawlable link from another page.
@@ -172,7 +209,7 @@ for (const path of ['/au', '/nz', '/ie']) assert.ok(!urls.includes(`${origin}${p
 // hreflang: every page's tags (HTML and sitemap agree) are valid, self-referencing and returned.
 const { hreflangProblems } = await import('../src/lib/hreflang.ts');
 for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
-  const tags = tagsOf(block.replace(/hreflang=/gi, 'hrefLang='));
+  const tags = tagsOf(block, `sitemap ${block.match(/<loc>([^<]+)<\/loc>/)[1]}`, true);
   if (Object.keys(tags).length) sitemapTags[block.match(/<loc>([^<]+)<\/loc>/)[1]] = tags;
 }
 assert.deepEqual(htmlTags, sitemapTags, 'Page hreflang tags must match the sitemap');
@@ -182,6 +219,133 @@ assert.deepEqual(Object.keys(hubGroup).sort(), ['en-AE', 'en-CA', 'en-GB', 'en-I
 for (const p of ['/in', '/ae', '/us', '/uk', '/ca', '/sg']) assert.deepEqual(htmlTags[`${origin}${p}`], hubGroup, `${p}: same group as "/"`);
 assert.deepEqual(Object.keys(htmlTags).sort(), [`${origin}/`, ...['/ae', '/ca', '/in', '/sg', '/uk', '/us'].map((p) => `${origin}${p}`)].sort(), 'Only the homepage and country pages carry hreflang');
 for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guide', '/blog/google-ads/facebook-ads-audit-checklist', '/service/meta-ads/not-a-service', '/locations/not-a-market', '/in/not-a-service', '/xx', '/in/seo-services', '/ae/website-development', '/uk/whatsapp-automation', '/sg/seo-services', '/uk/not-a-service', '/us/website-development', '/ca/seo-services', '/au', '/nz', '/ie']) {
-  assert.equal((await fetch(`${base}${path}`, { redirect: 'manual' })).status, 404, `${path}: must be 404`);
+  const response = await fetch(`${base}${path}`, { redirect: 'manual' });
+  assert.equal(response.status, 404, `${path}: must be 404`);
+  check(blocksIndexing(googlebotDirectives(await response.text(), response.headers.get('x-robots-tag'))), `${path}: 404 page must be noindex`);
 }
-console.log(`Verified ${urls.length} sitemap pages: status, canonical, unique branded metadata and H1s, no retired clinic offer, internal links, breadcrumbs, social cards, indexability, publisher schema and unknown-route 404s.`);
+
+// Click depth from the homepage over real server-rendered anchors. Links to pages
+// outside the sitemap (filters, redirects) are followed too before a page counts as unreachable.
+const home = `${origin}/`;
+const priority = ['/in', '/ae', '/us', '/uk', '/ca', '/sg', '/service', '/landing-page-development-for-lead-generation', '/website-development', '/seo-services', '/service/meta-ads', '/pricing', '/contact'];
+let paths = clickPaths(linkGraph, home);
+const extraFetched = new Set();
+for (let round = 0; urls.some((url) => !paths.has(url)) && round < 4; round++) {
+  const frontier = [...paths.keys()].filter((url) => !linkGraph.has(url) && !extraFetched.has(url)).slice(0, 150);
+  if (!frontier.length) break;
+  for (const url of frontier) {
+    extraFetched.add(url);
+    const { pathname, search } = new URL(url);
+    if (/^\/(?:api|admin)(?:\/|$)/.test(pathname)) continue;
+    const response = await fetch(`${base}${pathname}${search}`, { redirect: 'manual' });
+    const location = response.headers.get('location');
+    if (location) linkGraph.set(url, crawlableLinks(`<a href="${location}">`, url, linkOrigins));
+    else if (response.ok && /^text\/html\b/i.test(response.headers.get('content-type') ?? '')) linkGraph.set(url, crawlableLinks(await response.text(), url, linkOrigins));
+    else await response.body?.cancel();
+  }
+  paths = clickPaths(linkGraph, home);
+}
+const unreachable = urls.filter((url) => !paths.has(url));
+check(!unreachable.length, `Sitemap pages with no crawlable path from the homepage: ${unreachable.map((u) => new URL(u).pathname + new URL(u).search).join(', ')}`);
+for (const path of priority) {
+  const url = new URL(path, origin).href;
+  check(urls.includes(url), `${path}: priority page missing from the sitemap`);
+  check(paths.has(url), `${path}: priority page unreachable from the homepage`);
+}
+const depths = urls.filter((url) => paths.has(url)).map((url) => paths.get(url).length - 1);
+console.log(`Click depth: ${urls.length - unreachable.length}/${urls.length} sitemap pages reachable from /, deepest ${Math.max(...depths)} clicks, ${extraFetched.size} non-sitemap links followed.`);
+for (const path of priority) {
+  const trail = paths.get(new URL(path, origin).href);
+  console.log(`  ${path}: ${trail ? trail.map((u) => new URL(u).pathname + new URL(u).search).join(' > ') : 'unreachable'}`);
+}
+
+// Query variants: tracking and service selection keep their page but declare the clean canonical.
+for (const [path, canonical, keeps] of [
+  ['/us?utm_source=phase1', '/us', null],
+  ['/contact?service=seo-websites', '/contact', 'Business website'],
+  // A package slug the country hubs send arrives pre-selected in the server HTML.
+  ['/contact?service=meta-ads&utm_source=phase1', '/contact', 'Meta ads management'],
+  ['/community?view=learn&utm_source=phase1', '/community?view=learn', null],
+]) {
+  const response = await fetch(`${base}${path}`, { redirect: 'manual' });
+  check(response.status === 200, `${path}: status ${response.status}, the query must not be redirected away`);
+  const html = await response.text();
+  for (const problem of canonicalProblems(canonicalsOf(html, response.headers.get('link')), origin + canonical)) check(false, `${path}: ${problem}`);
+  check(!blocksIndexing(googlebotDirectives(html, response.headers.get('x-robots-tag'))), `${path}: noindex`);
+  if (keeps) check(pressedServices(html).join('|') === keeps, `${path}: expected only "${keeps}" pressed in the service fieldset, got [${pressedServices(html).join(', ')}]`);
+}
+// Every ?service= slug a first-party page links to must select exactly the intended control in the service fieldset
+// (a pressed budget does not count); custom requests show their allowlisted label; unknown links fail.
+const packageLabels = { 'landing-page-basic': 'Landing page', website: 'Business website', seo: 'SEO', 'meta-ads': 'Meta ads management', 'seo-websites': 'Business website', 'seo-local-seo': 'SEO' };
+const expectedService = (slug) => packageLabels[slug] ?? CUSTOM_INTENTS[slug];
+const serviceSlugs = new Map();
+for (const { page, slugs } of serviceAnchors) for (const slug of slugs) {
+  const entry = serviceSlugs.get(slug) ?? { anchors: 0, pages: new Set() };
+  entry.anchors++; entry.pages.add(page);
+  serviceSlugs.set(slug, entry);
+}
+console.log(`Contact service links: ${serviceAnchors.length} anchors on ${new Set(serviceAnchors.map((a) => a.page)).size} distinct sitemap pages, ${serviceSlugs.size} distinct slugs.`);
+for (const [slug, { anchors, pages }] of serviceSlugs) {
+  const expected = expectedService(slug);
+  const pressed = pressedServices(await (await fetch(`${base}/contact?service=${encodeURIComponent(slug)}`)).text());
+  check(expected !== undefined, `/contact?service=${slug}: ${anchors} anchor(s) on ${pages.size} page(s) use a slug the contact form does not know`);
+  if (expected !== undefined) check(pressed.length === 1 && pressed[0] === expected, `/contact?service=${slug}: expected only "${expected}" pressed in the service fieldset, got [${pressed.join(', ')}] (${anchors} anchor(s) on ${pages.size} page(s))`);
+}
+for (const selection of [['landing-page-basic', 'seo'], ['website', 'meta-ads'], ['landing-page-basic', 'website', 'seo', 'meta-ads']]) {
+  const query = new URLSearchParams(selection.map(slug => ['service', slug]));
+  const response = await fetch(`${base}/contact?${query}`, { redirect: 'manual' });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.deepEqual(pressedServices(html).sort(), selection.map(expectedService).sort(), 'Preserve every calculator choice');
+  assert.deepEqual(canonicalProblems(canonicalsOf(html, response.headers.get('link')), origin + '/contact'), []);
+}
+const unknownHtml = await (await fetch(`${base}/contact?service=zz-unknown-intent`)).text();
+// Next's router state repeats the current URL in its own fields; any other copy (a label, a prop) is an echo.
+const routerUrl = /\\?"c\\?":\[\\?"\\?",\\?"contact\?service=zz-unknown-intent\\?"\]|\\?"q\\?":\\?"\?service=zz-unknown-intent\\?"/g;
+check(pressedServices(unknownHtml).length === 0 && !unknownHtml.replace(routerUrl, '').includes('zz-unknown-intent'), '/contact?service=zz-unknown-intent: unknown input must select nothing and never be echoed');
+
+// Legacy redirects reach a live destination in one permanent hop with the query intact.
+const followRedirects = async (path) => {
+  const hops = [];
+  let url = new URL(path, base);
+  for (let i = 0; i < 6; i++) {
+    const response = await fetch(url, { redirect: 'manual' });
+    await response.body?.cancel();
+    hops.push(`${response.status} ${url.pathname}${url.search}`);
+    const location = response.headers.get('location');
+    if (!location) return { hops, status: response.status, final: url.pathname + url.search };
+    const next = new URL(location, url);
+    if (next.origin !== new URL(base).origin) return { hops, status: response.status, final: next.href };
+    if (hops.some((hop) => hop.endsWith(` ${next.pathname}${next.search}`))) return { hops, loop: true };
+    url = next;
+  }
+  return { hops, loop: true };
+};
+for (const [from, to] of [
+  ['/services', '/service'],
+  ['/services?utm_source=phase1', '/service?utm_source=phase1'],
+  ['/social-media-marketing', '/service'],
+  ['/service-details', '/service'],
+  ['/service/mobile-apps', '/service/applications'],
+  ['/service/ai-automations', '/service/business-automation'],
+  ['/blog/ai-ugc-videos', '/blog/ugc-videos'],
+  ['/blog?category=ai-automations', '/blog?category=automations'],
+  ['/website-development-services', '/website-development'],
+  ['/seo-website-development-for-small-businesses', '/seo-services'],
+  ['/website-maintenance-services', '/website-development'],
+]) {
+  const result = await followRedirects(from);
+  check(!result.loop, `${from}: redirect loop ${result.hops.join(' > ')}`);
+  check(result.hops.length === 2 && /^30[18] /.test(result.hops[0]), `${from}: expected one permanent hop, got ${result.hops.join(' > ')}`);
+  check(result.final === to && result.status === 200, `${from}: ends at ${result.final} (${result.status}), expected ${to} (200)`);
+}
+
+// One host, checked at the edge: the local preview answered 200 to a bare-domain Host header,
+// so set SEO_CHECK_APEX=https://reddystack.com for this read-only GET against the live domain.
+if (process.env.SEO_CHECK_APEX) {
+  const response = await fetch(new URL('/in?utm_source=phase1', process.env.SEO_CHECK_APEX), { redirect: 'manual' });
+  check(response.status === 308 && response.headers.get('location') === `${origin}/in?utm_source=phase1`, `Bare domain: ${response.status} ${response.headers.get('location')}, expected 308 to ${origin}/in?utm_source=phase1`);
+} else console.log('Bare-domain redirect not checked (set SEO_CHECK_APEX to check it at the edge).');
+
+assert.deepEqual(failures, [], `${failures.length} SEO problems`);
+console.log(`Verified ${urls.length} sitemap pages: status, Googlebot directives, robots.txt access, one matching canonical, click paths from /, unique branded metadata and H1s, no retired clinic offer, breadcrumbs, social cards, hreflang, query canonicals, legacy redirects, ${process.env.SEO_CHECK_APEX ? 'the www host, ' : ''}publisher schema and unknown-route 404s.`);

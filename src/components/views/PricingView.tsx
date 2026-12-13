@@ -1,5 +1,7 @@
 import type { AppSettings, Bundle, Faq, Service } from '@/types/database';
+import CurrencyLinks from '@/components/intent-pages/CurrencyLinks';
 import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
+import { LinkListCard } from '@/components/blocks/Scrap';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import FaqBlock from '@/components/blocks/Faq';
 import PageHero from '@/components/blocks/PageHero';
@@ -48,6 +50,19 @@ export default function PricingView({ bundle, services, faqs }: Props) {
           <ServicesPricingView services={services} />
           <div className="site-wrap mt-8">
             <TextLink href="/how-much-does-a-website-cost-in-india">Compare one-page and five-page website costs in India</TextLink>
+          </div>
+          <CurrencyLinks className="site-wrap mt-6" />
+          <div className="site-wrap mt-10">
+            <LinkListCard
+              title="What each package covers"
+              className="max-w-[760px] -rotate-[0.4deg]"
+              links={[
+                { href: '/landing-page-development-for-lead-generation', label: 'Landing page: one page, one action' },
+                { href: '/website-development', label: 'Business website: up to five pages' },
+                { href: '/seo-services', label: 'Monthly SEO: Google profile, pages and a report' },
+                { href: '/service/meta-ads', label: 'Meta ads management: the fee and the ad spend' },
+              ]}
+            />
           </div>
         </section>
       )}

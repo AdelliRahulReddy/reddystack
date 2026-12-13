@@ -6,14 +6,14 @@ export const localServices: IntentLandingPage[] = [
     slug: "website-and-seo-services-hyderabad",
     path: "/website-and-seo-services-hyderabad",
     navLabel: "Websites and SEO in Hyderabad",
-    metaTitle: "SEO and Website Design Services in Hyderabad | ReddyStack",
+    metaTitle: "Local SEO and Web Design Services in Hyderabad | ReddyStack",
     metaDescription:
-      "Hyderabad-based SEO and website design for local businesses: websites from {price:landing-page-basic}, SEO {price:seo} a month. Talk to us in English, Hindi or Telugu.",
+      "Local SEO and web designing in Hyderabad from a Hyderabad founder: websites from {price:landing-page-basic}, SEO {price:seo} a month. English, Hindi or Telugu.",
     eyebrow: "Hyderabad",
     shortTitle: "websites and SEO in Hyderabad",
-    headline: "SEO and website design for Hyderabad businesses, from a Hyderabad founder.",
+    headline: "Local SEO and web designing services in Hyderabad, from a Hyderabad founder.",
     intro:
-      "ReddyStack is run by Rahul Reddy in Hyderabad. If your customers look for you on Google or Maps, this is the work: a fast website that turns visits into calls and WhatsApp chats, and monthly SEO that keeps you showing up. Prices are public, and you can talk to us in English, Hindi or Telugu.",
+      "ReddyStack is run by Rahul Reddy Adelli in Hyderabad. If your customers look for you on Google or Maps, this is the work: a fast website that turns visits into calls and WhatsApp chats, and monthly SEO that keeps you showing up. Prices are public, and you can talk to us in English, Hindi or Telugu.",
     heroHighlights: [
       "Same city and time zone; Telugu, Hindi or English",
       "Websites from {price:landing-page-basic}, SEO {price:seo} a month",
@@ -71,6 +71,12 @@ export const localServices: IntentLandingPage[] = [
         some_features: ["Hyderabad", "Founder-led"],
       },
       {
+        question: "Do you offer local SEO services in Hyderabad?",
+        answer:
+          "Yes. Local SEO is {price:seo} a month: your Google Business Profile, on-page SEO on the pages that should bring enquiries, technical checks, rank tracking and a monthly report. Paid ads and a new website are separate.",
+        some_features: ["Local SEO", "Monthly Price"],
+      },
+      {
         question: "Can you help my business show on Google Maps in my area?",
         answer:
           "Yes, that is part of the SEO package: your Google Business Profile, categories, services, photos and area details. No one can promise a spot in the map box; it depends on reviews, distance and competition, and the monthly report tells you honestly where you stand.",
@@ -98,8 +104,16 @@ export const localServices: IntentLandingPage[] = [
     relatedBlogSlug: "how-seo-websites-help-startups-get-better-leads",
     relatedProjectSlug: "reelsxpress",
     priceSlugs: ["landing-page-basic", "website", "seo", "meta-ads"],
+    contactService: "seo",
     areaServed: "Hyderabad",
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "What the monthly SEO package covers", path: "/seo-services" },
+      { title: "Google Business Profile and local SEO services", path: "/service/seo-local-seo" },
+      { title: "A five-page business website", path: "/website-development" },
+      { title: "How local SEO quotes compare in India", path: "/blog/seo-local-seo/local-seo-cost-india" },
+      { title: "Client work and labelled projects", path: "/works" },
+    ],
     keywords: [
       "SEO services in Hyderabad",
       "website development company in Hyderabad",
@@ -280,6 +294,7 @@ export const localServices: IntentLandingPage[] = [
       "Speed and the phone number matter most. Many customers search on a phone with a problem that needs fixing today, so the call button is at the top of every page and the site loads fast on mobile data.",
       "Google shows a map box with three local businesses above the normal results. Getting into it depends on your Google Business Profile, your reviews and how close you are to the person searching. If you work from home or a van, the profile is set up as a service-area business that lists the towns you cover without showing your address.",
       "A page for each town only works when it is real. We write town pages only for places you actually cover, with details that are true for each one, never the same page copied with the town name swapped.",
+      "Illustrative example, not a client project: a plumber covering three towns could start with a one-job landing page for boiler repair to send ads to, then add the business website and monthly local SEO once calls start coming in. Town pages are written only for towns the plumber really covers.",
       "We have no trade clients to show yet, and we will not pretend otherwise. What we offer is the same work and public prices as for every other business, a written scope before anything starts, and everything set up in your name.",
     ],
     pricingTitle: "Prices for contractors and tradesmen",
@@ -326,7 +341,12 @@ export const localServices: IntentLandingPage[] = [
     priceSlugs: ["landing-page-basic", "website", "seo", "meta-ads"],
     parent: { name: "Industries", path: "/industries" },
     currencyLinks: true,
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "Local SEO for a service-area business", path: "/blog/seo-local-seo/service-area-business-seo" },
+      { title: "A one-job landing page for ads", path: "/landing-page-development-for-lead-generation" },
+      { title: "A full website with town and service pages", path: "/website-development" },
+    ],
     keywords: [
       "SEO for contractors",
       "contractor website design",

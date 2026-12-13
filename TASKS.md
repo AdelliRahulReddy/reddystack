@@ -18,6 +18,15 @@
 
 ## Studio
 
+- [ ] With owner approval, correct the GoodFirms phone (ends 2577) to
+  +91 70327 84208 and lead the listing with the four packages.
+- [ ] Check the live D1 SEO `includes` against the scope written in the local
+  SEO cost guide and /seo-services.
+- [ ] Move the rupee prices still typed in src/content/plainOffer.ts
+  (defaultFaqs, indiaHero) and pageSeo.india to D1 price tokens (RULES 2).
+- [x] Use neutral wording for the short label example in the UGC disclosure guide.
+- [ ] Owner to confirm the public name order: the site and schema say
+  "Rahul Reddy Adelli"; team docs say "Adelli Rahul Reddy".
 - [ ] Triage the existing enquiry queue. Separate tests and spam from real
   contacts, then record status and next follow-up in admin with owner approval.
 - [x] Reconcile the historical GA4 event names. Only generate_lead counted

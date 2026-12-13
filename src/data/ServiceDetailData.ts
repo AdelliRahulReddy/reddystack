@@ -29,6 +29,8 @@ export type ServiceDetail = {
   path: string;
   updatedAt?: string;
   contactService?: string;
+  /** Live price-list slugs shown as cards and Offer schema; text may use {price:<slug>}. */
+  priceSlugs?: string[];
   subtitle: string;
   title: string;
   /** Breadcrumb parent; defaults to Services. */

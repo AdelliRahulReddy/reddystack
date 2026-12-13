@@ -1,7 +1,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { deriveChannel, marketFromPath, sanitizeAttribution } from './attribution.ts';
+import { deriveChannel, enquiryMarket, marketFromPath, sanitizeAttribution } from './attribution.ts';
+
+test('quotes use the selected offer market without rewriting original acquisition', () => {
+  for (const [landing, source, expected] of [['/in','/ca','ca'], ['/us','/uk','uk'], ['/sg','/contact','sg'], ['/','/ae','ae'], ['/in','/in','in']]) {
+    assert.equal(enquiryMarket({ landing_page: landing }, source), expected);
+  }
+  assert.equal(enquiryMarket({ market: 'sg', landing_page: '/us' }, '/ca'), 'sg');
+  assert.equal(enquiryMarket({ market: 'xx', landing_page: '/in' }, '/ca'), 'ca');
+});
 
 const own = 'www.reddystack.com';
 

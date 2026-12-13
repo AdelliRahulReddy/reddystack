@@ -137,7 +137,11 @@ try {
     assert.equal(evaluate('new URL(location.href).searchParams.get("source")'), costGuide);
     assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), label);
   }
-  console.log('Verified cost guide package selection and source on mobile.');
+  // The India calculator's items have no per-item link, but one chosen package must still reach the form.
+  run('open', `${base}/in`);
+  run('wait', '--load', 'networkidle');
+  assert.ok(evaluate(`[...document.querySelectorAll('#local-pricing a[href*="brief="], #prices a[href*="brief="]')].some((a) => new URL(a.href).searchParams.get('service') === 'landing-page-basic')`), '/in calculator: one chosen package preselects it on the form');
+  console.log('Verified cost guide package selection and source on mobile, and the India calculator package link.');
 
   // Service pages: a quote link is visible without scrolling on a small phone and carries context.
   run('set', 'viewport', '360', '800');
@@ -207,7 +211,47 @@ try {
   run('open', `${base}/contact?service=unknown&source=https%3A%2F%2Fspam.example`);
   assert.equal(evaluate('document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]").length'), 0, 'Unknown service must not select a category');
   assert.equal(evaluate('document.querySelector("link[rel=canonical]").href'), 'https://www.reddystack.com/contact', 'Context must not create a separate canonical URL');
-  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping, rupee budgets, lead analytics (leads vs taps) and the mobile quote flow. No email sent and no quote saved.');
+  // Older service links keep their buyer's intent; custom requests stay distinct, editable and unpriced.
+  const pressed = 'JSON.stringify([...document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]")].map(b=>b.textContent))';
+  run('open', base + '/ca');
+  run('wait', '--load', 'networkidle');
+  evaluate(`[...document.querySelectorAll('#prices .card-soft button[aria-pressed]')].find(b => b.querySelector('.font-semibold')?.textContent.trim() === 'SEO').setAttribute('data-test-pick','seo')`);
+  run('click', '[data-test-pick=seo]');
+  const plan = evaluate(`document.querySelector('#prices a[href*="brief="]').href`);
+  assert.equal(new URL(plan).searchParams.getAll('service').length, 2);
+  run('open', plan);
+  run('wait', 'fieldset:first-of-type button:enabled');
+  assert.deepEqual(JSON.parse(evaluate(pressed)).sort(), ['Landing page', 'SEO']);
+  assert.ok(evaluate('document.querySelector("#contact-message").value.includes("C$")'));
+  run('click', 'fieldset:first-of-type button:first-child');
+  assert.equal(evaluate('document.querySelector("#contact-message").value'), '', 'Remove stale generated estimate');
+  run('fill', '#contact-message', 'Keep my own brief.');
+  run('click', 'fieldset:first-of-type button[aria-pressed=true]');
+  assert.equal(evaluate('document.querySelector("#contact-message").value'), 'Keep my own brief.');
+  for (const [slug, label] of [['seo-websites', 'Business website'], ['seo-local-seo', 'SEO']]) {
+    run('open', `${base}/contact?service=${slug}&source=%2Fservice`);
+    run('wait', 'fieldset:first-of-type button:enabled');
+    assert.equal(evaluate(pressed), JSON.stringify([label]), `${slug} keeps its package`);
+  }
+  run('open', `${base}/contact?service=google-ads&source=%2Fservice%2Fgoogle-ads`);
+  run('wait', 'fieldset:first-of-type button:enabled');
+  assert.equal(evaluate(pressed), JSON.stringify(['Google Ads management']), 'Google Ads stays Google Ads, never Meta ads or Not sure yet');
+  evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
+    window.fetch=async (url, options)=>{if(url!='/api/contact') throw new Error('Unexpected test fetch'); window.enquiryBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,requestId:'test-custom'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
+  run('fill', '#contact-name', 'Browser check');
+  run('fill', '#contact-company', 'Example');
+  run('fill', '#contact-email', 'test@example.test');
+  run('fill', '#contact-message', 'Search campaigns for one service area.');
+  run('focus', 'button[type="submit"]');
+  run('press', 'Enter');
+  run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="contact_form_submit")');
+  assert.deepEqual([evaluate('window.enquiryBody.services'), evaluate('window.enquiryBody.customIntents'), evaluate('window.enquiryBody.message'), evaluate('window.enquiryBody.sourcePage')],
+    [[], ['google-ads'], 'Search campaigns for one service area.', '/service/google-ads'], 'The custom request reaches the payload by slug, beside the buyer\'s own message');
+  run('open', `${base}/contact?service=google-ads`);
+  run('wait', 'fieldset:first-of-type button:enabled');
+  run('find', 'role', 'button', 'click', '--name', 'Google Ads management', '--exact');
+  assert.equal(evaluate(pressed), '[]', 'A custom request can be removed');
+  console.log('Verified mobile menu and overflow, validation, failed-send recovery, early mobile CTA, service mapping (aliases and custom requests), rupee budgets, lead analytics (leads vs taps) and the mobile quote flow. No email sent and no quote saved.');
 
   // A correct hash alone can hide a scroll interrupted by the closing menu.
   function openMobileMenu() {
@@ -216,37 +260,146 @@ try {
     run('wait', '--fn', `document.querySelector('[role=dialog]').getAnimations({subtree:true})
       .every(a => a.effect.getComputedTiming().endTime === Infinity || a.playState === 'finished')`);
   }
-  for (const [path, target] of [['/', '#local-pricing'], ['/us', '#prices']]) {
+  // After the menu closes, sample until the position holds for 1s (bounded at 5s): a late second scroll must show up as drift.
+  const settledJump = (target) => evaluate(`new Promise((done) => {
+    const t = document.querySelector('${target}'), start = performance.now(), seen = [];
+    const tick = () => {
+      if (!document.querySelector('[role=dialog]')) seen.push([Math.round(performance.now() - start), t.getBoundingClientRect().top, scrollY]);
+      const recent = seen.filter(([ms]) => ms >= seen.at(-1)[0] - 1000);
+      const still = recent.length >= 10 && recent.every(([, top]) => Math.abs(top - recent[0][1]) < 1);
+      if (still || performance.now() - start > 5000) done({ still, top: seen.at(-1)?.[1], range: seen.length ? Math.max(...seen.map(s => s[2])) - Math.min(...seen.map(s => s[2])) : null,
+        header: document.querySelector('header').getBoundingClientRect().bottom, focused: document.activeElement === t, hash: location.hash });
+      else setTimeout(tick, 100);
+    };
+    tick();
+  })`);
+  const jumps = [];
+  for (const motion of [[], ['reduced-motion']]) {
+    run('set', 'media', 'dark', ...motion);
+    for (const [w, h] of [['360', '800'], ['390', '844']]) {
+      run('set', 'viewport', w, h);
+      for (const [path, target] of [['/', '#local-pricing'], ['/us', '#prices']]) {
+        for (let attempt = 0; attempt < 2; attempt++) {
+          run('open', base + path);
+          run('wait', '--load', 'networkidle');
+          openMobileMenu();
+          run('click', `[role="dialog"] a[href="${target}"]`);
+          const jump = settledJump(target);
+          const label = `${path} ${w}x${h} ${motion[0] || 'motion'} #${attempt + 1}`;
+          assert.ok(jump.still, `${label}: pricing kept moving after the menu closed (last top ${jump.top})`);
+          assert.ok(jump.top >= jump.header && jump.top < 350, `${label}: pricing must settle below the ${jump.header}px header, got ${jump.top}`);
+          assert.ok(jump.focused && jump.hash === target, `${label}: focus and ${target} hash`);
+          // Back must undo only the jump: same page, no hash (a missing entry would leave the page).
+          assert.deepEqual(evaluate(`new Promise((done) => { addEventListener('popstate', () => done([location.pathname, location.hash]), { once: true }); history.back(); })`), [path, ''], `${label}: one history entry`);
+          jumps.push(jump.top);
+        }
+      }
+    }
+  }
+  run('set', 'media', 'dark');
+  assert.ok(Math.max(...jumps) - Math.min(...jumps) < 2, `Every mobile pricing jump should settle at the same place, got ${jumps.join(', ')}`);
+  console.log(`Verified mobile pricing jumps (${jumps.length} runs, 360 and 390 wide, both motion settings): one stable landing at ${Math.round(jumps[0])}px, focus, hash and one history entry.`);
+
+  // FAQ from the menu on a fresh hub load, before anything has forced the deferred #who section to
+  // lay out: it only has an estimated height, so a jump that passes it must not land short.
+  const faqLandings = [];
+  const activateFaq = (label, how) => {
+    const link = '[role="dialog"] a[href="#home-faq"]';
+    openMobileMenu();
+    if (how === 'keyboard') { run('focus', link); run('press', 'Enter'); } else run('click', link);
+    const jump = settledJump('#home-faq');
+    const question = evaluate(`(() => { const r = document.querySelector('#home-faq').closest('section').querySelector('summary').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; })()`);
+    assert.ok(jump.still, `${label}: FAQ kept moving after the menu closed (last top ${jump.top})`);
+    assert.ok(jump.top >= jump.header && jump.top < question[2] / 3, `${label}: FAQ heading must settle below the ${jump.header}px header and well inside the screen, got ${jump.top}`);
+    assert.ok(question[0] >= jump.header && question[1] <= question[2], `${label}: the first FAQ question must be visible, got ${question[0]}-${question[1]}`);
+    assert.ok(jump.focused && jump.hash === '#home-faq', `${label}: focus and #home-faq hash`);
+    faqLandings.push(jump.top);
+    return jump;
+  };
+  const goBack = (label, path, hash = '') => assert.deepEqual(evaluate(`new Promise((done) => { addEventListener('popstate', () => done([location.pathname, location.hash]), { once: true }); history.back(); })`), [path, hash], `${label}: Back returns to the previous entry (${hash || 'no hash'})`);
+  let faqLoads = 0;
+  const faqLoad = (path, w, h, motion, how, viaServices) => {
+    const label = `${path} ${w}x${h} ${motion} ${how}${viaServices ? ' via Services' : ''}`;
     run('open', base + path);
     run('wait', '--load', 'networkidle');
-    openMobileMenu();
-    run('click', `[role="dialog"] a[href="${target}"]`);
-    run('wait', '--fn', `!document.querySelector('[role=dialog]') && document.activeElement === document.querySelector('${target}')`);
-    const top = evaluate(`document.querySelector('${target}').getBoundingClientRect().top`);
-    assert.ok(top >= 0 && top < 350, `${path} mobile pricing should be visible, got ${top}`);
+    if (viaServices) {
+      openMobileMenu();
+      run('click', '[role="dialog"] a[href="#services"]');
+      assert.ok(settledJump('#services').still, `${label}: Services must settle`);
+    }
+    activateFaq(`${label} first`, how);
+    // Repeat with the hash already #home-faq: it must land the same and add no history entry.
+    evaluate(`scrollTo({ top: 0, behavior: 'instant' })`);
+    activateFaq(`${label} repeat (same hash)`, how);
+    // One Back leaves FAQ for the entry before it (#services after Services → FAQ, as native anchors would).
+    goBack(`${label} repeat (same hash)`, path, viaServices ? '#services' : '');
+    faqLoads++;
+  };
+  // The hero's FAQ shortcut is a normal page link, outside the menu, and must not land short either.
+  const heroFaq = (path, motion) => {
+    run('open', base + path);
+    run('wait', '--load', 'networkidle');
+    evaluate(`(() => { const a = [...document.querySelectorAll('a[href="#home-faq"]')].find((a) => !a.closest('[role=dialog]') && a.getBoundingClientRect().width > 0); a.dataset.heroFaq = ''; a.scrollIntoView({ block: 'center', behavior: 'instant' }); })()`);
+    run('click', 'a[data-hero-faq]');
+    const jump = settledJump('#home-faq');
+    assert.ok(jump.still && jump.top >= jump.header && jump.top < 350 && jump.hash === '#home-faq', `${path} 390 ${motion} hero FAQ link: heading must settle below the ${jump.header}px header, got ${jump.top}`);
+  };
+  for (const motion of [[], ['reduced-motion']]) {
+    run('set', 'media', 'dark', ...motion);
+    for (const [w, h] of [['360', '800'], ['390', '844']]) {
+      run('set', 'viewport', w, h);
+      for (const path of ['/uk', '/us']) {
+        faqLoad(path, w, h, motion[0] || 'motion', 'pointer', false);
+        faqLoad(path, w, h, motion[0] || 'motion', 'keyboard', true);
+      }
+    }
   }
-  console.log('Verified mobile pricing jumps and keyboard focus.');
+  run('set', 'viewport', '390', '844');
+  for (const motion of [[], ['reduced-motion']]) {
+    run('set', 'media', 'dark', ...motion);
+    for (const path of ['/uk', '/us']) heroFaq(path, motion[0] || 'motion');
+  }
+  run('set', 'media', 'dark');
+  for (const [path, w, h, how] of [['/ca', '390', '844', 'pointer'], ['/ae', '360', '800', 'keyboard'], ['/sg', '390', '844', 'keyboard']]) {
+    run('set', 'viewport', w, h);
+    faqLoad(path, w, h, 'motion', how, how === 'keyboard');
+  }
+  assert.ok(Math.max(...faqLandings) - Math.min(...faqLandings) < 2, `Every mobile FAQ jump should settle at the same place, got ${faqLandings.join(', ')}`);
+  console.log(`Verified mobile FAQ jumps (${faqLoads} fresh loads, first and same-hash repeat, pointer and keyboard, direct and via Services, 360 and 390 wide, both motion settings, /uk /us /ca /ae /sg): one landing at ${Math.round(faqLandings[0])}px with the first question visible, focus, hash, no entry for a same-hash repeat, and Back; hero FAQ link on /uk and /us in both motion settings.`);
 
   if (local) {
     // Exercise the real links and browser storage without posting to the wall.
-    openMobileMenu();
-    run('click', '[role=dialog] a[href="/community"]');
-    run('wait', '.club-nav');
-    assert.equal(evaluate('document.querySelector(".opening-path[aria-current=page]")?.pathname'), '/community');
-    run('click', '.club-nav a[href*="view=learn"]');
-    run('wait', '#lessons');
-    assert.equal(evaluate('document.querySelector(".site-opening")'), null, 'Keep the intro off lessons');
     const lesson = '#lessons details:first-of-type';
     const mark = lesson + ' .bk-mark';
-    run('click', lesson + ' summary');
-    const initial = evaluate(`document.querySelector('${mark}').ariaPressed`);
-    run('click', mark);
-    run('wait', '--fn', `document.querySelector('${mark}').ariaPressed !== "${initial}"`);
-    run('reload');
-    run('wait', '--load', 'networkidle');
-    assert.notEqual(evaluate(`document.querySelector('${mark}').ariaPressed`), initial, 'Lesson progress survives reload');
-    if (!evaluate(`document.querySelector('${lesson}').open`)) run('click', lesson + ' summary');
-    run('click', mark);
+    for (const [w, h] of [['360', '800'], ['390', '844']]) {
+      run('set', 'viewport', w, h);
+      run('open', base);
+      run('wait', '--load', 'networkidle');
+      openMobileMenu();
+      run('click', '[role=dialog] a[href="/community"]');
+      run('wait', '.club-nav');
+      assert.equal(evaluate('document.querySelector(".opening-path[aria-current=page]")?.pathname'), '/community');
+      run('click', '.club-nav a[href*="view=learn"]');
+      run('wait', '#lessons');
+      assert.equal(evaluate('document.querySelector(".site-opening")'), null, 'Keep the intro off lessons');
+      // At 360x800 the control sits on the fold edge: centre it, then require a visible, unobstructed target (not under the sticky bar) before a real click.
+      const press = (label) => {
+        evaluate(`document.querySelector('${mark}').scrollIntoView({block:'center',behavior:'instant'})`);
+        assert.ok(evaluate(`(() => { const m = document.querySelector('${mark}'), r = m.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight && m.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); })()`), `${w}x${h}: the lesson button must be visible and unobstructed to ${label}`);
+        run('click', mark);
+      };
+      run('click', lesson + ' summary');
+      const initial = evaluate(`document.querySelector('${mark}').ariaPressed`);
+      press('mark the lesson');
+      run('wait', '--fn', `document.querySelector('${mark}').ariaPressed !== "${initial}"`);
+      run('reload');
+      run('wait', '--load', 'networkidle');
+      assert.notEqual(evaluate(`document.querySelector('${mark}').ariaPressed`), initial, `${w}x${h}: lesson progress survives reload`);
+      if (!evaluate(`document.querySelector('${lesson}').open`)) run('click', lesson + ' summary');
+      press('restore the lesson');
+      run('wait', '--fn', `document.querySelector('${mark}').ariaPressed === "${initial}"`);
+    }
     run('click', '.club-nav a[href*="view=stack"]');
     run('wait', '#directory');
     run('fill', '#directory input', 'zz-no-tool-matches');

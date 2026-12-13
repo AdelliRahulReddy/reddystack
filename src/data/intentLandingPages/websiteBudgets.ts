@@ -6,14 +6,14 @@ export const websiteBudgets: IntentLandingPage[] = [
     slug: "website-development-services",
     path: "/website-development",
     navLabel: "Website Development Services",
-    metaTitle: "Website Development Services | ReddyStack",
+    metaTitle: "Business Website Development, Up to 5 Pages | ReddyStack",
     metaDescription:
-      "Founder-led website development services for startups and businesses that need affordable, SEO-ready websites, landing pages, and service pages.",
+      "Business website development by a Hyderabad founder: up to five pages, enquiry form, WhatsApp and call buttons and basic SEO, {price:website} one time in India.",
     eyebrow: "Website Development Services",
     shortTitle: "website development services",
     headline: "Website development services for businesses that need visibility, trust, and leads.",
     intro:
-      "ReddyStack builds business websites, service websites and landing pages with clear content, mobile layouts and a checked enquiry path. You work directly with Rahul to agree the pages, functionality and launch requirements.",
+      "A ReddyStack business website has up to five pages, an enquiry form, WhatsApp and call buttons and basic SEO, with every enquiry sent to your phone. In India it costs {price:website}, one time; other countries see their own prices on the country pages. Rahul Reddy Adelli builds it from Hyderabad and you agree the pages, content and launch checks with him directly.",
     heroHighlights: [
       "SEO-ready website development for service businesses and startups",
       "Responsive pages built around clarity, speed, and inquiries",
@@ -29,7 +29,8 @@ export const websiteBudgets: IntentLandingPage[] = [
     ],
     includedTitle: "What website development can include",
     includedBullets: [
-      "Homepage, service pages, landing pages, contact flow, and core conversion sections",
+      "Up to five pages, such as home, services, about and contact, with a clear next step on each",
+      "An enquiry form, WhatsApp and call buttons, with every enquiry sent to your phone",
       "Responsive website development for mobile, tablet, and desktop users",
       "On-page SEO setup including titles, descriptions, headings, sitemap, schema, and internal links",
       "Lead forms, WhatsApp or email contact paths, GA4 tracking, and launch checks",
@@ -57,9 +58,9 @@ export const websiteBudgets: IntentLandingPage[] = [
       "For an existing business, review current URLs and any pages that already receive enquiries. Preserve useful addresses or map them to appropriate replacements. Search setup includes understandable titles, headings and internal links, but those foundations alone do not guarantee that a page will rank.",
       "Acceptance should cover a complete visit: arrive on a phone, understand the offer, navigate with a keyboard where appropriate and submit a valid enquiry. Check the error path too. The handover should identify domain and hosting access, renewals, content editing and the support actually included after launch."
     ],
-    pricingTitle: "Website development pricing approach",
+    pricingTitle: "Website development pricing",
     pricingText:
-      "A quote should state page types, content responsibilities, forms, integrations, migration, revisions and launch support. Domain registration, hosting, licences and ongoing maintenance are separate costs where applicable. Share the existing website, a proposed page list and the customer action you want; those inputs are more useful than asking for a price based only on page count.",
+      "A business website with up to five pages is {price:website} one time in India. Domain registration, hosting, licences and paid tools are separate costs, and a content dashboard, booking system or online store needs a custom quote. Only need one campaign page? A landing page is {price:landing-page-basic}. Share the existing website, a proposed page list and the customer action you want, and the written reply names the pages, content responsibilities and launch checks.",
     finalCtaTitle: "Share the website you need to build.",
     finalCtaText:
       "If you need website development services with clear scope, SEO foundations, and practical delivery, start with the business goal and ReddyStack will shape the right first version.",
@@ -69,6 +70,18 @@ export const websiteBudgets: IntentLandingPage[] = [
         answer:
           "Website development can include page planning, responsive design, frontend build, content structure, SEO setup, forms, analytics, schema, sitemap, and launch checks. The exact scope depends on the business goal.",
         some_features: ["Responsive Build", "SEO Setup", "Lead Forms"],
+      },
+      {
+        question: "How much does a business website cost?",
+        answer:
+          "In India, a business website with up to five pages costs {price:website}, one time. It includes an enquiry form, WhatsApp and call buttons and basic SEO. A content dashboard, booking system or online store is a custom quote.",
+        some_features: ["Website Price", "Five Pages", "One Time"],
+      },
+      {
+        question: "Are domain and hosting included in the price?",
+        answer:
+          "No. You pay your provider separately for the domain and hosting, and the domain and hosting accounts stay in your name.",
+        some_features: ["Domain", "Hosting", "Ownership"],
       },
       {
         question: "Can ReddyStack build affordable business websites?",
@@ -92,6 +105,18 @@ export const websiteBudgets: IntentLandingPage[] = [
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "how-seo-websites-help-startups-get-better-leads",
     relatedProjectSlug: "kalyamram",
+    contactService: "website",
+    priceSlugs: ["website"],
+    currencyLinks: true,
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "One page or five: website prices in India", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "How the website build is delivered", path: "/service/seo-websites" },
+      { title: "A single campaign page instead of a website", path: "/landing-page-development-for-lead-generation" },
+      { title: "Rebuilding a website you already have", path: "/website-redesign-services" },
+      { title: "Websites and SEO for Hyderabad businesses", path: "/website-and-seo-services-hyderabad" },
+      { title: "Client work and labelled projects", path: "/works" },
+    ],
     keywords: [
       "website development services",
       "website development company",

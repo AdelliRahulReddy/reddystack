@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { ButtonLink, TextLink } from '@/components/blocks/ButtonLink';
 import EnquiryStep from '@/components/blocks/EnquiryStep';
 import { FaqList } from '@/components/blocks/Faq';
 import SectionHead from '@/components/blocks/SectionHead';
@@ -54,6 +55,12 @@ const WorksPage = async () => {
       <PageHero
         title="Client work and selected projects"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Works' }]}
+        actions={
+          <>
+            <ButtonLink href="/pricing">See what a project costs</ButtonLink>
+            <TextLink href="/portfolio">Browse labelled demo builds</TextLink>
+          </>
+        }
         intro={<>Rahul built the ReelsXpress booking platform and admin tools as a freelancer. Client work and independent projects are labelled separately.</>}
       />
       <section aria-label="Client work and our own projects" className="section pt-0">

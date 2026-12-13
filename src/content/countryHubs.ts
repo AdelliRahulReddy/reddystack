@@ -142,6 +142,7 @@ export const hubCopy: Record<string, HubCopy> = {
     faqs: [
       { question: 'Are you based in the US?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with US businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('US dollars'),
+      { question: `Does the ${p.us.ads} Meta ads fee include my ad spend?`, answer: `No. The ${p.us.ads} a month covers setup, ad images, weekly changes and a written report. Your ad budget is paid by you directly to Meta, and the ad account stays in your name.` },
       { question: "Can customers request an estimate without calling?", answer: "Yes. We can put the estimate form first and route it to the email address you already use. We agree the fields and the confirmation text before launch." },
       ownership,
     ],
@@ -166,6 +167,7 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: 'How much does website design cost in the UK?', answer: `With us, a landing page is ${p.uk.landing} and a business website of up to 5 pages is ${p.uk.website}. SEO is ${p.uk.seo} a month and Meta ads management ${p.uk.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Are you based in the UK?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with UK businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('pounds'),
+      { question: 'Do I pay anything monthly once the website is live?', answer: `Not to us, unless you choose monthly SEO (${p.uk.seo}) or Meta ads management (${p.uk.ads}). Your domain and hosting are paid by you directly.` },
       { question: "Can a UK trade website filter jobs by postcode?", answer: "The form can ask for a postcode and show your service area before someone enquires. If you need automatic eligibility or routing rules, we scope those separately." },
       ownership,
     ],

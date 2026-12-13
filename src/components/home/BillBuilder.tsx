@@ -19,7 +19,9 @@ export default function BillBuilder({ items, source, currencyPrefix, whatsappNum
   const brief = chosen.length
     ? `Please send me a plan for ${chosen.map(item => item.name).join(', ')}. One time ${total(false)}, monthly ${total(true)}. Ad spend separate.`
     : 'Please help me choose a service for my business.';
-  const contact = `/contact?source=${source}&brief=${encodeURIComponent(brief)}${chosen.length === 1 && chosen[0].cta ? `&service=${chosen[0].id}` : ''}`;
+  const query = new URLSearchParams({ source, brief, estimate: '1' });
+  for (const item of chosen) query.append('service', item.id);
+  const contact = `/contact?${query}`;
 
   return (
     <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[1.2fr_1fr]">

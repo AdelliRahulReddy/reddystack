@@ -65,6 +65,12 @@ export function marketFromPath(path: string): string {
 }
 
 const cleanPath = (value: unknown) => (typeof value === 'string' && PATH.test(value) ? value : '');
+// A quote follows the selected offer. Retain the original landing page for acquisition reporting.
+export function enquiryMarket(input: AttributionInput | undefined, source: string): string {
+  return (input?.market && MARKETS.has(input.market) ? input.market : '')
+    || marketFromPath(cleanPath(source)) || marketFromPath(cleanPath(input?.landing_page));
+}
+
 const cleanUtm = (value: unknown) => (typeof value === 'string' && UTM.test(value.trim()) ? value.trim() : '');
 
 /**

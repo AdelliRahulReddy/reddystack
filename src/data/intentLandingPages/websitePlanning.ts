@@ -91,12 +91,12 @@ export const websitePlanning: IntentLandingPage[] = [
     navLabel: "Website Redesign Services",
     metaTitle: "Website Redesign Services for Small Businesses | ReddyStack",
     metaDescription:
-      "Founder-led website redesign services for businesses that need clearer messaging, better SEO structure, faster performance, and stronger inquiry flow.",
+      "Website redesign for small businesses: Rahul reviews your current URLs, content and enquiry path, then quotes the relaunch in writing. Not a flat migration price.",
     eyebrow: "Website Redesign Services",
     shortTitle: "website redesign services",
     headline: "Website redesign services for sites that need better clarity, SEO, and lead flow.",
     intro:
-      "Improve an existing website's content, navigation and enquiry experience while accounting for the pages and links it already has. ReddyStack scopes redesign work around the problems you can identify on the current site.",
+      "A redesign improves an existing website's content, navigation and enquiry path while keeping the pages and links that already work. It is quoted after Rahul reviews your current URLs, content and integrations, so the price follows the problems on your site. The {price:website} five-page package is the price for a new site, not a blanket migration price.",
     heroHighlights: [
       "Improve website structure before changing visuals",
       "Repair weak messaging, page hierarchy, and CTAs",
@@ -142,7 +142,7 @@ export const websitePlanning: IntentLandingPage[] = [
     ],
     pricingTitle: "Redesign pricing approach",
     pricingText:
-      "Scope depends on the existing site, content condition, integrations, migration and the extent of rebuilding. A visual refresh, a content rewrite and a platform move involve different work. Share the current URL and the problems you want resolved so the quote can name the affected pages and release checks.",
+      "A redesign is quoted in writing after the review, not from a page count. Scope depends on the existing site, content condition, integrations, migration and the extent of rebuilding. A visual refresh, a content rewrite and a platform move involve different work. Share the current URL and the problems you want resolved, so the quote can name the affected pages, old-URL redirects and release checks. A brand new five-page site is {price:website}.",
     finalCtaTitle: "Turn an unclear website into a stronger business asset.",
     finalCtaText:
       "If your current website is not explaining the offer clearly or creating enough inquiries, start with a focused redesign review.",
@@ -168,13 +168,21 @@ export const websitePlanning: IntentLandingPage[] = [
       {
         question: "How much does a website redesign cost?",
         answer:
-          "Redesign cost depends on page count, content changes, SEO repair, design depth, and whether the existing technical setup can be reused. ReddyStack scopes redesign work around the smallest useful relaunch.",
+          "It is quoted after Rahul reviews your current site: page count, content changes, old URLs to redirect, SEO repair, design depth and whether the existing setup can be reused. The {price:website} package prices a new site of up to five pages; it is not a flat price for moving or rebuilding an existing one.",
         some_features: ["Redesign Cost", "Page Count", "SEO Repair"],
       },
     ],
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "reelsxpress",
+    contactService: "website",
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "Checklist before you relaunch a website", path: "/blog/website-development/website-redesign-checklist" },
+      { title: "Starting a new site instead: website development", path: "/website-development" },
+      { title: "What a new five-page site costs in India", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "Website build and delivery details", path: "/service/seo-websites" },
+    ],
     heroImage: heroWebsite,
     accent: {
       primary: "#00cc97",
@@ -188,12 +196,12 @@ export const websitePlanning: IntentLandingPage[] = [
     navLabel: "Landing Page Development Services",
     metaTitle: "Landing Page Development Services | ReddyStack",
     metaDescription:
-      "Landing page development services for lead generation, SaaS launches, app landing pages, service offers, and campaign pages that need clear conversion flow.",
+      "Landing page development for lead generation: one focused page, enquiry form, WhatsApp and call buttons and SEO basics, {price:landing-page-basic} one time in India.",
     eyebrow: "Lead Generation Landing Pages",
     shortTitle: "landing page development",
     headline: "Landing page development services for campaigns that need clearer leads.",
     intro:
-      "Build a focused page for one offer, with the information a visitor needs and a checked route to an enquiry. ReddyStack can include copy structure, responsive development, forms and agreed tracking in the scope.",
+      "A ReddyStack landing page is one fast page with one job: turn visitors into enquiries. In India it costs {price:landing-page-basic}, one time, and is usually ready in 5 to 7 days once the advance is paid and we have your business details. Rahul Reddy Adelli builds it from Hyderabad, with the information a visitor needs and a checked route to your phone.",
     heroHighlights: [
       "Focused page structure for one offer or campaign",
       "Lead forms, analytics, and conversion-aware CTAs",
@@ -210,10 +218,12 @@ export const websitePlanning: IntentLandingPage[] = [
     includedTitle: "What a lead-focused landing page includes",
     includedBullets: [
       "One clear offer, audience, and conversion action",
-      "Hero, proof, benefits, process, FAQ, and contact/lead form sections",
-      "Analytics and event tracking for lead actions",
-      "Responsive execution for mobile and desktop visitors",
-      "Optional payment gateway or lightweight workflow handoff when needed",
+      "Headline, proof you can substantiate, benefits, process, FAQ and an enquiry form",
+      "WhatsApp, call and form buttons, with every enquiry sent to your phone",
+      "SEO basics, speed optimisation and a responsive layout for mobile and desktop",
+      "One round of small text changes within 7 days of launch",
+      "Analytics and event tracking for lead actions, where agreed in the scope",
+      "Optional payment gateway or lightweight workflow handoff, quoted separately",
     ],
     processTitle: "How the landing page is planned",
     processSteps: [
@@ -239,7 +249,7 @@ export const websitePlanning: IntentLandingPage[] = [
     ],
     pricingTitle: "Landing page pricing approach",
     pricingText:
-      "The quote depends on message development, assets, form behaviour, tracking and integrations. A payment or booking workflow should be specified separately rather than assumed to be a simple button. Advertising spend, campaign management and ongoing tests are included only when expressly agreed.",
+      "A landing page is {price:landing-page-basic} one time for one page with one offer and one action. Domain and hosting are paid to your provider separately. A content dashboard or a payment or booking workflow needs a custom quote and should be specified rather than assumed to be a simple button. Ad spend is paid by you directly to Meta, and campaign management is a separate monthly service. Need several pages? A business website with up to five pages is {price:website}.",
     finalCtaTitle: "Launch a landing page built around one clear action.",
     finalCtaText:
       "If you need a SaaS landing page, app landing page, service landing page, or lead generation page, start with the offer and campaign goal.",
@@ -249,6 +259,12 @@ export const websitePlanning: IntentLandingPage[] = [
         answer:
           "It is a focused page built around one offer and one conversion action, such as submitting a form, booking a call, joining a waitlist, or requesting a quote.",
         some_features: ["Lead Form", "Single Offer", "Conversion"],
+      },
+      {
+        question: "How much does a landing page cost?",
+        answer:
+          "In India, a ReddyStack landing page costs {price:landing-page-basic}, one time. It includes the enquiry form, WhatsApp and call buttons, SEO basics and speed optimisation. Domain and hosting are paid to your provider separately.",
+        some_features: ["Landing Page Price", "One Time"],
       },
       {
         question: "Is a landing page different from a full website?",
@@ -272,6 +288,17 @@ export const websitePlanning: IntentLandingPage[] = [
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "reelsxpress",
+    contactService: "landing-page-basic",
+    priceSlugs: ["landing-page-basic"],
+    currencyLinks: true,
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "What a landing page costs in India", path: "/blog/website-development/landing-page-cost-india" },
+      { title: "Measure landing page enquiries with conversion tracking", path: "/blog/website-development/landing-page-conversion-tracking" },
+      { title: "Compare a one-page and a five-page website", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "When you need more than one page: business websites", path: "/website-development" },
+      { title: "Send ad traffic to the page: Facebook and Instagram ads", path: "/service/meta-ads" },
+    ],
     keywords: [
       "landing page development services",
       "landing page development",

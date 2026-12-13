@@ -82,7 +82,7 @@ export function getSeoContext(path: string) {
           dateModified: page.updatedAt || page.publishedAt,
           author: {
             '@type': 'Person',
-            '@id': buildCanonicalUrl('/about/rahul-reddy-adelli') + '#person',
+            '@id': schemaIds.founder,
             name: siteConfig.ownerName,
             jobTitle: 'Founder',
             url: buildCanonicalUrl('/about/rahul-reddy-adelli'),
@@ -95,6 +95,7 @@ export function getSeoContext(path: string) {
         ? {
             mainEntity: {
               '@type': 'Person',
+              '@id': schemaIds.founder,
               name: siteConfig.ownerName,
               jobTitle: 'Founder',
               worksFor: { '@id': schemaIds.organization },

@@ -16,10 +16,11 @@
 6. SMALL FILES: one logic per file, ~50–250 lines, 400 ceiling, named after
    its logic, paired test where behaviour matters. No duplicate tests, no
    trivial tests.
-7. TESTS ONCE AT THE END: finish all changes first, then one gate pass
-   (typecheck + build + tests) run by the builder agent, with exact counts
-   reported. Muse audits diffs, reports and live proofs — Muse does not run
-   tests itself.
+7. TEST THE CHANGE FIRST: during development run the smallest relevant checks
+   in docs/TESTING.md. The implementer runs the full AGENTS.md gate once on
+   the finished candidate before push or deployment. Report counts, timings
+   and failures. Reviewers inspect the diff and evidence, then independently
+   verify risks or run the full suite when requested. Never reuse stale results.
 8. NO SHIP WITHOUT THE OWNER'S WORD: no merge, deploy, publish or production
    write without explicit owner approval for that exact step.
 9. PLAIN NAMES in owner-facing updates: features in plain words, never

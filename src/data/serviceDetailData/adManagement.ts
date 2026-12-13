@@ -39,13 +39,15 @@ export const adManagement: ServiceDetail[] = [
       }
     ],
   "slug": "meta-ads",
-  "updatedAt": "2026-09-26",
+  "priceSlugs": ["meta-ads"],
+  "currencyLinks": true,
+  "updatedAt": "2026-12-14",
   "heading": "Facebook and Instagram ads, run by a Facebook ads expert.",
   "path": "/service/meta-ads",
   "subtitle": "Facebook & Instagram Campaigns",
   "title": "Meta Ads",
   "introPrimary": "Reach potential customers on Facebook and Instagram with campaigns built around your offer and business goals.",
-  "introSecondary": "For companies with a clear offer and a measurable acquisition problem, led directly by Rahul Reddy.",
+  "introSecondary": "For companies with a clear offer and a measurable acquisition problem, led directly by Rahul Reddy. In India, management is {price:meta-ads} a month; ad spend is paid by you directly to Meta.",
   "overviewPrimary": "We review your offer, audience, existing account, and campaign goal before launch. Campaigns can support enquiries, online sales, or awareness depending on the agreed scope.",
   "overviewSecondary": "Your business retains ownership of its advertising account. We agree account access, tracking requirements, campaign assets, and reporting before work begins.",
   "features": [
@@ -54,7 +56,7 @@ export const adManagement: ServiceDetail[] = [
     "Conversion tracking checks",
     "Ongoing optimisation and agreed reporting"
   ],
-  "closingSummary": "Tell us about your business and goals to get a custom quote.",
+  "closingSummary": "Tell us about your offer and the monthly ad budget you have in mind. Rahul replies with what the management fee covers.",
   "sideTitle": "What We Can Help With",
   "categories": [
     "Campaign planning and audience research",
@@ -68,8 +70,8 @@ export const adManagement: ServiceDetail[] = [
   ],
   "highlightText": "Reach potential customers on Facebook and Instagram with campaigns built around your offer and business goals.",
   "metaTitle": "Facebook Ads Expert for Small Businesses (Meta Ads) | ReddyStack",
-  "relatedLinks": [{ "title": "Meta Ads guides and checklists", "path": "/blog/meta-ads" }, { "title": "Google Ads & PPC audit (includes Meta Ads)", "path": "/ppc-audit" }],
-  "metaDescription": "A Facebook ads expert for small businesses: Meta ads on Facebook and Instagram, planned, launched and reviewed around your offer and real enquiries.",
+  "relatedLinks": [{ "title": "Meta Ads guides and checklists", "path": "/blog/meta-ads" }, { "title": "How much to budget for Facebook ads in India", "path": "/blog/meta-ads/facebook-ads-cost-india" }, { "title": "Why Facebook leads can be low quality", "path": "/blog/meta-ads/facebook-ads-low-quality-leads" }, { "title": "Google Ads & PPC audit (includes Meta Ads)", "path": "/ppc-audit" }],
+  "metaDescription": "Facebook and Instagram ads management: setup, ad images, weekly optimisation and a written report, {price:meta-ads} a month in India. Ad spend is paid to Meta.",
   "presentation": {
     "showVisuals": false,
     "showSidebar": true,
@@ -77,8 +79,8 @@ export const adManagement: ServiceDetail[] = [
     "faqDescription": "Scope, expectations, and next steps.",
     "showFaqShapes": false
   },
-  "pricingTitle": "Custom Quotes",
-  "pricingText": "The quote separates campaign setup or management from ad spend, creative production and website work. Scope depends on the offers, markets, campaign count, available assets and reporting required. Advertising spend is paid separately; increasing that spend does not guarantee more suitable customers. Share a realistic test budget and any existing account so the proposal can match the work.",
+  "pricingTitle": "Management fee and ad spend",
+  "pricingText": "Meta ads management is {price:meta-ads} a month in India: campaign setup, ad images, weekly optimisation and a weekly written report. Ad spend is separate. You choose the budget and pay Meta directly from your own ad account, so it never passes through ReddyStack. Website changes and work beyond that scope are quoted separately, and increasing spend does not guarantee more suitable customers. Share a realistic test budget and any existing account so the reply can match the work.",
   "processTitle": "How We Work",
   "processSteps": [
     {
@@ -97,7 +99,7 @@ export const adManagement: ServiceDetail[] = [
   "faqItems": [
     {
       "question": "Does the management fee include ad spend?",
-      "answer": "No. Advertising spend is separate from campaign management and any creative production fees. Your quote identifies each cost. Results depend on the offer, audience, budget, website, and market conditions.",
+      "answer": "No. Management is {price:meta-ads} a month in India. Advertising spend is separate: you pay Meta directly from your own ad account, and any extra creative production is quoted on its own. Results depend on the offer, audience, budget, website, and market conditions.",
       "some_features": [
         "Campaign planning and audience research",
         "Facebook and Instagram campaign setup",
@@ -106,7 +108,7 @@ export const adManagement: ServiceDetail[] = [
     },
     {
       "question": "How do we get started?",
-      "answer": "Use the enquiry form or WhatsApp to share your goal and current website or profile. We will discuss the scope before providing a custom quote.",
+      "answer": "Use the enquiry form or WhatsApp to share your goal, your monthly ad budget and your current website or profile. Rahul replies with what the fee covers before any paid work starts.",
       "some_features": [
         "Your Goals",
         "Clear Scope",

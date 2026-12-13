@@ -34,7 +34,7 @@ export type ArticleData = {
   relatedTitle?: string;
   previous?: { title: string; path: string };
   next?: { title: string; path: string };
-  cta?: { title?: string; body?: string; href: string };
+  cta?: { title?: string; body?: string; label?: string; href: string };
   /** Short pages (policies) read better without a contents list. */
   toc?: boolean;
 };
@@ -172,7 +172,7 @@ export default function ArticleView({ article }: { article: ArticleData }) {
         </nav>
       )}
 
-      <EnquiryStep href={article.cta?.href ?? '/contact'} title={article.cta?.title} body={article.cta?.body} />
+      <EnquiryStep href={article.cta?.href ?? '/contact'} title={article.cta?.title} body={article.cta?.body} label={article.cta?.label} />
     </article>
   );
 }

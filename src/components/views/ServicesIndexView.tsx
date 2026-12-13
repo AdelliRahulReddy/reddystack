@@ -3,6 +3,8 @@ import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHead from '@/components/blocks/SectionHead';
 import ServiceCard from '@/components/blocks/ServiceCard';
+import Link from 'next/link';
+import CurrencyLinks from '@/components/intent-pages/CurrencyLinks';
 import { LinkListCard } from '@/components/blocks/Scrap';
 import { intentLandingPages } from '@/data/IntentLandingPagesData';
 import { engagementOffers } from '@/data/siteConfig';
@@ -42,6 +44,15 @@ export default function ServicesIndexView() {
               <ServiceCard key={offer.path} href={offer.path} kicker={offer.billing} title={offer.name} body={offer.description} />
             ))}
           </div>
+          <CurrencyLinks className="mt-8" />
+          <p className="mt-4 body-5 text-muted">
+            Comparing costs first?{' '}
+            <Link href="/how-much-does-a-website-cost-in-india" className="font-semibold text-action-text underline underline-offset-4">Website prices in India</Link>
+            {' · '}
+            <Link href="/blog/seo-local-seo/local-seo-cost-india" className="font-semibold text-action-text underline underline-offset-4">Local SEO costs</Link>
+            {' · '}
+            <Link href="/blog/meta-ads/facebook-ads-cost-india" className="font-semibold text-action-text underline underline-offset-4">Facebook ads budgets</Link>
+          </p>
         </div>
       </section>
 

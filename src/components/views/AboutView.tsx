@@ -6,7 +6,7 @@ import PageHero from '@/components/blocks/PageHero';
 import portrait from '@/assets/img/hero/ab-hero-1.webp';
 import { fillAt, TapedCard, Tick } from '@/components/blocks/Scrap';
 
-const capabilities = ['Landing pages', 'Websites', 'Admin panels', 'Facebook & Instagram ads', 'Ad images', 'Enquiry tracking', 'Google profile and search'];
+const capabilities = ['Landing pages', 'Business websites', 'Local SEO', 'Google Business Profile', 'Meta ads management', 'Ad images', 'Enquiry tracking'];
 
 const principles = [
   ['Enquiries, not activity', 'The work is judged by whether customers can reach you on WhatsApp, by phone, on Instagram or through a form, not by hours spent.'],
@@ -29,11 +29,12 @@ export default function AboutView() {
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'About' }]}
         title="Built and run by Rahul Reddy"
-        intro="ReddyStack gets Indian businesses more customer enquiries: a page, Facebook and Instagram ads, and every enquiry tracked, at public prices. Based in Hyderabad, working across India."
+        intro="ReddyStack is a Hyderabad studio run by its founder, Rahul Reddy Adelli. It builds landing pages and business websites and runs monthly SEO and Meta ads, with every enquiry sent to your phone and public prices. It works remotely with businesses across India and, through country pages, in the UAE, US, UK, Canada and Singapore."
         actions={
           <>
             <ButtonLink href="/contact?source=/about">Talk to Rahul</ButtonLink>
             <TextLink href="/about/rahul-reddy-adelli">Full founder profile</TextLink>
+            <TextLink href="/pricing">See the four packages</TextLink>
           </>
         }
         aside={
@@ -52,8 +53,8 @@ export default function AboutView() {
             <p className="tag-box">the rules</p>
             <h2 id="how-title" className="mt-4 heading-2">How I work</h2>
             <div className="mt-6 grid gap-4 text-muted">
-              <p>I start with your business, your customers and how they like to get in touch: WhatsApp, calls, Instagram messages or forms. Most businesses start with the main offer; some need only one service from the price list.</p>
-              <p>Before work starts, we agree what you get, what it costs, what is not included, and when you review it. Updates are written, so you can catch up in a few minutes. Beyond the written promise on the main offer, no lead count, revenue or ranking is promised.</p>
+              <p>I start with your business, your customers and how they like to get in touch: WhatsApp, calls, Instagram messages or forms. Most businesses start with one package from the price list: a landing page, a business website, monthly SEO or monthly Meta ads management.</p>
+              <p>Before work starts, we agree what you get, what it costs, what is not included, and when you review it. Updates are written, so you can catch up in a few minutes. No lead count, revenue or ranking is promised.</p>
               <p>Our own projects are always labelled as personal or demo work. Client results are published only when they are real and the client agrees.</p>
             </div>
             <p className="mt-8 mono-label text-label text-muted">What I do</p>

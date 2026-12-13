@@ -17,6 +17,7 @@ import {
 import type { ServiceDetail } from "@/data/ServiceDetailData";
 import { getPortfolioProject } from "@/data/PortfolioProjectsData";
 import { getBlogPost } from "@/data/BlogPostsData";
+import { SERVICE_ALIASES } from "@/lib/customIntents";
 import { fillPriceText } from "@/lib/priceText";
 import type { Service } from "@/types/database";
 
@@ -62,6 +63,10 @@ type IntentLandingPage = {
   keywords?: string[];
   /** Live price-list slugs shown as cards and as Offer schema; text may use {price:<slug>}. */
   priceSlugs?: string[];
+  /** ?service= slug the enquiry buttons preselect; defaults to the related service's canonical slug. */
+  contactService?: string;
+  /** Extra contextual links shown under "Guides and examples". */
+  links?: { title: string; path: string }[];
   /** Breadcrumb parent; defaults to Services. */
   parent?: { name: string; path: string };
   /** Show the "prices in your currency" row linking to the country hubs. */
@@ -126,7 +131,7 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
   return {
     slug: page.slug,
     path: page.path,
-    contactService: page.relatedServiceSlug,
+    contactService: page.contactService ?? SERVICE_ALIASES[page.relatedServiceSlug] ?? page.relatedServiceSlug,
     subtitle: page.eyebrow,
     title: page.navLabel,
     heading: page.headline,
@@ -172,6 +177,7 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
     finalCtaTitle: page.finalCtaTitle,
     finalCtaText: page.finalCtaText,
     relatedLinks: [
+      ...(page.links ?? []),
       ...(page.relatedServiceSlug === 'seo-websites' ? [{ title: 'Website development guides and checklists', path: '/blog/website-development' }] : []),
       ...(page.relatedServiceSlug === 'seo-local-seo' ? [{ title: 'SEO & Local SEO guides', path: '/blog/seo-local-seo' }] : []),
       ...(page.slug === 'ppc-audit' ? [{ title: 'Google Ads audit checklist', path: '/blog/google-ads/google-ads-audit-checklist' }, { title: 'Facebook Ads audit checklist', path: '/blog/meta-ads/facebook-ads-audit-checklist' }] : []),

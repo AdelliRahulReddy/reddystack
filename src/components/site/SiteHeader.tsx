@@ -2,11 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { useSettings } from '@/lib/useSettings';
 import { cn } from '@/lib/utils';
+import { revealAbove, revealBeforeHashJump } from '@/lib/revealAbove';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { buildersLink, enquireAction, hubHref, isActivePath, primaryNav } from './navigation';
 import { BrandSymbol } from './BrandSymbol';
@@ -49,6 +50,11 @@ export default function SiteHeader() {
   const pathname = usePathname();
   const settings = useSettings();
   const [open, setOpen] = useState(false);
+  // Every in-page link, not only the menu, must not land short of a deferred section.
+  useEffect(() => {
+    document.addEventListener('click', revealBeforeHashJump, true);
+    return () => document.removeEventListener('click', revealBeforeHashJump, true);
+  }, []);
   const sectionLink = useRef('');
   const [paused, setPaused] = useState(false);
   const step = 35;
@@ -93,16 +99,19 @@ export default function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="top" showCloseButton={false} className="site-theme inset-0 h-dvh max-h-dvh gap-0 overflow-y-auto border-0 bg-[#0a0a0b]" style={{ padding: 0 }}
               onCloseAutoFocus={(event) => {
-                // Restoring focus to the menu button can interrupt a jump down the page.
+                // In-page links scroll once, here, after the sheet and its scroll lock are gone.
+                // A native hash jump started under the open sheet raced a second scroll and landed unpredictably.
                 const hash = sectionLink.current;
                 sectionLink.current = '';
-                if (!hash || location.hash !== hash) return;
-                const target = document.getElementById(hash.slice(1));
+                const target = hash && document.getElementById(hash.slice(1));
                 if (!target) return;
                 event.preventDefault();
+                if (location.hash !== hash) history.pushState(null, '', hash);
                 if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
                 target.focus({ preventScroll: true });
-                target.scrollIntoView({ behavior: 'instant' });
+                revealAbove(target);
+                // 'auto' follows the CSS scroll-behavior: smooth, or instant with reduced motion or paused animations.
+                target.scrollIntoView({ behavior: 'auto', block: 'start' });
               }}>
               <div className="flex h-full w-full flex-col bg-[#0a0a0b]">
                 <div className="site-wrap flex min-h-[68px] w-full items-center justify-between border-b border-white/[0.08]">
@@ -122,13 +131,20 @@ export default function SiteHeader() {
                   {mobileMenuLinks.map((l, i) => {
                     const active = isActivePath(pathname, l.href);
                     const href = hubHref(pathname, l.href);
-                    // Let the browser follow in-page anchors as the sheet closes.
+                    // In-page anchors stay real links; the jump itself waits for the sheet to close.
                     const MenuLink = href.startsWith('#') ? 'a' : Link;
                     return (
                       <SheetClose asChild key={l.href}>
                         <MenuLink
                           href={href}
-                          onClick={() => { sectionLink.current = href.startsWith('#') ? href : ''; }}
+                          onClick={(event: MouseEvent) => {
+                            const inPage = href.startsWith('#') && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+                            sectionLink.current = inPage ? href : '';
+                            if (!inPage) return;
+                            // Preventing default also skips SheetClose's own close, so close here.
+                            event.preventDefault();
+                            setOpen(false);
+                          }}
                           aria-current={active ? 'page' : undefined}
                           style={{ animationDelay: `${i * step}ms` }}
                           className={cn(
