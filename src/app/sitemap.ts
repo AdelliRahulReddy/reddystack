@@ -1,6 +1,4 @@
-const sitemapLastModified = siteSeo.contentUpdatedAt;
-
-import { siteConfig, siteSeo } from "@/data/siteConfig";
+import { siteConfig } from "@/data/siteConfig";
 import { serviceDetailData } from "@/data/ServiceDetailData";
 import { blogPosts } from "@/data/BlogPostsData";
 import { intentLandingPages } from "@/data/IntentLandingPagesData";
@@ -11,35 +9,36 @@ import { marketHref, publishedHubs } from "@/data/MarketConfig";
 import { hubLanguageAlternates } from "@/data/MarketSeo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Only publish dates backed by a page edit or its own content record.
   const routeConfig: Array<{
     path: string;
     lastModified?: string;
     changeFrequency: "daily" | "weekly" | "monthly" | "yearly";
     priority: number;
   }> = [
-      { path: "", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 1 },
+      { path: "", lastModified: "2026-12-13", changeFrequency: "weekly", priority: 1 },
       ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: "2026-12-07", changeFrequency: "weekly" as const, priority: 0.95 })),
       { path: "/community", changeFrequency: "daily", priority: 0.65 },
       { path: "/community?view=learn", changeFrequency: "weekly", priority: 0.65 },
       { path: "/community?view=stack", changeFrequency: "monthly", priority: 0.65 },
-      { path: "/about", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.8 },
-      { path: "/service", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
+      { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+      { path: "/service", changeFrequency: "monthly", priority: 0.85 },
       { path: "/works", changeFrequency: "monthly", priority: 0.85 },
-      { path: "/portfolio", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.85 },
-      { path: "/blog", lastModified: sitemapLastModified, changeFrequency: "weekly", priority: 0.8 },
-      { path: "/contact", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.75 },
+      { path: "/portfolio", changeFrequency: "monthly", priority: 0.85 },
+      { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+      { path: "/contact", changeFrequency: "monthly", priority: 0.75 },
       { path: "/industries", lastModified: "2026-12-05", changeFrequency: "monthly", priority: 0.7 },
-      { path: "/pricing", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.78 },
-      { path: "/calculator", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.7 },
-      { path: "/process", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.65 },
-      { path: "/faq", lastModified: sitemapLastModified, changeFrequency: "monthly", priority: 0.65 },
+      { path: "/pricing", lastModified: "2026-12-13", changeFrequency: "monthly", priority: 0.78 },
+      { path: "/calculator", changeFrequency: "monthly", priority: 0.7 },
+      { path: "/process", changeFrequency: "monthly", priority: 0.65 },
+      { path: "/faq", changeFrequency: "monthly", priority: 0.65 },
       { path: "/privacy-policy", lastModified: "2026-12-13", changeFrequency: "yearly", priority: 0.3 },
-      { path: "/terms", lastModified: sitemapLastModified, changeFrequency: "yearly", priority: 0.3 },
-      { path: "/revision-policy", lastModified: sitemapLastModified, changeFrequency: "yearly", priority: 0.3 },
-      ...serviceDetailData.map((service) => ({ path: service.path, lastModified: service.updatedAt || sitemapLastModified, changeFrequency: "monthly" as const, priority: 0.8 })),
+      { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+      { path: "/revision-policy", changeFrequency: "yearly", priority: 0.3 },
+      ...serviceDetailData.map((service) => ({ path: service.path, lastModified: service.updatedAt, changeFrequency: "monthly" as const, priority: 0.8 })),
       ...intentLandingPages.map((page) => ({
         path: page.path,
-        lastModified: page.updatedAt || sitemapLastModified,
+        lastModified: page.updatedAt,
         changeFrequency: "monthly" as const,
         priority: page.slug === "website-development-services" ? 0.86 : 0.78,
       })),
@@ -63,7 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const portfolioRoutes = portfolioProjects.map((project) => ({
       url: `${siteConfig.siteUrl}${project.path}`,
-      lastModified: sitemapLastModified,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     }));

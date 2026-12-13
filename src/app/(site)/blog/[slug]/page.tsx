@@ -16,7 +16,6 @@ import {
   buildCanonicalUrl,
   buildOpenGraph,
   buildSeoImage,
-  buildAssetUrl,
   buildTwitterCard,
 } from '@/data/siteConfig';
 
@@ -67,7 +66,7 @@ export async function generateMetadata({
     twitter: buildTwitterCard({
       title: post.metaTitle,
       description: post.metaDescription,
-      images: [buildAssetUrl(post.heroImage)],
+      images: [buildSeoImage(post.heroImage, post.title)],
     }),
     alternates: {
       canonical: canonicalUrl,

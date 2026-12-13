@@ -42,6 +42,11 @@ Never invent a design system, price, SEO rule or ad structure a skill already co
 - Speed claims come from PageSpeed Insights on the live URL (median of three runs). Local headless Lighthouse on this machine uses a software GPU and a far-away Cloudflare route, so its scores are not evidence either way.
 
 ## Verification (from the repo root, before any push or deploy)
+For an isolated preview build, use a separate local copy with local D1 fixtures
+and remote bindings disabled in its Wrangler config, including env.build.
+REDDYSTACK_LOCAL_PREVIEW_CONFIG alone covers dev but static generation can
+read the default Wrangler config. Never deploy the isolated preview copy.
+
 ```sh
 npm run lint
 node scripts/check-contact.mjs

@@ -221,7 +221,7 @@ export function buildIntentLandingPageMetadata(page: IntentLandingPage): Metadat
     twitter: buildTwitterCard({
       title: page.metaTitle,
       description: page.metaDescription,
-      images: [buildSeoImage(page.heroImage, page.headline).url],
+      images: [buildSeoImage(page.heroImage, page.headline)],
     }),
     alternates: {
       canonical: canonicalUrl,

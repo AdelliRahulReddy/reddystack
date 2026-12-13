@@ -6,6 +6,11 @@ const origin = 'https://www.reddystack.com';
 const socialRedirect = await fetch(`${base}/social-media-marketing`, { redirect: 'manual' });
 assert.equal(socialRedirect.status, 308, 'Legacy social marketing URL must redirect permanently');
 assert.equal(new URL(socialRedirect.headers.get('location'), base).pathname, '/service', 'Redirect to the relevant service overview');
+const robotsResponse = await fetch(`${base}/robots.txt`, { redirect: 'manual' });
+assert.equal(robotsResponse.status, 200, 'Robots must load');
+const robots = await robotsResponse.text();
+assert.ok(robots.split(/\r?\n/).includes(`Sitemap: ${origin}/sitemap.xml`), 'Robots must point to the canonical sitemap');
+assert.doesNotMatch(robots, /^Disallow:\s*\/\s*$/im, 'Robots must allow public crawling');
 const sitemapResponse = await fetch(`${base}/sitemap.xml`);
 assert.equal(sitemapResponse.status, 200, 'Sitemap must load');
 const xml = await sitemapResponse.text();
@@ -24,6 +29,9 @@ const lastModifiedByUrl = new Map([...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].m
   match[1].match(/<loc>([^<]+)<\/loc>/)?.[1],
   match[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.slice(0, 10),
 ]));
+for (const path of ['/', '/pricing']) {
+  assert.ok(lastModifiedByUrl.get(origin + path) >= '2026-12-13', path + ': stale sitemap date');
+}
 for (const page of pages) {
   assert.match(page.path, /^\/[a-z0-9]+(?:[/-][a-z0-9]+)*$/, `Clean slug: ${page.path}`);
   assert.ok(urls.includes(`${origin}${page.path}`), `Unlisted page: ${page.path}`);
@@ -42,6 +50,8 @@ for (const page of pages) {
   }
 }
 const h1s = new Map();
+const tagsOf = (block) => Object.fromEntries([...block.matchAll(/<(?:link|xhtml:link) rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], new URL(m[2]).href]));
+const htmlTags = {}, sitemapTags = {};
 const linkedFrom = new Set();
 const CLINIC_WORDS = /clinics?|patient enquir|cosmetic dental|aesthetic clinic/i;
 for (const url of urls) {
@@ -50,11 +60,15 @@ for (const url of urls) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
   assert.equal(response.status, 200, `${path}: status`);
   const html = await response.text();
+  const tags = tagsOf(html.split('</head>', 1)[0]);
+  if (Object.keys(tags).length) htmlTags[url] = tags;
   // Font Awesome was removed with the template: no icon classes may depend on it.
   assert.ok(![...html.matchAll(/class="([^"]*)"/g)].some((m) => m[1].split(/\s+/).some((n) => /^fa-/.test(n))), `${path}: Font Awesome class without its stylesheet`);
   assert.doesNotMatch(html, /(?:blog-list-avata-1|user24|user-1|avata-[123]|port-details-2|ab-circle-img|footer-circle-img|contact-flower(?:-text)?|sv-details(?:-[12])?|services-slider-[1-4]|blog-details-big-img|blog-standard-[1-4]|blog-list-[1-7](?:-[12])?|blog-[123](?:-[123]){0,2}|sidebar-[12]|hero-img|logo-black)(?:\.|%2E)/i, `${path}: retired template image reference`);
   for (const [attribute, tag] of [['property', 'og:image'], ['name', 'twitter:image']]) {
     const image = html.match(new RegExp(`<meta ${attribute}="${tag}" content="([^"]+)"`))?.[1];
+    const alt = html.match(new RegExp(`<meta ${attribute}="${tag}:alt" content="([^"]+)"`))?.[1];
+    assert.ok(alt?.trim(), `${path}: ${tag} needs an image description`);
     assert.ok(image?.startsWith(`${origin}/`), `${path}: ${tag} must use an absolute site image URL`);
     assert.ok(!image.includes('reddystack-proof-first'), `${path}: retired social image`);
     if (path === '/' || path === '/in' || path.startsWith('/community')) {
@@ -157,16 +171,9 @@ for (const path of ['/in', '/ae', '/us', '/uk', '/ca', '/sg']) assert.ok(urls.in
 for (const path of ['/au', '/nz', '/ie']) assert.ok(!urls.includes(`${origin}${path}`), `${path}: removed clinic page must leave the sitemap`);
 // hreflang: every page's tags (HTML and sitemap agree) are valid, self-referencing and returned.
 const { hreflangProblems } = await import('../src/lib/hreflang.ts');
-const tagsOf = (block) => Object.fromEntries([...block.matchAll(/<(?:link|xhtml:link) rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [m[1], new URL(m[2]).href]));
-const htmlTags = {}, sitemapTags = {};
 for (const [, block] of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const tags = tagsOf(block.replace(/hreflang=/gi, 'hrefLang='));
   if (Object.keys(tags).length) sitemapTags[block.match(/<loc>([^<]+)<\/loc>/)[1]] = tags;
-}
-for (const url of urls) {
-  const head = (await (await fetch(`${base}${new URL(url).pathname+new URL(url).search}`)).text()).split('</head>')[0];
-  const tags = tagsOf(head);
-  if (Object.keys(tags).length) htmlTags[url] = tags;
 }
 assert.deepEqual(htmlTags, sitemapTags, 'Page hreflang tags must match the sitemap');
 assert.deepEqual(hreflangProblems(htmlTags), [], 'hreflang must be valid and reciprocal');

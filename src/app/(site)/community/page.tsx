@@ -35,7 +35,7 @@ export async function generateMetadata({searchParams}: Params) {
   return {
     title, description, keywords: ['ReddyStack Builders', 'web development lessons', 'design tools', 'build challenges'], alternates: {canonical: url},
     openGraph: buildOpenGraph({title,description,url,images:[card]}),
-    twitter: buildTwitterCard({title,description,images:[card.url]}),
+    twitter: buildTwitterCard({title,description,images:[card]}),
     ...(key === 'wall' || key === 'leaders' ? {robots:{index:false,follow:true,googleBot:{index:false,follow:true}}} : {}),
   };
 }

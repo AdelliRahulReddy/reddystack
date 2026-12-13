@@ -1,5 +1,6 @@
 import "../styles/globals.css";
 import {
+  buildTwitterCard,
   siteConfig,
   siteSeo,
   websiteSchema,
@@ -58,13 +59,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: siteSeo.defaultTitle,
-    description: siteSeo.defaultDescription,
-    creator: siteSeo.creatorHandle,
-    images: [`${siteConfig.siteUrl}${siteSeo.ogImagePath}`],
-  },
+  twitter: buildTwitterCard({}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

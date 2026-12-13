@@ -8,7 +8,6 @@ import {
   portfolioProjects,
 } from '@/data/PortfolioProjectsData';
 import {
-  buildAssetUrl,
   buildBreadcrumbSchema,
   buildCanonicalUrl,
   buildCreativeWorkSchema,
@@ -59,7 +58,7 @@ export async function generateMetadata({
     twitter: buildTwitterCard({
       title: project.metaTitle,
       description: project.metaDescription,
-      images: [buildAssetUrl(project.listingImage)],
+      images: [buildSeoImage(project.listingImage, project.title)],
     }),
     alternates: {
       canonical: canonicalUrl,

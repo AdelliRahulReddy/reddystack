@@ -11,7 +11,6 @@ export const siteSeo = {
   logoPath: "/assets/img/logo/reddystack-symbol.png",
   ogImagePath: "/assets/img/social/reddystack-studio.png",
   ogImageAlt: "ReddyStack Studio — Websites, SEO and Meta ads for businesses that want more enquiries.",
-  contentUpdatedAt: "2026-09-26",
 } as const;
 
 export const siteConfig = {
@@ -281,13 +280,13 @@ export const buildOpenGraph = (options: {
 export const buildTwitterCard = (options: {
   title?: string;
   description?: string;
-  images?: string[];
+  images?: SeoImageMeta[];
 }) => ({
   card: "summary_large_image" as const,
   title: options.title || siteSeo.defaultTitle,
   description: options.description || siteSeo.defaultDescription,
   creator: siteSeo.creatorHandle,
-  images: options.images || [buildAssetUrl(siteSeo.ogImagePath)],
+  images: options.images || [buildSeoImage(siteSeo.ogImagePath, siteSeo.ogImageAlt)],
 });
 
 export const buildPageMetadata = (pageKey: PageSeoKey): Metadata => {

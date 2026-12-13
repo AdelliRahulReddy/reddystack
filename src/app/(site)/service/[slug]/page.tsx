@@ -8,7 +8,6 @@ import {
   serviceDetailData,
 } from '@/data/ServiceDetailData';
 import {
-  buildAssetUrl,
   buildBreadcrumbSchema,
   buildCanonicalUrl,
   buildFAQPageSchema,
@@ -60,7 +59,7 @@ export async function generateMetadata({
     twitter: buildTwitterCard({
       title: service.metaTitle,
       description: service.metaDescription,
-      images: [buildAssetUrl(service.heroImage)],
+      images: [buildSeoImage(service.heroImage, service.title)],
     }),
     alternates: {
       canonical: canonicalUrl,
