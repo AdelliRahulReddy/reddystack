@@ -2,6 +2,13 @@
 
 ## Dark bento design in the current source (2026-12-13)
 
+The global homepage and Builders Discover share a three-second inline opening.
+A small capsule expands around the wordmark, then opens into two section
+links. Reserve the same space throughout. The page stays
+usable and the opening runs once per section per tab. Skip it for reduced
+motion and leave static links when scripts or storage are unavailable.
+In local development only, add `?intro=replay` to either entry URL to preview it.
+
 The site uses a near-black canvas, raised graphite cards, white actions,
 Inter headings and body, Space Mono labels, Gochi Hand feature titles and an
 italic Fraunces signature. Keep the portrait, pricing and main heading visible

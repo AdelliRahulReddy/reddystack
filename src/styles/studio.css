@@ -208,3 +208,120 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 @media (scripting: none) {
   .studio-signature { font-family: var(--font-fraunces), Georgia, serif; }
 }
+
+/* The section switcher reserves the same space before, during and after the intro. */
+.site-opening { isolation: isolate; }
+.site-opening::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid rgb(255 255 255 / .1);
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, #19191d, #101013);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .04);
+}
+.opening-path[aria-current] {
+  background: linear-gradient(110deg, rgb(255 255 255 / .065), rgb(255 255 255 / .025));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13);
+}
+.opening-path:not([aria-current]):hover { background: rgb(255 255 255 / .045); }
+.opening-path:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.opening-indicator { font-size: var(--text-sm); color: #bdbdc5; }
+.opening-path[aria-current] .opening-indicator { color: white; }
+.opening-signature {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  font-size: var(--text-2xl);
+  letter-spacing: -.045em;
+  pointer-events: none;
+}
+.opening-signature > span:last-child { position: relative; color: #c5c5cf; }
+.opening-signature > span:last-child::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: .06em;
+  background: currentColor;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-theme:not(:has(.motion-toggle[data-paused=true])) .site-opening[data-play] {
+    --opening-curve: cubic-bezier(.22, .8, .2, 1);
+    /* Only the shell changes size. The wordmark and page keep their proportions. */
+    &::before { animation: opening-island 2.75s cubic-bezier(.36,0,.18,1) both; }
+    &::after {
+      content: '✦';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      animation: opening-spark .64s ease both;
+    }
+    .opening-signature { display: flex; animation: opening-signature 2.25s ease both; }
+    .opening-signature > span:last-child { animation: opening-write .64s var(--opening-curve) .76s both; }
+    .opening-signature > span:last-child::after { animation: opening-line .78s ease-out .76s both; }
+    &[data-section="Builders"] .opening-signature > span:last-child { animation-name: opening-stack; }
+    &[data-section="Builders"] .opening-signature > span:last-child::after { animation-timing-function: steps(4); }
+    .opening-path { animation: opening-choice .54s var(--opening-curve) 2.41s both; }
+    .opening-path[aria-current] { animation-delay: 2.31s; }
+  }
+}
+@keyframes opening-island {
+  0% {
+    inset: calc(50% - .9rem) calc(50% - 1.65rem);
+    border-radius: 2rem;
+    opacity: .5;
+  }
+  13% {
+    inset: calc(50% - 1.2rem) calc(50% - 2.45rem);
+    border-radius: 2rem;
+    opacity: 1;
+  }
+  32% {
+    inset: calc(50% - 1.82rem) max(0px, 50% - 9.8rem);
+    border-radius: 2rem;
+    border-color: rgb(255 255 255 / .26);
+  }
+  40%, 72% {
+    inset: calc(50% - 1.72rem) max(0px, 50% - 9.4rem);
+    border-radius: 2rem;
+    border-color: rgb(255 255 255 / .19);
+  }
+  84% { inset: -2px; border-radius: 1.1rem; }
+  100% { inset: -1px; border-radius: var(--radius-2xl, 1rem); }
+}
+@keyframes opening-spark {
+  0% { opacity: 0; transform: scale(.5) rotate(-45deg); }
+  40%, 62% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(.7) rotate(35deg); }
+}
+@keyframes opening-signature {
+  0%, 25% { opacity: 0; transform: scale(.94); }
+  41%, 87% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-.25rem) scale(.98); }
+}
+@keyframes opening-write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes opening-stack {
+  0% { clip-path: inset(100% 0 0); transform: translateY(.25em); }
+  48% { clip-path: inset(42% 0 0); transform: translateY(.1em); }
+  100% { clip-path: inset(0); transform: none; }
+}
+@keyframes opening-line {
+  0% { transform: scaleX(0); }
+  70% { transform: scaleX(1); }
+  100% { opacity: 0; }
+}
+@keyframes opening-choice {
+  from { opacity: 0; transform: translateY(.38rem); pointer-events: none; }
+  to { opacity: 1; transform: none; pointer-events: auto; }
+}

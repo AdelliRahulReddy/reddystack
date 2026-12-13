@@ -52,6 +52,8 @@ try {
   run('wait', '--load', 'networkidle');
   evaluate('window.regressionErrors=[]; window.addEventListener("error", e => window.regressionErrors.push(e.message))');
   assert.ok(!evaluate('Boolean(document.getElementById("loading"))'), 'No full-screen loader over server-rendered content');
+  assert.deepEqual(evaluate('[...document.querySelectorAll(".opening-path")].map(a => [a.pathname, a.ariaCurrent])'),
+    [['/', 'page'], ['/community', null]], 'Studio and Builders stay directly reachable from the opening');
 
   // Primary buttons stay readable at rest and on hover (the hover fill is the
   // band's own --color-action-hover: purple on light, lime in the dark hero).
@@ -230,8 +232,10 @@ try {
     openMobileMenu();
     run('click', '[role=dialog] a[href="/community"]');
     run('wait', '.club-nav');
+    assert.equal(evaluate('document.querySelector(".opening-path[aria-current=page]")?.pathname'), '/community');
     run('click', '.club-nav a[href*="view=learn"]');
     run('wait', '#lessons');
+    assert.equal(evaluate('document.querySelector(".site-opening")'), null, 'Keep the intro off lessons');
     const lesson = '#lessons details:first-of-type';
     const mark = lesson + ' .bk-mark';
     run('click', lesson + ' summary');
@@ -282,6 +286,7 @@ try {
   }
   run('open', base);
   run('wait', '--load', 'networkidle');
+  assert.equal(evaluate('getComputedStyle(document.querySelector(".opening-signature")).display'), 'none', 'Reduced motion skips the opening');
   assert.ok(evaluate(`[...document.querySelectorAll('[data-reveal], [data-split]')].every((e) => getComputedStyle(e).opacity !== '0')`), 'Reduced motion must not hide content');
   assert.ok(evaluate(`!document.documentElement.classList.contains('lenis-smooth')`), 'Reduced motion must keep native scrolling');
   assert.ok(evaluate(`[...document.querySelectorAll('svg')].filter((s) => s.querySelector('animate, animateMotion')).every((s) => s.animationsPaused())`), 'Reduced motion must pause SVG animation');

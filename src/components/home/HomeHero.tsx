@@ -8,6 +8,7 @@ import LineIcon from '@/components/blocks/LineIcon';
 import { EnquiryTicker, RoleMorph } from '@/components/home/HeroMotion';
 import { BrandSymbol } from '@/components/site/BrandSymbol';
 import { Wordmark } from '@/components/site/Wordmark';
+import SiteOpening from '@/components/site/SiteOpening';
 
 type FeaturedLink = { title: string; href: string; label: string };
 
@@ -51,6 +52,7 @@ export default function HomeHero({
       aria-labelledby="home-title"
       className="home-intro site-wrap pb-9 pt-4 lg:pt-6"
     >
+      {source === '/' && <SiteOpening current="Studio" />}
       {countryName && <div className="intro-line mb-4 flex flex-wrap items-center justify-center gap-2 text-center lg:mb-5">
         <nav aria-label="Breadcrumb" className="text-xs text-muted"><Link prefetch={false} href="/">Home</Link> / <span aria-current="page">{countryName}</span></nav>
       </div>}

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import SiteOpening from '@/components/site/SiteOpening';
 import { Suspense } from 'react';
 import Study from '@/components/community/Study';
 import { Brief, Directory, Learn, Tool } from '@/components/community/BuilderKit';
@@ -182,6 +183,7 @@ export default async function Community({searchParams}: Params) {
   const index=active==='learn'?1:active==='stack'?2:active==='wall'?3:0;
   const page = /^\d{1,4}$/.test(params.page ?? '') ? Number(params.page) : 0;
   return <div className={index === 0 ? "club site-wrap club-discover" : "club site-wrap"}>
+    {index === 0 && <SiteOpening current="Builders" />}
     <header className="bk-head">
       <h1>Builders<span className="sr-only"> · {links[index][0]}</span></h1>
       <nav className="club-nav" aria-label="Builders">
