@@ -1,4 +1,9 @@
-import IntentLandingPage from "@/components/intent-pages/IntentLandingPage";
+import PageHero from "@/components/blocks/PageHero";
+import { ButtonLink, TextLink } from "@/components/blocks/ButtonLink";
+import { TickList } from "@/components/blocks/Scrap";
+import EnquiryStep from "@/components/blocks/EnquiryStep";
+import Faq from "@/components/blocks/Faq";
+import ServicesPricingView from "@/components/views/ServicesPricingView";
 import { buildIntentLandingPageMetadata, buildIntentLandingPageSchema } from "@/data/IntentLandingPagesData";
 import { buildFAQPageSchema } from "@/data/siteConfig";
 import { loadPricedIntentPage } from "@/lib/pricedIntentPage";
@@ -11,13 +16,68 @@ export async function generateMetadata() {
 
 const WebsiteCostInIndiaPage = async () => {
   const { page, prices } = await loadPricedIntentPage(slug);
+  const contact = `/contact?${new URLSearchParams({ source: page.path })}`;
   const json = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(buildIntentLandingPageSchema(page, prices)) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json(buildFAQPageSchema(page.faqItems, page.path)) }} />
-      <IntentLandingPage page={page} prices={prices} />
+      <PageHero
+        crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/service" }, { name: page.navLabel }]}
+        title={page.headline}
+        intro={page.intro}
+        actions={<>
+          <ButtonLink href={contact}>Get a written quote</ButtonLink>
+          <TextLink href="/works">See our work</TextLink>
+        </>}
+      />
+      {prices.length > 0 && (
+        <section className="section pt-0" aria-labelledby="website-packages">
+          <div className="site-wrap mb-6">
+            <h2 id="website-packages" className="heading-3">{page.pricingTitle}</h2>
+            <p className="mt-3 text-muted">{page.pricingText}</p>
+          </div>
+          <ServicesPricingView services={prices} enquirySource={page.path} />
+        </section>
+      )}
+      <section className="section pt-0" aria-labelledby="page-choice">
+        <div className="site-wrap grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="page-choice" className="heading-2">{page.fitTitle}</h2>
+            <p className="mt-4 text-lead text-muted">{page.fitIntro}</p>
+            {page.fitBullets.map((example) => <p className="mt-5" key={example}>{example}</p>)}
+            <TextLink className="mt-5 inline-block" href="/blog/landing-pages-vs-seo-websites-what-should-you-launch-first">Read the landing page and website comparison</TextLink>
+          </div>
+          <div className="card-soft p-6 sm:p-8">
+            <h2 className="heading-3">{page.includedTitle}</h2>
+            <TickList items={page.includedBullets} className="my-6" />
+            <TextLink href="/blog/website-development/website-development-brief-template">Use the website brief template</TextLink>
+          </div>
+        </div>
+      </section>
+      <section className="section pt-0" aria-labelledby="first-year">
+        <div className="site-wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 id="first-year" className="heading-3">{page.whyTitle}</h2>
+            {page.whyParagraphs.map((text) => <p key={text} className="mt-5">{text}</p>)}
+            <TextLink className="mt-5 inline-block" href="/pricing">See all Studio prices</TextLink>
+          </div>
+          <div>
+            <h2 className="heading-3">{page.processTitle}</h2>
+            <dl className="mt-5 grid gap-4">
+              {page.processSteps.map(({ label, text }) => (
+                <div key={label}>
+                  <dt className="font-semibold">{label}</dt>
+                  <dd className="mt-1 text-muted">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+      <Faq title="Website pricing questions" items={page.faqItems} />
+      <EnquiryStep title={page.finalCtaTitle} body={page.finalCtaText} href={contact} label="Get a written quote" />
     </>
   );
 };

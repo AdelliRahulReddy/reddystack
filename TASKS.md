@@ -5,9 +5,9 @@
 - [x] Preserve the deployed Studio and Builders release in Git. GitHub main reached 64045da.
 - [x] Review the local analytics and calculator linkage fixes. Do not backfill
   historical quotes without separate approval and a recovery point.
-- [ ] Obtain separate owner instructions for commit, push and deploy. Keep
-  the isolated preview bundle out of production. Follow AGENTS.md for a fresh
-  production build and secret checks.
+- [x] Studio P0 released to GitHub main at 07f9105 and Cloudflare b9aa79fd.
+- [x] Owner approved the P1 commit, push to main and live deployment.
+  Never ship the isolated preview bundle. Follow AGENTS.md for the clean build.
 - [x] Verify one approved live contact and one quote on the previous release.
   Both appeared in D1. The owner email and receipt reached Gmail.
 - [ ] After release, check the next genuine submission against the matching
@@ -25,8 +25,11 @@
   counted as key events. Keep intent separate from confirmed saves.
 - [ ] Confirm the GA4 rule generating generate_lead and review click settings
   with the owner before making any external configuration changes.
-- [ ] Improve the India website cost guide first. Compare search clicks and
-  qualified enquiries over equal reporting windows before changing its URL.
+- [x] Refresh the India website cost guide on dev. Preserve the canonical URL,
+  use D1 prices, link from Pricing and carry package selection to the form.
+- [ ] After publication record the first recrawl and compare 28 full days of
+  clicks and qualified enquiries with the pre-release period. Separate organic
+  visits from external campaigns. Exclude tests, duplicates and contact taps.
 - [ ] Verify authenticated admin saves and cache refresh under controlled conditions.
 - [ ] Review real FAQ answers in Admin. The site currently has fallback copy.
 - [ ] Review remaining project imagery in Admin and keep client work separate

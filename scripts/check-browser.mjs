@@ -119,6 +119,24 @@ try {
   run('wait', '--fn', 'Boolean(document.querySelector("form p[role=alert] a[target=_blank]"))');
   assert.equal(evaluate('document.getElementById("contact-message").value'), 'Keep this enquiry on a failed send.');
 
+  // Each cost-guide enquiry opens the corresponding service, with the guide as its source.
+  const costGuide = '/how-much-does-a-website-cost-in-india';
+  for (const [slug, label] of [['landing-page-basic', 'Landing page'], ['website', 'Business website']]) {
+    run('open', base + costGuide);
+    const link = `article a[href^="/contact?service=${slug}&"]`;
+    run('wait', link);
+    assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Website comparison fits a phone');
+    // Place the action between the sticky header and bottom contact bar.
+    evaluate(`document.querySelector('${link}').scrollIntoView({block:'center', behavior:'instant'})`);
+    run('wait', '--fn', `(() => {const a=document.querySelector('${link}');const r=a.getBoundingClientRect();return a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);
+    run('click', link);
+    waitForForm();
+    run('wait', '--fn', 'Boolean(document.querySelector("fieldset button[aria-pressed=true]"))');
+    assert.equal(evaluate('new URL(location.href).searchParams.get("source")'), costGuide);
+    assert.equal(evaluate('document.querySelector("fieldset button[aria-pressed=true]").textContent'), label);
+  }
+  console.log('Verified cost guide package selection and source on mobile.');
+
   // Service pages: a quote link is visible without scrolling on a small phone and carries context.
   run('set', 'viewport', '360', '800');
   run('open', `${base}/service/meta-ads`);

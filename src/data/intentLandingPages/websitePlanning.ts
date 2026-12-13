@@ -6,99 +6,63 @@ export const websitePlanning: IntentLandingPage[] = [
     slug: "how-much-does-a-website-cost-in-india",
     path: "/how-much-does-a-website-cost-in-india",
     navLabel: "Website Design Cost in India",
-    metaTitle: "Website Design Cost in India (2026 Price List) | ReddyStack",
+    metaTitle: "Website Prices in India for 1 to 5 Pages | ReddyStack",
     metaDescription:
-      "What a website costs in India in 2026: our landing page is {price:landing-page-basic} and a 5-page business website is {price:website}. See what each includes and how to compare quotes.",
-    eyebrow: "Website cost, India",
+      "Compare ReddyStack’s {price:landing-page-basic} landing page and {price:website} business website. See a five-page example, check renewal costs and request a written quote.",
+    eyebrow: "Website prices in India",
     shortTitle: "website cost in India",
-    headline: "Website design cost in India: our prices, and how to compare quotes.",
+    headline: "How much does a website cost in India?",
     intro:
-      "A landing page from ReddyStack costs {price:landing-page-basic}. A business website with up to 5 pages costs {price:website}. Both are one-time prices with WhatsApp, call and form buttons included. Below is what each includes, what costs extra, and how to compare other quotes fairly.",
-    heroHighlights: [
-      "Landing page: {price:landing-page-basic}, one time",
-      "Business website (up to 5 pages): {price:website}, one time",
-      "Online stores, logins and booking systems: custom quote",
-    ],
-    fitTitle: "Which one do you need?",
-    fitIntro:
-      "Pick by what the site has to do, not by page count. Most small businesses need one of the first two.",
+      "At ReddyStack, a single landing page costs {price:landing-page-basic}. A business website with up to five pages costs {price:website}. Both are one-time build fees. You pay your provider separately for the domain and hosting.",
+    heroHighlights: ["One-time build fees", "Up to five pages", "Separate renewals"],
+    fitTitle: "One page or five?",
+    fitIntro: "Take a local interior design studio as an example.",
     fitBullets: [
-      "A landing page ({price:landing-page-basic}) if you run ads or sell one main service and want one page that turns visitors into enquiries",
-      "A business website ({price:website}) if customers compare you on Google and need pages for each service, about and contact",
-      "A custom quote if you need an online store, logins, a booking system or a content dashboard",
+      "One page works for a kitchen design ad. Show the offer, photos of completed kitchens and a form to request a consultation.",
+      "Five pages suit a studio with two services. Use Home, Kitchens, Wardrobes, Our Work and Contact. Each service gets a page you can share directly.",
+      "If customers need to book a time slot, pay a deposit or sign in to view a project, ask for a custom quote.",
     ],
-    includedTitle: "The work to include in a comparable estimate",
+    includedTitle: "What to check in a website quote",
     includedBullets: [
-      "Landing page: message, supplied or written copy, layout, form or contact action, tracking and launch checks.",
-      "Business website: page types, service content, navigation, mobile behaviour, search setup and enquiry delivery.",
-      "Online store: catalogue, product variations, payments, shipping, taxes and order-management requirements.",
-      "Custom application: roles, permissions, records, integrations and the complete workflows users must finish.",
-      "Redesign: existing-page inventory, content migration, redirects, form checks and release responsibilities."
+      "Ask who writes the copy, supplies photos and handles changes before launch.",
+      "Check that phone, WhatsApp and form enquiries reach the right person on mobile.",
+      "Ask who owns the domain and hosting accounts, what renewals cost and how to request future edits.",
     ],
-    processTitle: "How to estimate website pricing",
+    processTitle: "What to send for a written quote",
     processSteps: [
-      {
-        label: "01. Define scope",
-        text: "List the pages, sections, forms, and integrations the first version actually needs.",
-      },
-      {
-        label: "02. Separate must-haves",
-        text: "Split essential launch requirements from future additions so the quote does not expand too early.",
-      },
-      {
-        label: "03. Price for outcome",
-        text: "Compare quotes by clarity, SEO readiness, performance, and conversion flow instead of page count alone.",
-      },
+      { label: "Your business", text: "Tell Rahul what you sell and where you work." },
+      { label: "Your pages", text: "List the services customers need to compare and any photos or copy you have." },
+      { label: "Your enquiry", text: "Say whether customers should call, message, fill in a form or book online." },
     ],
-    whyTitle: "Compare the same deliverables and the total cost",
+    whyTitle: "What will you pay in the first year?",
     whyParagraphs: [
-      "Send each provider the same brief. State the page list, examples of the content, required integrations and who supplies copy and images. Ask for exclusions as well as inclusions. A proposal for a layout assembled from supplied content is not directly comparable with one that includes research, writing and migration.",
-      "Separate one-time work from recurring costs. Domain renewal, hosting, premium tools, email delivery and support may appear on different bills. Ask who owns each account and what happens if you move providers. Paying for a site should not leave you unable to access the assets needed to operate it.",
-      "Use actual quote figures in a simple calculation. As an illustration only, a Rs. 20,000 build plus Rs. 4,000 of stated first-year recurring charges totals Rs. 24,000 before any separately applicable charges. These figures are not ReddyStack prices or a market benchmark; they show why the initial build fee is only part of the comparison.",
-      "When the total is too high, reduce a named part of the scope: fewer page types, ready-to-use content or a simpler workflow. Keep the requirements that make the release usable, including mobile checks, working forms and clear ownership. Ask for a revised quote showing exactly what changed."
+      "Start with the build fee, then add your provider’s domain and hosting charges and any paid tools you choose. Ask for the renewal rates as well as the introductory prices.",
+      "For a five-page site, start with {price:website}. If you already have a domain and hosting, check when each renews. If you’re replacing an existing site, ask whether the quote covers moving your content and redirecting old links.",
     ],
-    pricingTitle: "Website prices",
-    pricingText:
-      "Our landing page is {price:landing-page-basic} and the business website is {price:website}, one time. The domain and hosting stay in your name, so you own them. Anything beyond the list, such as a store, logins or a dashboard, gets a written custom quote. The cards below come from our live price list.",
-    finalCtaTitle: "Get your website price in writing.",
-    finalCtaText:
-      "Tell us what the site needs to do and send any examples you like. Rahul replies with which option fits and the exact price.",
+    pricingTitle: "Compare website packages",
+    pricingText: "Both packages include basic SEO and ways to reach you by phone, WhatsApp and enquiry form.",
+    finalCtaTitle: "Get your website price in writing",
+    finalCtaText: "Share your services, the pages you have in mind and how customers should reach you. Rahul will suggest a package or explain what needs a custom quote.",
     faqItems: [
       {
-        question: "How much does a website cost in India?",
-        answer:
-          "With ReddyStack, a landing page is {price:landing-page-basic} and a business website with up to 5 pages is {price:website}, one time. Other providers vary widely, so compare itemised quotes written for the same brief.",
-        some_features: ["Website Cost", "India Pricing", "Business Website"],
+        question: "How much does a 5-page static website cost in India?",
+        answer: "ReddyStack charges {price:website} once for a business website with up to five pages. A static site can show your services, photos and contact details and still accept enquiries. A dashboard for editing pages yourself needs a separate quote.",
+        some_features: ["Static website", "Five pages"],
       },
       {
-        question: "How much does a landing page cost in India?",
-        answer:
-          "Ours is {price:landing-page-basic} one time: headline and offer, WhatsApp, call and form buttons, every enquiry sent to your phone, SEO basics and speed work.",
-        some_features: ["Landing Page", "Lead Generation"],
+        question: "Can I start with just one page?",
+        answer: "Yes. A landing page costs {price:landing-page-basic}. If you later want separate service pages, ask for a revised quote covering what can be reused and what needs to change.",
+        some_features: ["Landing page"],
       },
       {
-        question: "How much does a 5-page business website cost?",
-        answer:
-          "Ours is {price:website}: up to 5 pages, an enquiry form, WhatsApp and call buttons, every enquiry sent to your phone, and basic SEO.",
-        some_features: ["Business Website", "5 Pages"],
+        question: "Do I have to pay for SEO every month?",
+        answer: "No. Basic search setup is included in the website build. Ongoing SEO is optional and costs {price:seo} a month. Domain and hosting renewals are separate.",
+        some_features: ["Basic SEO"],
       },
       {
-        question: "What is the difference between static website cost and dynamic website cost?",
-        answer:
-          "A static website is usually cheaper because the content and functionality are simpler. A dynamic website costs more when it includes dashboards, logins, CMS features, integrations, or custom user workflows.",
-        some_features: ["Static Website", "Dynamic Website", "Custom Scope"],
-      },
-      {
-        question: "Why do website design charges vary between developers?",
-        answer:
-          "Charges vary because some quotes include only design and build, while others include content structure, SEO basics, speed work, forms, analytics, launch support, and revision time.",
-        some_features: ["Design Charges", "SEO Setup", "Launch Support"],
-      },
-      {
-        question: "Are there yearly costs after the website is live?",
-        answer:
-          "Domain and hosting renew every year and are paid to the provider. SEO ({price:seo} a month) and Meta ads management ({price:meta-ads} a month) are optional.",
-        some_features: ["Renewals", "Optional Services"],
+        question: "Does the price include an online store?",
+        answer: "An online store needs a custom quote. Include the number of products, payment methods and delivery options in your enquiry so Rahul can price the work.",
+        some_features: ["Custom quote"],
       },
     ],
     relatedServiceSlug: "seo-websites",
@@ -106,7 +70,7 @@ export const websitePlanning: IntentLandingPage[] = [
     relatedProjectSlug: "kalyamram",
     priceSlugs: ["landing-page-basic", "website"],
     areaServed: "India",
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-13",
     keywords: [
       "website design cost in India",
       "website cost in India",

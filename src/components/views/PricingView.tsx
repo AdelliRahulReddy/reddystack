@@ -46,6 +46,9 @@ export default function PricingView({ bundle, services, faqs }: Props) {
             </div>
           </div>
           <ServicesPricingView services={services} />
+          <div className="site-wrap mt-8">
+            <TextLink href="/how-much-does-a-website-cost-in-india">Compare one-page and five-page website costs in India</TextLink>
+          </div>
         </section>
       )}
 

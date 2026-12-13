@@ -99,6 +99,19 @@ for (const url of urls) {
   }
   assert.match(html, /<meta name="googlebot" content="[^"]*max-image-preview:large/, `${path}: inherit image-preview permission`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1]));
+  if (path === '/how-much-does-a-website-cost-in-india') {
+    const graph = schemas.flatMap((entry) => entry['@graph'] ?? [entry]);
+    const offers = graph.find((entry) => entry['@type'] === 'Service')?.offers;
+    assert.equal(offers?.length, 2, 'Both website packages need live offers');
+    const visible = html.replace(/<script[^>]*>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+    for (const offer of offers) {
+      assert.equal(offer.priceCurrency, 'INR');
+      const price = '₹' + Number(offer.price).toLocaleString('en-IN');
+      assert.ok(visible.includes(price) && description.includes(price), 'Guide, description and offer prices must agree');
+    }
+    assert.doesNotMatch(html, /\{price:|our listed price/);
+    assert.ok(graph.some((entry) => entry['@type'] === 'FAQPage'), 'Website pricing questions need matching schema');
+  }
   const contentPage = pages.find((page) => page.path === path);
   if (contentPage?.kind === 'guide') {
     const article = schemas.find((schema) => schema['@type'] === 'BlogPosting');
