@@ -48,8 +48,10 @@ export default function PricingView({ bundle, services, faqs }: Props) {
             </div>
           </div>
           <ServicesPricingView services={services} />
-          <div className="site-wrap mt-8">
+          <div className="site-wrap mt-8 flex flex-col items-start gap-3">
             <TextLink href="/how-much-does-a-website-cost-in-india">Compare one-page and five-page website costs in India</TextLink>
+            <TextLink href="/affordable-website-development">What to keep on a smaller website budget</TextLink>
+            <TextLink href="/website-redesign-services">When to update an existing website</TextLink>
           </div>
           <CurrencyLinks className="site-wrap mt-6" />
           <div className="site-wrap mt-10">

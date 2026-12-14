@@ -23,13 +23,21 @@ export const trackLeadEvent = (
   eventName: LeadEventName,
   params: LeadEventParams = {},
 ) => {
-  if (typeof window === "undefined" || typeof window.gtag !== "function") {
-    return;
-  }
+  if (typeof window === "undefined") return;
 
   const lead = eventName === "contact_form_submit" || eventName === "quote_form_submit";
   if (lead && (!params.lead_id?.trim() || reportedLeads.has(params.lead_id))) return;
   try {
+    // Only the enabled, initialised tag emits this event. Never load a tag
+    // ourselves or persist a submission when tracking is off.
+    if (typeof window.gtag !== "function") {
+      if (lead) {
+        window.addEventListener("reddystack:analytics-ready", () => {
+          if (typeof window.gtag === "function") trackLeadEvent(eventName, params);
+        }, { once: true, signal: AbortSignal.timeout(10_000) });
+      }
+      return;
+    }
     window.gtag("event", eventName, {
       event_category: lead ? "lead" : "contact_click",
       ...params,

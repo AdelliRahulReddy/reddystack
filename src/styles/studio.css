@@ -78,8 +78,11 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 @media (prefers-reduced-motion: no-preference) {
   /* The first frame is CSS-driven so the profile never waits for hydration. */
   .home-intro .intro-line { animation: studio-heading .85s ease backwards; }
-  .home-intro .profile-card {
-    animation: studio-profile 1.5s ease backwards;
+  /* On phones the profile text is the largest paint. Keep it at its final size. */
+  @media (min-width: 768px) {
+    .home-intro .profile-card {
+      animation: studio-profile 1.5s ease backwards;
+    }
   }
   .home-intro :is(.bento-surface, .hero-links > a):not(.profile-card,.scroll-card),
   .site-theme .scroll-card.is-revealed {

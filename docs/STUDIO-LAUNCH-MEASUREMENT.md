@@ -36,15 +36,26 @@ Source: `docs/research/phase-3/claude/gsc-observations.md`. Read-only, 14 Decemb
 
 Source: `docs/STUDIO-GROWTH-INTELLIGENCE-PHASE-3.md` section 05. Organic keywords 6, organic traffic 0, Authority Score 2, backlinks 271, referring domains 224 (mostly spam anchors; monitor, do not disavow). AI-visibility counts are 0 (an estimate from the same report).
 
-### 2.3 To capture on launch day (not measured yet)
+### 2.3 Launch checks on 15 December 2026
+
+These baseline windows end before the launch. GA4 and Search Console cover different dates and use different attribution rules.
+
+- Search Console domain property, 15 November–12 December inclusive. 387 impressions, 3 clicks, 0.78% CTR and average position 12.93.
+- GA4 property 534642510, 17 November–14 December inclusive. 176 sessions including 19 organic search sessions, 254 page views and 2 WhatsApp clicks. Both `contact_form_submit` and `generate_lead` appeared five times. Do not sum the two or assume every event represents a paying customer.
+- Exclude internal test campaign `phase3qa` and enquiry reference `b1a37122` from sales counts. The owner email and one D1 row were verified. The test used a US source, UK selection and a contact-page landing. GA4 Realtime showed activity but did not confirm that reference. The cause remains unknown. Do not undo a device opt-out to force collection.
+- Google last read the 126-URL sitemap successfully on 14 December. The submitted-pages report dated 11 December showed 84 indexed and 35 excluded (30 discovered, 2 crawled, 3 redirects). It predates the release. Direct inspections supersede that report for individual URLs. All six hubs, pricing and the landing page offer were indexed.
+- Google confirmed priority crawl requests for `/seo-services`, `/affordable-website-development`, `/about`, `/faq`, `/website-development-under-10000`, `/website-redesign-services` and `/affordable-website-development-for-startups`. All seven returned 200, self-canonical and indexable. Reinspect after Google recrawls. Do not submit the retired redirect sources.
+- Live homepage PageSpeed Insights before local changes, three distinct Lighthouse fetch times per device. Median mobile performance 94, LCP 2.48 s, TBT 156 ms, CLS 0.018. Desktop 99, 0.66 s, 3 ms, 0.033. The mobile LCP element was the profile paragraph in all three runs. No field Core Web Vitals data appeared in Search Console. Repeat after release before claiming a gain.
+
+### 2.4 Measurement inventory
 
 | Item | Where | Status |
 |---|---|---|
 | GA4 sessions, users, engaged sessions by country and landing page (28 days) | GA4 | To capture on launch day |
 | GA4 lead and contact_click event counts (all-time and last 28 days) | GA4 | To capture on launch day |
 | Enquiries, qualified leads, quotes, paid projects by country | Admin/D1 records | To capture on launch day. Enquiries by country were not reviewed in Phase 3 |
-| Indexed pages count, sitemap status (126 pages passed the route check in the Phase 3A review) | Search Console | To capture on launch day |
-| Core Web Vitals report state | Search Console | To capture on launch day |
+| Indexed pages count, sitemap status | Search Console | See section 2.3 |
+| Core Web Vitals report state | Search Console | No field data at launch |
 | Top-10 results and local pack for each priority query, in its own country | Manual SERP check | To capture on launch day |
 | Directory and profile state (Clutch, GoodFirms, LinkedIn, Instagram) | Manual check | To capture on launch day. Phase 3 found Clutch and Instagram exist with issues, GoodFirms unverified |
 | Google Business Profile | n/a | On hold: online-only delivery, no customer-facing office (`docs/BUSINESS_PROFILE.md`) |
@@ -78,6 +89,8 @@ Also check weekly: Pages (indexing) report, Sitemaps, Manual actions, Security i
 
 ## 4. Analytics plan (GA4)
 
+On 15 December the founder approved the following changes, verified in GA4. WhatsApp taps are ordinary events. The key events `generate_lead` and `quote_form_submit` remain enabled. Three new event-scoped dimensions are Enquiry market (`market`), Enquiry first landing page (`landing_page`) and Enquiry form location (`form_location`). Use the existing Enquiry source page (`source_page`) for the page that referred the form. Keep historical WhatsApp conversions separate when comparing earlier periods.
+
 Events are defined in `src/components/analytics/gaEvents.ts` through `trackLeadEvent`. GA only loads on `www.reddystack.com` or `reddystack.com`, in production, with a measurement ID, and when browser tracking is not switched off (`GoogleAnalytics.tsx`, `trackingOptOut`). Lead events need a `lead_id` and fire once per `lead_id`.
 
 | Event | Category | Fires where | Parameters sent |
@@ -94,12 +107,12 @@ Events are defined in `src/components/analytics/gaEvents.ts` through `trackLeadE
 Notes:
 
 - **No personal data.** No event carries a name, email, phone number, message text or IP. `lead_id` is an opaque request ID. The phone number is stored separately on the server, not in GA.
-- **`market` is the intended offer market, never location.** On the contact page it comes from the explicit "Show budgets for" select (`ContactForm.tsx`, `readIntendedMarket` in `src/lib/attribution.ts`). On the home form and calculator it is derived from the landing page path. Read GA `market` with that difference in mind.
-- **First-touch landing page, channel and UTMs** (`utm_source`, `utm_medium`, `utm_campaign`) are kept in the browser for the tab and sent to the server with the form. They are stored with the enquiry, not sent as GA event parameters. Channel is one of: google-organic, google-ads, meta-ads, meta-organic, other-search, whatsapp, email, referral, direct, other.
+- **Offer market.** The contact and home forms use the current choice, country page or source, remembered market and first landing page in that order. The calculator event uses the first landing page. A blank market means the offer market could not be inferred.
+- **First touch.** The form sends the original landing page, channel and campaign tags to the server. Lead events include the landing path. Channel and UTM fields stay out of the lead payload sent to GA4, though approved campaign parameters can appear in page views.
 - **Contact clicks are intent, not enquiries.** Report them separately from form leads. Never add them together.
 - **Gaps:** click events carry no `market` or `source_page`. Use GA's page path for the page where the click happened. Calls and WhatsApp chats that start outside the site are not seen by GA at all.
 
-Setup checks before launch (read-only for GA, do in GA admin only if the founder approves): mark `contact_form_submit` and `quote_form_submit` as key events; register `market`, `source_page`, `landing_page`, `form_location` as custom dimensions so they appear in reports; use an internal-traffic filter or the tracking opt-out for founder visits.
+GA4 configuration observed on 15 December. The live web stream matched the homepage tag. GA4 creates `generate_lead` from `contact_form_submit` when `page_location` starts with `https://www.reddystack.com/`. Keep only the derived event as a key event for those forms. The calculator uses `quote_form_submit` separately. Report confirmed form leads as `generate_lead` plus `quote_form_submit` after removing tests. Never add the original contact event again. WhatsApp taps were also marked as key events at inspection, so the aggregate key-event total is unsuitable for lead reporting. The `source_page` event dimension already existed.
 
 ## 5. Commercial keyword monitoring
 
