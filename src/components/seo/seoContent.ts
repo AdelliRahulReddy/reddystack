@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { relatedGuides as nextGuides } from '@/lib/relatedGuides';
 import { notFound } from 'next/navigation';
 
 import { getSeoPage, seoPages, type SeoContentPage } from '@/data/SeoPagesData';
@@ -52,12 +53,7 @@ export function getSeoContext(path: string) {
   }
 
   const existingLinkPaths = new Set(page.sections.flatMap((section) => (section.links || []).map((link) => link.path)));
-  const relatedGuides: SeoContentPage[] =
-    page.kind === 'guide'
-      ? seoPages
-          .filter((c) => c.kind === 'guide' && c.parent === page.parent && c.path !== path && !existingLinkPaths.has(c.path))
-          .slice(0, 2)
-      : [];
+  const relatedGuides: SeoContentPage[] = nextGuides(seoPages, path, existingLinkPaths);
 
   const url = buildCanonicalUrl(path);
   const pageSchema = {

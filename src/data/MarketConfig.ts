@@ -28,6 +28,8 @@ export type MarketPlanEntry = {
   countryName: string;
   kind: MarketKind;
   published: boolean;
+  /** The hub page's last substantive content change (sitemap lastmod). Update by hand with the edit. */
+  updatedAt: string;
   services: { slug: MarketServiceSlug; page: boolean }[];
 };
 
@@ -42,15 +44,15 @@ const hubServices = (): MarketPlanEntry["services"] => [
 export const marketPlan: MarketPlanEntry[] = [
   // The six hubs. ae, uk and sg became country hubs on 2026-12-03 (the clinic offer is retired).
   // India (published 2026-12-03): the four services the India page sells today.
-  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, services: [
+  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, updatedAt: "2026-12-14", services: [
     { slug: "website-development", page: false }, { slug: "seo-services", page: false },
     { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
   ] },
-  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, services: hubServices() },
-  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, services: hubServices() },
-  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, services: hubServices() },
-  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, services: hubServices() },
-  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, services: hubServices() },
+  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
+  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
+  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
+  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
+  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
 ];
 
 export const marketHref = (code: string) => `/${code}`;

@@ -48,6 +48,9 @@ const WebsiteCostInIndiaPage = async () => {
             <p className="mt-4 text-lead text-muted">{page.fitIntro}</p>
             {page.fitBullets.map((example) => <p className="mt-5" key={example}>{example}</p>)}
             <TextLink className="mt-5 inline-block" href="/blog/landing-pages-vs-seo-websites-what-should-you-launch-first">Read the landing page and website comparison</TextLink>
+            {page.links && <div className="mt-3 flex flex-col items-start gap-3">
+              {page.links.map((link) => <TextLink key={link.path} href={link.path}>{link.title}</TextLink>)}
+            </div>}
           </div>
           <div className="card-soft p-6 sm:p-8">
             <h2 className="heading-3">{page.includedTitle}</h2>

@@ -68,6 +68,10 @@ export const websitePlanning: IntentLandingPage[] = [
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "kalyamram",
+    links: [
+      { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
+      { title: "Choosing a package on a small budget", path: "/affordable-website-development" },
+    ],
     priceSlugs: ["landing-page-basic", "website"],
     areaServed: "India",
     updatedAt: "2026-12-13",

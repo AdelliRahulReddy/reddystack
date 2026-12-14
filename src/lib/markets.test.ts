@@ -64,3 +64,16 @@ test('no redirect hides a published hub', () => {
   const config = readFileSync(new URL('../../next.config.mjs', import.meta.url), 'utf8');
   for (const hub of publishedHubs()) assert.ok(!config.includes(`"/${hub.code}"`), `/${hub.code} is published but still redirected`);
 });
+
+test('sitemap dates: each hub declares its own real edit date, never the build time', () => {
+  const today = new Date().toLocaleDateString('en-CA'); // local YYYY-MM-DD; UTC can still be yesterday in India
+  for (const hub of marketPlan.filter((m) => m.published)) {
+    assert.match(hub.updatedAt, /^\d{4}-\d{2}-\d{2}$/, `${hub.code}: updatedAt is a plain date`);
+    assert.ok(!Number.isNaN(Date.parse(hub.updatedAt)) && hub.updatedAt <= today, `${hub.code}: updatedAt is a real past date`);
+    // 2026-12-14 shipped a new buyer section on every hub; an older date would understate the change.
+    assert.ok(hub.updatedAt >= '2026-12-14', `${hub.code}: updatedAt predates the hub's last content release`);
+  }
+  const sitemap = readFileSync(new URL('../app/sitemap.ts', import.meta.url), 'utf8');
+  assert.ok(!/new Date\(|Date\.now\(/.test(sitemap), 'sitemap must not stamp the build time as lastmod');
+  assert.match(sitemap, /lastModified: hub\.updatedAt/, 'hub lastmod comes from each hub, not one shared constant');
+});

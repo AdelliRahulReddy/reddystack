@@ -115,6 +115,9 @@ export const websiteBudgets: IntentLandingPage[] = [
       { title: "A single campaign page instead of a website", path: "/landing-page-development-for-lead-generation" },
       { title: "Rebuilding a website you already have", path: "/website-redesign-services" },
       { title: "Websites and SEO for Hyderabad businesses", path: "/website-and-seo-services-hyderabad" },
+      { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
+      { title: "Choosing a package on a small budget", path: "/affordable-website-development" },
+      { title: "A first website for a startup", path: "/affordable-website-development-for-startups" },
       { title: "Client work and labelled projects", path: "/works" },
     ],
     keywords: [
@@ -137,12 +140,12 @@ export const websiteBudgets: IntentLandingPage[] = [
     navLabel: "Affordable Website Development",
     metaTitle: "Affordable Website Development | ReddyStack",
     metaDescription:
-      "Affordable website development for startups and small businesses that need clear scope, SEO-ready structure, responsive design, and practical launch support.",
+      "Affordable website development with public prices: a one-page landing page from {price:landing-page-basic} or a business website of up to five pages, and how to choose on a small budget.",
     eyebrow: "Affordable Website Development",
     shortTitle: "affordable website development",
     headline: "Affordable website development without making the site look or feel cheap.",
     intro:
-      "ReddyStack helps startups, small businesses, and founder-led teams build affordable websites that still feel credible, load cleanly, and support real inquiries. The approach is to control scope, prioritize useful pages, and avoid paying for features the first version does not need.",
+      "On a small budget, pick the smallest package that does the job. ReddyStack publishes its prices, so the choice is short: a one-page landing page at {price:landing-page-basic}, or a business website of up to five pages at {price:website}, both one time. Monthly SEO is a separate package you can add later, and anything else is a fixed custom quote.",
     heroHighlights: [
       "Affordable business websites with clear launch scope",
       "SEO-ready structure, responsive build, and contact tracking",
@@ -179,8 +182,9 @@ export const websiteBudgets: IntentLandingPage[] = [
         text: "Leave the structure ready for more pages, content, and features after the business validates demand.",
       },
     ],
-    whyTitle: "Spend the first budget on a complete customer journey",
+    whyTitle: "Which package fits, and how to spend the first budget",
     whyParagraphs: [
+      "Choose the landing page when one offer and one action are enough, such as a single service you advertise. Choose the business website when customers need to compare several services, see where you work and who you are, or find you in search for more than one service. Neither build includes monthly SEO ({price:seo} a month); add it once the site is live. A redesign of an existing site is quoted after a review, and applications or automations are custom work.",
       "Start by separating necessary work from preferences. A clear service explanation, readable mobile page, working contact path and accurate business details belong in the first release. A large animation library, a custom member area or several near-identical pages may not. Removing an unnecessary feature saves more than rushing essential checks.",
       "Supplying approved copy and usable images can reduce production work. It also avoids late changes caused by missing information. Make a small content sheet for each page: its purpose, main message, facts, image and contact action. Agree who reviews it and collect feedback in one place.",
       "Compare proposals against the same brief. One price may include writing, form delivery, launch checks and handover while another covers only assembly. Ask about recurring costs and who owns the domain. A cheap first invoice can still leave a business dependent on an account it cannot access.",
@@ -188,11 +192,17 @@ export const websiteBudgets: IntentLandingPage[] = [
     ],
     pricingTitle: "Affordable pricing approach",
     pricingText:
-      "The budget is agreed against a defined page list and functionality. A narrow scope with ready content can cost less than a site requiring research, migration or custom integrations. Confirm domain, hosting, paid tools, revisions and support in writing so the total cost is understandable before work starts.",
+      "In India the landing page is {price:landing-page-basic} and the business website {price:website}, each one time and fixed in writing before work starts. Domain, hosting and any paid tools are paid by you directly, so count them in your budget. Prices for the UAE, US, UK, Canada and Singapore are on each country page.",
     finalCtaTitle: "Discuss the essentials and your budget.",
     finalCtaText:
       "If you need affordable website development with clear priorities, share the goal and ReddyStack will help shape the smallest useful version.",
     faqItems: [
+      {
+        question: "What is the cheapest ReddyStack website?",
+        answer:
+          "The landing page at {price:landing-page-basic} one time: one focused page with an enquiry form, WhatsApp and call buttons and SEO basics. If you need several pages, the business website is {price:website} for up to five pages.",
+        some_features: ["Landing Page", "Business Website", "Public Prices"],
+      },
       {
         question: "Can affordable website development still include SEO?",
         answer:
@@ -219,8 +229,18 @@ export const websiteBudgets: IntentLandingPage[] = [
       },
     ],
     relatedServiceSlug: "seo-websites",
-    relatedBlogSlug: "how-seo-websites-help-startups-get-better-leads",
+    relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "kalyamram",
+    contactService: "website",
+    priceSlugs: ["landing-page-basic", "website"],
+    currencyLinks: true,
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "The business website package in detail", path: "/website-development" },
+      { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
+      { title: "A first website for a startup", path: "/affordable-website-development-for-startups" },
+      { title: "Redesigning a website you already have", path: "/website-redesign-services" },
+    ],
     keywords: [
       "affordable website development",
       "affordable website design",
@@ -241,16 +261,16 @@ export const websiteBudgets: IntentLandingPage[] = [
     navLabel: "Website Development Under 10000",
     metaTitle: "Website Development Under 10000 | ReddyStack",
     metaDescription:
-      "Website development under 10000 for focused launch pages, starter websites, portfolios, and simple business sites with clear scope.",
+      "Under Rs. 10,000, the honest fit is one page: the {price:landing-page-basic} landing page with an enquiry form, WhatsApp and call buttons and SEO basics. What fits, and what does not.",
     eyebrow: "Budget Website Development",
     shortTitle: "website development under 10000",
     headline: "Website development under 10000 for focused first launches.",
     intro:
-      "A budget below Rs. 10,000 needs a tightly defined website scope. ReddyStack can discuss a simple landing page, starter portfolio or basic business page within that boundary, subject to reviewing the content and required functionality.",
+      "Under Rs. 10,000, ReddyStack builds one thing well: the landing page package at {price:landing-page-basic} one time. It is a single focused page with an enquiry form, WhatsApp and call buttons and SEO basics, fixed in writing before work starts. A business website of up to five pages is a separate package at {price:website}.",
     heroHighlights: [
-      "Useful for one-page websites, starter pages, and small portfolios",
-      "Clear scope so the budget is realistic from the beginning",
-      "Contact path, responsive structure, and basic launch hygiene included where possible",
+      "One focused page at {price:landing-page-basic} one time",
+      "Enquiry form, WhatsApp and call buttons included",
+      "SEO basics included; monthly SEO is a separate package",
     ],
     fitTitle: "A starter site with limited scope",
     fitIntro:
@@ -260,13 +280,12 @@ export const websiteBudgets: IntentLandingPage[] = [
       "You can keep content, pages, animations, and integrations limited",
       "You want a starter website now and a stronger SEO website later",
     ],
-    includedTitle: "What can realistically fit under Rs. 10,000",
+    includedTitle: "What the one-page package includes",
     includedBullets: [
-      "One-page website or focused landing page with essential sections",
-      "Mobile-friendly layout, basic page metadata, and clear contact action",
-      "Simple portfolio, founder profile, local business page, or offer page",
-      "Basic form or WhatsApp/email contact path depending on the setup",
-      "Upgrade guidance for service pages, SEO content, blog, or custom features later",
+      "One page with your offer, the proof you can show and one main action",
+      "An enquiry form, plus WhatsApp and call buttons, with every enquiry sent to your phone",
+      "A mobile layout, page title and description, and the basics search engines need to read the page",
+      "Handover with the page, the domain and the hosting in your name",
     ],
     processTitle: "How the under Rs. 10,000 scope works",
     processSteps: [
@@ -283,24 +302,24 @@ export const websiteBudgets: IntentLandingPage[] = [
         text: "Keep a practical path for adding service pages, stronger SEO, tracking, or custom sections later.",
       },
     ],
-    whyTitle: "What to settle before accepting a small fixed budget",
+    whyTitle: "What does not fit in a one-page budget",
     whyParagraphs: [
-      "Decide whether Rs. 10,000 is the build budget or the total amount available, including domain, hosting and any paid tools. Those are different constraints. A proposal should state the currency, applicable charges and included work; the budget in this page title is not an automatic price for every website.",
+      "Decide whether Rs. 10,000 is the build budget or everything you can spend, including domain, hosting and any paid tools. Those are paid by you directly and sit outside the {price:landing-page-basic} package. Several pages, such as separate pages for each service, need the business website ({price:website}) instead.",
       "A realistic brief might be one page with an introduction, a small service list, supplied photographs and one contact action. Use approved content and a limited design direction. Confirm whether a form is required or whether an email or WhatsApp link meets the need. Each option needs an appropriate check before release.",
       "An online store, customer login, custom dashboard, multilingual content or substantial migration changes the project. If those are necessary, discuss a larger scope instead of promising them inside a starter build. Search basics can be included, but an ongoing SEO campaign is separate work.",
       "Keep a written list of what will be delivered, the review rounds and who supplies content. At handover, confirm access to the domain and hosting, how contact messages arrive and who handles later edits. A small budget still needs a working mobile page and a clear path for a visitor to reach the business."
     ],
-    pricingTitle: "Budget website pricing approach",
+    pricingTitle: "The price, and what changes it",
     pricingText:
-      "Whether the project fits below Rs. 10,000 depends on the final brief and content readiness. Request a written quote before treating that amount as an offer. Domain, hosting, subscriptions and any work outside the agreed starter scope should be identified separately.",
+      "The landing page is {price:landing-page-basic} one time in India, fixed in writing before work starts. If your brief needs more than one page or a feature outside the package, Rahul says so before you pay and quotes the business website or a custom scope instead.",
     finalCtaTitle: "Start lean, then grow the website when the business needs it.",
     finalCtaText:
-      "If you need a website under Rs. 10,000, share the exact goal and ReddyStack will tell you what can fit honestly within the budget.",
+      "Tell us the one thing the page should do. If one page is enough, the landing page is {price:landing-page-basic}; if it is not, you will hear that before paying anything.",
     faqItems: [
       {
         question: "Can I get a website under Rs. 10,000?",
         answer:
-          "It may be possible for a tightly scoped one-page site, starter portfolio or landing page with ready content. Share the exact requirements and confirm a written quote; this page does not offer every website at a fixed price below Rs. 10,000.",
+          "Yes, if one page is enough. The landing page package is {price:landing-page-basic} one time: one focused page with an enquiry form, WhatsApp and call buttons and SEO basics. Several pages need the business website package ({price:website}).",
         some_features: ["One-page Website", "Starter Portfolio", "Focused Scope"],
       },
       {
@@ -312,7 +331,7 @@ export const websiteBudgets: IntentLandingPage[] = [
       {
         question: "What is not included under Rs. 10,000?",
         answer:
-          "Complex custom design, multi-page SEO strategy, dashboards, payment systems, CMS setup, advanced animations, and deep copywriting usually need a larger scope.",
+          "More than one page, an online store or payments, customer logins, dashboards, several languages and monthly SEO work. Those are the business website, a custom quote or the monthly SEO package ({price:seo} a month).",
         some_features: ["Scope Limits", "Custom Features", "Larger Build"],
       },
       {
@@ -325,6 +344,16 @@ export const websiteBudgets: IntentLandingPage[] = [
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "kalyamram",
+    contactService: "landing-page-basic",
+    priceSlugs: ["landing-page-basic"],
+    areaServed: "India",
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "The landing page package in full", path: "/landing-page-development-for-lead-generation" },
+      { title: "Landing page cost in India: what the price covers", path: "/blog/website-development/landing-page-cost-india" },
+      { title: "Up to five pages: business website development", path: "/website-development" },
+      { title: "One page or five: website prices in India", path: "/how-much-does-a-website-cost-in-india" },
+    ],
     keywords: [
       "website development under 10000",
       "website under 10000",

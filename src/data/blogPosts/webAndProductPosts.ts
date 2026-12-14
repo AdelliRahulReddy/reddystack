@@ -20,7 +20,7 @@ export const webAndProductPosts: BlogPost[] = [
     displayDate: 'April 11, 2026',
     monthShort: 'Apr',
     day: '11',
-    updatedAt: "2026-09-22",
+    updatedAt: "2026-12-14",
     publishedAt: '2026-04-11',
     readTime: "4 min read",
     commentsCount: 2,
@@ -42,13 +42,15 @@ export const webAndProductPosts: BlogPost[] = [
     sectionParagraphsAfterImage: [
       "Check the technical path to the content. The intended URL should load successfully, use the correct canonical address and be linked from the site. Search Console can help investigate discovery and indexing. A sitemap is useful, but submitting a URL is not a guarantee that Google will index or rank it.",
       "Then test the path from reading to contact. On a phone, can someone find the next step without searching through the page? Does the form ask for useful information, display errors clearly and confirm a successful submission? A click on a contact link and a delivered enquiry are different events. Reports need to preserve that distinction.",
-      "Keep a simple record of enquiry quality. Note the requested service, whether it fits the business and the eventual outcome where known. Compare this with search queries and landing pages over a meaningful period. If traffic is low, a few days of data can be misleading; record changes and look for patterns rather than celebrating a single spike."
+      "Keep a simple record of enquiry quality. Note the requested service, whether it fits the business and the eventual outcome where known. Compare this with search queries and landing pages over a meaningful period. If traffic is low, a few days of data can be misleading; record changes and look for patterns rather than celebrating a single spike.",
+      "Separate the build from the ongoing work when you compare quotes. Building an SEO-ready website is a one-time job: page structure, headings, titles, a sitemap, fast mobile pages and a working enquiry path. Monthly SEO is different work that starts after launch, such as improving service pages, keeping a Google Business Profile accurate and reporting on enquiries. A quote that mixes the two makes it hard to see what is paid once and what continues."
     ],
     quote:
       "A useful service page helps the right person decide whether the business can solve their problem.",
     closingParagraphs: [
       "Begin with the pages closest to the work you actually want. Review one page for unanswered buyer questions, one enquiry journey for delivery problems and one report for misleading measures. These are concrete changes a small business can assess.",
-      "At ReddyStack, the website brief can include page planning, content, search foundations and enquiry checks. The scope should state which work is included and how it will be verified. Search performance remains an outcome to monitor, not a result a build can promise."
+      "At ReddyStack, the website brief can include page planning, content, search foundations and enquiry checks. The scope should state which work is included and how it will be verified. Search performance remains an outcome to monitor, not a result a build can promise.",
+      "For a startup still testing its message, one focused landing page is often the cheaper first step; a business website of up to five pages suits a startup that already sells several services. Both are fixed packages with public prices on the pricing page, and monthly SEO is a separate package added only when you want ongoing search work."
     ],
     tags: ['SEO Strategy', 'Website Build', 'Lead Generation'],
     sidebarVariant: 'image',
@@ -67,7 +69,7 @@ export const webAndProductPosts: BlogPost[] = [
     displayDate: 'April 7, 2026',
     monthShort: 'Apr',
     day: '07',
-    updatedAt: "2026-09-22",
+    updatedAt: "2026-12-14",
     publishedAt: '2026-04-07',
     readTime: "4 min read",
     commentsCount: 1,
@@ -95,7 +97,9 @@ export const webAndProductPosts: BlogPost[] = [
       "Choose the smallest page structure that answers the customer's questions and completes the intended action.",
     closingParagraphs: [
       "For one immediate campaign, start by checking whether a focused page covers the whole decision. For several distinct services or a growing reference library, invest in a clear website structure. The right answer depends on the work the pages must do.",
-      "Evaluate the release using completed actions and enquiry quality, with enough time and traffic to interpret the data. If visitors repeatedly ask questions the page should answer, improve the content before assuming the entire format is wrong."
+      "Evaluate the release using completed actions and enquiry quality, with enough time and traffic to interpret the data. If visitors repeatedly ask questions the page should answer, improve the content before assuming the entire format is wrong.",
+      "A quick way to decide: if you can describe the offer, the price conditions and the next step on one screen of text, and visitors arrive from an ad or a message you control, start with a landing page. If people will search for several different services, compare you with competitors or need to see your area, team and past work, start with a small website. If you already have a website that is outdated, a redesign keeps the useful addresses and content rather than starting again.",
+      "ReddyStack sells both as fixed packages with public prices: a one-page landing page, and a business website of up to five pages. Neither includes monthly SEO, which is a separate package for ongoing work after launch. Redesigns are quoted after reviewing the current site."
     ],
     tags: ['Landing Pages', 'SEO Websites', 'Launch Strategy'],
     sidebarVariant: 'video',

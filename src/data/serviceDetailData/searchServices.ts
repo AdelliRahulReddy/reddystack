@@ -64,6 +64,10 @@ export const searchServices: ServiceDetail[] = [
       "path": "/blog/seo-local-seo/local-seo-cost-india"
     },
     {
+      "title": "Website live but not on Google? What to check first",
+      "path": "/blog/seo-local-seo/why-website-not-showing-on-google"
+    },
+    {
       "title": "Local SEO services in Hyderabad",
       "path": "/website-and-seo-services-hyderabad"
     },
@@ -244,10 +248,10 @@ export const searchServices: ServiceDetail[] = [
     updatedAt: '2026-12-14',
     heading: 'SEO-friendly website development.',
     path: '/service/seo-websites',
-    subtitle: 'Business Websites, Online Stores & Landing Pages',
+    subtitle: 'Business Websites & Landing Pages',
     title: 'Website Development',
     introPrimary:
-      'Business websites, online stores, and landing pages that explain your offer and make it easy to enquire or buy.',
+      'How a ReddyStack website is built to be found and to bring enquiries: a one-time build with titles, page structure, mobile layout, enquiry setup and handover done properly.',
     introSecondary:
       'For companies that need a stronger digital foundation. Mobile usability, search visibility, measurement, and contact paths are planned from the start.',
     overviewPrimary:
@@ -256,9 +260,9 @@ export const searchServices: ServiceDetail[] = [
       'Your proposal defines pages, content, integrations, and launch support. Landing pages and additional service pages can be included in the agreed scope.',
     features: [
       'Keyword-aware website development, site structure, and service page planning',
-      'Responsive business websites, online stores, and landing pages',
+      'Mobile-first layouts for business websites and landing pages',
       'On-page SEO setup, performance tuning, and crawl-friendly markup',
-      'Conversion-focused sections, CTAs, forms, and launch support',
+      'Enquiry forms and WhatsApp or call paths, tested before launch, then handover in your name',
     ],
     closingSummary:
       'Best for businesses that want a website that looks premium, supports organic growth, and helps turn visits into real project conversations.',
@@ -274,10 +278,16 @@ export const searchServices: ServiceDetail[] = [
     highlightText:
       'Built for brands that need visibility, clarity, and stronger conversion from their online presence.',
     metaTitle: 'SEO-Friendly Website Development | ReddyStack',
-    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'One page or five: website prices in India', path: '/how-much-does-a-website-cost-in-india' }, { title: 'Client work and labelled projects', path: '/works' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress landing page concept', path: '/portfolio/reelsxpress' }],
+    relatedLinks: [{ title: 'Website development briefs and launch checklists', path: '/blog/website-development' }, { title: 'Business website development services', path: '/website-development' }, { title: 'One page or five: website prices in India', path: '/how-much-does-a-website-cost-in-india' }, { title: 'Redesigning a website you already have', path: '/website-redesign-services' }, { title: 'Live but not on Google? What to check first', path: '/blog/seo-local-seo/why-website-not-showing-on-google' }, { title: 'Client work and labelled projects', path: '/works' }, { title: 'Development example: KalyamRam portfolio website', path: '/portfolio/kalyamram' }, { title: 'Development example: ReelsXpress landing page concept', path: '/portfolio/reelsxpress' }],
     metaDescription:
       'Website development by ReddyStack for companies that need responsive pages, search-ready structure, performance, tracking, and clear conversion paths.',
     faqItems: [
+      {
+        question: 'Is monthly SEO included in the website price?',
+        answer:
+          'No. The website is a one-time build: the business website is {price:website} for up to 5 pages, and the landing page is {price:landing-page-basic} for one page. Both include SEO basics (page titles and descriptions, clear headings and a mobile layout) and the enquiry setup; the landing page adds speed checks, and the business website adds Search Console. Ongoing SEO after launch, such as new content and Google Business Profile work, is a separate monthly service at {price:seo}.',
+        some_features: ['One-time Build', 'Monthly SEO Separate'],
+      },
       {
         question: 'What is included in an SEO website build?',
         answer:

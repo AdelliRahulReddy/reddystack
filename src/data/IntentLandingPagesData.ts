@@ -64,7 +64,7 @@ type IntentLandingPage = {
   /** Live price-list slugs shown as cards and as Offer schema; text may use {price:<slug>}. */
   priceSlugs?: string[];
   /** ?service= slug the enquiry buttons preselect; defaults to the related service's canonical slug. */
-  contactService?: string;
+  contactService?: string | null; // null opens a general enquiry without a preselection
   /** Extra contextual links shown under "Guides and examples". */
   links?: { title: string; path: string }[];
   /** Breadcrumb parent; defaults to Services. */
@@ -131,7 +131,7 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
   return {
     slug: page.slug,
     path: page.path,
-    contactService: page.contactService ?? SERVICE_ALIASES[page.relatedServiceSlug] ?? page.relatedServiceSlug,
+    contactService: page.contactService === null ? null : page.contactService ?? SERVICE_ALIASES[page.relatedServiceSlug] ?? page.relatedServiceSlug,
     subtitle: page.eyebrow,
     title: page.navLabel,
     heading: page.headline,

@@ -118,6 +118,7 @@ export const hubCopy: Record<string, HubCopy> = {
     faqs: [
       { question: 'How much does website design cost in Dubai with you?', answer: `A landing page is ${p.ae.landing} and a business website of up to 5 pages is ${p.ae.website}. SEO is ${p.ae.seo} a month and Meta ads management ${p.ae.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Do you have an office in the UAE?', answer: 'No. ReddyStack is run by Rahul Reddy from Hyderabad, India, and works with UAE businesses remotely over WhatsApp, email and scheduled calls.' },
+      { question: 'Who will build my website?', answer: `Rahul Reddy, who runs ReddyStack and builds each website himself from Hyderabad, India. You deal with him directly. Each package has a fixed public price in dirhams, such as ${p.ae.website} for a business website of up to 5 pages, and the scope is agreed in writing before work starts.` },
       pricing('dirhams'),
       { question: "Can the website collect the details I need for a UAE quote?", answer: "Yes. We agree the fields together. A car detailer might start with the car model, emirate and photos through WhatsApp; a business needing a structured brief can use a form." },
       ownership,
@@ -142,6 +143,7 @@ export const hubCopy: Record<string, HubCopy> = {
     faqs: [
       { question: 'Are you based in the US?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with US businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('US dollars'),
+      { question: 'Can I hire you just for Facebook ads?', answer: `Yes. Meta ads management, which covers Facebook and Instagram, is ${p.us.ads} a month on its own, without a website. Rahul Reddy runs the account himself. If the ads need a page to send people to, the landing page is ${p.us.landing} one time.` },
       { question: `Does the ${p.us.ads} Meta ads fee include my ad spend?`, answer: `No. The ${p.us.ads} a month covers setup, ad images, weekly changes and a written report. Your ad budget is paid by you directly to Meta, and the ad account stays in your name.` },
       { question: "Can customers request an estimate without calling?", answer: "Yes. We can put the estimate form first and route it to the email address you already use. We agree the fields and the confirmation text before launch." },
       ownership,
@@ -167,6 +169,7 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: 'How much does website design cost in the UK?', answer: `With us, a landing page is ${p.uk.landing} and a business website of up to 5 pages is ${p.uk.website}. SEO is ${p.uk.seo} a month and Meta ads management ${p.uk.ads} a month, with ad spend paid by you to Meta.` },
       { question: 'Are you based in the UK?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with UK businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('pounds'),
+      { question: 'Is local SEO the same as paying for ads?', answer: `No. Local SEO works on the free results: your Google Business Profile, fixes and new content on your own pages, rank tracking and a plain monthly report. It is ${p.uk.seo} a month. Paid ads are a separate service, and you choose whether to add them.` },
       { question: 'Do I pay anything monthly once the website is live?', answer: `Not to us, unless you choose monthly SEO (${p.uk.seo}) or Meta ads management (${p.uk.ads}). Your domain and hosting are paid by you directly.` },
       { question: "Can a UK trade website filter jobs by postcode?", answer: "The form can ask for a postcode and show your service area before someone enquires. If you need automatic eligibility or routing rules, we scope those separately." },
       ownership,
@@ -191,6 +194,7 @@ export const hubCopy: Record<string, HubCopy> = {
     faqs: [
       { question: 'Are you based in Canada?', answer: 'No. Rahul Reddy runs ReddyStack from Hyderabad, India, and works with Canadian businesses remotely by email, WhatsApp and calls booked in advance.' },
       pricing('Canadian dollars'),
+      { question: 'Who does the local SEO work?', answer: `Rahul Reddy does it himself, remotely from Hyderabad, India. ReddyStack is not a full digital marketing agency. Local SEO is ${p.ca.seo} a month: your Google Business Profile, fixes and new content on your pages, rank tracking and a monthly report. Meta ads management is separate, at ${p.ca.ads} a month.` },
       { question: "Can I show different contact details for different branches?", answer: "Yes. We can show the right branch details on its page and route enquiries by location. If you need routing rules behind the form, we quote those separately." },
       ownership,
     ],
@@ -212,7 +216,7 @@ export const hubCopy: Record<string, HubCopy> = {
       { title: "Example: Branch and timing for a trial class", body: "A tuition centre could collect the preferred branch, subject and lesson timing, without asking a parent to share sensitive student details in the first message." },
     ],
     faqs: [
-      { question: 'Do you have a team in Singapore?', answer: 'No. ReddyStack is one founder, Rahul Reddy, working remotely from Hyderabad, India. You can reach him by WhatsApp or email.' },
+      { question: 'Do you have a team in Singapore?', answer: `No. You work directly with Rahul Reddy, who designs and builds your website remotely from Hyderabad, India. You can reach him by WhatsApp or email. A business website of up to five pages costs ${p.sg.website}, and you get the scope in writing before you pay.` },
       pricing('Singapore dollars'),
       { question: 'What is the web design price in Singapore?', answer: `With us, a landing page is ${p.sg.landing} and a business website of up to 5 pages is ${p.sg.website}. Local SEO is ${p.sg.seo} a month and Meta ads management ${p.sg.ads} a month, with ad spend paid by you to Meta.` },
       { question: "Can customers choose a branch before they enquire?", answer: "Yes. A form can collect the preferred branch and service. If you need live availability, online booking or changes to an existing system, we scope those separately." },

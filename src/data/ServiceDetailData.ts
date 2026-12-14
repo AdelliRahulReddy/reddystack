@@ -28,7 +28,7 @@ export type ServiceDetail = {
   slug: string;
   path: string;
   updatedAt?: string;
-  contactService?: string;
+  contactService?: string | null; // null opens a general enquiry without a preselection
   /** Live price-list slugs shown as cards and Offer schema; text may use {price:<slug>}. */
   priceSlugs?: string[];
   subtitle: string;

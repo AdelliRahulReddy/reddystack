@@ -71,6 +71,12 @@ export const localServices: IntentLandingPage[] = [
         some_features: ["Hyderabad", "Founder-led"],
       },
       {
+        question: "Who does the website development and SEO work?",
+        answer:
+          "Rahul Reddy Adelli, the founder, does it himself. If you are comparing an SEO expert in Hyderabad with a larger website development company, the difference is that you speak to the person doing the work, and the prices are public: {price:website} for a business website and {price:seo} a month for SEO.",
+        some_features: ["Founder-led", "Public Prices"],
+      },
+      {
         question: "Do you offer local SEO services in Hyderabad?",
         answer:
           "Yes. Local SEO is {price:seo} a month: your Google Business Profile, on-page SEO on the pages that should bring enquiries, technical checks, rank tracking and a monthly report. Paid ads and a new website are separate.",

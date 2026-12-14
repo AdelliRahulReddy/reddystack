@@ -38,7 +38,11 @@ const cardLink = 'block border-l-4 border-yellow bg-surface px-6 py-4 font-semib
 /** Service and search-intent pages: what it is, scope, steps, price note, examples, questions, enquiry. */
 export default function ServiceDetailView({ service, previous, next, illustrationSlug, prices = [] }: Props) {
   const exampleSlug = illustrationSlug ?? service.slug;
-  const contactHref = `/contact?${new URLSearchParams({ service: service.contactService || service.slug, source: service.path })}`;
+  const enquiry = (slug: string | null) =>
+    '/contact?' + new URLSearchParams({ ...(slug ? { service: slug } : {}), source: service.path });
+  const contactHref = enquiry(service.contactService === undefined ? service.slug : service.contactService);
+  const dualOffer = service.path === '/website-and-seo-services-hyderabad' || service.path === '/industries/contractors';
+  const label = dualOffer ? 'Request my SEO plan' : 'Get a price for this';
 
   const sections = service.answerSections ?? [
     { title: 'Overview', paragraphs: [service.overviewPrimary, service.overviewSecondary], bullets: service.features },
@@ -63,8 +67,10 @@ export default function ServiceDetailView({ service, previous, next, illustratio
         intro={<><p>{service.introPrimary}</p><p className="mt-3">{service.introSecondary}</p></>}
         actions={
           <>
-            <ButtonLink href={contactHref}>Get a price for this</ButtonLink>
-            <TextLink href="/pricing">See prices</TextLink>
+            <ButtonLink href={contactHref}>{label}</ButtonLink>
+            {dualOffer
+              ? <TextLink href={enquiry('website')}>Get my website quote</TextLink>
+              : <TextLink href="/pricing">See prices</TextLink>}
           </>
         }
       />
@@ -88,7 +94,7 @@ export default function ServiceDetailView({ service, previous, next, illustratio
               <ul aria-label="Covers" className="mt-4 flex flex-wrap gap-1.5">
                 {service.categories.map((c) => <li key={c} className="bg-sky px-2 py-1 mono-label text-micro">{c}</li>)}
               </ul>
-              <ButtonLink href={contactHref} className="mt-6 w-full">Get a price for this</ButtonLink>
+              <ButtonLink href={contactHref} className="mt-6 w-full">{label}</ButtonLink>
               <p className="mt-3 text-center text-small text-muted">Prices for Indian businesses are public. Ad spend is separate.</p>
             </AccentCard>
           </aside>
@@ -151,7 +157,7 @@ export default function ServiceDetailView({ service, previous, next, illustratio
         </div>
       </nav>
 
-      <EnquiryStep body={service.finalCtaText || service.closingSummary} href={contactHref} label="Get a price for this" />
+      <EnquiryStep body={service.finalCtaText || service.closingSummary} href={contactHref} label={label} />
     </>
   );
 }

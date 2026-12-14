@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
       { path: "", lastModified: "2026-12-13", changeFrequency: "weekly", priority: 1 },
-      ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: "2026-12-07", changeFrequency: "weekly" as const, priority: 0.95 })),
+      ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: hub.updatedAt, changeFrequency: "weekly" as const, priority: 0.95 })),
       { path: "/community", changeFrequency: "daily", priority: 0.65 },
       { path: "/community?view=learn", changeFrequency: "weekly", priority: 0.65 },
       { path: "/community?view=stack", changeFrequency: "monthly", priority: 0.65 },
@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
       { path: "/contact", changeFrequency: "monthly", priority: 0.75 },
       { path: "/industries", lastModified: "2026-12-05", changeFrequency: "monthly", priority: 0.7 },
-      { path: "/pricing", lastModified: "2026-12-13", changeFrequency: "monthly", priority: 0.78 },
+      { path: "/pricing", lastModified: "2026-12-14", changeFrequency: "monthly", priority: 0.78 },
       { path: "/calculator", changeFrequency: "monthly", priority: 0.7 },
       { path: "/process", changeFrequency: "monthly", priority: 0.65 },
       { path: "/faq", changeFrequency: "monthly", priority: 0.65 },

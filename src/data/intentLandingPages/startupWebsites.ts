@@ -52,6 +52,7 @@ export const startupWebsites: IntentLandingPage[] = [
     ],
     whyTitle: "Make an early-stage business understandable",
     whyParagraphs: [
+      "Match the build to your evidence. Before you know which message sells, a landing page ({price:landing-page-basic} one time) is often enough to test one offer with ads or outreach. Once customers compare several services or need to see who you are, a business website of up to five pages ({price:website}) fits better. A working product with accounts or payments is an MVP, quoted separately.",
       "Start with the audience and offer. A waitlist, a paid service and a product ready for signup need different pages. Say clearly what is available now and what is planned. If access is limited or the product is a demo, visitors should understand that before submitting their details.",
       "A startup without clients can still provide useful evidence: a working demonstration, screenshots of the actual product, a clearly labelled personal project or an explanation of the process. Do not substitute invented logos, customer counts or outcome claims for that information.",
       "Keep the first page structure manageable. Explain the problem, show how the offer addresses it, answer the common objections and provide one appropriate next step. Add legal and contact information suited to the actual operation. A pricing table should reflect an offer the business is ready to honour.",
@@ -86,6 +87,14 @@ export const startupWebsites: IntentLandingPage[] = [
     relatedServiceSlug: "seo-websites",
     relatedBlogSlug: "how-seo-websites-help-startups-get-better-leads",
     relatedProjectSlug: "kalyamram",
+    priceSlugs: ["landing-page-basic", "website"],
+    updatedAt: "2026-12-14",
+    links: [
+      { title: "Landing page or SEO website: what to launch first", path: "/blog/landing-pages-vs-seo-websites-what-should-you-launch-first" },
+      { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
+      { title: "The business website package", path: "/website-development" },
+      { title: "Scoping an MVP when you need a product, not a website", path: "/mvp-development-for-startup-founders" },
+    ],
     heroImage: heroWebsite,
     accent: {
       primary: "#ffdb59",
@@ -205,6 +214,7 @@ export const startupWebsites: IntentLandingPage[] = [
       { title: "How to compare local SEO quotes in India", path: "/blog/seo-local-seo/local-seo-cost-india" },
       { title: "Local SEO services in Hyderabad", path: "/website-and-seo-services-hyderabad" },
       { title: "Google Business Profile checklist", path: "/blog/seo-local-seo/google-business-profile-optimization-checklist" },
+      { title: "Live but not on Google? What to check first", path: "/blog/seo-local-seo/why-website-not-showing-on-google" },
     ],
     keywords: [
       "SEO packages India",
