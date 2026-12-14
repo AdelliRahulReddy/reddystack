@@ -23,9 +23,8 @@
 - [x] Codex final review: two P1 findings (international market attribution,
   CTAs moving during scroll entry) and the SEO timeline label corrected and
   retested (15 Dec). See §39 of docs/CLAUDE-FINAL-LAUNCH-REVIEW.md.
-- [ ] Codex approval of the corrected candidate.
-- [ ] Owner approval, then commit, push and deploy by Codex following
-  docs/STUDIO-PRODUCTION-LAUNCH-CHECKLIST.md (18 Dec).
+- [x] Released on the owner's word (15 Dec): cd1c619 on main, Worker version
+  2bcc9f22, verified live. A labelled live contact test still needs approval.
 - [x] Production D1 `services.delivery_time` confirmed by Codex (15 Dec).
 - [ ] Owner: confirm which founder sameAs profiles are real (X, Telegram,
   LinkedIn, GitHub); only Instagram is confirmed in the research.
