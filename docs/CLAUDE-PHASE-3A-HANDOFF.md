@@ -1,0 +1,31 @@
+# ReddyStack Studio Phase 3A — six-country implementation brief
+
+Act as lead implementation engineer. Implement and test this brief, then return a review packet for Codex. Start by confirming you have an editable ReddyStack checkout and a terminal. If you only have chat access, report that constraint and do not claim implementation. Use the existing local checkout if available, otherwise an authorised isolated checkout of main. The last verified live application commit is caf7fb7. Start from GitHub main including this research handoff. Do not reset to the older application commit. Check current HEAD, changes and instructions. Preserve other work. No commit, push, PR, deployment, live submissions, external changes, new paid research or Search Console actions. Do not require the founder to send credentials.
+
+Read AGENTS.md, CLAUDE.md, RULES.md, docs/TESTING.md, relevant project guidance, matching skills and installed Next docs. Read docs/CODEX-PHASE-3-RESEARCH-REVIEW.md, docs/CLAUDE-PHASE-3-IMPLEMENTATION-PLAN.md and docs/research/phase-3/claude/semrush-serp-analysis.csv. The older plan is a proposal. This brief narrows this sprint. If the research is missing from your checkout, use the evidence below and note that in your report.
+
+## Goal and evidence
+
+Improve the path from an organic search to a correctly scoped quote. Use existing pages, real prices and useful buying decisions. The figures below are December 2026 NoxTools Semrush desktop country estimates of monthly volume and difficulty from the saved country results. They are neither rankings nor forecasts. Keep one main offer per hub. Do not create or stuff pages for all 6,978 research rows. Avoid agency, proximity, fabricated proof, guarantees or overseas office claims. No public AI wording.
+
+| URL | Query, monthly searches, KD | Buyer decision and action |
+|---|---|---|
+| /in | seo packages, 1,000, 14 | Explain when basic SEO included in a website is enough and what ongoing monthly work buys. Keep SEO as the primary selection. |
+| /how-much-does-a-website-cost-in-india | website cost in India, 480, 19. Website design packages, 210, 16 | Preserve the recent title, metadata, H1 and direct price answer. Make first-year costs easier to compare. Add a relevant calculator link for an active package using the supported pick parameter if absent. Preserve direct enquiries. “Website development charges” is a candidate from a held export, 1,000, KD 17. Use only if natural. |
+| /ae | local SEO Dubai, 260, 23. Website cost in Dubai, 30, 24 | Explain which to buy first for a service business with or without a working site. Keep remote delivery clear. Label the SEO CTA explicitly. Provide a distinct website action where the AED website is discussed. Preserve Abu Dhabi relevance. |
+| /us | Facebook ads management, 2,900, 72 | Keep the existing campaign focus and example. Make the fee, separate spend and what to send for a quote easy to see. Keep Meta ads selected. Do not pivot to a new SEO experiment. |
+| /uk | web design packages, 1,300, 17 | Compare the single campaign page with a five-page trade website. Keep the electrician example. Clarify handover and separate renewals. Primary website CTA and a distinct landing page option for buyers who only need one page. |
+| /ca | local SEO services, 2,400, 23. SEO packages, 880, 32 | Retain first-month SEO focus. Show who the plan fits, what is reviewed and how to distinguish actual enquiries from call button taps. Keep Canadian dollars and SEO selected. |
+| /sg | local SEO Singapore, 390, 18 | Explain the single-outlet scope, what is free, paid monthly work and when another branch needs a separate quote. Preserve the merged FAQ and SGD pricing. |
+
+## Implementation boundaries
+
+Inspect src/content/hubFocus.ts, src/content/countryHubs.ts, src/components/country/HubLocal.tsx, src/components/views/HomeView.tsx, src/data/intentLandingPages/websitePlanning.ts and the India guide route. Reuse existing components and responsive styles. Make the smallest useful change on each route. If a requirement is already satisfied, preserve it and show evidence. Add no unnecessary dependencies. Use active D1 prices for India and approved hubPrices elsewhere. Keep contact source and service together, preserving currency, attribution and analytics. Verify /ae website selects website and /uk landing selects landing-page-basic. No Builders or global redesign. Keep FAQ HTML and schema aligned. Avoid unrelated metadata and sitemap date churn.
+
+## Testing and report
+
+Follow docs/TESTING.md. Use focused market, hub, pricing and attribution tests. Extend tests for any new choice. Verify the seven routes in server HTML and inspect 390px and 1440px with motion and reduced motion. Check the actual package selections, market currency, source, CTA copy, overflow and calculator. Mock submissions only. Run scripts/check-studio-keywords.mjs against this candidate, separating literal text matches from correct links. The prior live baseline was 90 mapped records, 11 destinations, 90 correct package/source pairs and 5 literal matches. Do not optimise for exact match count.
+
+Never run a default dev server or build against production D1. On the original PC port 8788 is the old Phase 2A.2 build. A development preview on port 8791 was started from an isolated copy in .wrangler/release-check-13. Verify it is running with local bindings and sync only your edited source files to the copy before testing. Otherwise use the repository isolated preview procedure. Never deploy a preview copy. If local fixtures are missing, complete safe checks and report the gap. Run a full gate once on a final release candidate before release, without duplicating passing checks on unchanged inputs.
+
+Write docs/STUDIO-PHASE-3A-ADOPTION.md with query, country, source, existing vs changed wording, package, exclusions and buyer rationale. Write docs/CLAUDE-PHASE-3A-REVIEW.md with baseline, changed files, exact tests, timings, failures, screenshots, proof for every route, open risks and release status. Provide a concise mobile summary and the diff or file access for Codex. Recommend comparison of 28 complete days before and after recrawl for non-brand organic clicks, genuine enquiries, qualified leads, quotes and first paid invoices per market. Do not claim growth from code checks.
