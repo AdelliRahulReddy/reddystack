@@ -38,13 +38,12 @@ export default function ContactView({ choices, settings, initialServices, estima
         intro={<>Fill the short form, or message Rahul on WhatsApp. An enquiry does not start paid work.</>}
       />
       <section className="section pt-0">
-        <div className="site-wrap grid gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
-          <div className="bento-surface relative rounded-3xl border border-white/[0.09] bg-surface p-6 pt-10 shadow-card lg:p-10 lg:pt-12">
-            <p aria-hidden="true" className="mono-label text-right text-[10px] text-muted">takes 2 minutes ✓</p>
+        <div className="site-wrap grid grid-cols-1 gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
+          <div className="bento-surface relative rounded-3xl border border-white/[0.09] bg-surface p-5 shadow-card sm:p-8 lg:p-10">
             <ContactForm choices={choices} initialServices={initialServices} estimate={estimate} sourcePage={sourcePage} whatsappNumber={settings.whatsapp_number} initialMessage={initialMessage} />
           </div>
 
-          <aside className="grid content-start gap-6" aria-label="Other ways to reach Rahul">
+          <aside className="grid grid-cols-1 content-start gap-6" aria-label="Other ways to reach Rahul">
             <div className="bento-surface rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card">
               <div className="flex items-center gap-4">
                 <Image src={portrait} alt="Rahul Reddy Adelli" sizes="64px" className="size-16 rounded-2xl border border-white/15 object-cover object-[center_25%] grayscale contrast-125" />

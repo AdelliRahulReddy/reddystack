@@ -30,8 +30,8 @@ type Props = {
 export default function PageHero({ title, intro, actions, aside, scene, crumbs, meta, note, size = 'md', className }: Props) {
   const side = aside || scene;
   return (
-    <section className={cn('page-hero pb-10 pt-8 lg:pb-14 lg:pt-12', className)}>
-      <div className={cn('site-wrap grid items-center gap-8 lg:gap-20', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
+    <section className={cn('page-hero pb-7 pt-5 lg:pb-12 lg:pt-9', className)}>
+      <div className={cn('site-wrap grid items-center gap-6 lg:gap-14', side && 'min-[961px]:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)]')}>
         <div className="min-w-0">
           {crumbs && <Breadcrumbs crumbs={crumbs} />}
           {note && <p aria-hidden="true" className="mb-2 mono-label text-label text-muted">{note}</p>}
@@ -39,12 +39,12 @@ export default function PageHero({ title, intro, actions, aside, scene, crumbs, 
             {title}
           </h1>
           {intro && (
-            <div className="mt-5 max-w-[680px] text-lead text-muted [&_strong]:font-semibold [&_strong]:text-text">
+            <div className="mt-3 max-w-[62ch] text-base leading-relaxed sm:text-lead text-muted [&_strong]:font-semibold [&_strong]:text-text">
               {intro}
             </div>
           )}
-          {actions && <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">{actions}</div>}
-          {meta && <div className="mt-8 max-w-[680px] caption-2 text-muted">{meta}</div>}
+          {actions && <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-6 [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">{actions}</div>}
+          {meta && <div className="mt-5 max-w-[680px] caption-2 text-muted">{meta}</div>}
         </div>
         {side && (
           <div className={cn('min-w-0', scene && 'max-[960px]:mx-auto max-[960px]:w-full max-[960px]:max-w-[520px]')}>

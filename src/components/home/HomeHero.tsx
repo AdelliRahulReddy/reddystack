@@ -7,7 +7,6 @@ import avatar from '@/assets/img/hero/rahul-avatar.webp';
 import LineIcon from '@/components/blocks/LineIcon';
 import { EnquiryTicker, RoleMorph } from '@/components/home/HeroMotion';
 import { BrandSymbol } from '@/components/site/BrandSymbol';
-import { Wordmark } from '@/components/site/Wordmark';
 import SiteOpening from '@/components/site/SiteOpening';
 
 type FeaturedLink = { title: string; href: string; label: string };
@@ -15,9 +14,7 @@ type FeaturedLink = { title: string; href: string; label: string };
 function ScriptTitle({ text }: { text: string }) {
   return (
     <p aria-hidden="true" className="script-title my-auto text-center hand text-5xl text-white/95">
-      {Array.from(text, (letter, index) => (
-        <span key={index} className="inline-block whitespace-pre" style={{ animationDelay: `${280 + index * 55}ms` }}>{letter}</span>
-      ))}
+      {text}
     </p>
   );
 }
@@ -57,59 +54,51 @@ export default function HomeHero({
         <nav aria-label="Breadcrumb" className="text-xs text-muted"><Link prefetch={false} href="/">Home</Link> / <span aria-current="page">{countryName}</span></nav>
       </div>}
 
-      <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-        {/* Left column: Monochrome portrait beside bio + stealth 2C Labs style card */}
-        <div className="profile-card bento-surface flex min-w-0 flex-col justify-between rounded-[26px] border border-white/[0.08] bg-surface p-4 shadow-card min-[375px]:p-5 sm:p-6 xl:p-8">
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div className="profile-picture relative flex-none">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="profile-card bento-surface flex min-w-0 flex-col justify-between rounded-[26px] border border-white/[0.06] bg-surface p-4 shadow-card min-[375px]:p-5 sm:p-6 xl:p-8">
+          <div className="flex items-center gap-4 sm:gap-5">
+            <div className="profile-picture relative flex-none overflow-hidden rounded-2xl">
             <Image
               src={portrait}
               alt="Rahul Reddy, founder of ReddyStack"
               preload
-              sizes="(max-width: 639px) 112px, 128px"
-              className="size-20 min-[370px]:size-28 flex-none rounded-[18px] border border-white/12 object-cover object-[50%_20%] grayscale contrast-125 sm:size-32"
+              sizes="(max-width: 369px) 80px, (max-width: 639px) 96px, 128px"
+              className="h-24 w-20 object-cover object-[50%_22%] grayscale brightness-90 contrast-125 min-[370px]:h-28 min-[370px]:w-24 sm:size-32"
             />
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <RoleMorph />
-              <p className="mt-1 text-xl font-semibold tracking-[-0.02em] text-text sm:text-3xl"><Wordmark /> <span aria-hidden="true" className="text-muted">✦</span></p>
-              <h1 id="home-title" className="mt-1.5 text-base font-semibold leading-snug tracking-tight text-text sm:text-xl">
+              <Link prefetch={false} href="/about" className="inline-flex items-center gap-1.5 py-1 text-lg font-medium tracking-tight text-text sm:text-2xl">Rahul Reddy <span aria-hidden="true" className="text-sm">✦</span></Link>
+              <h1 id="home-title" className="text-sm font-normal leading-snug text-white/75 sm:text-lg">
                 {local ? heading : <>{heading.slice(0, cut)} <span className="font-medium text-white whitespace-nowrap">{heading.slice(cut + 1)}</span></>}
               </h1>
-              {startingPrice && <Link prefetch={false} href="#prices" className="mt-1 inline-flex min-h-8 items-center text-xs font-semibold text-white sm:text-sm">Landing pages from {startingPrice} ↘</Link>}
-              {/* Global homepage: no single price; each country page has its own prices in local currency. */}
-              {!countryName && !startingPrice && <Link prefetch={false} href="#local-pricing" className="mt-1 inline-flex min-h-8 items-center text-xs font-semibold text-white sm:text-sm">Prices for your country, in your currency ↘</Link>}
+              {startingPrice && <Link prefetch={false} href="#prices" className="mt-1 inline-flex min-h-8 items-center text-xs font-medium text-white sm:text-sm">Landing pages from {startingPrice} ↘</Link>}
             </div>
           </div>
 
-          <div className="mt-4 rounded-[18px] border border-white/[0.09] bg-white/[0.035] p-3 transition-colors hover:border-white/20 sm:p-4">
-            <div className="flex items-start gap-3">
-              <span aria-hidden="true" className="hidden size-12 flex-none sm:grid sm:size-14 place-items-center rounded-xl border border-white/15 bg-[#0f0f11]">
-                <BrandSymbol className="size-6" pieceClasses={['fill-white', 'fill-white/55', 'fill-white/85']} />
+          <div className="mt-4 rounded-[18px] border border-white/[0.055] bg-white/[0.035] px-3 pt-3 pb-2 sm:p-4">
+            <div className="flex items-center gap-2.5 sm:gap-3">
+              <span aria-hidden="true" className="hidden size-10 flex-none place-items-center rounded-xl border border-white/10 bg-black/25 min-[360px]:grid sm:size-14">
+                <BrandSymbol className="size-6 sm:size-8" pieceClasses={['fill-white', 'fill-white/55', 'fill-white/85']} />
               </span>
               <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-x-1.5">
-                  <span className="text-sm font-semibold text-text sm:text-base">ReddyStack Studio</span>
-                  <span aria-hidden="true" className="text-xs text-muted">✦</span>
-                  <span className="hidden text-sm text-muted sm:inline">For businesses</span>
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <p className="text-sm font-medium tracking-tight text-text sm:text-base">ReddyStack <span className="text-muted">Studio</span></p>
+                <div className="flex flex-wrap items-center gap-x-3">
                   <Link prefetch={false}
                     href={`/contact?source=${source}`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-action px-4 text-sm font-semibold text-action-ink transition-colors hover:bg-action-hover"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-full border-y-[6px] border-transparent bg-action bg-clip-padding px-3 text-xs font-medium text-action-ink transition-colors hover:bg-action-hover sm:border-y-4 sm:px-4 sm:text-sm"
                   >
-                    <span>{local ? 'Get a quote' : 'Get a free plan'}</span>
-                    <span aria-hidden="true">↗</span>
+                    {local ? 'Get a quote' : 'Get a free plan'} <span aria-hidden="true">↗</span>
                   </Link>
-                  <Link prefetch={false} href={countryName ? '#prices' : '#local-pricing'} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold underline underline-offset-4 hover:text-white">Pricing</Link>
+                  <Link prefetch={false} href={countryName ? '#prices' : '#local-pricing'} className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white/85 hover:text-white sm:text-sm">Pricing <span aria-hidden="true">↘</span></Link>
                 </div>
               </div>
             </div>
 
-            <p className="mt-3 text-sm leading-snug text-white/70">{intro}</p>
+            <p className="mt-1 text-xs leading-relaxed text-white/70 sm:mt-2 sm:text-sm">{intro}</p>
 
-            <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-white/[0.07] pt-3">
-              <span className="text-xs font-semibold text-muted">Selected work</span>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 border-t border-white/[0.08] pt-1.5 sm:mt-3 sm:pt-3">
+              <span className="text-xs text-muted">Work</span>
               {(featured && featured.length > 0 ? featured : [
                 { title: 'ReelsXpress', label: 'Demo', href: '/portfolio/reelsxpress' },
                 { title: 'Asli & demos', label: 'Own', href: '/works' },
@@ -117,16 +106,15 @@ export default function HomeHero({
                 <Link prefetch={false}
                   key={item.title + item.label}
                   href={item.href}
-                  className="inline-flex items-center min-w-0 max-w-full gap-1 rounded-full border border-dashed border-white/25 bg-surface px-2.5 py-1 text-xs transition-colors hover:border-white/50"
+                  className="inline-flex min-h-8 min-w-0 max-w-full items-center gap-1 text-xs text-white/85 transition-colors hover:text-white"
                 >
-                  <span className="shimmer-chip font-medium [overflow-wrap:anywhere]">{item.title}</span>
+                  <span className="[overflow-wrap:anywhere]">{item.title}</span><span aria-hidden="true" className="text-muted">↗</span>
                 </Link>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Right column: Spotlight card (matching RepoXray compact 2-col card) + 2 script cards */}
         <div className="grid min-w-0 gap-5 lg:gap-6">
           <div className="bento-surface flex min-w-0 flex-col justify-between overflow-hidden rounded-[26px] border border-white/[0.08] bg-surface p-3 shadow-card sm:p-4">
             <div className="flow-grid grid grid-cols-[clamp(88px,31%,108px)_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[108px_minmax(0,1fr)] sm:gap-4">

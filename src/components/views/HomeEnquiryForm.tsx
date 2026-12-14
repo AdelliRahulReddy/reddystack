@@ -11,7 +11,7 @@ import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 const labelClass = 'block mono-label text-label text-muted';
 const fieldClass =
-  'mt-1.5 w-full rounded-xl border border-white/14 bg-[#18181c] px-3.5 py-2.5 font-sans text-base sm:text-sm font-medium text-text outline-offset-2 transition-colors placeholder:text-muted focus-visible:border-white focus-visible:outline-none';
+  'mt-1.5 w-full rounded-xl border border-[#707078] bg-[#131315] px-3.5 py-2.5 font-sans text-base sm:text-sm font-medium text-text outline-offset-2 transition-colors placeholder:text-muted focus-visible:border-white focus-visible:outline-none';
 const submitClass =
   'btn mt-2 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-action px-4 py-2 text-sm font-semibold text-action-ink transition-[background-color,transform] duration-200 hover:bg-action-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
 const needs: [string, string, string][] = [

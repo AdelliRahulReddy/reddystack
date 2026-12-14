@@ -88,7 +88,7 @@ function Discover() {
         <span className="bk-kicker">ReddyStack Builders</span>
         <h2>Learn by building.<br/><span className="text-muted">Share your work.</span></h2>
         <p className="bk-copy max-w-[39ch]">Try a five-minute lesson, explore free tools or post a sketch on the Wall. Catch up on this week’s developer news below.</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:mt-6 sm:gap-x-5 sm:text-sm">
           <Link prefetch={false} className="club-button" href="/community?view=learn">Start learning ↗</Link>
           <Link prefetch={false} className="py-3 hover:underline" href="/community?view=stack">Explore tools →</Link>
         </div>

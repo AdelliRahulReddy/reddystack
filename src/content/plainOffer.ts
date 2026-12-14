@@ -83,7 +83,7 @@ export const defaultFaqs = [
 /** The global homepage ("/"). */
 export const hero = {
   heading: 'Websites and ads that bring you enquiries',
-  intro: 'Website development, landing pages, local SEO and Facebook ads management for small businesses, from a founder-led studio. Prices are fixed in writing.',
+  intro: 'Website development, landing pages, local SEO and Facebook ads management for small businesses.',
 } as const;
 
 /** The India page ("/in"): the same promise, with prices in rupees below. */

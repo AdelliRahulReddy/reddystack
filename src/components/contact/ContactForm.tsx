@@ -29,7 +29,7 @@ type FormData = { name: string; phone: string; email: string; company: string; m
 const noop = () => () => {};
 /** The hub whose currency the budgets use; '' means rupees (India, or no market). */
 const budgetHub = (code: string | undefined) => (code && hubBudgetOptions[code] ? code : '');
-const marketChoices = marketPlan.map((m) => ({ code: m.code, label: `${m.countryName} — ${m.code === 'in' ? 'INR' : hubCurrency[m.code]}` }));
+const marketChoices = marketPlan.map((m) => ({ code: m.code, label: `${m.code === 'ae' ? 'UAE' : m.countryName} — ${m.code === 'in' ? 'INR' : hubCurrency[m.code]}` }));
 /** Intended market before any pick on this form: the country offer that sent the visitor, else the last market this tab showed, else where the visit started. */
 const inferMarket = (sourcePage: string) => intendedMarketFor('/contact', sourcePage);
 
@@ -169,14 +169,14 @@ export default function ContactForm({ choices, initialServices, estimate, source
             aria-busy={!interactive || submitting}
             noValidate
             onSubmit={(event) => { void handleSubmit(onSubmit)(event); }}
-            className="grid gap-10"
+            className="grid grid-cols-1 gap-8 [&_fieldset]:min-w-0"
           >
             <div hidden>
               <label htmlFor="contact-website">Leave this field empty</label>
               <input ref={honeypot} id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="grid gap-x-6 gap-y-2 min-[641px]:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-2 min-[641px]:grid-cols-2">
               <div>
                 <Label htmlFor="contact-name">Your name</Label>
                 <Input id="contact-name" autoComplete="name" aria-invalid={Boolean(errors.name)} aria-describedby="contact-name-error" {...register('name')} />
@@ -259,9 +259,9 @@ export default function ContactForm({ choices, initialServices, estimate, source
                   value={market}
                   disabled={!interactive}
                   onChange={(event) => chooseMarket(event.target.value)}
-                  className="h-11 min-w-0 cursor-pointer rounded-2xl border border-input bg-graphite px-4 text-sm text-ivory outline-none hover:border-ivory/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+                  className="h-11 min-w-0 max-w-full cursor-pointer rounded-xl border border-[#707078] bg-graphite px-2 sm:px-4 text-sm text-ivory outline-none hover:border-ivory/60 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
                 >
-                  {!market && <option value="">Choose a market (rupees shown)</option>}
+                  {!market && <option value="">Choose market (INR)</option>}
                   {marketChoices.map((m) => <option key={m.code} value={m.code}>{m.label}</option>)}
                 </select>
               </div>
@@ -285,7 +285,7 @@ export default function ContactForm({ choices, initialServices, estimate, source
             </fieldset>
 
             {submitError && (
-              <p role="alert" className="border-2 border-[#B42318] bg-surface px-6 py-4 text-sm text-ivory">
+              <p role="alert" className="rounded-xl border border-danger bg-surface px-4 py-4 text-sm text-ivory">
                 {submitError}{' '}
                 <a href={whatsapp} target="_blank" rel="noreferrer" className="font-medium text-action-text underline underline-offset-4">Send it on WhatsApp instead</a>.
               </p>

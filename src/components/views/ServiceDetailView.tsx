@@ -64,7 +64,8 @@ export default function ServiceDetailView({ service, previous, next, illustratio
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: service.crumbParent?.name ?? 'Services', href: service.crumbParent?.path ?? '/service' }, { name: service.title }]}
         title={service.heading ?? service.title}
-        intro={<><p>{service.introPrimary}</p><p className="mt-3">{service.introSecondary}</p></>}
+        intro={<p>{service.introPrimary}</p>}
+        meta={<p className="max-w-[62ch] text-base leading-relaxed">{service.introSecondary}</p>}
         actions={
           <>
             <ButtonLink href={contactHref}>{label}</ButtonLink>

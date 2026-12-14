@@ -11,7 +11,6 @@
   animation: none !important;
   transition: none !important;
 }
-.site-theme:has(.motion-toggle[data-paused=true]) [data-lit] { rotate: none; translate: none; }
 html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 .site-theme:has(.motion-toggle[data-paused=true]) .marq { width:auto; flex-wrap:wrap; justify-content:center; }
 .site-theme:has(.motion-toggle[data-paused=true]) .marq [data-copy] { display:none; }
@@ -20,7 +19,6 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   .project-screen img { animation: studio-arrive .28s var(--ease-studio); }
   /* The phone bar reappears on scroll; it fades rather than slides so its quote button is where the thumb lands. */
   .phone-dock:not([hidden]) { animation: studio-fade .28s var(--ease-studio); }
-  .site-theme main > :first-child:not(.home-intro,script,.club-discover), .club-discover > .bk-head, .club-discover .club-feature { animation: studio-arrive .32s var(--ease-studio); }
   @supports (animation-timeline: view()) {
     .project-screen img { animation: studio-photo linear both; animation-timeline: view(); }
   }
@@ -31,16 +29,15 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   background: radial-gradient(ellipse 72% 40rem at 50% 0, #19191c66, transparent), var(--color-ground);
 }
 .site-theme :is(.card-soft,.bento-surface) {
-  background-image: linear-gradient(135deg, #222225, #161618 65%, #121213);
-  box-shadow: inset 0 1px 0 #ffffff0c, 0 12px 32px #0002;
+  --panel-fill: linear-gradient(145deg, #202023, #19191b 55%, #141416);
+  background-image: var(--panel-fill);
+  box-shadow: inset 0 1px 0 #ffffff0a, 0 2px 4px #0002, 0 12px 32px #0002;
 }
 .site-theme :is(.card-soft,.bento-surface)[data-lit] {
-  background-image: radial-gradient(18rem circle at var(--px) var(--py), #ffffff12, transparent),
-    linear-gradient(135deg, #232325, #141416);
-  border-color: #ffffff30;
+  background-image: radial-gradient(18rem circle at var(--px) var(--py), #ffffff0d, transparent), var(--panel-fill);
 }
 .site-theme :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-.site-theme :is([id],input,textarea) { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.site-theme :is([id],input,textarea,select,summary,a,button) { scroll-margin-top: calc(var(--header-h) + 1rem); }
 .site-theme :is(p,h1,h2,h3) { overflow-wrap: anywhere; }
 .site-theme :is(h1,h2,h3) { text-wrap: balance; }
 .role-cycle,.flow-caption { display: grid; }
@@ -53,11 +50,10 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 .flow-steps button { display: grid; place-items: center; position: relative; font-size: var(--text-micro); min-height: 44px; color: #bcbcc2; cursor: pointer; }
 .flow-steps button span { width: 9px; height: 9px; border-radius: 50%; background: #68686e; }
 .flow-steps :is(button[aria-pressed=true],button:hover,button:focus-visible) span { background:white; box-shadow:0 0 0 5px #fff2; }
-.profile-picture::after,.profile-picture::before {
-  content: ''; position: absolute; width: 3px; height: 3px; border-radius: 100%; background: white;
-  left: 5%; top: 72%; box-shadow: -6px -24px 2px #fff9, 11px 14px 1px #fffa, 18px 22px 1px #fff6;
+.profile-picture::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(transparent 45%, rgb(12 12 14 / .42));
 }
-.profile-picture::before { left: 91%; top: 19%; }
 .script-title { font-size: clamp(var(--text-4xl),4vw,var(--text-6xl)); line-height: 1.15; }
 @media (max-width: 539px) {
   .home-intro .flow-grid { display: flex; flex-direction: column; align-items: stretch; }
@@ -72,27 +68,14 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 @media (max-width: 960px) {
   .site-theme :is(input,textarea,select) { font-size: var(--text-base); }
   .site-theme :is(.hero-links a, .btn, button[aria-pressed]) { min-height:44px; }
-  .site-theme :is(input,textarea,button,a) { scroll-margin-bottom: 6rem; }
+  .site-theme :is(input,textarea,select,summary,button,a) { scroll-margin-bottom: 6rem; }
   .site-theme:has(:is(input,textarea,select):focus) .phone-dock { display:none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* The first frame is CSS-driven so the profile never waits for hydration. */
-  .home-intro .intro-line { animation: studio-heading .85s ease backwards; }
-  /* On phones the profile text is the largest paint. Keep it at its final size. */
-  @media (min-width: 768px) {
-    .home-intro .profile-card {
-      animation: studio-profile 1.5s ease backwards;
-    }
-  }
-  .home-intro :is(.bento-surface, .hero-links > a):not(.profile-card,.scroll-card),
+  /* Keep first paint and hit areas stationary, including controls inside cards. */
   .site-theme .scroll-card.is-revealed {
-    animation: studio-card 1.5s ease var(--entry-delay, 0ms) backwards;
+    animation: studio-fade .65s var(--ease-studio) var(--entry-delay, 0ms) backwards;
   }
-  .home-intro div.bento-surface { --entry-delay: 65ms; }
-  .home-intro a.bento-surface { --entry-delay: 130ms; }
-  .home-intro a.bento-surface + a { --entry-delay: 195ms; }
-  .hero-links > a { --entry-delay: 160ms; }
-  .hero-links > a:nth-child(even) { --entry-delay: 220ms; }
   #services li:nth-child(even) .scroll-card { --entry-delay: 70ms; }
   #prices .scroll-card:nth-child(2) { --entry-delay: 60ms; }
   #prices .scroll-card:nth-child(3) { --entry-delay: 120ms; }
@@ -109,17 +92,11 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
     animation: none !important;
   }
   .site-theme :is(.bento-surface,.card-soft,.hero-links a,.btn,.border-sweep,button) {
-    transition: translate .22s ease-out, rotate .26s ease-out, scale .18s ease-out, border-color .25s, background-color .24s;
+    transition: scale .15s ease-out, border-color .18s, background-color .18s;
   }
   .site-theme :is(a,button):active { scale: .98; }
   .site-theme .section > .site-wrap > .is-revealed:not(.scroll-card,.rvt):not(:has(.scroll-card)) {
-    animation: studio-heading .8s ease backwards;
-  }
-  /* A card or block that is, or holds, a link or button only fades in: scaling or sliding it on entry moved
-     quote and detail links under an early tap (press on the link, release on the card, no navigation). */
-  .site-theme .scroll-card.is-revealed:is(a[href], :has(a[href], button)),
-  .site-theme .section > .site-wrap > .is-revealed:not(.scroll-card,.rvt):not(:has(.scroll-card)):has(a[href], button) {
-    animation-name: studio-fade;
+    animation: studio-fade .38s var(--ease-studio) backwards;
   }
   .site-theme .service-art.is-revealed path { stroke-dasharray:1; animation: studio-draw 1.2s var(--ease-studio) backwards; }
   .service-art { transition: transform .5s var(--ease-studio); }
@@ -128,14 +105,6 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   .site-theme details[open] > p { animation: studio-arrive .24s var(--ease-studio); }
   a:is(:hover,:focus-visible) .service-art { transform: scale(1.045) translateY(-3px); }
   a:is(:hover,:focus-visible) .arrow-wake { animation: studio-arrow .4s var(--ease-studio); }
-  .home-intro .bento-surface:is(:not(.scroll-card),.is-revealed) .script-title span {
-    animation-name: studio-letter;
-    animation-duration: .55s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards;
-  }
-  .profile-picture::after,.profile-picture::before { animation: studio-dust 4s ease-in-out 1; }
-  .profile-picture::before { animation-delay: -.8s; }
   .role-cycle > span,.lead-flow:not([data-manual]) .flow-caption > span { animation: studio-cycle 16s linear infinite both; }
   .lead-flow:not([data-manual]) .flow-steps button span { animation: studio-signal 16s linear infinite; }
   .home-intro :is(.role-cycle,.flow-caption) > span:nth-child(2),.lead-flow:not([data-manual]) button:nth-child(2) span { animation-delay:-12s; }
@@ -143,24 +112,15 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   .home-intro :is(.role-cycle,.flow-caption) > span:nth-child(4),.lead-flow:not([data-manual]) button:nth-child(4) span { animation-delay:-4s; }
   .site-theme .offscreen, .site-theme .offscreen *, .site-theme.motion-paused *, .site-theme .marq-wrap:focus-within .marq { animation-play-state:paused!important; }
   .quote-value { animation: studio-arrive .27s var(--ease-studio); }
-  @media (hover:hover) and (pointer:fine) {
-    .site-theme a.bento-surface[data-lit] { rotate: calc(-1 * var(--dy)) var(--dx) 0 2deg; translate: 0 -3px; }
-    .site-theme :is(.hero-links a,.btn,.border-sweep)[data-lit] { translate: calc(var(--dx) * 7px) calc(var(--dy) * 6px); }
-  }
+
 }
 @keyframes studio-arrive { from { transform:translateY(12px); } to { transform:translateY(0); } }
 @keyframes studio-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
-@keyframes studio-profile { from { transform: scale(.72); } to { transform: scale(1); } }
-@keyframes studio-card {
-  from { transform: scale(.6); opacity: .24; }
-  70% { opacity: 1; }
-  to { transform: scale(1); opacity: 1; }
+@media (hover:hover) and (pointer:fine) {
+  .site-theme :is(a.bento-surface,a.card-soft,.hero-links > a):hover { border-color: #ffffff4d; }
 }
-@keyframes studio-fade { from { opacity: .24; } }
-@keyframes studio-heading { from { transform: translateY(22px); opacity: .45; } }
-@keyframes studio-letter { from { filter: blur(6px); transform: translateY(.18em); opacity: .1; } }
+@keyframes studio-fade { from { opacity: .72; } }
 @keyframes studio-arrow { 45% { translate: 5px 0; opacity:.2; } 46% { translate:-5px 0; opacity:0; } }
-@keyframes studio-dust { 0%,100% { opacity:0; } 50% { opacity:1; } 100% { transform:translateY(-24px); } }
 @keyframes studio-cycle { 0%,22% { opacity:1; transform:none; } 24%,95% { opacity:0; transform:translateY(-3px); } 97% { opacity:0; transform:translateY(4px); } 100% { opacity:1; transform:none; } }
 @keyframes studio-signal { 0%,22% { background:white; box-shadow:0 0 0 4px #fff2,0 0 14px #fff7; } 25%,96% { background:#68686e; box-shadow:none; } }
 
@@ -306,8 +266,8 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
     border-radius: 2rem;
     border-color: rgb(255 255 255 / .19);
   }
-  84% { inset: -2px; border-radius: 1.1rem; }
-  100% { inset: -1px; border-radius: var(--radius-2xl, 1rem); }
+  84% { inset: -2px; border-radius: 2rem; }
+  100% { inset: -1px; border-radius: 2rem; }
 }
 @keyframes opening-spark {
   0% { opacity: 0; transform: scale(.5) rotate(-45deg); }

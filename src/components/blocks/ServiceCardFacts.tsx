@@ -32,7 +32,7 @@ export default function ServiceCardFacts({ service, showPrice = true }: { servic
       {service.delivery_time && (
         <p className="rule-soft mt-5 pt-3 mono-label text-label text-muted">
           {service.billing_type === 'monthly' ? 'Typical timeline: ' : 'Ready in: '}
-          <span className="whitespace-nowrap">{service.delivery_time}</span>
+          <span className="inline-block max-w-full align-bottom whitespace-normal [overflow-wrap:anywhere]">{service.delivery_time}</span>
           {service.billing_type === 'monthly' && '. An estimate, not a promise of results.'}
         </p>
       )}

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import EnquiryStep from '@/components/blocks/EnquiryStep';
+import GuideSearch from '@/components/blocks/GuideSearch';
 import PageHero from '@/components/blocks/PageHero';
 import SectionHead from '@/components/blocks/SectionHead';
 import { TextLink } from '@/components/blocks/ButtonLink';
@@ -17,17 +18,7 @@ type Props =
 
 const hubs = seoPages.filter((p) => p.kind === 'hub' && p.parent === '/blog');
 const guidesOf = (hubPath: string) => seoPages.filter((p) => p.kind === 'guide' && p.parent === hubPath);
-const tile = 'block border-l-4 border-yellow bg-surface p-6 shadow-card transition-colors hover:bg-note';
-
-function SearchForm({ query = '' }: { query?: string }) {
-  return (
-    <form action="/blog" method="get" role="search" className="flex w-full max-w-[520px] items-center gap-2 border-2 border-text bg-surface p-1.5 pl-4">
-      <label htmlFor="blog-q" className="sr-only">Search guides and articles</label>
-      <input id="blog-q" type="search" name="q" defaultValue={query} maxLength={120} placeholder="Search: ads, budget, local search…" className="min-w-0 flex-1 bg-transparent text-base text-text placeholder:text-muted focus:outline-none" />
-      <button type="submit" className="btn min-h-11 bg-action px-6 mono-label text-xs text-action-ink hover:bg-[#262626]">Search</button>
-    </form>
-  );
-}
+const tile = 'bento-surface block rounded-2xl border border-white/10 bg-surface p-6';
 
 function CategoryLinks({ active }: { active?: string }) {
   const chip = 'zig inline-flex min-h-11 items-center px-6 mono-label text-label transition-colors aria-[current=page]:bg-yellow aria-[current=page]:text-text';
@@ -52,7 +43,7 @@ export default function BlogIndexView(props: Props) {
           crumbs={[{ name: 'Home', href: '/' }, { name: 'Guides and articles', href: '/blog' }, { name: props.heading }]}
           title={props.heading}
           intro={<span role="status">{props.summary}</span>}
-          actions={<SearchForm query={props.query} />}
+          actions={<GuideSearch query={props.query} />}
           meta={<CategoryLinks active={props.categoryKey || undefined} />}
         />
         <section aria-label="Results" className="section pt-0">
@@ -92,7 +83,7 @@ export default function BlogIndexView(props: Props) {
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Guides and articles' }]}
         title="Guides for getting more customers"
         intro="Plain guides on ads, pages and getting found on Google. Examples explain a method; they are not client results."
-        actions={<SearchForm />}
+        actions={<GuideSearch />}
       />
 
       <section aria-labelledby="topics-title" className="section pt-0">

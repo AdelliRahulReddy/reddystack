@@ -3,8 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
-const surfaces = '.bento-surface, .card-soft, .hero-links > a, .btn, .border-sweep';
-const tracks = '.marq-wrap, .marq, .step-spin, .shimmer-chip, .border-sweep, .lead-flow, .profile-picture, .role-cycle';
+const tracks = '.marq-wrap, .marq, .step-spin, .shimmer-chip, .border-sweep, .lead-flow, .role-cycle';
 const cards = '.bento-surface, .card-soft, .hero-links > a';
 
 export default function RevealObserver() {
@@ -32,7 +31,6 @@ export default function RevealObserver() {
       }
     });
     // Observe the actual cards, including those below the fold in a stacked mobile hero.
-    // An already visible opening card keeps its CSS animation through hydration.
     const candidates = motion.matches && pathname !== '/community' ? root.querySelectorAll<HTMLElement>(
       '.section > .site-wrap > *, .service-art, ' + cards,
     ) : [];
@@ -63,20 +61,16 @@ export default function RevealObserver() {
     }
     function pointer(event: PointerEvent) {
       if (event.pointerType !== 'mouse') return;
-      const el = event.target instanceof Element ? event.target.closest<HTMLElement>(surfaces) : null;
+      const el = event.target instanceof Element ? event.target.closest<HTMLElement>('.bento-surface, .card-soft') : null;
       if (el !== active) reset();
       if (!el) return;
       active = el;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         const rect = el.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width - .5;
-        const y = (event.clientY - rect.top) / rect.height - .5;
-        el.style.setProperty('--px', (x + .5) * 100 + '%');
-        el.style.setProperty('--py', (y + .5) * 100 + '%');
-        el.style.setProperty('--dx', String(x));
-        el.style.setProperty('--dy', String(y));
-        el.dataset.lit = '';
+        el.style.setProperty('--px', (event.clientX - rect.left) + 'px');
+        el.style.setProperty('--py', (event.clientY - rect.top) + 'px');
+        if (!el.hasAttribute('data-lit')) el.dataset.lit = '';
       });
     }
     const toggle = root.querySelector('.motion-toggle');

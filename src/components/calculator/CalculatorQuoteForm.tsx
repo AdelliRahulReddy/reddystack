@@ -41,7 +41,7 @@ function quoteMessage(result: Result) {
 }
 
 const textareaClass =
-  'mt-2 w-full border-2 border-text bg-surface px-4 py-3 text-base text-text outline-none placeholder:text-[#6b665e] focus-visible:border-blue focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'quote-field mt-2 w-full placeholder:text-muted';
 
 /** Saves the ticked items as a quote + enquiry, then offers the WhatsApp send. */
 export default function CalculatorQuoteForm({ selection, hasItems, adSpend, whatsappNumber }: Props) {
@@ -112,7 +112,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
   if (result) {
     return (
       <div className="mt-6 grid gap-4">
-        <p className="border-2 border-text bg-mint px-4 py-3 text-sm text-text">
+        <p className="rounded-xl border border-white/25 bg-mint px-4 py-3 text-sm text-text">
           Quote saved. Your reference is <span className="tabular-nums">#{result.quote_id.slice(0, 8)}</span>.
         </p>
         <a

@@ -73,7 +73,7 @@ export default function SiteOpening({ current }: { current: 'Studio' | 'Builders
 
   return (
     <nav ref={panel} suppressHydrationWarning aria-label="Explore ReddyStack" data-section={current}
-      className="site-opening relative mb-5 grid grid-cols-2 rounded-2xl border border-transparent lg:mb-6"
+      className="site-opening relative mx-auto mb-4 grid w-full max-w-64 grid-cols-2 rounded-full border border-transparent lg:mb-6"
       onFocus={e => { delete e.currentTarget.dataset.play; }}>
       {initialHTML && <script dangerouslySetInnerHTML={{ __html: firstPaint }} />}
       <div className="opening-signature" aria-hidden="true">
@@ -81,12 +81,13 @@ export default function SiteOpening({ current }: { current: 'Studio' | 'Builders
       </div>
       {destinations.map(({ name, href, description }) => (
         <Link key={name} href={href} aria-current={name === current ? 'page' : undefined}
-          className="opening-path flex min-w-0 flex-col gap-1 rounded-2xl px-3 py-3 sm:px-6 sm:py-4 lg:flex-row lg:items-center lg:gap-4">
-          <span className="flex items-center gap-2 text-base font-semibold tracking-tight sm:text-lg">
+          title={description}
+          className="opening-path flex min-h-11 min-w-0 items-center justify-center rounded-full px-3 text-muted aria-[current=page]:text-white hover:text-white">
+          <span className="flex items-center gap-2 text-sm font-medium tracking-tight">
             {name}
             <span aria-hidden="true" className="opening-indicator">{name === current ? '✦' : '↗'}</span>
           </span>
-          <span className="text-xs leading-snug text-muted sm:text-sm">{description}</span>
+          <span className="sr-only">{description}</span>
         </Link>
       ))}
     </nav>

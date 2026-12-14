@@ -82,11 +82,11 @@ export default function SiteHeader() {
             );
           })}
         </nav>}
-        <div className="flex items-center gap-2">
-          <button type="button" className="motion-toggle grid size-11 cursor-pointer place-items-center rounded-full border border-white/15 text-white/75 hover:text-white motion-reduce:hidden"
+        <div className="flex items-center gap-1 sm:gap-2">
+          <button type="button" className="motion-toggle grid size-11 cursor-pointer place-items-center rounded-full text-muted hover:bg-white/5 hover:text-white motion-reduce:hidden"
             aria-label={paused ? 'Resume animations' : 'Pause animations'} title={paused ? 'Resume animations' : 'Pause animations'}
             data-paused={paused} onClick={() => setPaused(value => !value)}>
-            <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <svg aria-hidden="true" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
               <path d={paused ? 'M4 2L14 8L4 14Z' : 'M4 2H6.5V14H4ZM9.5 2H12V14H9.5Z'} />
             </svg>
           </button>
@@ -94,7 +94,7 @@ export default function SiteHeader() {
             Free plan
           </Link>}
           {pathname !== '/community' && <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger aria-label="Open menu" className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 bg-surface text-text min-[1024px]:hidden">
+            <SheetTrigger aria-label="Open menu" className="inline-flex size-11 items-center justify-center rounded-full text-text hover:bg-white/5 min-[1024px]:hidden">
               <ToggleLines />
             </SheetTrigger>
             <SheetContent side="top" showCloseButton={false} className="site-theme inset-0 h-dvh max-h-dvh gap-0 overflow-y-auto border-0 bg-[#0a0a0b]" style={{ padding: 0 }}

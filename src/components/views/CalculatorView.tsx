@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 
 import type { AppSettings, Bundle, Service, ServiceOption } from '@/types/database';
 import { formatInr } from '@/lib/money';
@@ -26,10 +26,13 @@ type Props = {
 };
 
 const AD_SPEND_HINT = 'Paid directly to Meta, not to us.';
+const subscribe = () => () => {};
 
 const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 export default function CalculatorView({ bundles, services, options, settings, initialPick }: Props) {
+  // Keep prices readable before hydration without offering a button that drops the first tap.
+  const interactive = useSyncExternalStore(subscribe, () => true, () => false);
   const activeBundles = bundles.filter((b) => b.is_active);
   const [selectedBundles, setSelectedBundles] = useState<string[]>(() => activeBundles.filter((b) => b.slug === initialPick).map((b) => b.id));
   const [selectedServices, setSelectedServices] = useState<string[]>(() => services.filter((s) => s.slug === initialPick).map((s) => s.id));
@@ -78,17 +81,17 @@ export default function CalculatorView({ bundles, services, options, settings, i
                 className="bento-surface rounded-3xl border border-white/10 bg-surface scroll-mt-[calc(var(--header-h)+16px)] px-4 sm:px-5"
                 style={{ borderColor: on ? '#aaa' : undefined }}
               >
-                <button type="button" aria-pressed={on} onClick={() => toggleService(service.id)} className="flex w-full items-center justify-between gap-3 pt-4 pb-1 text-left">
+                <button type="button" disabled={!interactive} aria-pressed={on} onClick={() => toggleService(service.id)} className="group flex w-full items-center justify-between gap-3 pt-4 pb-1 text-left disabled:cursor-wait">
                   <span>
                     <span className="block text-base font-semibold sm:text-lg">{service.name}</span>
                     <span className="block text-sm tabular-nums text-muted">{formatInr(service.base_price)} {service.billing_type === 'monthly' ? 'per month' : 'one time'}</span>
                   </span>
-                  <span className={cn('shrink-0 rounded-full border border-white/20 px-3 py-2 text-xs font-semibold', on && 'bg-white text-black')}>
+                  <span className={cn('shrink-0 rounded-full border border-white/20 px-3 py-2 text-xs font-semibold group-disabled:opacity-60', on && 'bg-white text-black')}>
                     {on ? '✓ Selected' : '+ Add'}
                   </span>
                 </button>
                 <details className="pb-2 text-sm">
-                  <summary className="cursor-pointer py-2 text-muted hover:text-text">Service details</summary>
+                  <summary className="min-h-11 cursor-pointer py-3 text-muted hover:text-text">Service details</summary>
                   <p className="text-muted">{service.description}</p>
                   <ServiceCardFacts service={service} showPrice={false} />
                 </details>

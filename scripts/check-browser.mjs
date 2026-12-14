@@ -349,7 +349,14 @@ try {
   // 6. A direct visit with no known market: rupees are a fallback, not an Indian choice.
   fresh('/contact');
   waitForForm();
-  assert.ok(evaluate('document.body.textContent.includes("Choose a market (rupees shown)")'), 'The fallback is labelled');
+  assert.ok(evaluate('document.body.textContent.includes("Choose market (INR)")'), 'The fallback is labelled');
+  // A clipped grid can leave document.scrollWidth unchanged. Check the actual form edges.
+  run('set', 'viewport', '320', '800');
+  assert.ok(evaluate(`['main form', '#contact-market', '#contact-message', 'main aside'].every(selector => {
+    const rect = document.querySelector(selector)?.getBoundingClientRect();
+    return rect && rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth;
+  })`), 'Contact form, fields and alternatives fit a narrow phone');
+  run('set', 'viewport', '390', '844');
   switchAndSend('direct-visit', { from: '', to: 'ae', services: [], landing: '/contact' });
   run('set', 'viewport', '360', '800'); // the state the next block was written for
   console.log('Verified intended market: global to US to Meta ads, UK pick to the homepage form, /contact phone bar, fresh UAE offer, back and forward, India switch, blocked storage, direct visit; payloads and lead events agree; messages typed first survive.');
@@ -438,8 +445,12 @@ try {
     const t = document.querySelector('${target}'), start = performance.now(), seen = [];
     const tick = () => {
       if (!document.querySelector('[role=dialog]')) seen.push([Math.round(performance.now() - start), t.getBoundingClientRect().top, scrollY]);
-      const recent = seen.filter(([ms]) => ms >= seen.at(-1)[0] - 1000);
-      const still = recent.length >= 10 && recent.every(([, top]) => Math.abs(top - recent[0][1]) < 1);
+      // Timers can run late. Require both ten readings and a full second of stability,
+      // even if collecting those readings takes longer than one second.
+      const last = seen.at(-1);
+      const lastMove = seen.findLastIndex(([, top]) => Math.abs(top - last[1]) >= 1);
+      const stable = seen.slice(lastMove + 1);
+      const still = stable.length >= 10 && last[0] - stable[0][0] >= 1000;
       if (still || performance.now() - start > 5000) done({ still, top: seen.at(-1)?.[1], range: seen.length ? Math.max(...seen.map(s => s[2])) - Math.min(...seen.map(s => s[2])) : null,
         header: document.querySelector('header').getBoundingClientRect().bottom, focused: document.activeElement === t, hash: location.hash });
       else setTimeout(tick, 100);

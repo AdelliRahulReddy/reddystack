@@ -51,11 +51,11 @@ Check HTTP 200, the canonical, a server-rendered H1 and the CTA for:
 
 Content spot checks:
 
-- Homepage marquee reads "Written Scope & Pricing". The global hero shows "Prices for your country, in your currency ↘", and the service cards say "Priced per country".
+- Homepage marquee reads "Written Scope & Pricing". The global hero's Pricing link goes to "Choose your country to see prices" with all six markets.
 - `/service/meta-ads` lists: campaign setup, standard ad images, weekly optimisation and a weekly written report. Ad spend is paid to Meta.
 - `/pricing` shows the "Before you compare" list.
 - The homepage promise shows "Landing page live in 5-7 days" (from D1).
-- `/contact` shows "Show budgets for" with six markets. A direct visit shows "Choose a market (rupees shown)".
+- `/contact` shows "Show budgets for" with six markets. A fresh visit without a known market shows "Choose market (INR)". Check the entire form fits at 320px.
 
 ## 6. Post-deployment SEO checks
 

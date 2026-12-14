@@ -109,7 +109,7 @@ export function Learn({lessons,day,week}:{lessons:Lesson[];day:number;week:numbe
     <div className="bk-row"><h2>Your progress</h2><span className="text-sm text-muted" aria-live="polite">{count} of {tasks.length} completed</span></div>
     <progress className="mt-3 h-1 w-full accent-white" max={tasks.length} value={count}/>
     <p className="bk-copy">Lessons and challenges are tracked on this device. Start anywhere.</p>
-    <nav aria-label="Jump to a learning section" className="mt-4 flex flex-wrap gap-x-5 text-sm">
+    <nav aria-label="Jump to a learning section" className="mt-4 grid grid-cols-2 gap-2 text-sm sm:flex sm:flex-wrap [&>a]:rounded-xl [&>a]:border [&>a]:border-edge [&>a]:bg-surface [&>a]:px-2 [&>a]:text-center sm:[&>a]:px-4">
       <a className="py-3 hover:underline" href="#lessons">Lessons ({quick.length})</a>
       <a className="py-3 hover:underline" href="#paths">Paths ({paths.length})</a>
       <a className="py-3 hover:underline" href="#challenges">Challenges ({lessons.length})</a>
