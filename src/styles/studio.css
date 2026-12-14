@@ -17,7 +17,9 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 .site-theme:has(.motion-toggle[data-paused=true]) .marq [data-copy] { display:none; }
 .site-theme:has(.motion-toggle[data-paused=true]) .marq-wrap { mask-image:none; }
 @media (prefers-reduced-motion: no-preference) {
-  .project-screen img,.phone-dock:not([hidden]) { animation: studio-arrive .28s var(--ease-studio); }
+  .project-screen img { animation: studio-arrive .28s var(--ease-studio); }
+  /* The phone bar reappears on scroll; it fades rather than slides so its quote button is where the thumb lands. */
+  .phone-dock:not([hidden]) { animation: studio-fade .28s var(--ease-studio); }
   .site-theme main > :first-child:not(.home-intro,script,.club-discover), .club-discover > .bk-head, .club-discover .club-feature { animation: studio-arrive .32s var(--ease-studio); }
   @supports (animation-timeline: view()) {
     .project-screen img { animation: studio-photo linear both; animation-timeline: view(); }
@@ -110,6 +112,12 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   .site-theme .section > .site-wrap > .is-revealed:not(.scroll-card,.rvt):not(:has(.scroll-card)) {
     animation: studio-heading .8s ease backwards;
   }
+  /* A card or block that is, or holds, a link or button only fades in: scaling or sliding it on entry moved
+     quote and detail links under an early tap (press on the link, release on the card, no navigation). */
+  .site-theme .scroll-card.is-revealed:is(a[href], :has(a[href], button)),
+  .site-theme .section > .site-wrap > .is-revealed:not(.scroll-card,.rvt):not(:has(.scroll-card)):has(a[href], button) {
+    animation-name: studio-fade;
+  }
   .site-theme .service-art.is-revealed path { stroke-dasharray:1; animation: studio-draw 1.2s var(--ease-studio) backwards; }
   .service-art { transition: transform .5s var(--ease-studio); }
   .art-detail { transform-origin: center; transition: transform .48s var(--ease-studio); }
@@ -145,6 +153,7 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
   70% { opacity: 1; }
   to { transform: scale(1); opacity: 1; }
 }
+@keyframes studio-fade { from { opacity: .24; } }
 @keyframes studio-heading { from { transform: translateY(22px); opacity: .45; } }
 @keyframes studio-letter { from { filter: blur(6px); transform: translateY(.18em); opacity: .1; } }
 @keyframes studio-arrow { 45% { translate: 5px 0; opacity:.2; } 46% { translate:-5px 0; opacity:0; } }

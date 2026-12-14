@@ -68,10 +68,10 @@ export const clientResults: { client: string; result: string; detail: string }[]
  * answers added in Admin, Content replace it.
  */
 export const defaultFaqs = [
-  { question: 'What does it cost?', answer: 'A landing page is ₹5,999 and a business website is ₹19,999, one time. SEO is ₹9,999 a month and Meta ads management ₹14,999 a month. Automations and anything else get a fixed custom quote.' },
+  { question: 'What does it cost?', answer: 'A landing page is {price:landing-page-basic} and a business website is {price:website}, one time. SEO is {price:seo} a month and Meta ads management {price:meta-ads} a month. Automations and anything else get a fixed custom quote.' },
   { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
   { question: 'What exactly do I get?', answer: 'Each service on the pricing page lists what is included and what is not. Every website comes with WhatsApp, call and form buttons, and every enquiry is sent to your phone.' },
-  { question: 'How fast will it be live?', answer: 'A landing page in 5 to 7 days and a business website in 2 to 3 weeks, once the advance is paid and we have your business details. Meta ads go live within days.' },
+  { question: 'How fast will it be live?', answer: 'A landing page is usually ready in {delivery:landing-page-basic} and a business website in {delivery:website}. The date is confirmed in your written quote and counts from the advance and your business details. Meta ads go live within days.' },
   { question: 'How do I pay?', answer: 'An advance books the work and the rest is paid on delivery. Sending an enquiry or saving a quote never starts paid work.' },
   { question: 'Do I need to join calls or learn any tools?', answer: 'No. We send written updates as we go, and you review the work at agreed points.' },
   { question: 'Who will I work with?', answer: 'Rahul Reddy, the founder, based in Hyderabad, who answers every enquiry personally.' },
@@ -83,7 +83,7 @@ export const defaultFaqs = [
 /** The global homepage ("/"). */
 export const hero = {
   heading: 'Websites and ads that bring you enquiries',
-  intro: 'Websites, SEO, Meta ads, and WhatsApp enquiries—fixed price.',
+  intro: 'Website development, landing pages, local SEO and Facebook ads management for small businesses, from a founder-led studio. Prices are fixed in writing.',
 } as const;
 
 /** The India page ("/in"): the same promise, with prices in rupees below. */
@@ -109,7 +109,7 @@ export const globalFaqs = [
  */
 export const homeServices = [
   { key: 'website', icon: 'page', title: 'Website', line: 'Landing pages & business sites.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
-  { key: 'seo', icon: 'google', title: 'SEO', line: 'Rank higher on Google search.', slugs: ['seo'], href: '/seo-services' },
+  { key: 'seo', icon: 'google', title: 'SEO', line: 'Get found on Google search and Maps.', slugs: ['seo'], href: '/seo-services' },
   { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook & Instagram lead ads.', slugs: ['meta-ads'], href: '/service/meta-ads' },
   { key: 'automation', icon: 'bell', title: 'Automation', line: 'Leads sent straight to WhatsApp.', slugs: [], href: '/pricing' },
 ] as const;

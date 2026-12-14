@@ -28,8 +28,13 @@ export default function ServiceCardFacts({ service, showPrice = true }: { servic
         </ul>
       )}
 
+      {/* One-time work has a delivery date; a monthly service (SEO, ads) only has an expected timeline, never a promised result. */}
       {service.delivery_time && (
-        <p className="rule-soft mt-5 pt-3 mono-label text-label text-muted">Ready in: {service.delivery_time}</p>
+        <p className="rule-soft mt-5 pt-3 mono-label text-label text-muted">
+          {service.billing_type === 'monthly' ? 'Typical timeline: ' : 'Ready in: '}
+          <span className="whitespace-nowrap">{service.delivery_time}</span>
+          {service.billing_type === 'monthly' && '. An estimate, not a promise of results.'}
+        </p>
       )}
     </>
   );

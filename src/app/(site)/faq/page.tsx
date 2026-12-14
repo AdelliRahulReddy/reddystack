@@ -10,16 +10,18 @@ import { defaultFaqs } from '@/content/plainOffer';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { getDb } from '@/lib/db';
+import { listActiveServices } from '@/lib/services';
+import { fillPriceText } from '@/lib/priceText';
 
 export const metadata: Metadata = buildPageMetadata('faq');
 
 const FaqPage = async () => {
   const client = await getDb();
-  const [faqs, settings] = await Promise.all([listFaqs(client), getSettings(client)]);
+  const [faqs, settings, services] = await Promise.all([listFaqs(client), getSettings(client), listActiveServices(client)]);
   const whatsappHref = buildWhatsAppLink((settings ?? DEFAULT_SETTINGS).whatsapp_number, 'Hi, I have a question about ReddyStack.');
 
   const dbItems = (faqs ?? []).map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }));
-  const items = dbItems.length > 0 ? dbItems : defaultFaqs.map((f) => ({ question: f.question, answer: f.answer }));
+  const items = dbItems.length > 0 ? dbItems : fillPriceText(defaultFaqs.map((f) => ({ question: f.question, answer: f.answer })), services);
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },

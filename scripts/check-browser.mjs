@@ -181,6 +181,179 @@ try {
   assert.equal(tap?.event_category, 'contact_click', 'WhatsApp taps must not be counted as leads');
   assert.ok(!('link_url' in tap), 'Contact events must not include phone numbers or messages');
 
+  // Quote targets stay still while their card enters, and an early tap navigates (no wait for the motion to end).
+  // A card scaled from 0.6 on entry once moved the /us detail link ~140px: press on the link, release on the card.
+  const focusLinks = '#hub-focus ~ div a';
+  const entryCheck = (path, width, height) => {
+    run('set', 'viewport', width, height);
+    run('open', `${base}${path}`);
+    run('wait', '--load', 'networkidle');
+    return evaluate(`new Promise((done) => {
+      const links = [...document.querySelectorAll('${focusLinks}')];
+      const card = links[0].closest('.bento-surface');
+      links[links.length - 1].scrollIntoView({ block: 'center', behavior: 'instant' });
+      const start = links.map((a) => a.getBoundingClientRect());
+      let moved = 0, frames = 0, animated = false;
+      const tick = () => {
+        frames++;
+        links.forEach((a, i) => { const r = a.getBoundingClientRect(); moved = Math.max(moved, Math.abs(r.x - start[i].x), Math.abs(r.y - start[i].y), Math.abs(r.width - start[i].width)); });
+        animated ||= card.getAnimations().some((an) => an.playState === 'running');
+        if (frames < 45) requestAnimationFrame(tick); else done({ moved, animated, links: links.length });
+      };
+      requestAnimationFrame(tick);
+    })`);
+  };
+  // An early pointer click (press and release through the real input pipeline) lands on its target and navigates.
+  const earlyClick = (path, width, height, nth, motion) => {
+    run('set', 'viewport', width, height);
+    run('open', `${base}${path}`);
+    run('wait', '--load', 'networkidle');
+    const selector = `${focusLinks}:nth-of-type(${nth})`;
+    const href = evaluate(`(() => { const a = document.querySelector('${selector}'); const card = a.closest('.bento-surface');
+      a.scrollIntoView({ block: 'center', behavior: 'instant' });
+      window.earlyPress = null;
+      document.addEventListener('pointerdown', () => { window.earlyPress = card.getAnimations().some((an) => an.playState === 'running'); }, { capture: true, once: true });
+      return new URL(a.href).pathname + new URL(a.href).search; })()`);
+    run('click', selector);
+    run('wait', '--fn', `location.pathname + location.search === ${JSON.stringify(href)}`);
+    assert.equal(evaluate('window.earlyPress'), motion, `${path} ${width} link ${nth}: the click ${motion ? 'happened while the card was entering' : 'met no entry animation'}`);
+  };
+  const entries = [];
+  for (const [path, width, height] of [['/us', '390', '844'], ['/us', '1440', '1000'], ['/ae', '390', '844'], ['/uk', '390', '844'], ['/uk', '1440', '1000']]) {
+    const entry = entryCheck(path, width, height);
+    entries.push(`${path}@${width}: ${entry.links} links, moved ${entry.moved.toFixed(2)}px`);
+    assert.ok(entry.animated, `${path} ${width}: the entry animation must actually run during the check`);
+    assert.ok(entry.moved < 1, `${path} ${width}: quote and detail links must not move while the card enters (moved ${entry.moved}px)`);
+  }
+  earlyClick('/us', '390', '844', 2, true); // Meta ads detail link
+  earlyClick('/us', '1440', '1000', 1, true); // primary quote
+  earlyClick('/ae', '390', '844', 2, true); // UAE secondary quote (website)
+  earlyClick('/uk', '390', '844', 2, true); // UK secondary quote (one page)
+  earlyClick('/uk', '1440', '1000', 3, true); // UK detail link
+  run('set', 'media', 'dark', 'reduced-motion');
+  const still = entryCheck('/us', '390', '844');
+  assert.ok(!still.animated && still.moved < 1, '/us reduced motion: no entry animation and no movement');
+  earlyClick('/ae', '390', '844', 2, false);
+  run('set', 'media', 'dark');
+  console.log(`Verified quote and detail links stay still while hub cards enter (${entries.join('; ')}), early clicks navigate, reduced motion has no entry.`);
+
+  // Intended market (rendered clicks on a 390 x 844 phone). One rule for every form and the phone bar: a pick on the
+  // current form, then the country offer (page or validated ?source=), then the last market shown, then the landing page.
+  // Every journey types the message first, then switches market, then checks budget reset, services, currency, the
+  // written message, and the mocked payload and lead event together.
+  run('set', 'viewport', '390', '844');
+  const centre = (selector) => evaluate(`document.querySelector('${selector}').scrollIntoView({ block: 'center', behavior: 'instant' })`);
+  const mockContact = (id) => evaluate(`window.enquiryEvents=[]; window.gtag=(...args)=>window.enquiryEvents.push(args);
+    window.fetch=async (url, options)=>{if(url!='/api/contact') throw new Error('Unexpected test fetch'); window.enquiryBody=JSON.parse(options.body); return new Response(JSON.stringify({success:true,requestId:'${id}'}), {status:200,headers:{'Content-Type':'application/json'}});}`);
+  const sent = () => [evaluate('window.enquiryBody.attribution.market'), evaluate('window.enquiryBody.attribution.landing_page'), evaluate('window.enquiryEvents.find(e=>e[1]==="contact_form_submit")[2].market')];
+  const marketValue = () => evaluate('document.querySelector("#contact-market").value');
+  const firstBudget = { '': 'Under ₹25k', in: 'Under ₹25k', us: 'Under $1,000', uk: 'Under £800', ae: 'Under AED 3,500' };
+  const pickedServices = () => evaluate('[...document.querySelectorAll("fieldset:first-of-type button[aria-pressed=true]")].map(b => b.textContent)');
+  const switchAndSend = (label, { from, to, services, landing }) => {
+    assert.equal(marketValue(), from, `${label}: opens on the expected market`);
+    const message = `${label}: written before switching.`;
+    run('fill', '#contact-message', message);
+    run('find', 'role', 'button', 'click', '--name', firstBudget[from], '--exact');
+    run('select', '#contact-market', to);
+    assert.ok(evaluate(`document.body.textContent.includes(${JSON.stringify(firstBudget[to])}) && !document.body.textContent.includes(${JSON.stringify(firstBudget[from])})`), `${label}: shows ${to} budgets only`);
+    assert.equal(evaluate('document.querySelectorAll("fieldset:last-of-type button[aria-pressed=true]").length'), 0, `${label}: the old budget is cleared`);
+    assert.equal(evaluate('document.querySelector("#contact-message").value'), message, `${label}: written details survive the switch`);
+    assert.deepEqual(pickedServices(), services, `${label}: selected services survive the switch`);
+    run('find', 'role', 'button', 'click', '--name', firstBudget[to], '--exact');
+    mockContact(`test-${label}`);
+    run('fill', '#contact-name', 'Browser check');
+    run('fill', '#contact-company', 'My project');
+    run('fill', '#contact-email', 'test@example.test');
+    run('focus', 'button[type="submit"]');
+    run('press', 'Enter');
+    run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="contact_form_submit")');
+    assert.deepEqual(sent(), [to, landing, to], `${label}: payload market, first landing page and lead event market`);
+    assert.equal(evaluate('window.enquiryBody.budget'), firstBudget[to], `${label}: budget in the new currency`);
+    assert.equal(evaluate('window.enquiryBody.message'), message, `${label}: message sent as typed`);
+  };
+  const fresh = (path) => {
+    run('open', `${base}/`);
+    run('eval', 'sessionStorage.clear()');
+    run('open', `${base}${path}`);
+    run('wait', '--load', 'networkidle');
+  };
+
+  // 1. Global -> US hub -> Meta ads -> quote opens on USD; switching to UK is sent as UK; the first page stays /.
+  fresh('/');
+  centre('#local-pricing a[href="/us"]');
+  run('click', '#local-pricing a[href="/us"]');
+  run('wait', '--fn', 'location.pathname === "/us"');
+  centre('main a[href="/service/meta-ads"]');
+  run('click', 'main a[href="/service/meta-ads"]');
+  run('wait', '--fn', 'location.pathname === "/service/meta-ads"');
+  assert.deepEqual(evaluate('[...document.querySelectorAll(".phone-dock a[href^=\\"/contact\\"]")].map(a => [a.getAttribute("href"), a.textContent.trim()])'),
+    [['/contact?source=/service/meta-ads', 'Get a quote']], 'The phone bar quotes from the page the visitor is on, in the US market');
+  run('click', earlyCta);
+  waitForForm();
+  switchAndSend('global-us-meta', { from: 'us', to: 'uk', services: ['Meta ads management'], landing: '/' });
+
+  // 2. Codex sequence 1: start on /us, pick UK on the contact form, then send the homepage form.
+  fresh('/us');
+  run('open', `${base}/contact?source=/us&service=meta-ads`);
+  waitForForm();
+  run('fill', '#contact-message', 'Typed before switching.');
+  run('select', '#contact-market', 'uk');
+  assert.equal(evaluate('document.querySelector("#contact-message").value'), 'Typed before switching.');
+  run('open', `${base}/`);
+  run('wait', '--load', 'networkidle');
+  centre('#home-name');
+  if (local) run('wait', '--fn', 'Boolean(document.querySelector("[data-fixture=ready]"))');
+  mockContact('test-home');
+  run('fill', '#home-name', 'Browser check');
+  run('fill', '#home-company', 'My project');
+  run('fill', '#home-phone', '+44 20 7946 0000');
+  run('fill', '#home-email', 'test@example.test');
+  run('fill', '#home-message', 'Homepage enquiry after a UK pick.');
+  run('focus', 'section[aria-labelledby="home-enquiry"] button[type="submit"]');
+  run('press', 'Enter');
+  run('wait', '--fn', 'window.enquiryEvents.some(e=>e[1]==="contact_form_submit")');
+  assert.deepEqual(sent(), ['uk', '/us', 'uk'], 'The homepage form sends the picked UK market and keeps /us as the first page');
+
+  // 3. Codex sequence 2 as reproduced: /us, then plain /contact, switch to UK: no stale quote link in the phone bar.
+  fresh('/us');
+  run('open', `${base}/contact`);
+  waitForForm();
+  assert.equal(evaluate('document.querySelectorAll(".phone-dock a[href^=\\"/contact\\"]").length'), 0, 'No stale or redundant quote link in the phone bar on /contact');
+  switchAndSend('us-contact-uk', { from: 'us', to: 'uk', services: [], landing: '/us' });
+  assert.equal(evaluate('document.querySelectorAll(".phone-dock a[href^=\\"/contact\\"]").length'), 0, 'Still no quote link after the switch');
+  // ...then a fresh UAE offer in the same tab opens on dirhams, not the older UK pick.
+  run('open', `${base}/contact?source=/us`);
+  waitForForm();
+  assert.equal(marketValue(), 'us', 'A US offer link opens on US even after an older UK pick');
+  run('open', `${base}/contact?source=/ae&service=website`);
+  waitForForm();
+  // 4. Back and forward keep each offer's own market; the UAE offer then switches to India.
+  run('back');
+  waitForForm();
+  assert.equal(marketValue(), 'us', 'Back returns to the US offer');
+  run('forward');
+  waitForForm();
+  switchAndSend('ae-offer-india', { from: 'ae', to: 'in', services: ['Business website'], landing: '/us' });
+
+  // 5. Storage blocked: the country offer still decides, an explicit pick still reaches the payload, nothing throws.
+  fresh('/ae');
+  evaluate(`window.regressionErrors=[]; addEventListener('error', e => window.regressionErrors.push(e.message));
+    for (const m of ['getItem','setItem','removeItem']) Storage.prototype[m] = () => { throw new Error('storage blocked'); };`);
+  centre(`${focusLinks}:nth-of-type(2)`);
+  run('click', `${focusLinks}:nth-of-type(2)`);
+  run('wait', '--fn', 'location.pathname === "/contact"');
+  waitForForm();
+  switchAndSend('blocked-storage', { from: 'ae', to: 'us', services: ['Business website'], landing: '/contact' });
+  assert.deepEqual(evaluate('window.regressionErrors'), [], 'Blocked storage raises no page errors');
+
+  // 6. A direct visit with no known market: rupees are a fallback, not an Indian choice.
+  fresh('/contact');
+  waitForForm();
+  assert.ok(evaluate('document.body.textContent.includes("Choose a market (rupees shown)")'), 'The fallback is labelled');
+  switchAndSend('direct-visit', { from: '', to: 'ae', services: [], landing: '/contact' });
+  run('set', 'viewport', '360', '800'); // the state the next block was written for
+  console.log('Verified intended market: global to US to Meta ads, UK pick to the homepage form, /contact phone bar, fresh UAE offer, back and forward, India switch, blocked storage, direct visit; payloads and lead events agree; messages typed first survive.');
+
   // Quote flow on a phone, arriving on the India page: the saved quote carries the landing page; nothing is saved.
   run('open', `${base}/in`);
   run('eval', 'sessionStorage.clear()');

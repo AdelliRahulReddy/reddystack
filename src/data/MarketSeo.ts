@@ -25,7 +25,7 @@ export function hubMetadata(code: string): Metadata {
   };
 }
 
-/** Service schema for a hub: what we offer and where. No address, prices or reviews (none to claim). */
+/** Service schema for a hub: what we offer and where, with the hub's public prices. No address, ratings or reviews (none to claim). */
 export function hubServiceSchema(code: string) {
   const market = getMarketPlan(code)!;
   const url = buildCanonicalUrl(marketHref(code));

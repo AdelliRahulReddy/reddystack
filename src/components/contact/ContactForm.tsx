@@ -9,14 +9,15 @@ import * as yup from 'yup';
 import LineIcon from '@/components/blocks/LineIcon';
 
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
-import { enquiryMarket, readAttribution } from '@/lib/attribution';
+import { intendedMarketFor, readAttribution, rememberMarket, resolveMarket } from '@/lib/attribution';
 import { contactDetails } from '@/lib/contactDetails';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { contactBudgetOptions, hubBudgetOptions } from '@/data/contactOptions';
-import { hubCopy } from '@/content/countryHubs';
+import { budgetAfterMarketChange, budgetOptionsFor, hubBudgetOptions } from '@/data/contactOptions';
+import { hubCopy, hubCurrency } from '@/content/countryHubs';
+import { marketPlan } from '@/data/MarketConfig';
 import { CUSTOM_INTENTS, isCustomIntent } from '@/lib/customIntents';
 import type { EnquiryChoice } from '@/lib/enquiryChoices';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
@@ -28,6 +29,9 @@ type FormData = { name: string; phone: string; email: string; company: string; m
 const noop = () => () => {};
 /** The hub whose currency the budgets use; '' means rupees (India, or no market). */
 const budgetHub = (code: string | undefined) => (code && hubBudgetOptions[code] ? code : '');
+const marketChoices = marketPlan.map((m) => ({ code: m.code, label: `${m.countryName} — ${m.code === 'in' ? 'INR' : hubCurrency[m.code]}` }));
+/** Intended market before any pick on this form: the country offer that sent the visitor, else the last market this tab showed, else where the visit started. */
+const inferMarket = (sourcePage: string) => intendedMarketFor('/contact', sourcePage);
 
 const schema = yup
   .object({
@@ -64,12 +68,16 @@ export default function ContactForm({ choices, initialServices, estimate, source
   const customOptions = initialServices.filter(isCustomIntent).filter(slug => !choices.some(c => c.slug === slug));
   const customIntents = customOptions.filter(slug => selected.includes(slug));
   const [budget, setBudget] = useState<string | null>(null);
-  // Budget brackets follow the intended market: the page that sent the visitor here, else the page their visit started on.
-  const hub = useSyncExternalStore(
-    noop,
-    () => budgetHub(enquiryMarket(readAttribution(), sourcePage)),
-    () => budgetHub(enquiryMarket(undefined, sourcePage)),
-  );
+  // Budget brackets follow the intended market. An explicit pick here overrides it; '' means no market is known (rupees shown).
+  const inferred = useSyncExternalStore(noop, () => inferMarket(sourcePage), () => resolveMarket({ source: sourcePage }));
+  const [chosen, setChosen] = useState('');
+  const market = chosen || inferred;
+  const hub = budgetHub(market);
+  const chooseMarket = (code: string) => {
+    setChosen(code);
+    rememberMarket(code);
+    setBudget((current) => budgetAfterMarketChange(current, code));
+  };
   const [submitting, setSubmitting] = useState(false);
   const [token, setToken] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -98,7 +106,8 @@ export default function ContactForm({ choices, initialServices, estimate, source
     setSubmitting(true);
     const budgetValue = budget ?? 'Not specified';
     const landing = readAttribution();
-    const attribution = { ...landing, market: enquiryMarket(landing, sourcePage) };
+    // First-touch fields stay as captured; market is the intended offer market ('' when none is known, never a default).
+    const attribution = { ...landing, market: chosen || inferMarket(sourcePage) };
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -243,8 +252,21 @@ export default function ContactForm({ choices, initialServices, estimate, source
             <fieldset>
               <legend className="font-display text-2xl font-bold">Budget range</legend>
               <p className="mt-1 text-sm text-muted-foreground">{hub ? `Optional. In ${hubCopy[hub].currencyName}, for the work only.` : 'Optional. Ad spend is separate and paid directly to Meta.'}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <label htmlFor="contact-market" className="text-sm text-muted-foreground">Show budgets for</label>
+                <select
+                  id="contact-market"
+                  value={market}
+                  disabled={!interactive}
+                  onChange={(event) => chooseMarket(event.target.value)}
+                  className="h-11 min-w-0 cursor-pointer rounded-2xl border border-input bg-graphite px-4 text-sm text-ivory outline-none hover:border-ivory/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+                >
+                  {!market && <option value="">Choose a market (rupees shown)</option>}
+                  {marketChoices.map((m) => <option key={m.code} value={m.code}>{m.label}</option>)}
+                </select>
+              </div>
               <div className="mt-4 flex flex-wrap gap-2">
-                {(hub ? hubBudgetOptions[hub] : contactBudgetOptions).map((o) => {
+                {budgetOptionsFor(hub).map((o) => {
                   const on = budget === o.title;
                   return (
                     <button

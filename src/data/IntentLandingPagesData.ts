@@ -18,7 +18,7 @@ import type { ServiceDetail } from "@/data/ServiceDetailData";
 import { getPortfolioProject } from "@/data/PortfolioProjectsData";
 import { getBlogPost } from "@/data/BlogPostsData";
 import { SERVICE_ALIASES } from "@/lib/customIntents";
-import { fillPriceText } from "@/lib/priceText";
+import { fillPriceText, pricedRows } from "@/lib/priceText";
 import type { Service } from "@/types/database";
 
 type IntentFaqItem = {
@@ -73,6 +73,8 @@ type IntentLandingPage = {
   currencyLinks?: boolean;
   /** Place named in the Service schema; defaults to Worldwide. */
   areaServed?: string;
+  /** Optional "first year" cost rows (label, cost) under the why section; text may use {price:<slug>}. */
+  costRows?: { label: string; text: string }[];
   /** Last real content edit (YYYY-MM-DD); used by the sitemap. */
   updatedAt?: string;
   heroImage: StaticImageData;
@@ -101,7 +103,9 @@ export function getIntentLandingPage(slug: IntentLandingPageSlug) {
 
 /** The page with every {price:<slug>} filled from the admin price list. */
 export function fillPrices(page: IntentLandingPage, services: Service[] | null): IntentLandingPage {
-  return fillPriceText(page, services);
+  // Cost rows are filtered before filling, while their {price:…} tokens can still be checked.
+  const costRows = page.costRows && pricedRows(page.costRows, services);
+  return fillPriceText({ ...page, costRows: costRows?.length ? costRows : undefined }, services);
 }
 
 /** The live services a page shows as price cards, in price-list order. */

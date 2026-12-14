@@ -15,14 +15,18 @@ import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { getDb } from '@/lib/db';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 import { defaultFaqs } from '@/content/plainOffer';
+import { fillPriceText } from '@/lib/priceText';
 
-export const metadata: Metadata = {
-  ...buildPageMetadata("india"),
-  alternates: {
-    canonical: buildCanonicalUrl("/in"),
-    languages: hubLanguageAlternates,
-  },
-};
+// The landing page price in the description comes from the live price list.
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...fillPriceText(buildPageMetadata("india"), await listActiveServices(await getDb())),
+    alternates: {
+      canonical: buildCanonicalUrl("/in"),
+      languages: hubLanguageAlternates,
+    },
+  };
+}
 
 /** India hub: the India homepage (rupee prices), on /in since 2026-12-03. */
 const IndiaHome = async () => {
@@ -40,7 +44,7 @@ const IndiaHome = async () => {
   const workGroups = groupWorksByType(works ?? []);
 
   // Same list HomeView shows on /in: database answers, else the approved defaults.
-  const faqItems = faqs && faqs.length > 0 ? faqs : defaultFaqs;
+  const faqItems = faqs && faqs.length > 0 ? faqs : fillPriceText(defaultFaqs.map((f) => ({ ...f })), services);
   const homeFaqSchema = buildFAQPageSchema(
     faqItems.slice(0, 4).map((faq) => ({ question: faq.question, answer: faq.answer })),
     '/in',
@@ -50,7 +54,7 @@ const IndiaHome = async () => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildWebPageSchema('india')) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(fillPriceText(buildWebPageSchema('india'), services)) }}
       />
       <script
         type="application/ld+json"

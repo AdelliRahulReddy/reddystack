@@ -64,6 +64,14 @@ const WebsiteCostInIndiaPage = async () => {
           <div>
             <h2 id="first-year" className="heading-3">{page.whyTitle}</h2>
             {page.whyParagraphs.map((text) => <p key={text} className="mt-5">{text}</p>)}
+            {page.costRows && <dl className="mt-5 divide-y divide-dashed divide-white/[0.09]">
+              {page.costRows.map(({ label, text }) => (
+                <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="font-semibold">{text}</dd>
+                </div>
+              ))}
+            </dl>}
             <TextLink className="mt-5 inline-block" href="/pricing">See all Studio prices</TextLink>
           </div>
           <div>

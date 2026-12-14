@@ -77,6 +77,8 @@ export default function HomeHero({
                 {local ? heading : <>{heading.slice(0, cut)} <span className="font-medium text-white whitespace-nowrap">{heading.slice(cut + 1)}</span></>}
               </h1>
               {startingPrice && <Link prefetch={false} href="#prices" className="mt-1 inline-flex min-h-8 items-center text-xs font-semibold text-white sm:text-sm">Landing pages from {startingPrice} ↘</Link>}
+              {/* Global homepage: no single price; each country page has its own prices in local currency. */}
+              {!countryName && !startingPrice && <Link prefetch={false} href="#local-pricing" className="mt-1 inline-flex min-h-8 items-center text-xs font-semibold text-white sm:text-sm">Prices for your country, in your currency ↘</Link>}
             </div>
           </div>
 

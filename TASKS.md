@@ -16,14 +16,32 @@
 - [ ] Check social platform previews. Extend mobile PageSpeed checks to the
   full enquiry journey before making any site-wide speed claim.
 
+## Studio launch (20 Dec 2026)
+
+- [x] Consolidated launch candidate implemented and tested locally (Phase 3A,
+  3A.1 and 3B together). See docs/CLAUDE-FINAL-LAUNCH-REVIEW.md.
+- [x] Codex final review: two P1 findings (international market attribution,
+  CTAs moving during scroll entry) and the SEO timeline label corrected and
+  retested (15 Dec). See §39 of docs/CLAUDE-FINAL-LAUNCH-REVIEW.md.
+- [ ] Codex approval of the corrected candidate.
+- [ ] Owner approval, then commit, push and deploy by Codex following
+  docs/STUDIO-PRODUCTION-LAUNCH-CHECKLIST.md (18 Dec).
+- [x] Production D1 `services.delivery_time` confirmed by Codex (15 Dec).
+- [ ] Owner: confirm which founder sameAs profiles are real (X, Telegram,
+  LinkedIn, GitHub); only Instagram is confirmed in the research.
+- [ ] Owner: approve or reject the external listing corrections and the
+  launch marketing drafts (docs/STUDIO-CONTENT-AND-AUTHORITY-PLAN.md,
+  docs/STUDIO-LAUNCH-MARKETING-PLAN.md).
+- [ ] Day 7, 28, 60 and 90 reviews per docs/STUDIO-LAUNCH-MEASUREMENT.md.
+
 ## Studio
 
 - [ ] With owner approval, correct the GoodFirms phone (ends 2577) to
   +91 70327 84208 and lead the listing with the four packages.
 - [ ] Check the live D1 SEO `includes` against the scope written in the local
   SEO cost guide and /seo-services.
-- [ ] Move the rupee prices still typed in src/content/plainOffer.ts
-  (defaultFaqs, indiaHero) and pageSeo.india to D1 price tokens (RULES 2).
+- [x] Move the rupee prices still typed in src/content/plainOffer.ts
+  (defaultFaqs) and the India description to D1 price tokens (launch candidate, 14 Dec).
 - [x] Use neutral wording for the short label example in the UGC disclosure guide.
 - [ ] Owner to confirm the public name order: the site and schema say
   "Rahul Reddy Adelli"; team docs say "Adelli Rahul Reddy".
@@ -39,6 +57,14 @@
 - [ ] After publication record the first recrawl and compare 28 full days of
   clicks and qualified enquiries with the pre-release period. Separate organic
   visits from external campaigns. Exclude tests, duplicates and contact taps.
+- [x] Phase 3A six-hub buyer copy and India first-year costs, local only
+  (docs/CLAUDE-PHASE-3A-REVIEW.md). Awaiting Codex review and owner approval to ship.
+- [x] Phase 3A.1 corrections: UK and India monthly-fee wording, Canada reporting
+  claim, India cost-table fallback, four commercial phrases, reproducible 455
+  filter, rendered CTA click test (review section 21). Awaiting Codex re-review.
+- [ ] After Phase 3A is live, compare 28 full days before and after recrawl per
+  market: non-brand organic clicks, genuine enquiries, qualified leads, written
+  quotes and first paid invoices. Record low-volume markets as inconclusive.
 - [ ] Verify authenticated admin saves and cache refresh under controlled conditions.
 - [ ] Review real FAQ answers in Admin. The site currently has fallback copy.
 - [ ] Review remaining project imagery in Admin and keep client work separate

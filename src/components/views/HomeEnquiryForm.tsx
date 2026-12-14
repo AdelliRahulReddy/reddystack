@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { primaryCta } from '@/content/plainOffer';
-import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { intendedMarketFor, readAttribution } from '@/lib/attribution';
 import { trackLeadEvent } from '@/components/analytics/gaEvents';
 
 const labelClass = 'block mono-label text-label text-muted';
@@ -59,7 +59,8 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
     setSubmitting(true);
     setError('');
     try {
-      const attribution = readAttribution();
+      // First-touch fields as captured; market is the intended offer market by the shared rule ('' when unknown).
+      const attribution = { ...readAttribution(), market: intendedMarketFor(sourcePage) };
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -85,7 +86,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
         form_location: 'home',
         source_page: sourcePage,
         landing_page: attribution.landing_page,
-        market: marketFromPath(attribution.landing_page ?? '') || marketFromPath(sourcePage),
+        market: attribution.market,
         lead_id: result.requestId,
       });
       setSent(true);

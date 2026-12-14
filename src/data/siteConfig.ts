@@ -240,7 +240,7 @@ export const buildBlogPostingSchema = (article: {
   author: {
     "@type": "Person",
     "@id": schemaIds.founder,
-    name: article.author.name,
+    name: siteConfig.ownerName,
     description: article.author.bio,
     jobTitle: article.author.role,
     url: buildCanonicalUrl("/about/rahul-reddy-adelli"),

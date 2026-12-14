@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import PageHero from '@/components/blocks/PageHero';
 import ContentUnavailable from '@/components/blocks/ContentUnavailable';
@@ -34,7 +35,7 @@ const CalculatorPage = async ({ searchParams }: { searchParams: Promise<Record<s
       <PageHero
         title="Work out your price"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Calculator' }]}
-        intro="Select services to see one-time and monthly costs in rupees. No contact details needed to calculate."
+        intro={<>A website cost calculator for India: select services to see one-time and monthly costs in rupees. No contact details needed to calculate. Outside India? <Link href="/#local-pricing" className="underline underline-offset-4">See prices in your currency</Link> on your country page.</>}
       />
       {services && options && settings ? (
         <CalculatorView bundles={(bundles ?? []).map((b) => ({ ...b, name: planLabel }))} services={services} options={options} settings={settings} initialPick={initialPick} />

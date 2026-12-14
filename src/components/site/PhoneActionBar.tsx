@@ -6,7 +6,7 @@ import { useEffect, useRef, useSyncExternalStore } from 'react';
 import LineIcon from '@/components/blocks/LineIcon';
 
 import { marketCurrency } from '@/data/MarketConfig';
-import { marketFromPath, readAttribution } from '@/lib/attribution';
+import { intendedMarketFor, marketFromPath } from '@/lib/attribution';
 import { useSettings } from '@/lib/useSettings';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -21,10 +21,10 @@ export default function PhoneActionBar() {
   const pathname = usePathname();
   const settings = useSettings();
   // The calculator is in rupees; for a market quoted in US dollars the plan button asks for a quote instead.
-  // Intended market, as on the contact form: this page, else ?source=, else the page the visit started on.
+  // Intended market by the same rule as the forms: this page, else a country ?source=, else the last market shown, else the landing page.
   const market = useSyncExternalStore(
     noop,
-    () => marketFromPath(pathname) || marketFromPath(new URLSearchParams(window.location.search).get('source') ?? '') || marketFromPath(readAttribution().landing_page ?? ''),
+    () => intendedMarketFor(pathname, new URLSearchParams(window.location.search).get('source') ?? ''),
     () => marketFromPath(pathname),
   );
   const home = pathname === '/' || pathname === '/in';
@@ -46,7 +46,9 @@ export default function PhoneActionBar() {
   }, [home, hub, pathname]);
   if (pathname === '/calculator' || pathname === '/community') return null;
   const quote = marketCurrency(market) === 'USD';
-  const actionHref = home ? (pathname === '/in' ? '/calculator' : '#local-pricing') : market === 'in' ? '/calculator' : quote ? `/contact?source=/${market}` : '/contact';
+  // The quote link carries the page the visitor is on (the form resolves the market from it); on /contact the form is already here.
+  const actionHref = home ? (pathname === '/in' ? '/calculator' : '#local-pricing') : market === 'in' ? '/calculator' : quote ? `/contact?source=${pathname}` : '/contact';
+  const showAction = !(pathname === '/contact' && actionHref.startsWith('/contact'));
   const actionLabel = home ? 'See prices' : market === 'in' ? 'Price calculator' : quote ? 'Get a quote' : 'Free plan';
 
   const cell = 'flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full text-xs font-semibold transition-transform duration-150 active:scale-[0.98]';
@@ -68,9 +70,11 @@ export default function PhoneActionBar() {
           >
             <LineIcon name="whatsapp" className="size-4" /> WhatsApp
           </a>
-          <Link href={actionHref} className={`${cell} bg-white text-black`}>
-            {actionLabel}
-          </Link>
+          {showAction && (
+            <Link href={actionHref} className={`${cell} bg-white text-black`}>
+              {actionLabel}
+            </Link>
+          )}
         </div>
       </nav>
     </>

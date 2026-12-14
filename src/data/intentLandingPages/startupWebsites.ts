@@ -113,7 +113,7 @@ export const startupWebsites: IntentLandingPage[] = [
     shortTitle: "SEO packages in India",
     headline: "SEO packages in India: one plan, {price:seo} a month.",
     intro:
-      "Most SEO packages in India hide the price until a sales call. Ours is public: {price:seo} a month for your Google Business Profile, on-page SEO on the pages that should bring enquiries, rank tracking and a plain monthly report. You deal with Rahul Reddy, the founder, from the first message.",
+      "Most SEO packages in India hide the price until a sales call. Ours is public: SEO services in India for {price:seo} a month, covering your Google Business Profile, on-page SEO services on the pages that should bring enquiries, rank tracking and a plain monthly report. You deal with Rahul Reddy, the founder and your SEO consultant, from the first message.",
     heroHighlights: [
       "{price:seo} a month, shown before you ask",
       "Google Business Profile, pages and rankings",
@@ -152,6 +152,7 @@ export const startupWebsites: IntentLandingPage[] = [
     ],
     whyTitle: "What to expect from SEO, honestly",
     whyParagraphs: [
+      "SEO suits a business that customers already search for: a service, a trade or a shop people look up on Google. If the website is slow, unclear or has no working enquiry path, fix that first, because ranking a page that does not convert wastes the month. Google Business Profile and Search Console are free from Google. What you pay for is the work: setting them up correctly, improving the pages, tracking the searches and reporting what changed. That is what affordable SEO for small businesses looks like here: one public monthly price and the scope in writing.",
       "SEO is slow. First movement usually shows in 4 to 8 weeks, and competitive searches take longer. Nobody can promise a position on Google, and we do not.",
       "For a local business, the Google Business Profile often brings calls sooner than the website, because it shows on Maps and in the map box above the normal results. That is why the package starts there. If customers never visit your address, the profile is set up as a service-area business.",
       "Compare SEO packages by what is done each month, not by how many keywords are promised. Ask who does the work, what the report shows, and whether you keep access to your profile and website. With us, both stay in your name.",
@@ -183,6 +184,12 @@ export const startupWebsites: IntentLandingPage[] = [
         some_features: ["Exclusions", "Ad Spend"],
       },
       {
+        question: "Is this SEO consulting or done-for-you work?",
+        answer:
+          "Both. If you are looking for SEO consulting services in India, this is advice plus the work: the same person who reviews your site also makes the agreed changes, where you give access, and reports on them every month.",
+        some_features: ["SEO Consultant", "Done For You"],
+      },
+      {
         question: "How long does SEO take to work?",
         answer:
           "First movement usually shows in 4 to 8 weeks. Competitive searches take longer. No one can guarantee a ranking, and we do not.",
@@ -191,7 +198,7 @@ export const startupWebsites: IntentLandingPage[] = [
       {
         question: "Do you do local SEO for my city?",
         answer:
-          "Yes. We set up your Google Business Profile and pages for the city and areas you serve. If customers never visit your address, the profile is set up as a service-area business.",
+          "Yes. We set up your Google Business Profile and pages for the city and areas you serve. If customers never visit your address, the profile is set up as a service-area business. The local SEO page explains eligibility, Maps and how enquiries are counted.",
         some_features: ["Local SEO", "Google Maps"],
       },
       {

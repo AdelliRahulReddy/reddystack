@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { fillPriceText } from '@/lib/priceText';
 import { defaultFaqs, globalFaqs, homeServices, howSteps, indiaHero, hero } from '@/content/plainOffer';
 import { hubCopy, hubPackages, hubPrices } from '@/content/countryHubs';
 import { getMarketPlan, marketHref } from '@/data/MarketConfig';
@@ -29,7 +30,7 @@ type Props = {
   settings: AppSettings;
 } & (
   | { variant: 'global' | 'india'; bundle: Bundle | null; services: Service[]; faqs: Faq[] }
-  | { variant: 'country'; countryCode: string }
+  | { variant: 'country'; countryCode: string; services?: Service[] }
 );
 
 /** Shared layout for the global homepage and all published country hubs. */
@@ -53,7 +54,9 @@ export default function HomeView(props: Props) {
     ? globalFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }))
     : faqs.length > 0
       ? faqs.map((faq) => ({ id: faq.id, question: faq.question, answer: faq.answer }))
-      : defaultFaqs.map((faq) => ({ question: faq.question, answer: faq.answer }));
+      : fillPriceText(defaultFaqs.map((faq) => ({ question: faq.question, answer: faq.answer })), services);
+  // Delivery times come from the service records (hubs share the same delivery times as India).
+  const shownPromises = fillPriceText(promises.map((p) => ({ ...p })), props.variant === 'country' ? props.services ?? [] : services).filter((p) => p.title);
   const risks = [
     bundle?.guarantee_text,
     `Pay ${settings.advance_percent}% to start. The rest is paid on delivery.`,
@@ -118,7 +121,7 @@ export default function HomeView(props: Props) {
                   ? item.key === 'website' ? `From ${prices.landing}` : `${prices[item.key]}/mo`
                 : india && svc
                   ? `${svc.billing_type === 'monthly' ? '' : 'From '}${formatInr(svc.base_price)}${svc.billing_type === 'monthly' ? '/mo' : ''}`
-                  : 'Fixed quote';
+                  : variant === 'global' ? 'Priced per country' : 'Fixed quote';
               return (
                 <li key={item.key}>
                   <Link
@@ -290,10 +293,10 @@ export default function HomeView(props: Props) {
               <span className="mono-label text-micro">Our promises</span>
             </div>
             <h2 className="text-2xl font-bold tracking-[-0.02em] text-text sm:text-3xl">
-              Three things <span className="text-muted">we never change.</span>
+              {['One thing', 'Two things', 'Three things'][shownPromises.length - 1]} <span className="text-muted">we never change.</span>
             </h2>
             <ul className="mt-5 divide-y divide-dashed divide-white/[0.09]">
-              {promises.map((pr) => (
+              {shownPromises.map((pr) => (
                 <li key={pr.title} className="py-3 first:pt-0 last:pb-0">
                   <p className="text-sm font-semibold text-text">{pr.title}</p>
                   <p className="mt-0.5 text-xs text-muted">{pr.line}</p>

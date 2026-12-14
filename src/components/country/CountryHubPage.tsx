@@ -4,6 +4,7 @@ import { getMarketPlan, marketHref } from '@/data/MarketConfig';
 import { hubServiceSchema } from '@/data/MarketSeo';
 import { buildBreadcrumbSchema, buildFAQPageSchema } from '@/data/siteConfig';
 import { getDb } from '@/lib/db';
+import { listActiveServices } from '@/lib/services';
 import { DEFAULT_SETTINGS, getSettings } from '@/lib/settings';
 import { groupWorksByType, listVisibleWorks } from '@/lib/works';
 
@@ -14,7 +15,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
   const copy = hubCopy[code];
   const path = marketHref(code);
   const db = await getDb();
-  const [works, settings] = await Promise.all([listVisibleWorks(db), getSettings(db)]);
+  const [works, settings, services] = await Promise.all([listVisibleWorks(db), getSettings(db), listActiveServices(db)]);
   const schemas = [
     hubServiceSchema(code),
     buildFAQPageSchema(copy.faqs, path),
@@ -30,6 +31,7 @@ export default async function CountryHubPage({ code }: { code: string }) {
       <HomeView
         variant="country"
         countryCode={code}
+        services={services ?? []}
         works={groupWorksByType(works ?? [])}
         settings={settings ?? DEFAULT_SETTINGS}
       />

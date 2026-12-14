@@ -11,7 +11,7 @@ import { fillAt, tiltAt } from '@/components/blocks/Scrap';
 const facts = [
   ['Based in', 'Hyderabad, India'],
   ['Founded', 'April 2026'],
-  ['Works with', 'Businesses across India'],
+  ['Works with', 'Small businesses in India, the UAE, US, UK, Canada and Singapore, remotely'],
   ['Leads', 'Every engagement directly'],
 ] as const;
 

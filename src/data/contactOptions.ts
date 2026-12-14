@@ -44,3 +44,10 @@ export const hubBudgetOptions: Record<string, readonly { id: string; title: stri
 
 /** Every budget value the API accepts (besides "Not specified"). */
 export const contactBudgetTitles: string[] = [...contactBudgetOptions, ...Object.values(hubBudgetOptions).flat()].map((option) => option.title);
+
+/** Budget brackets for an intended market: its own currency, else rupees (India, or no market known). */
+export const budgetOptionsFor = (market: string) => hubBudgetOptions[market] ?? contactBudgetOptions;
+
+/** After a market change, keep the chosen budget only if the new market offers the same bracket. */
+export const budgetAfterMarketChange = (budget: string | null, market: string) =>
+  budget && budgetOptionsFor(market).some((option) => option.title === budget) ? budget : null;

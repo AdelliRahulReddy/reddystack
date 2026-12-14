@@ -13,7 +13,7 @@ export const websitePlanning: IntentLandingPage[] = [
     shortTitle: "website cost in India",
     headline: "How much does a website cost in India?",
     intro:
-      "At ReddyStack, a single landing page costs {price:landing-page-basic}. A business website with up to five pages costs {price:website}. Both are one-time build fees. You pay your provider separately for the domain and hosting.",
+      "At ReddyStack, a single landing page costs {price:landing-page-basic}. A business website with up to five pages costs {price:website}. Both are one-time build fees. You pay your provider separately for the domain and hosting. That is the website building cost in India for most small businesses; website development costs rise only when you need more pages, booking or payments.",
     heroHighlights: ["One-time build fees", "Up to five pages", "Separate renewals"],
     fitTitle: "One page or five?",
     fitIntro: "Take a local interior design studio as an example.",
@@ -37,9 +37,15 @@ export const websitePlanning: IntentLandingPage[] = [
     whyTitle: "What will you pay in the first year?",
     whyParagraphs: [
       "Start with the build fee, then add your provider’s domain and hosting charges and any paid tools you choose. Ask for the renewal rates as well as the introductory prices.",
-      "For a five-page site, start with {price:website}. If you already have a domain and hosting, check when each renews. If you’re replacing an existing site, ask whether the quote covers moving your content and redirecting old links.",
+      "Our website development charges are one-time build fees. If you already have a domain and hosting, check when each renews. If you’re replacing an existing site, ask whether the quote covers moving your content and redirecting old links.",
     ],
-    pricingTitle: "Compare website packages",
+    costRows: [
+      { label: "Landing page, first year", text: "{price:landing-page-basic} once, plus your domain and hosting" },
+      { label: "Five-page website, first year", text: "{price:website} once, plus your domain and hosting" },
+      { label: "Monthly SEO, optional", text: "{price:seo} a month, only if you choose it" },
+      { label: "From the second year", text: "Domain and hosting renewals, paid to your provider" },
+    ],
+    pricingTitle: "Compare website design packages",
     pricingText: "Both packages include basic SEO and ways to reach you by phone, WhatsApp and enquiry form.",
     finalCtaTitle: "Get your website price in writing",
     finalCtaText: "Share your services, the pages you have in mind and how customers should reach you. Rahul will suggest a package or explain what needs a custom quote.",
@@ -74,7 +80,7 @@ export const websitePlanning: IntentLandingPage[] = [
     ],
     priceSlugs: ["landing-page-basic", "website"],
     areaServed: "India",
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-14",
     keywords: [
       "website design cost in India",
       "website cost in India",
@@ -205,19 +211,19 @@ export const websitePlanning: IntentLandingPage[] = [
     shortTitle: "landing page development",
     headline: "Landing page development services for campaigns that need clearer leads.",
     intro:
-      "A ReddyStack landing page is one fast page with one job: turn visitors into enquiries. In India it costs {price:landing-page-basic}, one time, and is usually ready in 5 to 7 days once the advance is paid and we have your business details. Rahul Reddy Adelli builds it from Hyderabad, with the information a visitor needs and a checked route to your phone.",
+      "A ReddyStack landing page is one fast page with one job: turn visitors into enquiries. In India it costs {price:landing-page-basic}, one time. It is usually ready in {delivery:landing-page-basic} once the advance is paid and we have your business details. Rahul Reddy Adelli builds it from Hyderabad, with the information a visitor needs and a checked route to your phone.",
     heroHighlights: [
       "Focused page structure for one offer or campaign",
       "Lead forms, analytics, and conversion-aware CTAs",
-      "Useful for SaaS, app, service, and payment-enabled landing pages",
+      "Built for Facebook, Instagram and Google ad campaigns",
     ],
     fitTitle: "One offer and a clear next action",
     fitIntro:
       "This page is for businesses that do not need a full website for a campaign, but do need a focused page that explains one offer clearly and captures serious interest.",
     fitBullets: [
-      "You need a SaaS landing page or app landing page for a launch",
-      "You want a lead generation landing page for a service or campaign",
-      "You need forms, tracking, clear CTAs, and faster launch execution",
+      "You run Facebook, Instagram or Google ads for one service and need a page that matches the ad",
+      "You want a lead generation landing page for a small business, a launch or a single offer",
+      "You need forms, tracking and clear calls to action live quickly, without a full website",
     ],
     includedTitle: "What a lead-focused landing page includes",
     includedBullets: [
@@ -256,7 +262,7 @@ export const websitePlanning: IntentLandingPage[] = [
       "A landing page is {price:landing-page-basic} one time for one page with one offer and one action. Domain and hosting are paid to your provider separately. A content dashboard or a payment or booking workflow needs a custom quote and should be specified rather than assumed to be a simple button. Ad spend is paid by you directly to Meta, and campaign management is a separate monthly service. Need several pages? A business website with up to five pages is {price:website}.",
     finalCtaTitle: "Launch a landing page built around one clear action.",
     finalCtaText:
-      "If you need a SaaS landing page, app landing page, service landing page, or lead generation page, start with the offer and campaign goal.",
+      "If you need a landing page for Facebook ads, Google ads or one service, start with the offer and the action you want visitors to take.",
     faqItems: [
       {
         question: "What is a lead generation landing page?",
@@ -271,9 +277,9 @@ export const websitePlanning: IntentLandingPage[] = [
         some_features: ["Landing Page Price", "One Time"],
       },
       {
-        question: "Is a landing page different from a full website?",
+        question: "When is a landing page enough, and when do I need a website?",
         answer:
-          "Yes. A landing page is usually built for one campaign or offer, while a website explains the broader business, services, trust signals, and long-term search structure.",
+          "A landing page is enough for one offer and one action, such as an ad campaign for a single service. Choose the business website ({price:website}, up to five pages) when customers need to compare several services, areas or proof, or find you in search for more than one service.",
         some_features: ["Campaign Page", "Website", "Search Structure"],
       },
       {
@@ -283,10 +289,16 @@ export const websitePlanning: IntentLandingPage[] = [
         some_features: ["Payment Gateway", "Checkout", "Booking"],
       },
       {
-        question: "Can you build SaaS or mobile app landing pages?",
+        question: "Will a landing page work for Facebook ads?",
         answer:
-          "Yes. ReddyStack can build SaaS landing pages, app launch pages, waitlist pages, and validation pages with clear messaging and lead tracking.",
-        some_features: ["SaaS Landing Page", "App Landing Page", "Waitlist"],
+          "Yes, when the page repeats the ad's promise and asks for one action. Meta ads management is a separate monthly service at {price:meta-ads}, and ad spend is paid by you directly to Meta. A launch, waitlist or app page follows the same one-page structure.",
+        some_features: ["Facebook Ads", "Ad Spend", "One Action"],
+      },
+      {
+        question: "How long does a landing page take?",
+        answer:
+          "Usually {delivery:landing-page-basic} once the advance is paid and you have sent your logo, photos and offer details. The date is confirmed in your written quote.",
+        some_features: ["Timeline", "Written Quote"],
       },
     ],
     relatedServiceSlug: "seo-websites",
@@ -307,8 +319,8 @@ export const websitePlanning: IntentLandingPage[] = [
       "landing page development services",
       "landing page development",
       "lead generation landing page",
-      "SaaS landing page development",
-      "app landing page development",
+      "landing page design services",
+      "landing page for Facebook ads",
     ],
     heroImage: heroWebsite,
     accent: {

@@ -123,6 +123,42 @@ export function captureLanding(): void {
   } catch { /* storage blocked: readAttribution falls back to the current page */ }
 }
 
+const MARKET_KEY = 'rs-market';
+
+/**
+ * Intended offer market for this tab: the last country hub viewed (/us, /in...) or a market the visitor
+ * picked on the contact form, whichever came last. Kept apart from first-touch acquisition (`rs-attribution`),
+ * which it never changes. Never inferred from location or IP.
+ */
+export function rememberMarket(code: string): void {
+  if (!MARKETS.has(code)) return;
+  try { sessionStorage.setItem(MARKET_KEY, code); } catch { /* storage blocked: the form falls back to the page path */ }
+}
+
+export function readIntendedMarket(): string {
+  try {
+    const code = sessionStorage.getItem(MARKET_KEY) ?? '';
+    return MARKETS.has(code) ? code : '';
+  } catch { return ''; }
+}
+
+/**
+ * The one precedence rule for the intended offer market, used by every form and the phone bar:
+ * an explicit pick on the current form, then the country offer being viewed (this page, or a
+ * validated country source page), then the last market this tab showed (for neutral pages),
+ * then the first landing page. '' when none is known: never a default such as India.
+ */
+export function resolveMarket(m: { explicit?: string; page?: string; source?: string; intended?: string; landing?: string }): string {
+  const valid = (code?: string) => (code && MARKETS.has(code) ? code : '');
+  return valid(m.explicit) || marketFromPath(cleanPath(m.page)) || marketFromPath(cleanPath(m.source))
+    || valid(m.intended) || marketFromPath(cleanPath(m.landing));
+}
+
+/** `resolveMarket` with this tab's remembered market and first landing page (browser only). */
+export function intendedMarketFor(page: string, source = ''): string {
+  return resolveMarket({ page, source, intended: readIntendedMarket(), landing: readAttribution().landing_page });
+}
+
 /** What a form sends. Falls back to the current page when storage is unavailable. */
 export function readAttribution(): AttributionInput {
   try {

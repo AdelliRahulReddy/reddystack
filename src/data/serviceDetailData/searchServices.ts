@@ -24,7 +24,7 @@ export const searchServices: ServiceDetail[] = [
     "Google Business Profile management",
     "Local visibility checks and agreed reporting"
   ],
-  "closingSummary": "Tell us about your business and goals to get a custom quote.",
+  "closingSummary": "Tell us your business, the areas you serve and your Google Business Profile link. Rahul replies with what the first month covers.",
   "sideTitle": "What We Can Help With",
   "categories": [
     "Website and technical SEO review",
@@ -90,6 +90,13 @@ export const searchServices: ServiceDetail[] = [
       "paragraphs": [
         "Local service businesses need customers to understand what they offer, where they work, and how to contact them. We can review an existing website or plan search requirements alongside a new website build.",
         "A storefront and a business that visits customers need different location information. Online-only businesses can use website SEO; Google Business Profile work depends on eligibility for in-person customer contact. Coverage should reflect the places you actually serve."
+      ]
+    },
+    {
+      "title": "Working with a local SEO specialist: what you provide and what stays yours",
+      "paragraphs": [
+        "You provide the facts only the business knows: real photos, the services you offer, the areas you actually serve, opening hours and a way to ask real customers for reviews. Your Google Business Profile and Search Console stay in your name. Both are free from Google, and you add ReddyStack as a manager instead of sharing a password.",
+        "Google Maps SEO comes down to accurate, complete and active profile information and a website that confirms it. Nobody can promise a map-pack position, a number of reviews or a set number of calls, and we do not. Each month, form enquiries are counted from the website, calls are confirmed with you, and taps on call or WhatsApp buttons are listed separately, because a tap is not always a customer."
       ]
     },
     {

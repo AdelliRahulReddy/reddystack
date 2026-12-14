@@ -80,7 +80,7 @@ export const pageSeo = {
   india: {
     title: "Websites, SEO and Meta Ads for Indian Businesses | ReddyStack",
     description:
-      "Website design and local SEO for Indian businesses. Landing pages from ₹5,999, with WhatsApp and form enquiries. Fixed rupee pricing from ReddyStack.",
+      "Website design and local SEO for Indian businesses. Landing pages from {price:landing-page-basic}, with WhatsApp and form enquiries. Fixed rupee pricing from ReddyStack.",
     path: "/in",
   },
   about: {
@@ -125,9 +125,9 @@ export const pageSeo = {
     path: "/industries",
   },
   calculator: {
-    title: "Price Calculator | ReddyStack",
+    title: "Website Cost Calculator for India, in Rupees | ReddyStack",
     description:
-      "Pick services and extras to see one time and monthly totals instantly. Ad spend is shown separately as paid directly to Meta, not to us.",
+      "Website price calculator for India: pick a landing page, business website, SEO or Meta ads to see one-time and monthly totals in rupees. Ad spend is paid directly to Meta.",
     path: "/calculator",
   },
   works: {

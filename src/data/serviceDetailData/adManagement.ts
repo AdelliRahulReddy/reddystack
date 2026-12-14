@@ -12,15 +12,15 @@ export const adManagement: ServiceDetail[] = [
         ]
       },
       {
-        "title": "What campaign work can include",
+        "title": "What the Facebook ads management fee covers",
         "paragraphs": [
-          "The proposal identifies the campaigns, assets, tracking checks and review frequency. Creative production and landing-page changes are separate pieces of work unless included in the scope."
+          "The monthly fee covers campaign setup, the standard ad images for your campaigns, weekly optimisation and a weekly written report. Filming, complex video, paid stock or music, landing-page changes and anything outside the agreed scope are quoted separately in writing before work starts."
         ],
         "bullets": [
-          "Review the existing account, available assets, audience and geographic coverage.",
-          "Prepare campaign structure, agreed ad copy and supplied or commissioned creative.",
-          "Check the intended form, website event or purchase path before launch.",
-          "Review delivery, spend, creative response and enquiry quality at agreed intervals."
+          "Review the existing account, available assets, audience and the areas you actually serve.",
+          "Build the campaign structure, the ad copy and the standard ad images, made for your offer and brand.",
+          "Check the enquiry form, WhatsApp link, website event or purchase path before launch.",
+          "Each week, review delivery, spend, how the ads perform and enquiry quality, make changes and send a written report."
         ]
       },
       {
@@ -34,7 +34,14 @@ export const adManagement: ServiceDetail[] = [
         "title": "Access, approvals and handover",
         "paragraphs": [
           "The advertising account remains owned by your business. Access should be granted through the platform's permissions rather than by sending passwords. Confirm who can approve copy, product claims, budgets and changes before launch.",
-          "At handover or the end of a management period, the agreed campaign work and reporting should be understandable to the account owner. Ongoing optimisation, new creative and extra campaigns require an agreed scope; a setup project does not silently include indefinite management."
+          "The campaigns and ads stay in your ad account, so you can always see what ran, and the weekly reports are sent to you. A new offer or an extra campaign outside the agreed scope is quoted first."
+        ]
+      },
+      {
+        "title": "Where the ads send people",
+        "paragraphs": [
+          "Instagram and Facebook ads need somewhere clear to land: a page that matches the ad, an instant form or a WhatsApp chat. If the current page is slow or does not explain the offer, fixing it may matter more than changing the ads. A one-page landing page is a separate package with its own price.",
+          "For a quote, share the offer, the areas you serve, the monthly ad budget you have in mind, your page or website, and any existing ad account."
         ]
       }
     ],
@@ -51,18 +58,18 @@ export const adManagement: ServiceDetail[] = [
   "overviewPrimary": "We review your offer, audience, existing account, and campaign goal before launch. Campaigns can support enquiries, online sales, or awareness depending on the agreed scope.",
   "overviewSecondary": "Your business retains ownership of its advertising account. We agree account access, tracking requirements, campaign assets, and reporting before work begins.",
   "features": [
-    "Campaign planning and audience research",
     "Facebook and Instagram campaign setup",
-    "Conversion tracking checks",
-    "Ongoing optimisation and agreed reporting"
+    "Standard ad images made for you",
+    "Weekly optimisation",
+    "A weekly written report"
   ],
   "closingSummary": "Tell us about your offer and the monthly ad budget you have in mind. Rahul replies with what the management fee covers.",
   "sideTitle": "What We Can Help With",
   "categories": [
-    "Campaign planning and audience research",
     "Facebook and Instagram campaign setup",
-    "Conversion tracking checks",
-    "Ongoing optimisation and agreed reporting"
+    "Standard ad images made for you",
+    "Weekly optimisation",
+    "A weekly written report"
   ],
   "highlightTitle": [
     "Meta Ads",
@@ -89,21 +96,21 @@ export const adManagement: ServiceDetail[] = [
     },
     {
       "label": "Prepare for approval.",
-      "text": "Check access and tracking, build the agreed ads and review claims and creative with you."
+      "text": "Check access and tracking, build the ads and images, and review claims and wording with you."
     },
     {
       "label": "Review actual outcomes.",
-      "text": "Compare delivery and recorded actions with enquiry feedback, then agree the next change."
+      "text": "Each week, compare delivery and recorded actions with your enquiry feedback, make the next change and send the report."
     }
   ],
   "faqItems": [
     {
       "question": "Does the management fee include ad spend?",
-      "answer": "No. Management is {price:meta-ads} a month in India. Advertising spend is separate: you pay Meta directly from your own ad account, and any extra creative production is quoted on its own. Results depend on the offer, audience, budget, website, and market conditions.",
+      "answer": "No. Meta ads management is {price:meta-ads} a month in India and covers campaign setup, standard ad images, weekly optimisation and a weekly written report. Advertising spend is separate: you pay Meta directly from your own ad account. Filming, complex video or paid assets are quoted separately. Results depend on the offer, audience, budget, website and market conditions.",
       "some_features": [
-        "Campaign planning and audience research",
-        "Facebook and Instagram campaign setup",
-        "Conversion tracking checks"
+        "Campaign setup",
+        "Standard ad images",
+        "Weekly report"
       ]
     },
     {

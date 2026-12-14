@@ -13,7 +13,7 @@ export const websiteBudgets: IntentLandingPage[] = [
     shortTitle: "website development services",
     headline: "Website development services for businesses that need visibility, trust, and leads.",
     intro:
-      "A ReddyStack business website has up to five pages, an enquiry form, WhatsApp and call buttons and basic SEO, with every enquiry sent to your phone. In India it costs {price:website}, one time; other countries see their own prices on the country pages. Rahul Reddy Adelli builds it from Hyderabad and you agree the pages, content and launch checks with him directly.",
+      "Website design and development services for small businesses: a ReddyStack business website has up to five pages, an enquiry form, WhatsApp and call buttons and basic SEO, with every enquiry sent to your phone. In India it costs {price:website}, one time; other countries see their own prices on the country pages. It is usually ready in {delivery:website} from the advance. When you hire a website developer here, you work with Rahul Reddy Adelli directly and agree the pages, content and launch checks with him.",
     heroHighlights: [
       "SEO-ready website development for service businesses and startups",
       "Responsive pages built around clarity, speed, and inquiries",
@@ -39,16 +39,16 @@ export const websiteBudgets: IntentLandingPage[] = [
     processTitle: "How the website build is approached",
     processSteps: [
       {
-        label: "01. Plan pages",
-        text: "Map the offer, services, keywords, buyer questions, and pages that deserve dedicated structure.",
+        label: "01. Agree the pages",
+        text: "Agree up to five pages, what each one must answer and who supplies the photos, service details and prices. The written quote lists them.",
       },
       {
-        label: "02. Build clearly",
-        text: "Create the website around fast scanning, responsive execution, SEO hygiene, and conversion flow.",
+        label: "02. Build and review",
+        text: "Rahul builds the pages for phones first. You review a working preview and approve changes in writing before launch.",
       },
       {
-        label: "03. Launch and improve",
-        text: "Ship with analytics, sitemap, schema, and a practical path for future content or service-page expansion.",
+        label: "03. Launch and hand over",
+        text: "Test the enquiry form, WhatsApp and call buttons, set up the sitemap and analytics, then hand over the site with the domain and hosting in your name.",
       },
     ],
     whyTitle: "Define what each page needs to do",
@@ -68,7 +68,7 @@ export const websiteBudgets: IntentLandingPage[] = [
       {
         question: "What is included in website development services?",
         answer:
-          "Website development can include page planning, responsive design, frontend build, content structure, SEO setup, forms, analytics, schema, sitemap, and launch checks. The exact scope depends on the business goal.",
+          "Up to five pages designed for phones and desktops, an enquiry form, WhatsApp and call buttons, basic SEO (titles, descriptions, headings, sitemap and schema), analytics and launch checks. Booking, online payments or a content dashboard are a custom quote.",
         some_features: ["Responsive Build", "SEO Setup", "Lead Forms"],
       },
       {
@@ -84,10 +84,22 @@ export const websiteBudgets: IntentLandingPage[] = [
         some_features: ["Domain", "Hosting", "Ownership"],
       },
       {
-        question: "Can ReddyStack build affordable business websites?",
+        question: "How long does a business website take?",
         answer:
-          "Yes. ReddyStack can keep the first version affordable by controlling scope, focusing on essential pages, and prioritizing the sections that improve credibility and inquiries.",
-        some_features: ["Affordable Scope", "Business Website", "Founder-led"],
+          "A business website is usually ready in {delivery:website}, and a one-page landing page in {delivery:landing-page-basic}. The date is confirmed in your written quote and counts from the advance and your business details.",
+        some_features: ["Timeline", "Written Quote", "Advance"],
+      },
+      {
+        question: "What do I need to supply, and what is handed over?",
+        answer:
+          "Your logo, photos, service details and prices, plus who approves the content. At launch you get the working site, its access details and the domain and hosting accounts in your name. Writing extra content or sourcing photos is agreed in the quote.",
+        some_features: ["Content", "Approval", "Handover"],
+      },
+      {
+        question: "Is there a more affordable option?",
+        answer:
+          "Yes. Start with the smallest package that does the job: a one-page landing page at {price:landing-page-basic} or the five-page website at {price:website}. The affordable website development page compares both for a small budget.",
+        some_features: ["Landing Page", "Business Website", "Small Budget"],
       },
       {
         question: "Are the websites SEO-ready from launch?",
@@ -145,7 +157,7 @@ export const websiteBudgets: IntentLandingPage[] = [
     shortTitle: "affordable website development",
     headline: "Affordable website development without making the site look or feel cheap.",
     intro:
-      "On a small budget, pick the smallest package that does the job. ReddyStack publishes its prices, so the choice is short: a one-page landing page at {price:landing-page-basic}, or a business website of up to five pages at {price:website}, both one time. Monthly SEO is a separate package you can add later, and anything else is a fixed custom quote.",
+      "Low-cost website design works when the scope is small, not when corners are cut. On a small budget, pick the smallest package that does the job. ReddyStack publishes its prices, so the choice is short: a one-page landing page at {price:landing-page-basic}, or a business website of up to five pages at {price:website}, both one time. Monthly SEO is a separate package you can add later, and anything else is a fixed custom quote.",
     heroHighlights: [
       "Affordable business websites with clear launch scope",
       "SEO-ready structure, responsive build, and contact tracking",

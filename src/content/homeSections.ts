@@ -22,10 +22,11 @@ export const groups: { tag: string; name: string; icon: string; items: { name: s
 export const promises = [
   { title: 'Price agreed before we start', line: 'Written fixed quote. Ad spend is always separate.' },
   { title: 'You own everything', line: 'Domain, website, and ad accounts stay in your name.' },
-  { title: 'Landing page live in 7 days', line: '7 days from advance; full sites in 2 to 3 weeks.' },
+  // Timelines come from each service's delivery_time; an item whose title has no timeline is hidden.
+  { title: 'Landing page live in {delivery:landing-page-basic}', line: 'Counted from the advance. Full business websites in {delivery:website}.' },
 ];
 
 export const marqueeRows = [
-  ['Landing Pages', 'Business Websites', 'Local SEO', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Zero Retainer Lock-in'],
+  ['Landing Pages', 'Business Websites', 'Local SEO', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Written Scope & Pricing'],
   ['Dental Clinics', 'Contractors', 'D2C Brands', 'Consultants', 'Restaurants', 'Gyms & Fitness', 'Manufacturers', 'Solo Founders'],
 ] as const;

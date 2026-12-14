@@ -18,6 +18,11 @@ assert.ok(!home.includes('Real feedback from people'), 'Unverified testimonial c
 assert.match(home, /aria-label="Open menu"/, 'Menu triggers must have an accessible name');
 assert.match(home, /href="#main"/, 'Keyboard users need a skip link');
 assert.match(home, /<main id="main"/, 'The skip destination must exist');
+// A monthly service's delivery text (SEO: "First movement in 4-8 weeks") is an expected timeline, never a promised delivery date.
+const calculator = await get('/calculator');
+const timeline = calculator.replace(/<!-- -->|<[^>]+>/g, '');
+assert.ok(!/Ready in: First movement/.test(timeline), 'A monthly SEO timeline is not shown as a delivery date');
+if (timeline.includes('First movement')) assert.match(timeline, /Typical timeline: First movement in [^.]*\. An estimate, not a promise of results\./, 'The SEO timeline is labelled as an estimate');
 assert.ok(!home.includes('id="loading"'), 'Server-rendered content must not be covered until JavaScript loads');
 assert.ok(!/tp-theme|theme-toggle/.test(home), 'The light/dark toggle was removed; the site has one theme');
 assert.match(home, /Our own projects/, 'Homepage work must keep our own projects in their own group');

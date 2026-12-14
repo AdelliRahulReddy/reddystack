@@ -1,0 +1,65 @@
+[
+  {
+    "journey": "Direct to /contact",
+    "clicked": "",
+    "url": "/contact",
+    "landing": "{\"landing_page\":\"/contact\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under ₹25k"
+  },
+  {
+    "journey": "Direct to /contact?source=/",
+    "clicked": "",
+    "url": "/contact?source=/",
+    "landing": "{\"landing_page\":\"/contact\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under ₹25k"
+  },
+  {
+    "journey": "/us hub CTA -> contact",
+    "clicked": "/contact?source=/us",
+    "url": "/contact?source=/us",
+    "landing": "{\"landing_page\":\"/us\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under $1,000"
+  },
+  {
+    "journey": "/ -> /us -> /service/meta-ads -> its CTA",
+    "clicked": "/contact?service=meta-ads&source=%2Fservice%2Fmeta-ads",
+    "url": "/contact?service=meta-ads&source=%2Fservice%2Fmeta-ads",
+    "landing": "{\"landing_page\":\"/\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under ₹25k"
+  },
+  {
+    "journey": "/us first -> /service/meta-ads -> its CTA",
+    "clicked": "/contact?service=meta-ads&source=%2Fservice%2Fmeta-ads",
+    "url": "/contact?service=meta-ads&source=%2Fservice%2Fmeta-ads",
+    "landing": "{\"landing_page\":\"/us\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under $1,000"
+  },
+  {
+    "journey": "/us first -> /uk -> hub CTA",
+    "clicked": "/contact?source=/uk",
+    "url": "/contact?source=/uk",
+    "landing": "{\"landing_page\":\"/us\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under £800"
+  },
+  {
+    "journey": "/uk first -> /in -> /website-development CTA",
+    "clicked": "/contact?service=website&source=%2Fwebsite-development",
+    "url": "/contact?service=website&source=%2Fwebsite-development",
+    "landing": "{\"landing_page\":\"/uk\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under £800"
+  },
+  {
+    "journey": "/uk first -> header Free plan",
+    "clicked": "/contact",
+    "url": "/contact",
+    "landing": "{\"landing_page\":\"/uk\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "Under £800"
+  },
+  {
+    "journey": "/ae first -> /calculator page",
+    "clicked": "",
+    "url": "/calculator",
+    "landing": "{\"landing_page\":\"/ae\",\"channel\":\"direct\",\"utm_source\":\"\",\"utm_medium\":\"\",\"utm_campaign\":\"\"}",
+    "budgetFirst": "(no budget field)"
+  }
+]

@@ -28,3 +28,49 @@ test("India uses the prices it is given and markets without an answer get none",
   assert.match(hubFocus("in", inr)!.heading, /₹3/);
   assert.equal(hubFocus("xx", inr), undefined);
 });
+
+test("each hub keeps its main package and offers a distinct second one only where buyers need it", () => {
+  const main = { in: "seo", ae: "seo", us: "meta-ads", uk: "website", ca: "seo", sg: "seo" };
+  const inr = { landing: "₹1", website: "₹2", seo: "₹3", ads: "₹4" };
+  for (const [code, service] of Object.entries(main)) {
+    const focus = hubFocus(code, hubPrices[code] ?? inr)!;
+    assert.equal(focus.service, service, code);
+    if (focus.alt) assert.notEqual(focus.alt.service, focus.service, code);
+  }
+  assert.equal(hubFocus("ae", hubPrices.ae)!.alt?.service, "website");
+  assert.match(hubFocus("ae", hubPrices.ae)!.alt!.cta, new RegExp(hubPrices.ae.website));
+  assert.match(hubFocus("ae", hubPrices.ae)!.cta, /SEO/);
+  assert.equal(hubFocus("uk", hubPrices.uk)!.alt?.service, "landing-page-basic");
+  assert.ok(hubFocus("uk", hubPrices.uk)!.alt!.cta.includes(hubPrices.uk.landing));
+  for (const code of ["in", "us", "ca", "sg"]) assert.equal(hubFocus(code, hubPrices[code] ?? inr)!.alt, undefined, code);
+});
+
+test("hubs never call SEO the only monthly charge while Meta ads management is also sold monthly", () => {
+  const inr = { landing: "₹1", website: "₹2", seo: "₹3", ads: "₹4" };
+  for (const [code, prices] of [...Object.entries(hubPrices), ["in", inr] as const]) {
+    const text = JSON.stringify(hubFocus(code, prices));
+    assert.doesNotMatch(text, /nothing monthly|only monthly|bill nothing/i, code);
+  }
+  for (const [code, prices, title] of [["uk", hubPrices.uk, "Renewals and extras"], ["in", inr, "One-time or recurring"]] as const) {
+    const point = hubFocus(code, prices)!.points.find((x) => x.title === title)!;
+    assert.ok(point.body.includes(prices.seo), `${code} names SEO`);
+    assert.ok(point.body.includes(prices.ads) && /Meta ads management/.test(point.body), `${code} names both monthly plans`);
+    assert.match(point.body, /optional/, `${code} says monthly plans are optional`);
+  }
+  const uk = hubFocus("uk", hubPrices.uk)!.points.find((x) => x.title === "Renewals and extras")!.body;
+  assert.match(uk, /one-time/);
+  assert.match(uk, /Domain and hosting renew/);
+  assert.match(uk, /ad spend paid to Meta/);
+  assert.match(uk, /quoted first/);
+});
+
+test("the Canada report separates enquiries from taps without promising perfect counts", () => {
+  const ca = hubFocus("ca", hubPrices.ca)!;
+  const text = JSON.stringify(ca);
+  assert.doesNotMatch(text, /\bnever overstate|\bguarantee|\bexact(ly)? count/i);
+  assert.match(text, /does not confirm/);
+  assert.match(text, /taps/);
+  assert.equal(ca.service, "seo");
+  assert.equal(ca.cta, "Request my Canadian SEO plan");
+  assert.match(ca.heading, new RegExp(hubPrices.ca.seo.replace("$", "\\$")));
+});

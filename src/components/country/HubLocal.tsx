@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { buttonOutline } from '@/components/blocks/ButtonLink';
 import { hubCopy } from '@/content/countryHubs';
 import type { HubFocus } from '@/content/hubFocus';
 import { getMarketPlan } from '@/data/MarketConfig';
@@ -29,6 +30,7 @@ export default function HubLocal({ code, focus, source }: { code: string; focus?
                 <Link href={contact!} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-action px-5 text-sm font-semibold text-action-ink transition-colors hover:bg-action-hover">
                   {focus.cta} <span aria-hidden="true">↗</span>
                 </Link>
+                {focus.alt && <Link href={`/contact?source=${source}&service=${focus.alt.service}`} className={buttonOutline}>{focus.alt.cta}</Link>}
                 <Link href={focus.link.href} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-text">{focus.link.label}</Link>
               </div>
             </div>
