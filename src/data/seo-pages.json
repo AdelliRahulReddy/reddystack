@@ -203,11 +203,19 @@
           {
             "title": "Compare all four India packages",
             "path": "/in"
+          },
+          {
+            "title": "Add the management fee in the calculator",
+            "path": "/calculator?pick=meta-ads"
+          },
+          {
+            "title": "All ReddyStack prices in rupees",
+            "path": "/pricing"
           }
         ]
       }
     ],
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-15",
     "cta": {
       "title": "Planning a Meta ads budget?",
       "body": "Tell us your offer and the monthly ad budget you have in mind. Rahul replies with what the management fee covers and what to expect.",
@@ -285,11 +293,19 @@
           {
             "title": "Meta Ads services",
             "path": "/service/meta-ads"
+          },
+          {
+            "title": "Add the management fee in the calculator",
+            "path": "/calculator?pick=meta-ads"
+          },
+          {
+            "title": "All ReddyStack prices in rupees",
+            "path": "/pricing"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/meta-ads/facebook-ads-low-quality-leads",
@@ -828,11 +844,21 @@
           {
             "title": "Meta Ads services",
             "path": "/service/meta-ads"
+          },
+          {
+            "title": "When leads arrive but are the wrong ones",
+            "path": "/blog/meta-ads/facebook-ads-low-quality-leads"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15",
+    "cta": {
+      "title": "Clicks but no enquiries?",
+      "body": "Send the ad, the page it opens and what you have already checked. Rahul replies with the first step to check, and whether Meta ads management would help.",
+      "label": "Ask about Meta ads management",
+      "service": "meta-ads"
+    }
   },
   {
     "path": "/blog/google-ads/google-ads-audit-checklist",
@@ -3310,7 +3336,8 @@
         "title": "Prepare the handover before the build",
         "body": [
           "Identify who owns the domain, hosting, email and third-party accounts. Give the developer appropriate access rather than transferring ownership casually. Decide who will edit content after launch and what instructions they need.",
-          "Keep launch-critical work separate from later ideas, with a reason for each priority. Agree one review owner, revision rounds and the date by which content must be supplied. A useful brief leaves fewer decisions hidden inside the quote and gives both sides a concrete way to check the finished website."
+          "Keep launch-critical work separate from later ideas, with a reason for each priority. Agree one review owner, revision rounds and the date by which content must be supplied. A useful brief leaves fewer decisions hidden inside the quote and gives both sides a concrete way to check the finished website.",
+          "When the brief is ready, send it with your enquiry. Rahul replies with a written quote that lists the pages, who supplies what and when the build is usually ready."
         ]
       },
       {
@@ -3328,11 +3355,21 @@
           {
             "title": "Website development",
             "path": "/website-development"
+          },
+          {
+            "title": "What a website costs in India, first year included",
+            "path": "/how-much-does-a-website-cost-in-india"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15",
+    "cta": {
+      "title": "Send your brief for a written quote",
+      "body": "Paste the brief into your enquiry, or send the parts you have. Rahul replies with the pages, the price and what he needs from you.",
+      "label": "Send my brief",
+      "service": "website"
+    }
   },
   {
     "path": "/blog/website-development/business-website-launch-checklist",
@@ -3424,7 +3461,8 @@
       {
         "title": "List the build and running costs",
         "body": [
-          "Separate one-time implementation from recurring platform and operating costs. Ask which items are supplied by the business and which are part of the developer’s scope."
+          "Separate one-time implementation from recurring platform and operating costs. Ask which items are supplied by the business and which are part of the developer’s scope.",
+          "ReddyStack does not sell an online store as a fixed package. A store is a custom quote, priced after you list the number of products, payment methods and delivery options. Online payments are a custom quote too, so they are not part of the five-page business website."
         ],
         "bullets": [
           "Store setup: design, templates, navigation and essential content.",
@@ -3482,11 +3520,21 @@
           {
             "title": "Website development",
             "path": "/website-development"
+          },
+          {
+            "title": "What a five-page website costs before you add a store",
+            "path": "/how-much-does-a-website-cost-in-india"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15",
+    "cta": {
+      "title": "Planning an online store?",
+      "body": "Send the number of products, the payment methods and the delivery options you need. Rahul replies with a written custom quote, or says plainly if a smaller site would do.",
+      "label": "Ask for an online store quote",
+      "service": ""
+    }
   },
   {
     "path": "/blog/website-development/landing-page-cost-india",
@@ -3501,7 +3549,7 @@
       {
         "title": "What {price:landing-page-basic} covers",
         "body": [
-          "The price is for one fast page with one job: turn visitors into enquiries. It is paid once and the build is usually ready in 5 to 7 days after the advance is paid and we have your business details.",
+          "The price is for one fast page with one job: turn visitors into enquiries. It is paid once and the build is usually ready in {delivery:landing-page-basic} after the advance is paid and we have your business details.",
           "Illustrative example, not a client project: a kitchen design studio running one ad. The page shows the offer, photos of finished kitchens and a form to request a consultation, with call and WhatsApp buttons at the top."
         ],
         "bullets": [
@@ -3528,6 +3576,10 @@
           {
             "title": "Compare one-page and five-page website prices in India",
             "path": "/how-much-does-a-website-cost-in-india"
+          },
+          {
+            "title": "Add the landing page in the calculator",
+            "path": "/calculator?pick=landing-page-basic"
           }
         ]
       },
@@ -3608,11 +3660,15 @@
           {
             "title": "All ReddyStack prices in rupees",
             "path": "/pricing"
+          },
+          {
+            "title": "Compare all four India packages",
+            "path": "/in"
           }
         ]
       }
     ],
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-15",
     "cta": {
       "title": "Tell us the one action your page must get",
       "body": "Share your offer, the action you want visitors to take and any copy or photos you already have. Rahul replies with what the first version covers and the exact price.",
@@ -3701,11 +3757,15 @@
           {
             "title": "Website development",
             "path": "/website-development"
+          },
+          {
+            "title": "Rebuilding a site you already have: redesign services",
+            "path": "/website-redesign-services"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/website-development/landing-page-conversion-tracking",
@@ -4039,11 +4099,15 @@
           {
             "title": "SEO and Local SEO services",
             "path": "/service/seo-local-seo"
+          },
+          {
+            "title": "No shop front? SEO for a service-area business",
+            "path": "/blog/seo-local-seo/service-area-business-seo"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/seo-local-seo/local-seo-audit-checklist",
@@ -4229,11 +4293,15 @@
           {
             "title": "All ReddyStack prices in rupees",
             "path": "/pricing"
+          },
+          {
+            "title": "Compare all four India packages",
+            "path": "/in"
           }
         ]
       }
     ],
-    "updatedAt": "2026-12-14",
+    "updatedAt": "2026-12-15",
     "cta": {
       "title": "Get the first month of local SEO planned",
       "body": "Tell us your business, your city and the searches you want to show up for. Rahul replies with what the first month will cover.",
@@ -4397,11 +4465,15 @@
           {
             "title": "SEO and Local SEO services",
             "path": "/service/seo-local-seo"
+          },
+          {
+            "title": "Work shown on this site, and how it is labelled",
+            "path": "/works"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/seo-local-seo/service-area-business-seo",
@@ -4483,11 +4555,15 @@
           {
             "title": "SEO and Local SEO services",
             "path": "/service/seo-local-seo"
+          },
+          {
+            "title": "SEO and website design for contractors and trades",
+            "path": "/industries/contractors"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/seo-local-seo/local-business-schema",
@@ -4655,11 +4731,19 @@
           {
             "title": "SEO and Local SEO services",
             "path": "/service/seo-local-seo"
+          },
+          {
+            "title": "Check indexing first: Search Console setup",
+            "path": "/blog/seo-local-seo/google-search-console-setup"
+          },
+          {
+            "title": "Monthly SEO packages and what they include",
+            "path": "/seo-services"
           }
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   },
   {
     "path": "/blog/seo-local-seo/google-search-console-setup",
@@ -5016,7 +5100,7 @@
     "parent": "/blog",
     "kind": "hub",
     "title": "UGC-style video guides",
-    "description": "Practical ai ugc-style video guides from ReddyStack: checklists, planning examples and templates to help make better decisions.",
+    "description": "Practical UGC-style video guides from ReddyStack: checklists, planning examples and templates to help make better decisions.",
     "subtitle": "ReddyStack Insights",
     "intro": "UGC-style videos use generated presenters or voices in a creator-style format. They can explain an offer, but they do not establish a real person's experience with a product. These guides cover where the format fits, how to brief it and what to check before publishing.",
     "sections": [
@@ -5280,34 +5364,49 @@
     "parent": "/about",
     "kind": "profile",
     "title": "Rahul Reddy Adelli",
-    "description": "Meet Rahul Reddy Adelli, founder of ReddyStack Studio in Hyderabad. Learn how he works with businesses on websites, local SEO and Meta ads.",
+    "description": "Rahul Reddy Adelli, founder of ReddyStack in Hyderabad, builds the websites and runs the SEO and Meta ads himself. See who does the work and how to get a quote.",
     "subtitle": "Built by Rahul Reddy",
-    "intro": "I am Rahul Reddy Adelli, the founder of ReddyStack in Hyderabad, India. I started ReddyStack in April 2026 and lead every engagement directly. ReddyStack connects web, search, paid acquisition, creative, tracking, and automation around one defined growth problem, with transparent delivery and clear evidence before scale.",
+    "intro": "I am Rahul Reddy Adelli, the founder of ReddyStack in Hyderabad, India. I started ReddyStack in April 2026. I do the work myself: I build the landing pages and business websites, run the local SEO and the Meta ads, and answer every enquiry. ReddyStack is one person's studio, not an agency team.",
     "sections": [
       {
-        "title": "How ReddyStack works",
+        "title": "Who does the work",
         "body": [
-          "ReddyStack is organised around four stages: Diagnose, Build, Prove, and Scale. The work can connect website and landing-page foundations, search visibility, paid acquisition, creative testing, tracking, and automation. The problem determines the stack; clients are not pushed into six unrelated service packages."
+          "Me. The four services on the price list are a landing page, a business website of up to 5 pages, monthly SEO and monthly Meta ads management. Anything else, such as automations or a content dashboard, is a custom quote that I scope in writing before work starts.",
+          "I work remotely from Hyderabad with businesses in India, the UAE, the US, the UK, Canada and Singapore. ReddyStack has no customer-facing office, in Hyderabad or abroad."
         ],
         "links": [
           {
-            "title": "Explore the capabilities",
+            "title": "See the four services",
             "path": "/service"
+          },
+          {
+            "title": "Public prices",
+            "path": "/pricing"
           }
         ]
       },
       {
-        "title": "How I approach a project",
+        "title": "How delivery works",
         "body": [
-          "I start with the business problem and the material already available. A business receiving unsuitable enquiries may need clearer service information before a larger advertising budget. A founder testing a product may need one working user journey before a long feature list. The brief should identify that first useful outcome.",
-          "Before work starts, the proposal should name the deliverables, review points, client inputs and exclusions. Missing copy, account access or product information can affect the plan, so those dependencies belong in the discussion. Platform charges and ongoing support should be visible as separate decisions."
+          "You send a short brief. I reply with a written quote that names what you get, what it costs, what is not included and when you review it. An advance books the work and the rest is paid on delivery. Sending an enquiry never starts paid work.",
+          "Updates are written, so you can catch up in a few minutes and no daily calls are needed. Your domain, website code, Search Console and ad accounts stay in your name, and you keep access to everything I set up."
+        ],
+        "links": [
+          {
+            "title": "The process, step by step",
+            "path": "/process"
+          },
+          {
+            "title": "Common questions",
+            "path": "/faq"
+          }
         ]
       },
       {
-        "title": "How to read the portfolio",
+        "title": "What is client work and what is a demo",
         "body": [
-          "The portfolio shows personal builds and demos. The Works page shows client projects separately, including the live ReelsXpress booking platform and admin tools I built as a freelancer. The ReelsXpress landing-page concept in the portfolio is a separate demo.",
-          "You can assess the work by its structure, the user journey and the choices explained. The guides likewise use labelled examples to explain a calculation or workflow. An illustrative budget or conversion rate is not a promise about your campaign."
+          "The ReelsXpress booking platform and admin tools are client work: I built them as a freelancer in India. The Works page shows them, kept apart from my own projects.",
+          "Everything on the Portfolio page is personal or demo work, labelled that way on each page, including the ReelsXpress landing-page concept, which is a separate demo. No client result, testimonial or rating is published until it is real and the client agrees. An example budget or conversion rate in a guide is an illustration, not a promise about your campaign."
         ],
         "links": [
           {
@@ -5319,22 +5418,28 @@
             "path": "/portfolio"
           },
           {
-            "title": "Read the insights",
+            "title": "Read the guides",
             "path": "/blog"
           }
         ]
       },
       {
-        "title": "What to send with an enquiry",
+        "title": "How to get a written quote",
         "body": [
-          "Share your website or product link, what is currently difficult, the action you want customers to take and any deadline or budget boundary. A short description of the current process is usually more useful than a list of tools.",
-          "Keep passwords and private customer records out of the enquiry. If the project needs account access, the appropriate invitation and permissions can be agreed after the scope is clear. Your business should own the accounts and assets it depends on."
+          "Use the contact form, email rahul@reddystack.com or message me on WhatsApp. Share your website or Instagram link, what you want more of (calls, WhatsApp chats or form fills), what you have already tried and any budget or deadline. A short description of how enquiries reach you today is more useful than a list of tools.",
+          "Keep passwords and private customer records out of the enquiry. If the project needs account access, we agree the invitation and permissions after the scope is clear, and your business owns the accounts it depends on."
+        ],
+        "links": [
+          {
+            "title": "Ask for a quote",
+            "path": "/contact"
+          }
         ]
       },
       {
         "title": "Contact and business information",
         "body": [
-          "ReddyStack is an independent service, not presented as a separately registered company. Business and tax details are stated where applicable in the agreed project documentation. Contact Rahul through the published ReddyStack channels to discuss a project."
+          "ReddyStack is an independent service, not presented as a separately registered company. Business and tax details are stated where applicable in the agreed project documentation."
         ],
         "links": [
           {
@@ -5348,6 +5453,6 @@
         ]
       }
     ],
-    "updatedAt": "2026-09-22"
+    "updatedAt": "2026-12-15"
   }
 ]

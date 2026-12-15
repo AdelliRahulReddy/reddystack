@@ -18,7 +18,7 @@ import type { ServiceDetail } from "@/data/ServiceDetailData";
 import { getPortfolioProject } from "@/data/PortfolioProjectsData";
 import { getBlogPost } from "@/data/BlogPostsData";
 import { SERVICE_ALIASES } from "@/lib/customIntents";
-import { fillPriceText, pricedRows } from "@/lib/priceText";
+import { fillPriceText, pricedComparison, pricedRows } from "@/lib/priceText";
 import type { Service } from "@/types/database";
 
 type IntentFaqItem = {
@@ -75,6 +75,10 @@ type IntentLandingPage = {
   areaServed?: string;
   /** Optional "first year" cost rows (label, cost) under the why section; text may use {price:<slug>}. */
   costRows?: { label: string; text: string }[];
+  /** Two-column comparison table (cost guide); cells may use {price:<slug>} and {delivery:<slug>}, and a row with an empty cell is dropped. */
+  compare?: { title: string; intro: string; columns: [string, string]; rows: { label: string; a: string; b: string }[] };
+  /** Who does what: titled lists side by side (cost guide). */
+  roles?: { title: string; intro: string; columns: { title: string; items: string[] }[] };
   /** Last real content edit (YYYY-MM-DD); used by the sitemap. */
   updatedAt?: string;
   heroImage: StaticImageData;
@@ -105,7 +109,8 @@ export function getIntentLandingPage(slug: IntentLandingPageSlug) {
 export function fillPrices(page: IntentLandingPage, services: Service[] | null): IntentLandingPage {
   // Cost rows are filtered before filling, while their {price:…} tokens can still be checked.
   const costRows = page.costRows && pricedRows(page.costRows, services);
-  return fillPriceText({ ...page, costRows: costRows?.length ? costRows : undefined }, services);
+  const compare = pricedComparison(page.compare, services);
+  return fillPriceText({ ...page, compare, costRows: costRows?.length ? costRows : undefined }, services);
 }
 
 /** The live services a page shows as price cards, in price-list order. */

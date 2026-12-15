@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-15",
+  "attempt": "PSI v5 runPagespeed, anonymous, mobile, performance, https://www.reddystack.com/ (3 parallel + 1 sequential retry)",
+  "result": "HTTP 429 on all 4 calls: Quota exceeded for quota metric 'Queries' and limit 'Queries per day' (shared anonymous project 583797351490)",
+  "direct_fetch": "curl to https://www.reddystack.com/ from this machine timed out (20 s, no response), so no TTFB or header evidence either",
+  "metrics_extracted": null
+}

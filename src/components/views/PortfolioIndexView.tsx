@@ -13,7 +13,7 @@ export default function PortfolioIndexView() {
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Portfolio notes' }]}
         title="Personal builds and demos"
-        intro="What was built, the decisions behind it, and what has not been measured. These are personal and demo projects, not client case studies. For client work, see the Works page."
+        intro="Personal and demo projects built by Rahul Reddy Adelli: what was built, the decisions behind each one and what has not been measured. They are not client case studies. For client work, see the Works page."
         actions={
           <>
             <ButtonLink href="/works">See client work</ButtonLink>

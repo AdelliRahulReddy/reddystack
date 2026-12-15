@@ -2,12 +2,12 @@
 
 import { EnquiryTurnstile } from '@/components/contact/EnquiryTurnstile';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { primaryCta } from '@/content/plainOffer';
 import { intendedMarketFor, readAttribution } from '@/lib/attribution';
-import { trackLeadEvent } from '@/components/analytics/gaEvents';
+import { trackFormStart, trackLeadEvent } from '@/components/analytics/gaEvents';
 
 const labelClass = 'block mono-label text-label text-muted';
 const fieldClass =
@@ -48,6 +48,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
   const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState('');
   const [sent, setSent] = useState(false);
+  const started = useRef(false);
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -119,7 +120,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-1 grid grid-cols-1 gap-4">
+    <form onSubmit={onSubmit} onFocus={() => trackFormStart(started, 'home')} className="mt-1 grid grid-cols-1 gap-4">
       <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-name" className={labelClass}>Your name</label>

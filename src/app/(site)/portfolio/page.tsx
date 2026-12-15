@@ -8,7 +8,7 @@ export const metadata = buildPageMetadata("portfolio");
 const index = () => {
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Portfolio', path: '/portfolio' },
+    { name: 'Portfolio notes', path: '/portfolio' },
   ]);
 
   return (

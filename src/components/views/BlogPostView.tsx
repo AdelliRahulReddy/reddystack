@@ -33,7 +33,7 @@ export default function BlogPostView({ post, previous, next, related }: Props) {
             bodyAfter: post.sectionParagraphsAfterImage,
             quote: post.quote,
           },
-          { body: post.closingParagraphs },
+          { body: post.closingParagraphs, ...(post.nextSteps?.length ? { links: post.nextSteps } : {}) },
         ],
         tags: post.tags,
         relatedService: relatedPageByCategory[post.categoryKey],

@@ -13,7 +13,7 @@ export const websitePlanning: IntentLandingPage[] = [
     shortTitle: "website cost in India",
     headline: "How much does a website cost in India?",
     intro:
-      "At ReddyStack, a single landing page costs {price:landing-page-basic}. A business website with up to five pages costs {price:website}. Both are one-time build fees. You pay your provider separately for the domain and hosting. That is the website building cost in India for most small businesses; website development costs rise only when you need more pages, booking or payments.",
+      "At ReddyStack, a single landing page costs {price:landing-page-basic}. A business website with up to five pages costs {price:website}. Both are one-time build fees. When comparing website building cost in India, check whether the quote includes the domain and hosting. Here you pay your provider separately. Extra pages, booking systems and online payments can increase website development costs, so we quote them separately.",
     heroHighlights: ["One-time build fees", "Up to five pages", "Separate renewals"],
     fitTitle: "One page or five?",
     fitIntro: "Take a local interior design studio as an example.",
@@ -43,10 +43,33 @@ export const websitePlanning: IntentLandingPage[] = [
       { label: "Landing page, first year", text: "{price:landing-page-basic} once, plus your domain and hosting" },
       { label: "Five-page website, first year", text: "{price:website} once, plus your domain and hosting" },
       { label: "Monthly SEO, optional", text: "{price:seo} a month, only if you choose it" },
+      { label: "Meta ads management, optional", text: "{price:meta-ads} a month, plus ad spend paid to Meta" },
       { label: "From the second year", text: "Domain and hosting renewals, paid to your provider" },
     ],
-    pricingTitle: "Compare website design packages",
-    pricingText: "Both packages include basic SEO and ways to reach you by phone, WhatsApp and enquiry form.",
+    pricingTitle: "Website price in India: compare the two packages",
+    pricingText: "Both packages include basic SEO and ways to reach you by phone, WhatsApp and enquiry form. A landing page is usually ready in {delivery:landing-page-basic}. A business website is usually ready in {delivery:website}. The date is confirmed in your written quote and counts from the advance.",
+    compare: {
+      title: "Landing page vs five-page website: cost and delivery",
+      intro: "Both are one-time build fees in rupees. Your domain, hosting and any paid tools are extra. Anything not listed here is a custom quote.",
+      columns: ["Landing page", "Business website"],
+      rows: [
+        { label: "Build fee, one time", a: "{price:landing-page-basic}", b: "{price:website}" },
+        { label: "Pages", a: "One page, one action", b: "Up to five pages" },
+        { label: "Best for", a: "One ad, one offer or one service", b: "Two or more services that each need a page to share" },
+        { label: "Usually ready in", a: "{delivery:landing-page-basic}", b: "{delivery:website}" },
+        { label: "How customers reach you", a: "Form, WhatsApp and call buttons", b: "Form, WhatsApp and call buttons" },
+        { label: "Extra pages or features", a: "Ask for a revised quote", b: "Custom quote" },
+      ],
+    },
+    roles: {
+      title: "What Rahul handles, and what you provide",
+      intro: "A fixed price only works when both sides know the work. This is the split behind the written quote.",
+      columns: [
+        { title: "Rahul handles", items: ["The page list and the quote, in writing before work starts", "Building the pages for phones first", "The enquiry form, WhatsApp and call buttons", "Basic SEO setup, sitemap and launch checks", "Handover, with the domain and hosting in your name"] },
+        { title: "You provide", items: ["Your logo, business details and contact numbers", "Service descriptions and the prices you want shown", "Photos of your own work", "Written approval of each page before launch", "Your domain and hosting, paid to your provider"] },
+        { title: "Quoted separately", items: ["More than five pages", "A content dashboard, booking, payments or customer logins", "An online store: products, payment methods and delivery", "Extra copywriting or sourcing photos", "Monthly SEO or Meta ads. Ad spend is paid to Meta"] },
+      ],
+    },
     finalCtaTitle: "Get your website price in writing",
     finalCtaText: "Share your services, the pages you have in mind and how customers should reach you. Rahul will suggest a package or explain what needs a custom quote.",
     faqItems: [
@@ -66,6 +89,16 @@ export const websitePlanning: IntentLandingPage[] = [
         some_features: ["Basic SEO"],
       },
       {
+        question: "How long does a website take?",
+        answer: "The date is confirmed in your written quote and counts from the advance and your business details. A landing page is usually ready in {delivery:landing-page-basic}. A business website is usually ready in {delivery:website}.",
+        some_features: ["Timeline"],
+      },
+      {
+        question: "What if I need more than five pages or extra features?",
+        answer: "Tell Rahul the pages and features in your enquiry. He replies with a revised written quote that names what can be reused and what is new. Extra pages, a content dashboard, booking and payments are custom quotes, so there is no list price for them.",
+        some_features: ["Custom quote"],
+      },
+      {
         question: "Does the price include an online store?",
         answer: "An online store needs a custom quote. Include the number of products, payment methods and delivery options in your enquiry so Rahul can price the work.",
         some_features: ["Custom quote"],
@@ -75,8 +108,10 @@ export const websitePlanning: IntentLandingPage[] = [
     relatedBlogSlug: "landing-pages-vs-seo-websites-what-should-you-launch-first",
     relatedProjectSlug: "kalyamram",
     links: [
+      { title: "Hiring a developer: what the build covers", path: "/website-development" },
       { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
       { title: "Choosing a package on a small budget", path: "/affordable-website-development" },
+      { title: "Landing page cost in India: what the price covers", path: "/blog/website-development/landing-page-cost-india" },
     ],
     priceSlugs: ["landing-page-basic", "website"],
     areaServed: "India",

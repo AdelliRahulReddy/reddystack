@@ -4,6 +4,9 @@ import { TickList } from "@/components/blocks/Scrap";
 import EnquiryStep from "@/components/blocks/EnquiryStep";
 import Faq from "@/components/blocks/Faq";
 import ServicesPricingView from "@/components/views/ServicesPricingView";
+import ProjectCard from "@/components/blocks/ProjectCard";
+import { CompareTable, RoleColumns } from "@/components/intent-pages/CostCompare";
+import { getPortfolioProject } from "@/data/PortfolioProjectsData";
 import { buildIntentLandingPageMetadata, buildIntentLandingPageSchema } from "@/data/IntentLandingPagesData";
 import { buildFAQPageSchema } from "@/data/siteConfig";
 import { loadPricedIntentPage } from "@/lib/pricedIntentPage";
@@ -17,6 +20,7 @@ export async function generateMetadata() {
 const WebsiteCostInIndiaPage = async () => {
   const { page, prices } = await loadPricedIntentPage(slug);
   const contact = `/contact?${new URLSearchParams({ source: page.path })}`;
+  const example = getPortfolioProject(page.relatedProjectSlug);
   const json = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
 
   return (
@@ -41,6 +45,7 @@ const WebsiteCostInIndiaPage = async () => {
           <ServicesPricingView services={prices} enquirySource={page.path} />
         </section>
       )}
+      {page.compare && <CompareTable compare={page.compare} />}
       <section className="section pt-0" aria-labelledby="page-choice">
         <div className="site-wrap grid items-start gap-8 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -72,7 +77,10 @@ const WebsiteCostInIndiaPage = async () => {
                 </div>
               ))}
             </dl>}
-            <TextLink className="mt-5 inline-block" href="/pricing">See all Studio prices</TextLink>
+            <div className="mt-5 flex flex-col items-start gap-3">
+              <TextLink href="/calculator?pick=website">Add pages and extras in the calculator</TextLink>
+              <TextLink href="/pricing">See all Studio prices</TextLink>
+            </div>
           </div>
           <div>
             <h2 className="heading-3">{page.processTitle}</h2>
@@ -87,6 +95,18 @@ const WebsiteCostInIndiaPage = async () => {
           </div>
         </div>
       </section>
+      {page.roles && <RoleColumns roles={page.roles} />}
+      {example && (
+        <section className="section pt-0" aria-labelledby="cost-example">
+          <div className="site-wrap grid items-center gap-8 min-[861px]:grid-cols-2">
+            <div>
+              <h2 id="cost-example" className="heading-3">A multi-page example from the portfolio</h2>
+              <p className="mt-4 text-muted">{example.title} is a personal portfolio website that introduces a person, shows selected work and leads to contact. It is labelled personal and demo work, not a client job, and no result is claimed for it.</p>
+            </div>
+            <ProjectCard project={{ ...example, image: example.listingImage }} />
+          </div>
+        </section>
+      )}
       <Faq title="Website pricing questions" items={page.faqItems} />
       <EnquiryStep title={page.finalCtaTitle} body={page.finalCtaText} href={contact} label="Get a written quote" />
     </>

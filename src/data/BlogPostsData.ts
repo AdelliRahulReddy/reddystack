@@ -46,6 +46,8 @@ export type BlogPost = {
   quote: string;
   closingParagraphs: string[];
   tags: string[];
+  /** Specific next steps for this article (package pages, calculator with a package preselected). */
+  nextSteps?: { title: string; path: string }[];
   sidebarVariant?: 'image' | 'video' | 'slider';
   sliderImages?: StaticImageData[];
   videoId?: string;

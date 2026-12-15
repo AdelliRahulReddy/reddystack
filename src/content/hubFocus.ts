@@ -18,6 +18,8 @@ export type HubFocus = {
   points: { title: string; body: string }[];
   example: { caption: string; rows: [string, string][]; note: string };
   link: { href: string; label: string };
+  /** More pages for this buyer's question. These are the global pages, so their prices are in rupees (HubLocal says so). */
+  related: { href: string; label: string }[];
 };
 
 /** "$249" + 750 → "$999": adds an example amount to a hub price, keeping its currency prefix. */
@@ -55,6 +57,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'Before any applicable taxes. The ad budget is your choice and goes straight to Meta. The ad account stays in your business name.',
         },
         link: { href: '/service/meta-ads', label: 'How Meta ads management works' },
+        related: [
+          { href: '/landing-page-development-for-lead-generation', label: 'Landing pages for lead generation' },
+          { href: '/website-development', label: 'Small business website development' },
+          { href: '/industries/contractors', label: 'Websites and SEO for contractors' },
+        ],
       };
     }
     case 'ca':
@@ -81,6 +88,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'We need manager access to your Business Profile and Search Console. Both stay in your name.',
         },
         link: { href: '/service/seo-local-seo', label: 'See how the monthly local SEO work is done' },
+        related: [
+          { href: '/seo-services', label: 'SEO services and what each month includes' },
+          { href: '/website-development', label: 'Business website development' },
+          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+        ],
       };
     case 'uk':
       return {
@@ -108,6 +120,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'Your domain and hosting are paid by you directly.',
         },
         link: { href: '/industries/contractors', label: 'Websites for trades and contractors' },
+        related: [
+          { href: '/website-development', label: 'Business website development' },
+          { href: '/service/seo-local-seo', label: 'Local SEO for small businesses' },
+          { href: '/seo-services', label: 'SEO services and what each month includes' },
+        ],
       };
     case 'sg':
       return {
@@ -132,6 +149,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'A second outlet or a booking integration is quoted separately before work starts.',
         },
         link: { href: '/service/seo-local-seo', label: 'What local SEO includes, step by step' },
+        related: [
+          { href: '/website-development', label: 'Business website development' },
+          { href: '/seo-services', label: 'SEO services and what each month includes' },
+          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+        ],
       };
     case 'ae':
       return {
@@ -157,6 +179,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'Meta ads management is a separate AED plan; ad spend is paid by you directly to Meta.',
         },
         link: { href: '/service/seo-local-seo', label: 'Business Profile and local SEO in detail' },
+        related: [
+          { href: '/website-development', label: 'Business website development' },
+          { href: '/seo-services', label: 'SEO services and what each month includes' },
+          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+        ],
       };
     case 'in':
       return {
@@ -181,6 +208,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           note: 'Basic SEO is part of both one-time builds. Domain, hosting and ad spend are paid by you directly.',
         },
         link: { href: '/blog/seo-local-seo/local-seo-cost-india', label: 'Compare local SEO costs in India' },
+        related: [
+          { href: '/how-much-does-a-website-cost-in-india', label: 'What a website costs in India' },
+          { href: '/website-development', label: 'Business website development' },
+          { href: '/service/seo-local-seo', label: 'Local SEO and Google Business Profile' },
+        ],
       };
     default:
       return undefined;

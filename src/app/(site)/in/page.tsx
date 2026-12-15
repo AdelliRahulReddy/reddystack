@@ -19,8 +19,10 @@ import { fillPriceText } from '@/lib/priceText';
 
 // The landing page price in the description comes from the live price list.
 export async function generateMetadata(): Promise<Metadata> {
+  const metadata = fillPriceText(buildPageMetadata("india"), await listActiveServices(await getDb()));
   return {
-    ...fillPriceText(buildPageMetadata("india"), await listActiveServices(await getDb())),
+    ...metadata,
+    openGraph: { ...metadata.openGraph, locale: "en_IN" },
     alternates: {
       canonical: buildCanonicalUrl("/in"),
       languages: hubLanguageAlternates,
@@ -54,11 +56,11 @@ const IndiaHome = async () => {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(fillPriceText(buildWebPageSchema('india'), services)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(fillPriceText(buildWebPageSchema('india'), services)).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqSchema).replace(/</g, '\\u003c') }}
       />
       <script
         type="application/ld+json"

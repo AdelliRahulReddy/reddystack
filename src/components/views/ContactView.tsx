@@ -20,7 +20,7 @@ const include = [
 const next = [
   { t: 'Rahul reads it', d: 'The person who replies is the person who does the work.' },
   { t: 'A reply by email, WhatsApp or phone', d: 'To understand your business and how your customers like to get in touch.' },
-  { t: 'A clear plan and price', d: 'The main offer, one service from the price list, or an honest "not yet".' },
+  { t: 'A written quote', d: 'The service from the price list that fits, or an honest "not yet". It states what is included, what is not and when you review it, before you pay anything.' },
 ];
 
 type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialServices: string[]; estimate: boolean; sourcePage: string; initialMessage?: string };
@@ -35,7 +35,7 @@ export default function ContactView({ choices, settings, initialServices, estima
       <PageHero
         title="Tell us what you want more of"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
-        intro={<>Fill the short form, or message Rahul on WhatsApp. An enquiry does not start paid work.</>}
+        intro={<>Fill the short form, email or message Rahul Reddy on WhatsApp for a written quote. An enquiry is free and does not start paid work.</>}
       />
       <section className="section pt-0">
         <div className="site-wrap grid grid-cols-1 gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">

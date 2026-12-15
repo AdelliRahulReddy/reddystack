@@ -52,7 +52,7 @@ export default function SiteFooter() {
               <Wordmark className="text-2xl" />
             </Link>
             <p className="mt-3 max-w-[30ch] text-sm leading-relaxed text-muted">
-              Websites, SEO, and Meta ads that bring real enquiries. Based in Hyderabad, India.
+              Websites, SEO, and Meta ads that bring real enquiries, built and run by Rahul Reddy Adelli. Based in Hyderabad, India.
             </p>
             <div className="mt-5">
               <ButtonLink href={hubHref(pathname, "/contact")}>Get my free plan</ButtonLink>

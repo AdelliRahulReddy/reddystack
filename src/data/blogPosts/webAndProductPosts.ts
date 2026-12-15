@@ -53,6 +53,10 @@ export const webAndProductPosts: BlogPost[] = [
       "For a startup still testing its message, one focused landing page is often the cheaper first step; a business website of up to five pages suits a startup that already sells several services. Both are fixed packages with public prices on the pricing page, and monthly SEO is a separate package added only when you want ongoing search work."
     ],
     tags: ['SEO Strategy', 'Website Build', 'Lead Generation'],
+    nextSteps: [
+      { title: 'A first website for a startup, with public prices', path: '/affordable-website-development-for-startups' },
+      { title: 'What the business website build covers', path: '/website-development' },
+    ],
     sidebarVariant: 'image',
   },
   {
@@ -102,6 +106,11 @@ export const webAndProductPosts: BlogPost[] = [
       "ReddyStack sells both as fixed packages with public prices: a one-page landing page, and a business website of up to five pages. Neither includes monthly SEO, which is a separate package for ongoing work after launch. Redesigns are quoted after reviewing the current site."
     ],
     tags: ['Landing Pages', 'SEO Websites', 'Launch Strategy'],
+    nextSteps: [
+      { title: 'The landing page package: one page, one action', path: '/landing-page-development-for-lead-generation' },
+      { title: 'The business website package: up to five pages', path: '/website-development' },
+      { title: 'See both prices side by side in the calculator', path: '/calculator?pick=landing-page-basic' },
+    ],
     sidebarVariant: 'video',
     videoId: 'qmGYnJgCW1o',
   },

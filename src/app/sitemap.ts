@@ -23,8 +23,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { path: "/community?view=stack", changeFrequency: "monthly", priority: 0.65 },
       { path: "/about", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.8 },
       { path: "/service", changeFrequency: "monthly", priority: 0.85 },
-      { path: "/works", changeFrequency: "monthly", priority: 0.85 },
-      { path: "/portfolio", changeFrequency: "monthly", priority: 0.85 },
+      { path: "/works", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.85 },
+      { path: "/portfolio", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.85 },
       { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
       { path: "/contact", lastModified: "2026-12-15", changeFrequency: "monthly", priority: 0.75 },
       { path: "/industries", lastModified: "2026-12-05", changeFrequency: "monthly", priority: 0.7 },
@@ -62,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const portfolioRoutes = portfolioProjects.map((project) => ({
       url: `${siteConfig.siteUrl}${project.path}`,
+      lastModified: "2026-12-15", // each project page gained its "what this page shows" panel and related-service link
       changeFrequency: "monthly" as const,
       priority: 0.75,
     }));

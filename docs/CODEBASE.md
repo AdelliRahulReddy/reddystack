@@ -75,7 +75,7 @@ Every service has an animated SVG illustration (`ServiceIllustrations.tsx`); the
 
 ### Sales measurement
 
-- In the Reddystack GA4 property, mark `contact_form_submit` as a key event and register `source_page` and `selected_services` as event-scoped custom dimensions. Do not register the unique `lead_id` as a high-cardinality reporting dimension.
+- GA4 uses generate_lead for confirmed contact forms and quote_form_submit for calculator requests. Leave contact_form_submit and contact clicks out of key events to avoid double counting. See [Phase 4 analytics](STUDIO-PHASE-4-ANALYTICS.md).
 - Keep a private lead sheet outside this public repository with columns: enquiry reference, date, service, source page, qualified, quote amount/currency, status (new/quoted/won/lost), won revenue/currency. Update it from real enquiries and outcomes; do not label clicks or accepted forms as revenue.
 - Review Google organic impressions/clicks in Search Console separately from GA4 organic sessions and enquiries. Compare landing pages by qualified leads and won revenue, not impressions alone.
 - Before relying on production delivery, confirm `CONTACT_TO_EMAIL` is `rahul@reddystack.com` (or absent, using the site default), keep the sender on the verified domain, and inspect Cloudflare Email Sending events. Local tests do not prove mailbox delivery.

@@ -27,11 +27,29 @@
   2bcc9f22, verified live. A labelled live contact test still needs approval.
 - [x] Production D1 `services.delivery_time` confirmed by Codex (15 Dec).
 - [ ] Owner: confirm which founder sameAs profiles are real (X, Telegram,
-  LinkedIn, GitHub); only Instagram is confirmed in the research.
+  LinkedIn, GitHub); only Instagram is confirmed in the research. Re-adding
+  one means editing the "schema claims something unverified" regex in
+  scripts/check-seo-routes.mjs.
 - [ ] Owner: approve or reject the external listing corrections and the
   launch marketing drafts (docs/STUDIO-CONTENT-AND-AUTHORITY-PLAN.md,
   docs/STUDIO-LAUNCH-MARKETING-PLAN.md).
 - [ ] Day 7, 28, 60 and 90 reviews per docs/STUDIO-LAUNCH-MEASUREMENT.md.
+
+## Studio Phase 4 (organic growth, 15 Dec 2026)
+
+- [x] Reviewed the six markets, pricing comparison, lead tracking and search changes.
+- [x] Refreshed Search Console and GA4 on 15 Dec. See docs/STUDIO-PHASE-4-GROWTH-BASELINE.md.
+  WhatsApp taps are ordinary events and the three requested dimensions exist.
+- [ ] Production deployment requires separate approval. After release check live prices,
+  lead tracking and all changed routes. Follow up on /seo-services (unknown) and
+  /website-redesign-services (discovered). Both passed the public technical checks.
+- [ ] Refresh Semrush when NoxTools access is restored. No alternate provider.
+- [ ] Optional GA4 change pending approval for the cta_target dimension.
+- [ ] Owner: approve or reject the two drafts in docs/content-drafts/phase-4/.
+- [ ] Live PSI median of 3 with phase breakdown before any LCP change
+  (docs/research/phase-4/performance/README.md).
+- [ ] 28 days after deployment, re-read Search Console for the pages whose
+  metadata changed (section 11 of the Phase 4 packet).
 
 ## Studio
 

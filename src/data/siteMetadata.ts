@@ -6,7 +6,7 @@ export const siteSeo = {
   siteNameAlternates: ["Reddystack", "reddystack.com"],
   defaultTitle: "ReddyStack Studio | Websites, SEO and Meta Ads",
   defaultDescription:
-    "Rahul Reddy runs ReddyStack Studio in Hyderabad. We build landing pages and business websites, improve local SEO and manage Meta ads to bring you enquiries.",
+    "Rahul Reddy Adelli runs ReddyStack Studio from Hyderabad. He builds landing pages and business websites, improves local SEO and manages Meta ads.",
   creatorHandle: "@reddystack",
   logoPath: "/assets/img/logo/reddystack-symbol.png",
   ogImagePath: "/assets/img/social/reddystack-studio.png",
@@ -48,6 +48,10 @@ export const siteConfig = {
   "Tracking and analytics",
   "WhatsApp auto-replies and automation"
 ],
+  // Profiles emitted as schema `sameAs`. Only a profile confirmed to exist and belong to ReddyStack
+  // (instagram: found and linked from the site, 2026-12-14 research). Add x, telegram, linkedin and
+  // github here only after the founder confirms each one (docs/STUDIO-PHASE-4-INDEXING.md).
+  verifiedProfiles: { organization: ["https://www.instagram.com/reddy.stack/"], founder: [] as string[] },
   socialLinks: {
     email: "mailto:rahul@reddystack.com",
     whatsapp: "https://wa.me/917032784208",
@@ -80,7 +84,7 @@ export const pageSeo = {
   india: {
     title: "Websites, SEO and Meta Ads for Indian Businesses | ReddyStack",
     description:
-      "Website design and local SEO for Indian businesses. Landing pages from {price:landing-page-basic}, with WhatsApp and form enquiries. Fixed rupee pricing from ReddyStack.",
+      "Website prices in rupees for Indian businesses: landing page {price:landing-page-basic}, business website {price:website}, SEO {price:seo} a month. WhatsApp and form enquiries.",
     path: "/in",
   },
   about: {
@@ -90,15 +94,15 @@ export const pageSeo = {
     path: "/about",
   },
   services: {
-    title: "Digital Marketing Services for Small Businesses | ReddyStack",
+    title: "Websites, Local SEO and Meta Ads Services | ReddyStack",
     description:
       "Public prices for small businesses: landing pages, business websites, local SEO and Meta ads, with every enquiry sent straight to your phone.",
     path: "/service",
   },
   portfolio: {
-    title: "Personal Builds & Demos | ReddyStack",
+    title: "Portfolio: Websites and Tools Built by Rahul Reddy | ReddyStack",
     description:
-      "Review clearly labelled ReddyStack build work, including websites, product interfaces, and automation projects without invented client or performance claims.",
+      "Websites, landing pages and tools built by Rahul Reddy Adelli, each labelled personal or demo work with what was built and its limits. Client work is on Works.",
     path: "/portfolio",
   },
   blog: {
@@ -108,8 +112,8 @@ export const pageSeo = {
     path: "/blog",
   },
   contact: {
-    title: "Contact ReddyStack | Get More Enquiries for Your Business",
-    description: `Tell Rahul Reddy Adelli about your website, SEO or Meta ads project. Based in Hyderabad: call or WhatsApp ${siteConfig.phoneDisplay}, or send the form.`,
+    title: "Get a Quote from Rahul Reddy | ReddyStack Contact",
+    description: `Ask Rahul Reddy Adelli for a written quote on a website, local SEO or Meta ads. Use the form, email or WhatsApp ${siteConfig.phoneDisplay}. Works remotely from Hyderabad.`,
     path: "/contact",
   },
   pricing: {
@@ -133,7 +137,7 @@ export const pageSeo = {
   works: {
     title: "Client Work & Selected Projects | ReddyStack",
     description:
-      "ReddyStack work, clearly separated into labelled client work and portfolio projects. No invented results or relabelled demos.",
+      "The ReelsXpress booking platform and admin tools Rahul Reddy built as a freelancer, kept apart from his personal and demo projects. Each is labelled; no invented results.",
     path: "/works",
   },
   process: {

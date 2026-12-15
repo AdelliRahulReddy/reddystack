@@ -19,6 +19,7 @@ export const primaryNav = [
 export const moreNav = [
   { title: 'Price calculator', href: '/calculator' },
   { title: 'About Rahul', href: '/about' },
+  { title: 'Founder profile', href: '/about/rahul-reddy-adelli' },
   { title: 'Portfolio notes', href: '/portfolio' },
   { title: 'Guides and articles', href: '/blog' },
 ] as const;

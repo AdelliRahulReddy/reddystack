@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { formatInr } from '@/lib/money';
 import type { QuoteSelection } from '@/lib/quoteSelection';
@@ -8,8 +8,8 @@ import { buildWhatsAppLink } from '@/lib/whatsapp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { marketFromPath, readAttribution } from '@/lib/attribution';
-import { trackLeadEvent } from '@/components/analytics/gaEvents';
+import { intendedMarketFor, readAttribution } from '@/lib/attribution';
+import { trackFormStart, trackLeadEvent } from '@/components/analytics/gaEvents';
 
 type Result = {
   quote_id: string;
@@ -51,6 +51,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const started = useRef(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState<Result | null>(null);
 
@@ -92,7 +93,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
         form_location: 'calculator',
         source_page: '/calculator',
         landing_page: attribution.landing_page,
-        market: marketFromPath(attribution.landing_page ?? ''),
+        market: intendedMarketFor('/calculator'),
         lead_id: data.quote_id,
       });
       setResult({
@@ -131,7 +132,7 @@ export default function CalculatorQuoteForm({ selection, hasItems, adSpend, what
   }
 
   return (
-    <form onSubmit={onSubmit} className="mt-6 grid gap-4">
+    <form onSubmit={onSubmit} onFocus={() => trackFormStart(started, 'calculator')} className="mt-6 grid gap-4">
       <div>
         <Label htmlFor="calc-name">Your name</Label>
         <Input id="calc-name" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />

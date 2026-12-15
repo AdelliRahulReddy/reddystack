@@ -8,7 +8,7 @@ import { getSeoContext, seoContentMetadata } from './seoContent';
 
 export { seoContentMetadata };
 
-const hasPriceToken = (value: unknown) => JSON.stringify(value).includes('{price:');
+const hasPriceToken = (value: unknown) => /\{(price|delivery):/.test(JSON.stringify(value));
 
 /** Renders an entry from seo-pages.json with the view for its kind (guide, hub or profile). */
 export default async function SeoContentPage({ path }: { path: string }) {
@@ -18,7 +18,7 @@ export default async function SeoContentPage({ path }: { path: string }) {
   if (page.kind === 'profile') return <FounderView ctx={ctx} />;
   if (page.kind === 'hub') return <HubView ctx={ctx} />;
 
-  // Only guides that use {price:slug} touch the price list; metadata and schema never carry tokens.
+  // Only guides that use {price:slug} or {delivery:slug} touch the price list; metadata and schema never carry tokens.
   const body = { intro: page.intro, sections: page.sections };
   const { intro, sections } = hasPriceToken(body) ? fillPriceText(body, await loadActiveServices()) : body;
 

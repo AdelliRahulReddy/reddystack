@@ -122,7 +122,8 @@ export const websiteBudgets: IntentLandingPage[] = [
     currencyLinks: true,
     updatedAt: "2026-12-14",
     links: [
-      { title: "One page or five: website prices in India", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "What a website costs in India, with first-year costs", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "Work out your total in the calculator", path: "/calculator?pick=website" },
       { title: "How the website build is delivered", path: "/service/seo-websites" },
       { title: "A single campaign page instead of a website", path: "/landing-page-development-for-lead-generation" },
       { title: "Rebuilding a website you already have", path: "/website-redesign-services" },
@@ -250,6 +251,8 @@ export const websiteBudgets: IntentLandingPage[] = [
     links: [
       { title: "The business website package in detail", path: "/website-development" },
       { title: "Planning a website with a budget under Rs. 10,000", path: "/website-development-under-10000" },
+      { title: "Try both packages in the calculator", path: "/calculator?pick=landing-page-basic" },
+      { title: "First-year costs: build, domain and hosting", path: "/how-much-does-a-website-cost-in-india" },
       { title: "A first website for a startup", path: "/affordable-website-development-for-startups" },
       { title: "Redesigning a website you already have", path: "/website-redesign-services" },
     ],
@@ -365,6 +368,7 @@ export const websiteBudgets: IntentLandingPage[] = [
       { title: "Landing page cost in India: what the price covers", path: "/blog/website-development/landing-page-cost-india" },
       { title: "Up to five pages: business website development", path: "/website-development" },
       { title: "One page or five: website prices in India", path: "/how-much-does-a-website-cost-in-india" },
+      { title: "Add the landing page to the calculator", path: "/calculator?pick=landing-page-basic" },
     ],
     keywords: [
       "website development under 10000",

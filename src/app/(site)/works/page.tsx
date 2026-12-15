@@ -42,7 +42,7 @@ const WorksPage = async () => {
 
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Work', path: '/works' },
+    { name: 'Works', path: '/works' },
   ]);
 
   const groups = works ? groupWorksByType(works) : null;

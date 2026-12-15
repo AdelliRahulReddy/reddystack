@@ -63,7 +63,8 @@ for (const page of pages) {
     parent = pages.find((candidate) => candidate.path === parent)?.parent || '/';
   }
   for (const link of page.sections.flatMap((section) => section.links || [])) {
-    if (link.path.startsWith('/')) assert.ok(urls.includes(`${origin}${link.path}`), `Unpublished link: ${page.path} -> ${link.path}`);
+    // Preselection query strings (?pick=) are valid; the page itself must be published.
+    if (link.path.startsWith('/')) assert.ok(urls.includes(`${origin}${link.path.split('?')[0]}`), `Unpublished link: ${page.path} -> ${link.path}`);
     else assert.match(link.path, /^https:\/\//, 'External references must use HTTPS');
   }
 }
@@ -150,6 +151,14 @@ for (const url of urls) {
   }
   assert.match(html, /<meta name="googlebot" content="[^"]*max-image-preview:large/, `${path}: inherit image-preview permission`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1]));
+  // Entity graph (Phase 4): ids stay on the canonical host, the founder has one name, and nothing unverified or invented is claimed.
+  const ldText = JSON.stringify(schemas);
+  assert.doesNotMatch(ldText, /AggregateRating|"@type":"Review"|streetAddress|x\.com\/reddystack|t\.me\/reddy_stack|linkedin\.com\/in\/rahulreddyadelli|github\.com\/AdelliRahulReddy/, `${path}: schema claims something unverified`);
+  for (const [, id] of ldText.matchAll(/"@id":"([^"]+)"/g)) assert.ok(id.startsWith(`${origin}/`), `${path}: schema id ${id} is off the canonical host`);
+  for (const [, name] of ldText.matchAll(/"@id":"[^"]*#person","name":"([^"]+)"/g)) assert.equal(name, 'Rahul Reddy Adelli', `${path}: the founder keeps one name`);
+  if (['/ae', '/us', '/uk', '/ca', '/sg'].includes(path)) {
+    for (const suffix of ['#webpage', '#service', '#faq', '#breadcrumb']) assert.ok(ldText.includes(`"@id":"${origin}${path}${suffix}"`), `${path}: hub schema needs ${suffix}`);
+  }
   if (path === '/how-much-does-a-website-cost-in-india') {
     const graph = schemas.flatMap((entry) => entry['@graph'] ?? [entry]);
     const offers = graph.find((entry) => entry['@type'] === 'Service')?.offers;

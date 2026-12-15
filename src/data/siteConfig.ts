@@ -1,23 +1,26 @@
-import { buildAssetUrl, buildCanonicalUrl, pageSeo, siteConfig, siteSeo, type SeoImageInput } from './siteMetadata';
+import { buildAssetUrl, buildCanonicalUrl, pageSeo, siteConfig, siteSeo, type SeoImageInput } from './siteMetadata.ts';
 
-export * from './siteMetadata';
+export * from './siteMetadata.ts';
 
-const founderProfileLinks = [
-  siteConfig.socialLinks.linkedin,
-  siteConfig.socialLinks.github,
-];
-
-const businessProfileLinks = [
-  siteConfig.socialLinks.instagram,
-  siteConfig.socialLinks.x,
-  siteConfig.socialLinks.telegram,
-];
+// Only profiles confirmed to exist (siteConfig.verifiedProfiles); an empty list emits no `sameAs`.
+const founderProfileLinks = siteConfig.verifiedProfiles.founder;
+const businessProfileLinks = siteConfig.verifiedProfiles.organization;
 
 export const schemaIds = {
   organization: `${siteConfig.siteUrl}/#organization`,
   website: `${siteConfig.siteUrl}/#website`,
   offerCatalog: `${siteConfig.siteUrl}/#offer-catalog`,
   founder: `${siteConfig.siteUrl}/about/rahul-reddy-adelli#person`,
+} as const;
+
+/** The one founder node: every page that describes him spreads this, so the entity never disagrees with itself. */
+export const founderPerson = {
+  "@type": "Person",
+  "@id": schemaIds.founder,
+  name: siteConfig.ownerName,
+  jobTitle: "Founder",
+  url: buildCanonicalUrl("/about/rahul-reddy-adelli"),
+  ...(founderProfileLinks.length ? { sameAs: [...founderProfileLinks] } : {}),
 } as const;
 
 export const engagementOffers = [
@@ -63,14 +66,7 @@ export const organizationSchema = {
     url: buildAssetUrl(siteSeo.logoPath),
   },
   description: siteSeo.defaultDescription,
-  founder: {
-    "@type": "Person",
-    "@id": schemaIds.founder,
-    name: siteConfig.ownerName,
-    jobTitle: "Founder",
-    url: buildCanonicalUrl("/about/rahul-reddy-adelli"),
-    sameAs: founderProfileLinks,
-  },
+  founder: founderPerson,
   email: siteConfig.email,
   telephone: siteConfig.phoneHref,
   address: {
@@ -95,7 +91,7 @@ export const organizationSchema = {
     "App development",
   ],
   hasOfferCatalog: serviceOfferCatalog,
-  sameAs: businessProfileLinks,
+  ...(businessProfileLinks.length ? { sameAs: [...businessProfileLinks] } : {}),
 } as const;
 
 export const websiteSchema = {
@@ -141,17 +137,7 @@ export const aboutPageSchema = {
   about: {
     "@id": schemaIds.organization,
   },
-  mainEntity: {
-    "@type": "Person",
-    "@id": schemaIds.founder,
-    name: siteConfig.ownerName,
-    jobTitle: "Founder",
-    worksFor: {
-      "@id": schemaIds.organization,
-    },
-    url: buildCanonicalUrl("/about/rahul-reddy-adelli"),
-    sameAs: founderProfileLinks,
-  },
+  mainEntity: { ...founderPerson, worksFor: { "@id": schemaIds.organization } },
 } as const;
 
 export const contactPageSchema = {
@@ -234,17 +220,8 @@ export const buildBlogPostingSchema = (article: {
   datePublished: article.publishedAt,
   dateModified: article.updatedAt || article.publishedAt,
   image: [buildAssetUrl(article.heroImage)],
-  mainEntityOfPage: {
-    "@id": `${buildCanonicalUrl(article.path)}#webpage`,
-  },
-  author: {
-    "@type": "Person",
-    "@id": schemaIds.founder,
-    name: siteConfig.ownerName,
-    description: article.author.bio,
-    jobTitle: article.author.role,
-    url: buildCanonicalUrl("/about/rahul-reddy-adelli"),
-  },
+  mainEntityOfPage: buildCanonicalUrl(article.path),
+  author: { "@type": "Person", "@id": schemaIds.founder, name: siteConfig.ownerName, url: founderPerson.url },
   publisher: {
     "@id": schemaIds.organization,
   },
@@ -310,8 +287,6 @@ export const buildCreativeWorkSchema = (project: {
   keywords: project.services.join(", "),
   image: buildAssetUrl(project.listingImage),
   url: buildCanonicalUrl(project.path),
-  creator: {
-    "@id": schemaIds.organization,
-  },
+  creator: { "@id": schemaIds.founder },
   dateCreated: String(project.year),
 });

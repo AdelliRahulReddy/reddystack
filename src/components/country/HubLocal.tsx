@@ -33,6 +33,15 @@ export default function HubLocal({ code, focus, source }: { code: string; focus?
                 {focus.alt && <Link href={`/contact?source=${source}&service=${focus.alt.service}`} className={buttonOutline}>{focus.alt.cta}</Link>}
                 <Link href={focus.link.href} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-text">{focus.link.label}</Link>
               </div>
+              <p className="mt-5 border-t border-dashed border-white/[0.09] pt-4 text-xs text-muted">
+                {code === 'in' ? 'Related pages:' : 'More on this, from the main site (prices on these pages are in rupees):'}{' '}
+                {focus.related.map((page, i) => (
+                  <span key={page.href}>
+                    {i > 0 && ' · '}
+                    <Link href={page.href} className="underline underline-offset-4 hover:text-text">{page.label}</Link>
+                  </span>
+                ))}
+              </p>
             </div>
             <figure className="bento-surface rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-8">
               <figcaption className="mono-label text-micro text-muted">{focus.example.caption}</figcaption>

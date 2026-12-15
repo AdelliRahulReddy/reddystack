@@ -1,12 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { fillPriceText, pricedRows } from './priceText.ts';
+import { fillPriceText, pricedComparison, pricedRows } from './priceText.ts';
 
 const services = [
   { slug: 'seo', base_price: 9999, currency: 'INR' as const },
   { slug: 'website', base_price: 19999, currency: 'INR' as const },
 ];
+
+test('the comparison needs two active INR fees, independent of first-year extras', () => {
+  const comparison = { rows: [{ a: '{price:landing-page-basic}', b: '{price:website}' }] };
+  const landing = { slug: 'landing-page-basic', base_price: 5999, currency: 'INR' as const };
+  assert.equal(pricedComparison(comparison, null), undefined);
+  assert.equal(pricedComparison(comparison, services), undefined);
+  assert.equal(pricedComparison(comparison, [landing]), undefined);
+  for (const invalid of [{ base_price: 0 }, { base_price: -1 }, { base_price: NaN }, { is_active: 0 }, { currency: 'USD' as const }]) {
+    assert.equal(pricedComparison(comparison, [...services, { ...landing, ...invalid }]), undefined);
+  }
+  const valid = [...services, landing];
+  assert.deepEqual(fillPriceText(pricedComparison(comparison, valid), valid)?.rows, [{ a: '₹5,999', b: '₹19,999' }]);
+});
 
 test('price placeholders become live prices, deep inside plain data', () => {
   const image = { src: '/x-{price:seo}.jpg', width: 1 };

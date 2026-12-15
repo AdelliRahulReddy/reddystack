@@ -41,7 +41,7 @@ export function serviceRoute(code: string) {
       ]);
       return (
         <>
-          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, '\u003c') }} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs).replace(/</g, '\\u003c') }} />
           <PageHero
             title={`${entry.name} in ${entry.market.countryName}`}
             crumbs={[{ name: 'Home', href: '/' }, { name: entry.market.countryName, href: hub }, { name: entry.name }]}

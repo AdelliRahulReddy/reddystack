@@ -44,21 +44,21 @@ const hubServices = (): MarketPlanEntry["services"] => [
 export const marketPlan: MarketPlanEntry[] = [
   // The six hubs. ae, uk and sg became country hubs on 2026-12-03 (the clinic offer is retired).
   // India (published 2026-12-03): the four services the India page sells today.
-  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, updatedAt: "2026-12-14", services: [
+  { code: "in", hreflang: "en-IN", openGraphLocale: "en_IN", countryName: "India", kind: "hub", published: true, updatedAt: "2026-12-15", services: [
     { slug: "website-development", page: false }, { slug: "seo-services", page: false },
     { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
   ] },
-  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
-  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
-  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
-  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
-  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, updatedAt: "2026-12-14", services: hubServices() },
+  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
+  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
+  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
+  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
+  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
 ];
 
 export const marketHref = (code: string) => `/${code}`;
 export const getMarketPlan = (code: string | undefined) => marketPlan.find((m) => m.code === code);
 
-/** Currency of the enquiry form budgets: rupees for India, US dollars for every other hub (their page prices are local, in countryHubs.ts); null for no market. */
+/** Rupee-or-dollar flag for the phone bar ("quote" vs calculator). Not the page currency: hub prices are local (countryHubs.ts `hubCurrency`) and form budgets follow each hub's own currency (contactOptions `hubBudgetOptions`). */
 export const marketCurrency = (code: string): "INR" | "USD" | null => (!getMarketPlan(code) ? null : code === "in" ? "INR" : "USD");
 
 /** Published hubs: their pages render, the sitemap lists them and they share one hreflang group with "/". */

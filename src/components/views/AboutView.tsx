@@ -15,6 +15,18 @@ const principles = [
   ['Yours to keep', "Your domain, hosting, ad accounts, tracking and business assets stay in your name."],
 ] as const;
 
+const evidence = [
+  ['Client work', 'The ReelsXpress booking platform and admin tools, built by Rahul as a freelancer in India. They sit on the Works page, apart from his own projects.', '/works', 'See client work'],
+  ['Personal and demo builds', 'Every Portfolio page is labelled personal or demo work and says what was built and what is not claimed. The ReelsXpress landing-page concept is a separate demo.', '/portfolio', 'See the builds'],
+  ['Not published yet', 'Client results, testimonials and ratings. They appear only when they are real and the client agrees. To speak to a past client, ask Rahul and he will check they are happy to talk.', '/contact?source=/about', 'Ask Rahul'],
+] as const;
+
+const quoteSteps = [
+  ['Send a short brief', 'Use the form, email or WhatsApp. Share your website or Instagram link, what you want more of, and any budget or deadline.'],
+  ['Get the quote in writing', 'Rahul replies with what you get, the price, what is not included and when you review it. An enquiry never starts paid work.'],
+  ['Pay an advance to start', 'The advance books the work and the rest is paid on delivery. Updates are written, and your accounts stay in your name.'],
+] as const;
+
 // Owner decision pending on whether to keep the employer history (see the design report). Unchanged here.
 const background = [
   ['2022 – 2025', 'Analyst', 'HCLTech · Olin project'],
@@ -75,6 +87,40 @@ export default function AboutView() {
               ))}
             </ul>
           </TapedCard>
+        </div>
+      </section>
+
+      <section aria-labelledby="real-title" className="section pt-0">
+        <div className="site-wrap">
+          <p className="tag-box">what is real</p>
+          <h2 id="real-title" className="mt-4 heading-2">Client work, personal builds and demos</h2>
+          <ul className="mt-6 grid gap-4 min-[861px]:grid-cols-3">
+            {evidence.map(([title, body, href, label], i) => (
+              <li key={title} className="flex flex-col border-l-4 bg-surface p-6 shadow-card" style={{ borderColor: fillAt(i).bg }}>
+                <h3 className="font-display text-title font-bold leading-tight">{title}</h3>
+                <p className="mt-2 flex-1 text-muted">{body}</p>
+                <TextLink href={href} className="mt-4">{label}</TextLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="quote-title" className="section pt-0">
+        <div className="site-wrap grid gap-8 min-[961px]:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)]">
+          <div>
+            <p className="tag-box">before you pay</p>
+            <h2 id="quote-title" className="mt-4 heading-2">How to get a written quote</h2>
+            <p className="mt-4 text-muted">One person answers and does the work, remotely from Hyderabad. There is no customer-facing office.</p>
+          </div>
+          <ol className="grid gap-3">
+            {quoteSteps.map(([title, body], i) => (
+              <li key={title} className="grid grid-cols-[auto_1fr] gap-4 bg-surface p-5 shadow-card">
+                <span className="mono-label pt-0.5 text-xs font-bold text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span><span className="block font-semibold text-text">{title}</span><span className="text-sm text-muted">{body}</span></span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

@@ -92,6 +92,27 @@ const pricing = (currencyName: string) => ({
   answer: `Each package lists what is included, priced in ${currencyName} and fixed in writing before work starts. Automations, a content dashboard or anything else get a fixed custom quote. Your domain, hosting and ad spend are paid by you directly.`,
 });
 
+/** Time difference to India, stated as plain arithmetic (India has no daylight saving). */
+const timeDifference: Record<string, string> = {
+  ae: 'The UAE is 90 minutes behind India all year.',
+  us: 'India is 10 hours 30 minutes ahead of US Eastern time in winter (9 hours 30 minutes in summer) and 13 hours 30 minutes ahead of Pacific time in winter (12 hours 30 minutes in summer).',
+  uk: 'India is 5 hours 30 minutes ahead of the UK in winter and 4 hours 30 minutes ahead during British Summer Time.',
+  ca: 'India is 10 hours 30 minutes ahead of Toronto in winter (9 hours 30 minutes in summer) and 13 hours 30 minutes ahead of Vancouver in winter (12 hours 30 minutes in summer).',
+  sg: 'Singapore is 2 hours 30 minutes ahead of India all year.',
+};
+
+/** Payment and time zone, answered the same way on every hub: no payment provider is claimed, the method is agreed in writing. */
+const payment = (code: string, place: string, currencyName: string) => ({
+  question: `How do payment and time zones work for ${place}?`,
+  answer: `Your quote is fixed in ${currencyName} and in writing before any work starts, and sending an enquiry never starts paid work. An advance books the work and the rest is paid on delivery. This website does not take payments, so the payment method is agreed in that written quote. ${timeDifference[code]} Updates are written, so nobody needs to stay up for a call.`,
+});
+
+/** The honest answer to "do you have clients here?": examples are labelled and nothing local is claimed. */
+const localProof = (place: string) => ({
+  question: `Do you have clients in ${place}?`,
+  answer: `This site does not show a case study from a client in ${place}, and the examples on this page are labelled as examples. What you can check is the ReelsXpress booking platform Rahul built as a freelancer in India, the labelled personal projects on the Works page, public prices, and a written scope before you pay.`,
+});
+
 export const hubCopy: Record<string, HubCopy> = {
   in: {
     place: 'India',
@@ -104,7 +125,7 @@ export const hubCopy: Record<string, HubCopy> = {
     currencyName: 'dirhams',
     summary: 'Websites, SEO and Meta ads, with prices in dirhams.',
     title: "Website Design & Local SEO in the UAE | ReddyStack",
-    description: "Website design and local SEO for UAE service businesses. Show where you work and make WhatsApp quotes easier. Fixed website prices in AED.",
+    description: `Business websites, local SEO and Google Business Profile help for UAE service businesses. Landing page ${p.ae.landing}, website ${p.ae.website}, SEO ${p.ae.seo} a month.`,
     h1: "Website design and local SEO for UAE businesses",
     intro: "Show customers what you do, which emirates you serve and what to send for a quote. Get a website with clear service pages, local SEO and a WhatsApp enquiry route, priced in dirhams.",
     facts: "Rahul builds from Hyderabad, India. The UAE is 90 minutes behind India. Scope, prices and review notes stay in writing.",
@@ -121,6 +142,9 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: 'Who will build my website?', answer: `Rahul Reddy, who runs ReddyStack and builds each website himself from Hyderabad, India. You deal with him directly. Each package has a fixed public price in dirhams, such as ${p.ae.website} for a business website of up to 5 pages, and the scope is agreed in writing before work starts.` },
       pricing('dirhams'),
       { question: 'Do you offer SEO consulting services?', answer: `Yes, as part of local SEO at ${p.ae.seo} a month rather than advice on its own: Rahul reviews your site and Business Profile, makes the agreed changes where you give access and reports on them every month.` },
+      { question: 'Can you set up my Google Business Profile in the UAE?', answer: `Only if the business qualifies. Google lists businesses that meet customers in person or serve an area, so we check eligibility first and say so if an online-only business would not qualify, instead of creating a profile Google may remove. Where it qualifies you add us as a manager, the profile stays in your name and it is part of local SEO at ${p.ae.seo} a month.` },
+      localProof('the UAE'),
+      payment('ae', 'the UAE', 'dirhams'),
       { question: "Can the website collect the details I need for a UAE quote?", answer: "Yes. We agree the fields together. A car detailer might start with the car model, emirate and photos through WhatsApp; a business needing a structured brief can use a form." },
       ownership,
     ],
@@ -129,8 +153,8 @@ export const hubCopy: Record<string, HubCopy> = {
     place: 'the US',
     currencyName: 'US dollars',
     summary: 'Websites, SEO and Meta ads, with prices in US dollars.',
-    title: "Web Design & Local SEO for US Service Businesses | ReddyStack",
-    description: "Web design for US service businesses with local SEO, ZIP-code quote forms and clear coverage. Fixed website prices in USD. Built remotely by Rahul.",
+    title: "Web Design, Local SEO & Facebook Ads for US Business | ReddyStack",
+    description: `Small business web design, local SEO and Facebook ads management for US businesses. Landing page ${p.us.landing}, website ${p.us.website}, ads ${p.us.ads} a month, in USD.`,
     h1: "Web design and local SEO for US service businesses",
     intro: "Help customers see what you do, check whether you serve their ZIP code and request an estimate. Get a business website with a clear quote flow and local SEO, priced in US dollars.",
     facts: "Rahul builds from Hyderabad, India. Send the brief by email; we agree a review window in your US time zone before work begins.",
@@ -148,6 +172,9 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: `Does the ${p.us.ads} Meta ads fee include my ad spend?`, answer: `No. The ${p.us.ads} a month covers setup, ad images, weekly changes and a written report. Your ad budget is paid by you directly to Meta, and the ad account stays in your name.` },
       { question: 'What do your small business SEO packages include?', answer: `There is one monthly local SEO package, ${p.us.seo} a month, rather than tiered SEO pricing packages. It covers your Google Business Profile for Google Maps, on-page fixes and new content on your service pages, rank tracking and a written monthly report. No ranking is promised.` },
       { question: 'How do I get a website design quote?', answer: `Email your business name, the ZIP codes you serve and the pages you need. Rahul replies with a written website design quote. Small business website design services start from public prices: a landing page is ${p.us.landing} and a business website of up to 5 pages is ${p.us.website}. You hire a website developer who builds it himself, not an agency team.` },
+      { question: 'What is the difference between a landing page and a small business website?', answer: `A landing page (${p.us.landing}, one time) is one page for one offer or one ad. A small business website (${p.us.website}, up to 5 pages) has your home, services, about and contact pages. Both include WhatsApp, call and form buttons with every enquiry sent to your phone, plus basic SEO. A landing page is usually live in 5 to 7 days and a website in 2 to 3 weeks.` },
+      localProof('the US'),
+      payment('us', 'the US', 'US dollars'),
       { question: "Can customers request an estimate without calling?", answer: "Yes. We can put the estimate form first and route it to the email address you already use. We agree the fields and the confirmation text before launch." },
       ownership,
     ],
@@ -157,7 +184,7 @@ export const hubCopy: Record<string, HubCopy> = {
     currencyName: 'pounds',
     summary: 'Websites, SEO and Meta ads, with prices in pounds.',
     title: "Web Design Packages & Local SEO for UK Businesses | ReddyStack",
-    description: "Fixed-price web design in pounds for UK small businesses. Clear service areas, postcode quote forms and local SEO. Work directly with Rahul.",
+    description: `Fixed-price web design for UK small businesses: landing page ${p.uk.landing}, five-page website ${p.uk.website}, local SEO ${p.uk.seo} a month. Work directly with Rahul.`,
     h1: "Fixed-price website design and local SEO for UK businesses",
     intro: "Give buyers a clear scope, a useful service-area page and an easy way to request a quote. Website design packages are priced in pounds; local SEO and Meta ads are available separately.",
     facts: "Rahul builds from Hyderabad, India. Send the brief by email and agree a review slot in UK time. Your website, domain and accounts stay yours.",
@@ -176,6 +203,8 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: 'Can I hire you just for Facebook ads management?', answer: `Yes. Facebook ads management, covering Facebook and Instagram, is ${p.uk.ads} a month on its own: campaign setup, ad images, weekly optimisation and a weekly written report. Ad spend is paid by you directly to Meta.` },
       { question: 'Is local SEO the same as paying for ads?', answer: `No. Local SEO works on the free results: your Google Business Profile, fixes and new content on your own pages, rank tracking and a plain monthly report. It is ${p.uk.seo} a month. Paid ads are a separate service, and you choose whether to add them.` },
       { question: 'Do I pay anything monthly once the website is live?', answer: `Not to us, unless you choose monthly SEO (${p.uk.seo}) or Meta ads management (${p.uk.ads}). Your domain and hosting are paid by you directly.` },
+      localProof('the UK'),
+      payment('uk', 'the UK', 'pounds'),
       { question: "Can a UK trade website filter jobs by postcode?", answer: "The form can ask for a postcode and show your service area before someone enquires. If you need automatic eligibility or routing rules, we scope those separately." },
       ownership,
     ],
@@ -185,7 +214,7 @@ export const hubCopy: Record<string, HubCopy> = {
     currencyName: 'Canadian dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Canadian dollars.',
     title: "Web Design & Local SEO for Canadian Businesses | ReddyStack",
-    description: "Canadian-dollar website packages for local service businesses. Explain coverage, collect postal codes and route estimate requests. Built remotely by Rahul.",
+    description: `Business websites and local SEO for Canadian service businesses: landing page ${p.ca.landing}, website ${p.ca.website}, SEO ${p.ca.seo} a month. Built remotely by Rahul.`,
     h1: "Web design and local SEO for Canadian businesses",
     intro: "Show your service area clearly and collect enough detail to quote the right jobs. Get a mobile-friendly website with local SEO and estimate requests, priced in Canadian dollars.",
     facts: "Rahul builds from Hyderabad, India. Share your brief by email and agree review windows in your Canadian time zone. Prices are fixed in writing.",
@@ -201,6 +230,8 @@ export const hubCopy: Record<string, HubCopy> = {
       pricing('Canadian dollars'),
       { question: 'Who does the local SEO work?', answer: `Rahul Reddy does it himself, remotely from Hyderabad, India. ReddyStack is not a full digital marketing agency. Local SEO is ${p.ca.seo} a month: your Google Business Profile, fixes and new content on your pages, rank tracking and a monthly report. Meta ads management is separate, at ${p.ca.ads} a month.` },
       { question: 'What does your SEO package cost?', answer: `There is one local SEO package, ${p.ca.seo} a month, rather than tiered SEO pricing packages. It covers your Google Business Profile, page fixes, rank tracking and a monthly report. Facebook ad management is a separate plan at ${p.ca.ads} a month, with ad spend paid by you to Meta.` },
+      localProof('Canada'),
+      payment('ca', 'Canada', 'Canadian dollars'),
       { question: "Can I show different contact details for different branches?", answer: "Yes. We can show the right branch details on its page and route enquiries by location. If you need routing rules behind the form, we quote those separately." },
       ownership,
     ],
@@ -210,7 +241,7 @@ export const hubCopy: Record<string, HubCopy> = {
     currencyName: 'Singapore dollars',
     summary: 'Websites, SEO and Meta ads, with prices in Singapore dollars.',
     title: "Web Design & Local SEO for Singapore SMEs | ReddyStack",
-    description: "Mobile-first web design for Singapore SMEs with local SEO, appointment enquiries and fixed prices in SGD. Work directly with Rahul.",
+    description: `Mobile-first business websites and local SEO for Singapore SMEs: landing page ${p.sg.landing}, website ${p.sg.website}, SEO ${p.sg.seo} a month. Work directly with Rahul.`,
     h1: "Mobile-first web design and local SEO for Singapore SMEs",
     intro: "Make it easy for buyers to check your services, hours and branch details on a phone, then enquire by form or WhatsApp. Website packages are priced in Singapore dollars.",
     facts: "Rahul builds from Hyderabad, India. Singapore is 2 hours 30 minutes ahead of India. Agree a review window in Singapore time; updates stay in writing.",
@@ -225,6 +256,8 @@ export const hubCopy: Record<string, HubCopy> = {
       { question: 'Do you have a team in Singapore?', answer: `No. You work directly with Rahul Reddy, who designs and builds your website remotely from Hyderabad, India. You can reach him by WhatsApp or email. A business website of up to five pages costs ${p.sg.website}, and you get the scope in writing before you pay.` },
       pricing('Singapore dollars'),
       { question: 'What is the web design price in Singapore?', answer: `With us, a landing page is ${p.sg.landing} and a business website of up to 5 pages is ${p.sg.website}. Local SEO is ${p.sg.seo} a month and Meta ads management ${p.sg.ads} a month, with ad spend paid by you to Meta. Website development costs beyond a package, such as online booking or a second outlet, are quoted in writing first.` },
+      localProof('Singapore'),
+      payment('sg', 'Singapore', 'Singapore dollars'),
       { question: "Can customers choose a branch before they enquire?", answer: "Yes. A form can collect the preferred branch and service. If you need live availability, online booking or changes to an existing system, we scope those separately." },
       ownership,
     ],

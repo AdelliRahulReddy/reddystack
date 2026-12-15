@@ -83,7 +83,7 @@ const PortfolioProjectPage = async ({ params }: PortfolioProjectPageProps) => {
   const creativeWorkSchema = buildCreativeWorkSchema(project);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: 'Home', path: '/' },
-    { name: 'Portfolio', path: '/portfolio' },
+    { name: 'Portfolio notes', path: '/portfolio' },
     { name: project.title, path: project.path },
   ]);
 

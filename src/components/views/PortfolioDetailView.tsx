@@ -6,7 +6,7 @@ import EnquiryStep from '@/components/blocks/EnquiryStep';
 import PageHero from '@/components/blocks/PageHero';
 import { projectBadge } from '@/components/blocks/projectBadge';
 import SectionHead from '@/components/blocks/SectionHead';
-import type { PortfolioProject } from '@/data/PortfolioProjectsData';
+import { relatedService, type PortfolioProject } from '@/data/PortfolioProjectsData';
 import { AccentCard, fillAt, TickList, tiltAt } from '@/components/blocks/Scrap';
 
 type Props = { project: PortfolioProject; previous: PortfolioProject; next: PortfolioProject };
@@ -14,6 +14,7 @@ type Props = { project: PortfolioProject; previous: PortfolioProject; next: Port
 /** One portfolio build: badge, picture, the story, how to review it, and an enquiry step. */
 export default function PortfolioDetailView({ project, previous, next }: Props) {
   const contactHref = `/contact?source=${project.path}`;
+  const service = relatedService[project.slug];
   const facts = [
     ['Project type', project.client],
     ['Category', project.category],
@@ -98,6 +99,12 @@ export default function PortfolioDetailView({ project, previous, next }: Props) 
           <h3 className="mt-14 font-display text-3xl font-bold">Design priorities</h3>
           <p className="mt-1 text-muted">What the build set out to get right. These are intentions, not measured outcomes.</p>
           <TickList items={project.results.map((r) => r.label)} className="mt-5" />
+          <div className="note relative mt-10 grid max-w-[760px] gap-3 p-6 text-text">
+            <h3 className="font-display text-title font-bold leading-tight">What this page shows, and what it does not</h3>
+            <p>It shows the problem the build set out to solve, the decisions behind it and what it demonstrates: {project.overviewLead.charAt(0).toLowerCase() + project.overviewLead.slice(1)}</p>
+            <p>It does not show a paying client, live traffic, rankings, bookings or revenue, and none is claimed. Paid client work is on the <Link href="/works" className="font-semibold text-action-text underline underline-offset-4">Works page</Link>.</p>
+            {service && <p>Related service: <Link href={service.href} className="font-semibold text-action-text underline underline-offset-4">{service.label}</Link> ({service.priced ? 'a priced package' : 'a custom quote'}).</p>}
+          </div>
         </div>
       </section>
 

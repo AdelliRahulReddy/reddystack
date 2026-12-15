@@ -3,7 +3,7 @@ import { relatedGuides as nextGuides } from '@/lib/relatedGuides';
 import { notFound } from 'next/navigation';
 
 import { getSeoPage, seoPages, type SeoContentPage } from '@/data/SeoPagesData';
-import { buildBreadcrumbSchema, buildCanonicalUrl, buildOpenGraph, buildTwitterCard, schemaIds, siteConfig } from '@/data/siteConfig';
+import { buildBreadcrumbSchema, buildCanonicalUrl, buildOpenGraph, buildTwitterCard, founderPerson, schemaIds, siteConfig } from '@/data/siteConfig';
 
 export type Crumb = { name: string; path: string };
 
@@ -66,7 +66,7 @@ export function getSeoContext(path: string) {
           : page.kind === 'hub'
             ? 'CollectionPage'
             : 'WebPage',
-    '@id': url + '#webpage',
+    '@id': url + (page.kind === 'guide' ? '#blogposting' : '#webpage'),
     url,
     name: page.title,
     description: page.description,
@@ -76,26 +76,13 @@ export function getSeoContext(path: string) {
           headline: page.title,
           datePublished: page.publishedAt,
           dateModified: page.updatedAt || page.publishedAt,
-          author: {
-            '@type': 'Person',
-            '@id': schemaIds.founder,
-            name: siteConfig.ownerName,
-            jobTitle: 'Founder',
-            url: buildCanonicalUrl('/about/rahul-reddy-adelli'),
-            worksFor: { '@id': schemaIds.organization },
-          },
+          author: { '@type': 'Person', '@id': schemaIds.founder, name: siteConfig.ownerName, url: founderPerson.url },
           publisher: { '@id': schemaIds.organization },
           mainEntityOfPage: url,
         }
       : page.kind === 'profile'
         ? {
-            mainEntity: {
-              '@type': 'Person',
-              '@id': schemaIds.founder,
-              name: siteConfig.ownerName,
-              jobTitle: 'Founder',
-              worksFor: { '@id': schemaIds.organization },
-            },
+            mainEntity: { ...founderPerson, worksFor: { '@id': schemaIds.organization } },
           }
         : {}),
   };

@@ -41,6 +41,16 @@ export const portfolioProjects: PortfolioProject[] = [
   ...webProjects,
 ];
 
+/** The ReddyStack service each build relates to. Only the website and landing page are priced packages; the rest are custom quotes. */
+export const relatedService: Record<string, { href: string; label: string; priced: boolean }> = {
+  kalyamram: { href: '/website-development', label: 'Business website', priced: true },
+  'bachelor-brother': { href: '/website-development', label: 'Business website', priced: true },
+  reelsxpress: { href: '/landing-page-development-for-lead-generation', label: 'Landing page', priced: true },
+  'gitwall-app': { href: '/service/mvp-builds', label: 'MVP and web app builds', priced: false },
+  'multi-format-converter': { href: '/service/mvp-builds', label: 'MVP and web app builds', priced: false },
+  'telegram-auto-reply-bot': { href: '/service/business-automation', label: 'Business automation', priced: false },
+};
+
 export function getPortfolioProject(slug: string) {
   return portfolioProjects.find((project) => project.slug === slug);
 }

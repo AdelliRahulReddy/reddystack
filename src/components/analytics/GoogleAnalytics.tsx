@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { intendedMarketFor } from "@/lib/attribution";
 import { analyticsPage } from "./analyticsPage";
 import { trackLeadEvent } from "./gaEvents";
 import { isTrackingOffInBrowser } from "./trackingOptOut";
@@ -89,6 +90,17 @@ const GoogleAnalytics = () => {
       const href = link?.getAttribute("href");
 
       if (!href) {
+        return;
+      }
+
+      // Interest only: a path name, never the query (it can carry a service choice or a note).
+      const cta = /^(?:\/[a-z]{2})?\/(contact|calculator|pricing)\/?(?:[?#]|$)/.exec(href);
+      if (cta) {
+        trackLeadEvent("cta_click", {
+          cta_target: "/" + cta[1],
+          source_page: window.location.pathname.toLowerCase(),
+          market: intendedMarketFor(window.location.pathname.toLowerCase()),
+        });
         return;
       }
 

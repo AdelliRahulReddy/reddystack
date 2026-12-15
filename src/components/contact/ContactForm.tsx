@@ -8,7 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import LineIcon from '@/components/blocks/LineIcon';
 
-import { trackLeadEvent } from '@/components/analytics/gaEvents';
+import { trackFormStart, trackLeadEvent } from '@/components/analytics/gaEvents';
 import { intendedMarketFor, readAttribution, rememberMarket, resolveMarket } from '@/lib/attribution';
 import { contactDetails } from '@/lib/contactDetails';
 import { Button } from '@/components/ui/button';
@@ -63,6 +63,7 @@ type Props = {
 export default function ContactForm({ choices, initialServices, estimate, sourcePage, whatsappNumber, initialMessage = '' }: Props) {
   const interactive = useSyncExternalStore(noop, () => true, () => false);
   const honeypot = useRef<HTMLInputElement>(null);
+  const started = useRef(false);
   const [selected, setSelected] = useState(initialServices);
   const services = choices.filter(c => selected.includes(c.slug)).map(c => c.title);
   const customOptions = initialServices.filter(isCustomIntent).filter(slug => !choices.some(c => c.slug === slug));
@@ -168,6 +169,7 @@ export default function ContactForm({ choices, initialServices, estimate, source
           <form
             aria-busy={!interactive || submitting}
             noValidate
+            onFocus={() => trackFormStart(started, 'contact_page')}
             onSubmit={(event) => { void handleSubmit(onSubmit)(event); }}
             className="grid grid-cols-1 gap-8 [&_fieldset]:min-w-0"
           >

@@ -40,6 +40,17 @@ export function fillPriceText<T>(value: T, services: PriceSource[] | null): T {
 const usable = (s: PriceSource & { is_active?: unknown }) =>
   Number.isFinite(s.base_price) && s.base_price > 0 && s.is_active !== 0 && s.is_active !== false;
 
+/** The India comparison promises two INR packages. Show it only when both fees are available. */
+export function pricedComparison<T extends { rows: { a: string; b: string }[] }>(
+  comparison: T | undefined, services: (PriceSource & { is_active?: unknown })[] | null,
+): T | undefined {
+  if (!comparison || !services) return undefined;
+  const fees = comparison.rows.flatMap(({ a, b }) =>
+    [...(a + ' ' + b).matchAll(/\{price:([\w-]+)\}/g)].map(match => match[1]));
+  return new Set(fees).size === 2 && fees.every(slug =>
+    services.some(s => s.slug === slug && s.currency === 'INR' && usable(s))) ? comparison : undefined;
+}
+
 /**
  * Cost rows that can be filled with real prices. A row whose {price:<slug>} has no usable price
  * (missing, inactive, zero, negative or no database) is dropped rather than shown as "our listed price".
