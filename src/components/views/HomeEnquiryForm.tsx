@@ -15,9 +15,9 @@ const fieldClass =
 const submitClass =
   'btn mt-2 flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-action px-4 py-2 text-sm font-semibold text-action-ink transition-[background-color,transform] duration-200 hover:bg-action-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50';
 const needs: [string, string, string][] = [
+  ['SEO', '#F5F5F7', '#0A0A0B'],
   ['Websites', '#F5F5F7', '#0A0A0B'],
   ['Meta ads', '#F5F5F7', '#0A0A0B'],
-  ['SEO', '#F5F5F7', '#0A0A0B'],
   ['Automation', '#F5F5F7', '#0A0A0B'],
   ['Not sure', '#F5F5F7', '#0A0A0B'],
 ];

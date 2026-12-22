@@ -6,7 +6,7 @@ import { Wordmark } from './Wordmark';
 import { buildersLink } from './navigation';
 
 const destinations = [
-  { name: 'Studio', href: '/', description: 'Hire us for websites, SEO and ads.' },
+  { name: 'Studio', href: '/', description: 'Hire us for SEO, websites and ads.' },
   { name: 'Builders', href: buildersLink.href, description: 'Learn, try tools and share your work.' },
 ] as const;
 

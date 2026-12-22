@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 
 const ROLES = [
   'Founder · India & Global',
-  'Websites · Next.js',
   'Local SEO · Google Maps',
+  'Websites · Next.js',
   'Meta Ads · WhatsApp',
 ] as const;
 

@@ -40,7 +40,7 @@
 - [x] Reviewed the six markets, pricing comparison, lead tracking and search changes.
 - [x] Refreshed Search Console and GA4 on 15 Dec. See docs/STUDIO-PHASE-4-GROWTH-BASELINE.md.
   WhatsApp taps are ordinary events and the three requested dimensions exist.
-- [ ] Production deployment requires separate approval. After release check live prices,
+- [ ] Deployed 23 Dec (d2aacf3, see PROGRESS.md). Still to check in GA4: live
   lead tracking and all changed routes. Follow up on /seo-services (unknown) and
   /website-redesign-services (discovered). Both passed the public technical checks.
 - [ ] Refresh Semrush when NoxTools access is restored. No alternate provider.

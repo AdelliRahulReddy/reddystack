@@ -43,14 +43,14 @@ for (const html of [home, india]) {
   assert.ok(count > 0, 'The homepage must show real FAQ questions');
   assert.equal(faq?.mainEntity?.length, count, 'Only visible FAQs belong in structured data');
 }
-assert.match(india, /<h1[^>]*id="home-title"[^>]*>Websites and ads that bring Indian businesses(?:<!-- -->)? <span[^>]*>enquiries<\/span>/, 'The India page has its own server-rendered heading');
+assert.match(india, /<h1[^>]*id="home-title"[^>]*>SEO, websites and ads that bring Indian businesses(?:<!-- -->)? <span[^>]*>enquiries<\/span>/, 'The India page has its own server-rendered heading');
 assert.ok(mainOf(india).includes('₹'), 'The India page shows its rupee prices');
 assert.match(india, /href="\/contact\?source=\/in"/, 'India enquiries record /in as their source');
 assert.match(india, /aria-label="How we work"/, 'The India hero lists the plain facts');
 // Country hubs (2026-12-04): the four packages priced in local currency, honest about being remote.
 assert.ok(mainOf(india).includes('PIN code'), 'India: a domestic quote example');
 const localExamples = { ae: 'car-detailing quote', us: 'ZIP-code quote form', uk: 'postcode-first request', ca: 'postal-code estimate request', sg: 'Branch and timing for a trial class' };
-for (const [code, h1, landing] of [['ae', 'Website design and local SEO for UAE businesses', 'AED 729'], ['us', 'Web design and local SEO for US service businesses', '$199'], ['uk', 'Fixed-price website design and local SEO for UK businesses', '£159'], ['ca', 'Web design and local SEO for Canadian businesses', 'C$279'], ['sg', 'Mobile-first web design and local SEO for Singapore SMEs', 'S$269']]) {
+for (const [code, h1, landing] of [['ae', 'Website design and local SEO for UAE businesses', 'AED 899'], ['us', 'Web design and local SEO for US service businesses', '$249'], ['uk', 'Fixed-price website design and local SEO for UK businesses', '£199'], ['ca', 'Web design and local SEO for Canadian businesses', 'C$349'], ['sg', 'Mobile-first web design and local SEO for Singapore SMEs', 'S$329']]) {
   const page = await get(`/${code}`);
   const hub = mainOf(page);
   assert.match(hub, new RegExp(`<h1[^>]*>${h1}</h1>`), `/${code}: hub heading`);
@@ -87,7 +87,7 @@ for (const slug of ['kalyamram', 'multi-format-converter', 'telegram-auto-reply-
 const servicesPage = mainOf(await get('/service'));
 const packagesSection = servicesPage.match(/<section aria-labelledby="core-title"[\s\S]*?<\/section>/)?.[0] ?? '';
 assert.deepEqual([...packagesSection.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(m => m[1]),
-  ['Landing page', 'Business website', 'SEO', 'Meta ads management'], 'Only the four standard packages lead the service directory');
+  ['SEO', 'Landing page', 'Business website', 'Meta ads management'], 'Only the four standard packages lead the service directory');
 assert.equal((packagesSection.match(/>One time</g) ?? []).length, 2);
 assert.equal((packagesSection.match(/>Monthly</g) ?? []).length, 2);
 assert.match(servicesPage, /href="\/#local-pricing"/, 'International visitors can choose their market');

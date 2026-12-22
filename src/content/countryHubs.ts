@@ -1,5 +1,5 @@
 // Wording and prices for the country hubs (/ae, /us, /uk, /ca, /sg) and the homepage
-// country rows. Prices are the owner's approved list (2026-12-04), fixed per currency:
+// country rows. Prices are the owner's approved list (2026-12-23), fixed per currency:
 // they are not converted from rupees at runtime. Facts used: run by Rahul Reddy from
 // Hyderabad, India; the client owns the site and accounts; written updates.
 // No local office, client or result is claimed.
@@ -30,6 +30,15 @@ export type HubPackageKey = 'landing' | 'website' | 'seo' | 'ads';
 /** The four priced packages every hub shows; `service` is the contact form choice it opens with. */
 export const hubPackages: { key: HubPackageKey; service: string; title: string; cta: string; body: string; monthly: boolean; includes: string[]; note?: string }[] = [
   {
+    key: 'seo',
+    service: 'seo',
+    title: 'SEO',
+    cta: 'Start SEO',
+    body: 'Show up on Google when people nearby search for what you sell.',
+    monthly: true,
+    includes: ['Google Business Profile', 'On page fixes and new content', 'Rank tracking', 'A plain monthly report'],
+  },
+  {
     key: 'landing',
     service: 'landing-page-basic',
     title: 'Landing page',
@@ -48,15 +57,6 @@ export const hubPackages: { key: HubPackageKey; service: string; title: string; 
     includes: ['Up to 5 pages', 'Enquiry form, WhatsApp and call buttons', 'Basic SEO and Search Console', 'Live in 2 to 3 weeks'],
   },
   {
-    key: 'seo',
-    service: 'seo',
-    title: 'SEO',
-    cta: 'Start SEO',
-    body: 'Show up on Google when people nearby search for what you sell.',
-    monthly: true,
-    includes: ['Google Business Profile', 'On page fixes and new content', 'Rank tracking', 'A plain monthly report'],
-  },
-  {
     key: 'ads',
     service: 'meta-ads',
     title: 'Meta ads',
@@ -73,11 +73,11 @@ export const hubCurrency: Record<string, string> = { ae: 'AED', us: 'USD', uk: '
 
 /** Approved prices per hub, written exactly as shown. */
 export const hubPrices: Record<string, Record<HubPackageKey, string>> = {
-  ae: { landing: 'AED 729', website: 'AED 1,649', seo: 'AED 729', ads: 'AED 919' },
-  us: { landing: '$199', website: '$449', seo: '$199', ads: '$249' },
-  uk: { landing: '£159', website: '£359', seo: '£159', ads: '£199' },
-  ca: { landing: 'C$279', website: 'C$619', seo: 'C$279', ads: 'C$349' },
-  sg: { landing: 'S$269', website: 'S$599', seo: 'S$269', ads: 'S$339' },
+  ae: { seo: 'AED 1,299', landing: 'AED 899', website: 'AED 2,499', ads: 'AED 1,299' },
+  us: { seo: '$349', landing: '$249', website: '$699', ads: '$349' },
+  uk: { seo: '£249', landing: '£199', website: '£499', ads: '£279' },
+  ca: { seo: 'C$479', landing: 'C$349', website: 'C$899', ads: 'C$479' },
+  sg: { seo: 'S$449', landing: 'S$329', website: 'S$799', ads: 'S$449' },
 };
 
 const p = hubPrices;
@@ -123,7 +123,7 @@ export const hubCopy: Record<string, HubCopy> = {
   ae: {
     place: 'the UAE',
     currencyName: 'dirhams',
-    summary: 'Websites, SEO and Meta ads, with prices in dirhams.',
+    summary: 'SEO, websites and Meta ads, with prices in dirhams.',
     title: "Website Design & Local SEO in the UAE | ReddyStack",
     description: `Business websites, local SEO and Google Business Profile help for UAE service businesses. Landing page ${p.ae.landing}, website ${p.ae.website}, SEO ${p.ae.seo} a month.`,
     h1: "Website design and local SEO for UAE businesses",
@@ -152,7 +152,7 @@ export const hubCopy: Record<string, HubCopy> = {
   us: {
     place: 'the US',
     currencyName: 'US dollars',
-    summary: 'Websites, SEO and Meta ads, with prices in US dollars.',
+    summary: 'SEO, websites and Meta ads, with prices in US dollars.',
     title: "Web Design, Local SEO & Facebook Ads for US Business | ReddyStack",
     description: `Small business web design, local SEO and Facebook ads management for US businesses. Landing page ${p.us.landing}, website ${p.us.website}, ads ${p.us.ads} a month, in USD.`,
     h1: "Web design and local SEO for US service businesses",
@@ -182,7 +182,7 @@ export const hubCopy: Record<string, HubCopy> = {
   uk: {
     place: 'the UK',
     currencyName: 'pounds',
-    summary: 'Websites, SEO and Meta ads, with prices in pounds.',
+    summary: 'SEO, websites and Meta ads, with prices in pounds.',
     title: "Web Design Packages & Local SEO for UK Businesses | ReddyStack",
     description: `Fixed-price web design for UK small businesses: landing page ${p.uk.landing}, five-page website ${p.uk.website}, local SEO ${p.uk.seo} a month. Work directly with Rahul.`,
     h1: "Fixed-price website design and local SEO for UK businesses",
@@ -212,7 +212,7 @@ export const hubCopy: Record<string, HubCopy> = {
   ca: {
     place: 'Canada',
     currencyName: 'Canadian dollars',
-    summary: 'Websites, SEO and Meta ads, with prices in Canadian dollars.',
+    summary: 'SEO, websites and Meta ads, with prices in Canadian dollars.',
     title: "Web Design & Local SEO for Canadian Businesses | ReddyStack",
     description: `Business websites and local SEO for Canadian service businesses: landing page ${p.ca.landing}, website ${p.ca.website}, SEO ${p.ca.seo} a month. Built remotely by Rahul.`,
     h1: "Web design and local SEO for Canadian businesses",
@@ -239,7 +239,7 @@ export const hubCopy: Record<string, HubCopy> = {
   sg: {
     place: 'Singapore',
     currencyName: 'Singapore dollars',
-    summary: 'Websites, SEO and Meta ads, with prices in Singapore dollars.',
+    summary: 'SEO, websites and Meta ads, with prices in Singapore dollars.',
     title: "Web Design & Local SEO for Singapore SMEs | ReddyStack",
     description: `Mobile-first business websites and local SEO for Singapore SMEs: landing page ${p.sg.landing}, website ${p.sg.website}, SEO ${p.sg.seo} a month. Work directly with Rahul.`,
     h1: "Mobile-first web design and local SEO for Singapore SMEs",

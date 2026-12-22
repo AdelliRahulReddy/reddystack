@@ -1,5 +1,7 @@
 # Studio Phase 4 customer acquisition: first 30 days
 
+> **Prices changed on 2026-12-23.** The prices in this file, including the ready-to-post drafts, are the old ones. Use the list in PRD.md before posting or sending anything.
+
 Prepared 2026-12-15. Internal. **Nothing here has been posted, sent, published or recorded.** The founder posts, sends and records everything himself, from his own accounts, after reading it. This file is drafts and a plan.
 
 Labels: **MEASURED** (from a tool, with date), **ESTIMATED**, **PROPOSED**, **REQUIRES FOUNDER APPROVAL**. There are no customers, reviews or results to report, so nothing below claims any. If it does not exist, it is not written.

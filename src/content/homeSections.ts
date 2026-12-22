@@ -27,6 +27,6 @@ export const promises = [
 ];
 
 export const marqueeRows = [
-  ['Landing Pages', 'Business Websites', 'Local SEO', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Written Scope & Pricing'],
+  ['Local SEO', 'Landing Pages', 'Business Websites', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Written Scope & Pricing'],
   ['Dental Clinics', 'Contractors', 'D2C Brands', 'Consultants', 'Restaurants', 'Gyms & Fitness', 'Manufacturers', 'Solo Founders'],
 ] as const;

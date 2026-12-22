@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const siteSeo = {
   siteName: "ReddyStack",
   siteNameAlternates: ["Reddystack", "reddystack.com"],
-  defaultTitle: "ReddyStack Studio | Websites, SEO and Meta Ads",
+  defaultTitle: "ReddyStack Studio | SEO, Websites and Meta Ads",
   defaultDescription:
     "Rahul Reddy Adelli runs ReddyStack Studio from Hyderabad. He builds landing pages and business websites, improves local SEO and manages Meta ads.",
   creatorHandle: "@reddystack",
@@ -76,13 +76,13 @@ type PageSeoConfig = {
 
 export const pageSeo = {
   home: {
-    title: "ReddyStack | Websites, SEO and Meta Ads That Bring Enquiries",
+    title: "ReddyStack | SEO, Websites and Meta Ads That Bring Enquiries",
     description:
-      "ReddyStack builds websites, SEO and Meta ads that bring enquiries, and sends every one to your phone. Run by one founder for businesses in India and abroad.",
+      "ReddyStack runs SEO, builds websites and manages Meta ads that bring enquiries, and sends every one to your phone. Run by one founder for businesses in India and abroad.",
     path: "/",
   },
   india: {
-    title: "Websites, SEO and Meta Ads for Indian Businesses | ReddyStack",
+    title: "SEO, Websites and Meta Ads for Indian Businesses | ReddyStack",
     description:
       "Website prices in rupees for Indian businesses: landing page {price:landing-page-basic}, business website {price:website}, SEO {price:seo} a month. WhatsApp and form enquiries.",
     path: "/in",
@@ -94,9 +94,9 @@ export const pageSeo = {
     path: "/about",
   },
   services: {
-    title: "Websites, Local SEO and Meta Ads Services | ReddyStack",
+    title: "Local SEO, Websites and Meta Ads Services | ReddyStack",
     description:
-      "Public prices for small businesses: landing pages, business websites, local SEO and Meta ads, with every enquiry sent straight to your phone.",
+      "Public prices for small businesses: local SEO, landing pages, business websites and Meta ads, with every enquiry sent straight to your phone.",
     path: "/service",
   },
   portfolio: {

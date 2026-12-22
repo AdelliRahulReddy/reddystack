@@ -79,8 +79,8 @@ test('each hub shows prices in its own currency, and the schema and the contact 
       assert.equal(offer.priceCurrency, currency);
       assert.ok(offer.price > 0 && Number.isFinite(offer.price));
     }
-    assert.deepEqual(offers.map((o) => o.price), ['landing', 'website', 'seo', 'ads'].map((k) => Number(hubPrices[code][k as 'landing'].replace(/[^\d.]/g, ''))));
-    assert.deepEqual(offers.map((o) => 'priceSpecification' in o), [false, false, true, true], `${code}: only SEO and ads are monthly`);
+    assert.deepEqual(offers.map((o) => o.price), ['seo', 'landing', 'website', 'ads'].map((k) => Number(hubPrices[code][k as 'landing'].replace(/[^\d.]/g, ''))));
+    assert.deepEqual(offers.map((o) => 'priceSpecification' in o), [true, false, false, true], `${code}: only SEO and ads are monthly`);
     for (const option of hubBudgetOptions[code]) assert.ok(option.title.includes(symbol[currency].trim()) || option.title.includes('$') && code === 'us', `${code}: budget ${option.title}`);
     // The description quotes this hub's own prices, never another market's.
     for (const other of hubCodes.filter((c) => c !== code && hubPrices[c].website !== hubPrices[code].website)) {

@@ -24,9 +24,9 @@ export const founderPerson = {
 } as const;
 
 export const engagementOffers = [
+  { path: "/service/seo-local-seo", billing: "Monthly", name: "SEO", description: "Monthly work to get found on Google: Business Profile, on-page SEO, rank tracking and a monthly report." },
   { path: "/landing-page-development-for-lead-generation", billing: "One time", name: "Landing page", description: "One fast page that turns visitors into enquiries, with WhatsApp, call and form buttons." },
   { path: "/website-development", billing: "One time", name: "Business website", description: "A website of up to 5 pages with an enquiry form, WhatsApp and call buttons and basic SEO." },
-  { path: "/service/seo-local-seo", billing: "Monthly", name: "SEO", description: "Monthly work to get found on Google: Business Profile, on-page SEO, rank tracking and a monthly report." },
   { path: "/service/meta-ads", billing: "Monthly", name: "Meta ads management", description: "Facebook and Instagram ads run for you every month, with ad images and a weekly written report." },
 ] as const;
 
@@ -59,7 +59,7 @@ export const organizationSchema = {
   "@type": "Organization",
   "@id": schemaIds.organization,
   name: siteSeo.siteName,
-  slogan: "Websites and ads that bring you enquiries",
+  slogan: "SEO, websites and ads that bring you enquiries",
   url: siteConfig.siteUrl,
   logo: {
     "@type": "ImageObject",

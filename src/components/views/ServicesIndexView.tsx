@@ -26,8 +26,8 @@ export default function ServicesIndexView() {
     <>
       <PageHero
         crumbs={[{ name: 'Home', href: '/' }, { name: 'All service pages' }]}
-        title="Websites, SEO and Meta ads"
-        intro="Pay once for a landing page or business website. SEO and Meta ads management are monthly. You pay ad spend directly to Meta."
+        title="SEO, websites and Meta ads"
+        intro="SEO and Meta ads management are monthly. Pay once for a landing page or business website. You pay ad spend directly to Meta."
         actions={
           <>
             <ButtonLink href="/pricing">See India prices</ButtonLink>

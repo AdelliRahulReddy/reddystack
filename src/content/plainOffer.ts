@@ -68,7 +68,7 @@ export const clientResults: { client: string; result: string; detail: string }[]
  * answers added in Admin, Content replace it.
  */
 export const defaultFaqs = [
-  { question: 'What does it cost?', answer: 'A landing page is {price:landing-page-basic} and a business website is {price:website}, one time. SEO is {price:seo} a month and Meta ads management {price:meta-ads} a month. Automations and anything else get a fixed custom quote.' },
+  { question: 'What does it cost?', answer: 'SEO is {price:seo} a month. A landing page is {price:landing-page-basic} and a business website is {price:website}, one time. Meta ads management is {price:meta-ads} a month. Automations and anything else get a fixed custom quote.' },
   { question: 'Is ad spend included?', answer: 'No. You choose your ad budget and pay Meta directly from your own ad account. Our price covers the setup and the work.' },
   { question: 'What exactly do I get?', answer: 'Each service on the pricing page lists what is included and what is not. Every website comes with WhatsApp, call and form buttons, and every enquiry is sent to your phone.' },
   { question: 'How fast will it be live?', answer: 'A landing page is usually ready in {delivery:landing-page-basic} and a business website in {delivery:website}. The date is confirmed in your written quote and counts from the advance and your business details. Meta ads go live within days.' },
@@ -82,14 +82,14 @@ export const defaultFaqs = [
 /** Homepage hero (owner's word 2026-12-03): short headline, one sentence. */
 /** The global homepage ("/"). */
 export const hero = {
-  heading: 'Websites and ads that bring you enquiries',
-  intro: 'Website development, landing pages, local SEO and Facebook ads management for small businesses.',
+  heading: 'SEO, websites and ads that bring you enquiries',
+  intro: 'Local SEO, website development, landing pages and Facebook ads management for small businesses.',
 } as const;
 
 /** The India page ("/in"): the same promise, with prices in rupees below. */
 export const indiaHero = {
-  heading: 'Websites and ads that bring Indian businesses enquiries',
-  intro: 'Websites, local SEO, and Meta ads for Indian businesses, priced in rupees.',
+  heading: 'SEO, websites and ads that bring Indian businesses enquiries',
+  intro: 'Local SEO, websites and Meta ads for Indian businesses, priced in rupees.',
 } as const;
 
 /** FAQ on the global homepage: no rupee prices and no India-only answers (those stay on /in). */
@@ -108,8 +108,8 @@ export const globalFaqs = [
  * free with every website (bigger automations are a custom quote).
  */
 export const homeServices = [
-  { key: 'website', icon: 'page', title: 'Website', line: 'Landing pages & business sites.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
   { key: 'seo', icon: 'google', title: 'SEO', line: 'Get found on Google search and Maps.', slugs: ['seo'], href: '/seo-services' },
+  { key: 'website', icon: 'page', title: 'Website', line: 'Landing pages & business sites.', slugs: ['landing-page-basic', 'website'], href: '/website-development' },
   { key: 'ads', icon: 'ads', title: 'Meta ads', line: 'Facebook & Instagram lead ads.', slugs: ['meta-ads'], href: '/service/meta-ads' },
   { key: 'automation', icon: 'bell', title: 'Automation', line: 'Leads sent straight to WhatsApp.', slugs: [], href: '/pricing' },
 ] as const;

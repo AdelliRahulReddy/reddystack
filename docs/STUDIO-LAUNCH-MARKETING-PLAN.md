@@ -1,5 +1,7 @@
 # ReddyStack Studio launch marketing plan
 
+> **Prices changed on 2026-12-23.** The prices in this file, including the ready-to-post drafts, are the old ones. Use the list in PRD.md before posting or sending anything.
+
 **Internal drafts. Prepared 14 December 2026 for the public launch on Sunday 20 December 2026.**
 
 Nothing here has been posted, sent, submitted or published. Every item needs the founder's approval and his own account to post. Drafts use only facts from the site. Run the claims checklist (section 16) before posting anything.

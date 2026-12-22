@@ -67,7 +67,7 @@ export default function HomeView(props: Props) {
     id: p.service, name: p.title, monthly: p.monthly, cta: p.cta,
     price: Number(prices[p.key].replace(/[^0-9]/g, '')),
     includes: [p.body, ...p.includes, p.note].filter(Boolean).join('\n'),
-  })) : ['landing-page-basic', 'website', 'seo', 'meta-ads']
+  })) : ['seo', 'landing-page-basic', 'website', 'meta-ads']
     .map(bySlug)
     .filter((s): s is Service => !!s)
     .map((s) => ({ id: s.slug, name: s.name, price: s.base_price, includes: s.includes, monthly: s.billing_type === 'monthly' }));

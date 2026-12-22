@@ -18,20 +18,22 @@ site that sells, and the admin panel that controls it. Both read ONE database
   automation that bring you enquiries", for B2B and D2C businesses in India.
   (Was: "Enquiry stack for Indian businesses".) The clinic offer abroad was
   retired on 2026-12-03: /ae, /us, /uk, /ca and /sg are country hubs selling the same four
-  packages as India, priced in each local currency (owner's list 2026-12-04). Since batch 4 (2026-12-03) the India offer with rupee
+  packages as India, priced in each local currency (owner's list 2026-12-23). Since batch 4 (2026-12-03) the India offer with rupee
   prices lives on /in; "/" is the global homepage with no single-country
   prices ("Fixed quote before we start") and links to each published country.
-- Price list (owner's word 2026-12-04; replaces the Enquiry Sprint lead box,
-  which is switched off in D1): Landing page ₹5,999 one time; Business website
-  (up to 5 pages) ₹19,999 one time; SEO ₹9,999/month; Meta ads management
-  ₹14,999/month (ad images and weekly report included; ad spend paid directly
+- Service order everywhere (owner's word 2026-12-23): SEO first, then
+  development (landing page, business website), then Meta ads.
+- Price list (owner's word 2026-12-23; the Enquiry Sprint lead box stays
+  switched off in D1): SEO ₹12,999/month; Landing page ₹7,999 one time (keep
+  it under ₹10,000, /website-development-under-10000 depends on it); Business
+  website (up to 5 pages) ₹24,999 one time; Meta ads management ₹14,999/month (ad images and weekly report included; ad spend paid directly
   to Meta). WhatsApp, call and form buttons with every enquiry sent to the
   phone come free with every website. Automations, the content dashboard and
   anything else are a custom quote.
-- Country hub prices (one time / one time / a month / a month): US $199,
-  $449, $199, $249; Canada C$279, C$619, C$279, C$349; UK £159, £359, £159,
-  £199; UAE AED 729, AED 1,649, AED 729, AED 919; Singapore S$269, S$599,
-  S$269, S$339 (src/content/countryHubs.ts).
+- Country hub prices (SEO a month / landing page / website / Meta ads a
+  month): US $349, $249, $699, $349; Canada C$479, C$349, C$899, C$479; UK
+  £249, £199, £499, £279; UAE AED 1,299, AED 899, AED 2,499, AED 1,299;
+  Singapore S$449, S$329, S$799, S$449 (src/content/countryHubs.ts).
 - Prices rise after 3–5 real client works with showable results.
 - No AI video (no budget for paid AI video tools).
 
