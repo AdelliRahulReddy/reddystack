@@ -253,6 +253,8 @@ try {
     assert.equal(marketValue(), from, `${label}: opens on the expected market`);
     const message = `${label}: written before switching.`;
     run('fill', '#contact-message', message);
+    // Smooth scrolling can still be moving when the tool clicks, so bring the button into place first.
+    evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${JSON.stringify(firstBudget[from])}).scrollIntoView({ block: 'center', behavior: 'instant' })`);
     run('find', 'role', 'button', 'click', '--name', firstBudget[from], '--exact');
     run('select', '#contact-market', to);
     assert.ok(evaluate(`document.body.textContent.includes(${JSON.stringify(firstBudget[to])}) && !document.body.textContent.includes(${JSON.stringify(firstBudget[from])})`), `${label}: shows ${to} budgets only`);
