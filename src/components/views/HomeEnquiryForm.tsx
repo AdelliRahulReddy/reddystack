@@ -34,7 +34,7 @@ type Props = {
  * once email sending is configured in production). WhatsApp remains a one-tap option.
  */
 export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst = false }: Props) {
-  const international = sourcePage !== '/' && sourcePage !== '/in';
+  const international = sourcePage !== '/in';
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [phoneTouched, setPhoneTouched] = useState(false);
@@ -124,17 +124,17 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
       <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-name" className={labelClass}>Your name</label>
-          <input id="home-name" className={fieldClass} placeholder="Priya" maxLength={100} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+          <input id="home-name" className={fieldClass} maxLength={100} required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </div>
         <div>
           <label htmlFor="home-company" className={labelClass}>Business name</label>
-          <input id="home-company" className={fieldClass} placeholder="Smile Dental" maxLength={200} required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
+          <input id="home-company" className={fieldClass} maxLength={200} required value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" />
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 min-[641px]:grid-cols-2">
         <div>
           <label htmlFor="home-phone" className={labelClass}>Phone {emailFirst ? '(optional)' : '(WhatsApp)'}</label>
-          <input id="home-phone" className={fieldClass} placeholder={international ? 'Include country code' : '+91'} type="tel" inputMode="tel" required={!emailFirst} pattern="\+?[0-9][0-9 \-]{6,}" title="Enter your phone number with country code" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel"
+          <input id="home-phone" className={fieldClass} placeholder={international ? 'Include country code' : '+91'} type="tel" inputMode="tel" required={!emailFirst} pattern="\+?[0-9][0-9 \-]{6,}" title="Enter your phone number with country code" value={phone} onChange={(e) => setPhone(e.target.value.replace(/[()]/g, ''))} autoComplete="tel"
             onBlur={() => setPhoneTouched(true)} aria-invalid={invalidPhone} aria-describedby={invalidPhone ? 'home-phone-hint' : undefined} />
           {invalidPhone && <p id="home-phone-hint" className="mt-2 text-sm text-danger" role="status">Enter your number including the country code.</p>}
         </div>
@@ -149,7 +149,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
           {needs.map(([name, bg, fg]) => {
             const on = need === name;
             return (
-              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="min-h-11 cursor-pointer rounded-full border border-dashed px-3.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]" style={{ borderColor: on ? '#f5f5f7' : 'rgb(255 255 255 / 0.18)', background: on ? bg : '#121214', color: on ? fg : '#f5f5f7' }}>
+              <button key={name} type="button" aria-pressed={on} onClick={() => setNeed(on ? '' : name)} className="min-h-11 cursor-pointer rounded-full border border-solid px-3.5 py-1 text-xs font-medium transition-colors active:scale-[0.97]" style={{ borderColor: on ? '#f5f5f7' : 'rgb(255 255 255 / 0.18)', background: on ? bg : '#121214', color: on ? fg : '#f5f5f7' }}>
                 {on && <span aria-hidden="true">✓ </span>}{name}
               </button>
             );
@@ -186,7 +186,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
         <span aria-hidden="true" className="btn-ic">↗</span>
       </button>
       <p className="-mt-2 text-center text-xs text-muted">
-        Free enquiry. No spam.{' '}
+        No payment required.{' '}
         <a href={buildWhatsAppLink(whatsappNumber, '')} target="_blank" rel="noreferrer" className="font-medium text-action-text underline underline-offset-4">WhatsApp instead</a>
       </p>
     </form>

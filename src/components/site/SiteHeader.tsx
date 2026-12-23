@@ -91,7 +91,7 @@ export default function SiteHeader() {
             </svg>
           </button>
           {pathname === '/community' ? <Link href="/" className="inline-flex min-h-11 items-center text-sm text-muted hover:text-text">&larr; Visit Studio</Link> : <Link href={hubHref(pathname, enquireAction.href)} className={freePlan}>
-            Free plan
+            Get a quote
           </Link>}
           {pathname !== '/community' && <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger aria-label="Open menu" className="inline-flex size-11 items-center justify-center rounded-full text-text hover:bg-white/5 min-[1024px]:hidden">
@@ -163,7 +163,7 @@ export default function SiteHeader() {
                 <div className="mx-auto mt-auto grid w-full max-w-[420px] gap-3 px-5 pb-28 min-[961px]:pb-8">
                   <SheetClose asChild>
                     <Link href={hubHref(pathname, enquireAction.href)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-action px-6 text-sm font-semibold text-action-ink">
-                      Get my free plan <span aria-hidden="true">↗</span>
+                      Get a quote <span aria-hidden="true">↗</span>
                     </Link>
                   </SheetClose>
                   <a href={whatsapp} target="_blank" rel="noreferrer" className="text-center text-sm text-muted underline underline-offset-4 hover:text-white">

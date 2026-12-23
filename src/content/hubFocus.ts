@@ -18,7 +18,7 @@ export type HubFocus = {
   points: { title: string; body: string }[];
   example: { caption: string; rows: [string, string][]; note: string };
   link: { href: string; label: string };
-  /** More pages for this buyer's question. These are the global pages, so their prices are in rupees (HubLocal says so). */
+  /** More pages for this buyer's question. Keep international buyers in their market. */
   related: { href: string; label: string }[];
 };
 
@@ -56,11 +56,12 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           ],
           note: 'Before any applicable taxes. The ad budget is your choice and goes straight to Meta. The ad account stays in your business name.',
         },
-        link: { href: '/service/meta-ads', label: 'How Meta ads management works' },
+        link: { href: '/us/home-services-seo', label: 'Home services SEO for US businesses' },
         related: [
-          { href: '/landing-page-development-for-lead-generation', label: 'Landing pages for lead generation' },
-          { href: '/website-development', label: 'Small business website development' },
-          { href: '/industries/contractors', label: 'Websites and SEO for contractors' },
+          { href: '/us/local-seo-for-contractors', label: 'Local SEO for contractors' },
+          { href: '/us/local-seo-for-plumbers', label: 'Local SEO for plumbers' },
+          { href: '#prices', label: 'Compare US packages' },
+          { href: '#steps', label: 'How we work' },
         ],
       };
     }
@@ -87,11 +88,10 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           ],
           note: 'We need manager access to your Business Profile and Search Console. Both stay in your name.',
         },
-        link: { href: '/service/seo-local-seo', label: 'See how the monthly local SEO work is done' },
+        link: { href: '#prices', label: 'Compare packages in Canadian dollars' },
         related: [
-          { href: '/seo-services', label: 'SEO services and what each month includes' },
-          { href: '/website-development', label: 'Business website development' },
-          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+          { href: '#steps', label: 'How we work' },
+          { href: '#home-faq', label: 'Canadian business FAQs' },
         ],
       };
     case 'uk':
@@ -119,11 +119,10 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           ],
           note: 'Your domain and hosting are paid by you directly.',
         },
-        link: { href: '/industries/contractors', label: 'Websites for trades and contractors' },
+        link: { href: '#prices', label: 'Compare packages in pounds' },
         related: [
-          { href: '/website-development', label: 'Business website development' },
-          { href: '/service/seo-local-seo', label: 'Local SEO for small businesses' },
-          { href: '/seo-services', label: 'SEO services and what each month includes' },
+          { href: '#steps', label: 'How we work' },
+          { href: '#home-faq', label: 'UK business FAQs' },
         ],
       };
     case 'sg':
@@ -148,11 +147,10 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           ],
           note: 'A second outlet or a booking integration is quoted separately before work starts.',
         },
-        link: { href: '/service/seo-local-seo', label: 'What local SEO includes, step by step' },
+        link: { href: '#prices', label: 'Compare packages in Singapore dollars' },
         related: [
-          { href: '/website-development', label: 'Business website development' },
-          { href: '/seo-services', label: 'SEO services and what each month includes' },
-          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+          { href: '#steps', label: 'How we work' },
+          { href: '#home-faq', label: 'Singapore business FAQs' },
         ],
       };
     case 'ae':
@@ -178,11 +176,11 @@ export function hubFocus(code: string, p: HubPrices): HubFocus | undefined {
           ],
           note: 'Meta ads management is a separate AED plan; ad spend is paid by you directly to Meta.',
         },
-        link: { href: '/service/seo-local-seo', label: 'Business Profile and local SEO in detail' },
+        link: { href: '/ae/local-seo-dubai', label: 'Local SEO services for Dubai businesses' },
         related: [
-          { href: '/website-development', label: 'Business website development' },
-          { href: '/seo-services', label: 'SEO services and what each month includes' },
-          { href: '/blog/seo-local-seo/google-business-profile-optimization-checklist', label: 'Google Business Profile checklist' },
+          { href: '/ae/website-design-abu-dhabi', label: 'Website design for Abu Dhabi businesses' },
+          { href: '/ae/website-development-cost-dubai', label: 'Website development cost in Dubai' },
+          { href: '#prices', label: 'Compare UAE packages' },
         ],
       };
     case 'in':

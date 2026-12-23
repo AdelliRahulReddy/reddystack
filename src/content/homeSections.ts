@@ -25,8 +25,3 @@ export const promises = [
   // Timelines come from each service's delivery_time; an item whose title has no timeline is hidden.
   { title: 'Landing page live in {delivery:landing-page-basic}', line: 'Counted from the advance. Full business websites in {delivery:website}.' },
 ];
-
-export const marqueeRows = [
-  ['Local SEO', 'Landing Pages', 'Business Websites', 'Meta Ads', 'WhatsApp Leads', 'Schema Markup', 'Fixed Prices', 'Written Scope & Pricing'],
-  ['Dental Clinics', 'Contractors', 'D2C Brands', 'Consultants', 'Restaurants', 'Gyms & Fitness', 'Manufacturers', 'Solo Founders'],
-] as const;

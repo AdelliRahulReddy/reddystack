@@ -209,8 +209,16 @@ try {
     run('open', `${base}${path}`);
     run('wait', '--load', 'networkidle');
     const selector = `${focusLinks}:nth-of-type(${nth})`;
-    const href = evaluate(`(() => { const a = document.querySelector('${selector}'); const card = a.closest('.bento-surface');
+    const href = evaluate(`(async () => { const a = document.querySelector('${selector}'); const card = a.closest('.bento-surface');
       a.scrollIntoView({ block: 'center', behavior: 'instant' });
+      // IntersectionObserver schedules the reveal after scrolling. Wait for its first frame.
+      if (${motion}) {
+        const deadline = performance.now() + 2000;
+        while (!card.getAnimations().some(an => an.playState === 'running')) {
+          if (performance.now() > deadline) throw new Error('Card did not start entering');
+          await new Promise(requestAnimationFrame);
+        }
+      }
       window.earlyPress = null;
       document.addEventListener('pointerdown', () => { window.earlyPress = card.getAnimations().some((an) => an.playState === 'running'); }, { capture: true, once: true });
       return new URL(a.href).pathname + new URL(a.href).search; })()`);
@@ -225,7 +233,7 @@ try {
     assert.ok(entry.animated, `${path} ${width}: the entry animation must actually run during the check`);
     assert.ok(entry.moved < 1, `${path} ${width}: quote and detail links must not move while the card enters (moved ${entry.moved}px)`);
   }
-  earlyClick('/us', '390', '844', 2, true); // Meta ads detail link
+  earlyClick('/us', '390', '844', 2, true); // Home services SEO detail link
   earlyClick('/us', '1440', '1000', 1, true); // primary quote
   earlyClick('/ae', '390', '844', 2, true); // UAE secondary quote (website)
   earlyClick('/uk', '390', '844', 2, true); // UK secondary quote (one page)
@@ -280,19 +288,29 @@ try {
     run('wait', '--load', 'networkidle');
   };
 
-  // 1. Global -> US hub -> Meta ads -> quote opens on USD; switching to UK is sent as UK; the first page stays /.
+  // 1. Follow the US hub's local offer, then verify a generic service retains the US market.
   fresh('/');
   centre('#local-pricing a[href="/us"]');
   run('click', '#local-pricing a[href="/us"]');
   run('wait', '--fn', 'location.pathname === "/us"');
-  centre('main a[href="/service/meta-ads"]');
-  run('click', 'main a[href="/service/meta-ads"]');
-  run('wait', '--fn', 'location.pathname === "/service/meta-ads"');
+  const usDetail = 'main a[href="/us/home-services-seo"]';
+  run('wait', usDetail);
+  centre(usDetail);
+  run('click', usDetail);
+  const seoQuote = '.market-hero a[href="/contact?source=/us/home-services-seo&service=seo"]';
+  run('wait', seoQuote);
+  run('click', seoQuote);
+  waitForForm();
+  switchAndSend('global-us-seo', { from: 'us', to: 'uk', services: ['SEO'], landing: '/' });
+
+  fresh('/us');
+  run('open', base + '/service/meta-ads');
+  run('wait', earlyCta);
   assert.deepEqual(evaluate('[...document.querySelectorAll(".phone-dock a[href^=\\"/contact\\"]")].map(a => [a.getAttribute("href"), a.textContent.trim()])'),
     [['/contact?source=/service/meta-ads', 'Get a quote']], 'The phone bar quotes from the page the visitor is on, in the US market');
   run('click', earlyCta);
   waitForForm();
-  switchAndSend('global-us-meta', { from: 'us', to: 'uk', services: ['Meta ads management'], landing: '/' });
+  switchAndSend('us-meta', { from: 'us', to: 'uk', services: ['Meta ads management'], landing: '/us' });
 
   // 2. Codex sequence 1: start on /us, pick UK on the contact form, then send the homepage form.
   fresh('/us');

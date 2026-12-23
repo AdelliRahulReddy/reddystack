@@ -5,7 +5,7 @@ import { intentLandingPages } from "@/data/IntentLandingPagesData";
 import { portfolioProjects } from "@/data/PortfolioProjectsData";
 import type { MetadataRoute } from "next";
 import { seoPages } from "@/data/SeoPagesData";
-import { marketHref, publishedHubs } from "@/data/MarketConfig";
+import { marketHref, marketServiceParams, publishedHubs } from "@/data/MarketConfig";
 import { hubLanguageAlternates } from "@/data/MarketSeo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -18,6 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }> = [
       { path: "", lastModified: "2026-12-15", changeFrequency: "weekly", priority: 1 },
       ...publishedHubs().map((hub) => ({ path: marketHref(hub.code), lastModified: hub.updatedAt, changeFrequency: "weekly" as const, priority: 0.95 })),
+      ...publishedHubs().flatMap(hub => marketServiceParams(hub.code).map(({ service }) => ({
+        path: `/${hub.code}/${service}`, lastModified: "2026-12-23", changeFrequency: "monthly" as const, priority: 0.85,
+      }))),
       { path: "/community", changeFrequency: "daily", priority: 0.65 },
       { path: "/community?view=learn", changeFrequency: "weekly", priority: 0.65 },
       { path: "/community?view=stack", changeFrequency: "monthly", priority: 0.65 },

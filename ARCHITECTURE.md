@@ -69,7 +69,12 @@ built in src/data/MarketSeo.ts with src/lib/hreflang.ts: "/" + published hubs
 (x-default "/"), the only hreflang group. Each published
 hub has /<code>/[service] (shared src/components/country/MarketServicePage.tsx,
 dynamicParams = false): only pairs with `page: true` build, every other pair
-is a 404. No pair is marked yet.
+is a 404. The optional `pageSlugs` list lets several pages share one package.
+The US routes cover home services, contractors and plumbers. The UAE routes
+cover Dubai local SEO, Abu Dhabi website design and Dubai website costs. Their copy lives in
+`src/content/marketPages.ts`. Each has a self-canonical URL and its own
+service offer drawn from the hub prices. These distinct offers are outside
+the country homepage hreflang group.
 
 ## Environments
 - wrangler.jsonc: bindings and the Access vars (ACCESS_TEAM_DOMAIN, ACCESS_AUD, ADMIN_EMAIL).

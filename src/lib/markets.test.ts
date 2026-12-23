@@ -10,14 +10,18 @@ import {
   publishedHubs,
 } from '../data/MarketConfig.ts';
 
-test('all six hubs are published, with no service pages yet', () => {
+test('all six hubs are published, with only approved service pages', () => {
   assert.deepEqual(publishedHubs().map((m) => m.code), ['in', 'ae', 'us', 'uk', 'ca', 'sg']);
   assert.deepEqual(marketPlan.find((m) => m.code === 'in')!.services.map((s) => s.slug), ['website-development', 'seo-services', 'meta-ads', 'whatsapp-automation']);
   for (const code of ['ae', 'us', 'uk', 'ca', 'sg']) {
     assert.deepEqual(marketPlan.find((m) => m.code === code)!.services.map((s) => s.slug), ['website-development', 'seo-services', 'meta-ads', 'whatsapp-automation'], `${code}: the same four services as India`);
   }
+  const pages: Record<string, string[]> = { ae: ['website-design-abu-dhabi', 'website-development-cost-dubai', 'local-seo-dubai'], us: ['home-services-seo', 'local-seo-for-contractors', 'local-seo-for-plumbers'] };
   for (const m of marketPlan) {
-    assert.deepEqual(marketServiceParams(m.code), []);
+    assert.deepEqual(marketServiceParams(m.code), (pages[m.code] ?? []).map(service => ({ service })));
+    for (const slug of Object.values(pages).flat()) {
+      assert.equal(!!getMarketService(m.code, slug), !!pages[m.code]?.includes(slug));
+    }
     for (const slug of Object.keys(marketServiceCatalog)) assert.equal(getMarketService(m.code, slug), undefined);
   }
 });
@@ -54,7 +58,7 @@ test('a published hub exposes only service pairs marked as pages', () => {
     assert.equal(getMarketService('us', 'website-development')?.globalPath, '/website-development');
     assert.equal(getMarketService('us', 'seo-services'), undefined, 'no page yet means 404');
     assert.equal(getMarketService('us', 'not-a-service'), undefined);
-    assert.deepEqual(marketServiceParams('us'), [{ service: 'website-development' }]);
+    assert.deepEqual(marketServiceParams('us'), [{ service: 'website-development' }, { service: 'home-services-seo' }, { service: 'local-seo-for-contractors' }, { service: 'local-seo-for-plumbers' }]);
   } finally {
     Object.assign(us, saved);
   }

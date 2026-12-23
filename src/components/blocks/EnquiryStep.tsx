@@ -19,7 +19,7 @@ type Props = {
  * page's top action) and WhatsApp as the quiet alternative.
  */
 export default function EnquiryStep({
-  title = 'Get your free plan in one reply',
+  title = 'Get a written quote from Rahul',
   body = 'Tell us about your business. Rahul replies with what fits and the exact price. No paid work starts.',
   href = '/contact',
   label = primaryCta,

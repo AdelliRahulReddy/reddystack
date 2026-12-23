@@ -121,7 +121,7 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 }
 @keyframes studio-fade { from { opacity: .72; } }
 @keyframes studio-arrow { 45% { translate: 5px 0; opacity:.2; } 46% { translate:-5px 0; opacity:0; } }
-@keyframes studio-cycle { 0%,22% { opacity:1; transform:none; } 24%,95% { opacity:0; transform:translateY(-3px); } 97% { opacity:0; transform:translateY(4px); } 100% { opacity:1; transform:none; } }
+@keyframes studio-cycle { 0%,20% { opacity:1; transform:none; } 22%,95% { opacity:0; transform:translateY(-3px); } 97% { opacity:0; transform:translateY(4px); } 100% { opacity:1; transform:none; } }
 @keyframes studio-signal { 0%,22% { background:white; box-shadow:0 0 0 4px #fff2,0 0 14px #fff7; } 25%,96% { background:#68686e; box-shadow:none; } }
 
 /* Visitor invitation */
@@ -296,4 +296,35 @@ html:has(.motion-toggle[data-paused=true]) { scroll-behavior: auto; }
 @keyframes opening-choice {
   from { opacity: 0; transform: translateY(.38rem); pointer-events: none; }
   to { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* Home hero finish: one light from above, a headline that leads, quieter edges. */
+.hero-heading { font-size: clamp(1.25rem, .95rem + 1.1vw, var(--text-3xl)); line-height: 1.12; letter-spacing: -.025em; font-weight: 600; }
+.home-intro .bento-surface { border-color: #ffffff12; box-shadow: inset 0 1px 0 #ffffff1f, 0 1px 2px #0006, 0 24px 48px -20px #000c; }
+.home-intro .profile-picture { box-shadow: 0 0 0 1px #ffffff24, 0 16px 28px -12px #000c; }
+.home-intro .hero-links > a { background-image: linear-gradient(#ffffff0a, transparent); box-shadow: inset 0 1px 0 #ffffff14; }
+.hero-cta { box-shadow: inset 0 -1px 0 #0002, 0 10px 24px -10px #ffffff40; transition: background-color .18s, scale .15s ease-out; }
+.home-intro .flow-caption { font-size: var(--text-sm); }
+.home-intro .flow-steps button { font-size: var(--text-xs); }
+/* The hero fills the first screen exactly: cards stretch, and the next section starts below the fold. */
+@media (min-width: 1024px) {
+  .hero-fit { display: flex; flex-direction: column; min-height: min(calc(100svh - var(--header-h)), 58rem); }
+  .hero-fit > .grid:not(.hero-links) { flex: 1; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero-fit { padding-top: .75rem; }
+  .hero-fit .site-opening,.hero-fit .intro-line { margin-bottom: .75rem; }
+  .hero-fit .profile-card { padding: 1.25rem 1.5rem; }
+  .hero-fit .profile-picture img { height: 9.5rem; width: 8.5rem; }
+  .hero-fit a.bento-surface { min-height: 9.5rem; padding: 1rem 1.25rem; }
+  .hero-fit .hero-links { margin-top: 1rem; }
+  .hero-fit .hero-links > a { min-height: 3rem; padding-block: .25rem; }
+}
+.home-intro .work-sample { width: 100%; aspect-ratio: 2 / 1; margin-bottom: .75rem; }
+@media (min-width: 1024px) and (max-height: 820px) {
+  .home-intro .work-sample { max-height: 5rem; }
+}
+@media (max-width: 639px) {
+  .hero-fit a.bento-surface { padding: .875rem; min-height: 9rem; }
+  .hero-fit .hero-heading { overflow-wrap: anywhere; }
 }

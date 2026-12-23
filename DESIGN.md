@@ -7,6 +7,14 @@ A small capsule expands around the wordmark, then opens into two section
 links. Reserve the same space throughout. The page stays
 usable and the opening runs once per section per tab. Skip it for reduced
 motion and leave static links when scripts or storage are unavailable.
+Home hero (owner's word 2026-12-23): the bento layout stays as it is. The H1
+(`hero-heading`) is the largest text in the profile card and the name supports
+it. One light from above on every card, solid hairline edges, no dashed pills,
+one solid white button. Do not replace the layout with a single large headline.
+The first small tile is My SEO: local SEO with its price for that market
+(See prices on the global home). The work tile previews the ReelsXpress homepage. Use Get a quote for contact links. On desktop the hero fills the first screen
+exactly: the shortcut row ends just above the fold and Services starts below.
+
 In local development only, add `?intro=replay` to either entry URL to preview it.
 
 The site uses a near-black canvas, raised graphite cards, white actions,
@@ -15,7 +23,7 @@ italic Fraunces signature. Keep the portrait, pricing and main heading visible
 on first paint. The India hub shows INR prices from D1. The global home links
 to country pricing. The five international hubs share the India bento layout,
 using approved local prices from countryHubs.ts and local enquiry links. Only use real project imagery. The ReelsXpress desktop
-and phone previews show the public booking page captured on 2026-12-12.
+and phone previews show the public homepage captured on 2026-12-23.
 
 Use the shared rules in src/styles/globals.css and src/styles/studio.css.
 Header controls allow visitors to pause motion. Reduced motion, a coarse

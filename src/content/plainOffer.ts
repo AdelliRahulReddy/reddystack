@@ -46,7 +46,7 @@ export const processSteps = [
 
 
 /** The one action, word for word the same at the top and the bottom of every page. */
-export const primaryCta = 'Get my free plan';
+export const primaryCta = 'Get a quote';
 
 
 /** How working with us goes, in three steps. The advance percentage comes from settings. */
@@ -83,7 +83,7 @@ export const defaultFaqs = [
 /** The global homepage ("/"). */
 export const hero = {
   heading: 'SEO, websites and ads that bring you enquiries',
-  intro: 'Local SEO, website development, landing pages and Facebook ads management for small businesses.',
+  intro: 'Work directly with Rahul on local SEO, a website or Facebook ads. Get a written quote and a clear scope before you commit.',
 } as const;
 
 /** The India page ("/in"): the same promise, with prices in rupees below. */

@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 
 export const contactDetails = {
-  phone: yup.string().trim().max(30)
+  phone: yup.string().transform(value => typeof value === 'string' ? value.replace(/[()]/g, '') : value).trim().max(30)
     .matches(/^\+?[0-9][0-9 -]{6,}$/, { message: 'Enter a valid phone number.', excludeEmptyString: true })
     .default('')
     .when('email', {

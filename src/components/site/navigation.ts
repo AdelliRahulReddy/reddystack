@@ -1,4 +1,4 @@
-import { publishedHubs } from '@/data/MarketConfig';
+import { getMarketService, publishedHubs } from '../../data/MarketConfig.ts';
 
 export const buildersLink = { title: 'Builders', href: '/community' } as const;
 
@@ -43,13 +43,18 @@ export function isActivePath(pathname: string | null, href: string) {
 /** Keep country visitors on their local calculator and quote form. */
 export function hubHref(pathname: string | null, href: string) {
   if (pathname === '/' && href === '/pricing') return '#local-pricing';
-  if (!publishedHubs().some(hub => hub.code !== 'in' && pathname === '/' + hub.code)) return href;
+  const [, code, slug] = (pathname ?? '').split('/');
+  if (!code || code === 'in' || !publishedHubs().some(hub => hub.code === code)) return href;
+  const page = getMarketService(code, slug);
+  const hub = page ? '/' + code : '';
+  if (pathname !== '/' + code && (!page || pathname !== hub + '/' + page.slug)) return href;
   switch (href) {
     case '/pricing':
-    case '/calculator': return '#prices';
-    case '/service': return '#services';
-    case '/faq': return '#home-faq';
-    case '/contact': return `/contact?source=${pathname}`;
+    case '/calculator': return page ? `${hub}?service=${page.packageKey}#prices` : '#prices';
+    case '/service': return hub + '#services';
+    case '/process': return hub + '#steps';
+    case '/faq': return page ? '#service-faq' : '#home-faq';
+    case '/contact': return `/contact?source=${pathname}${page ? `&service=${page.packageKey}` : ''}`;
     default: return href;
   }
 }

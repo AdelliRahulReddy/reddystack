@@ -55,7 +55,7 @@ export default function SiteFooter() {
               SEO, websites and Meta ads that bring real enquiries, built and run by Rahul Reddy Adelli. Based in Hyderabad, India.
             </p>
             <div className="mt-5">
-              <ButtonLink href={hubHref(pathname, "/contact")}>Get my free plan</ButtonLink>
+              <ButtonLink href={hubHref(pathname, "/contact")}>Get a quote</ButtonLink>
             </div>
             <ul className="mt-5 grid gap-0.5 text-sm text-muted">
               <li><a href={whatsapp} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center font-medium text-text hover:underline">Chat on WhatsApp</a></li>

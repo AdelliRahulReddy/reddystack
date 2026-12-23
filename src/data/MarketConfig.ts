@@ -30,13 +30,13 @@ export type MarketPlanEntry = {
   published: boolean;
   /** The hub page's last substantive content change (sitemap lastmod). Update by hand with the edit. */
   updatedAt: string;
-  services: { slug: MarketServiceSlug; page: boolean }[];
+  services: { slug: MarketServiceSlug; page: boolean; pageSlugs?: string[] }[];
 };
 
-// Every country hub sells the same four packages as India (owner's list 2026-12-04), with no service pages yet.
-const hubServices = (): MarketPlanEntry["services"] => [
-  { slug: "website-development", page: false },
-  { slug: "seo-services", page: false },
+// Every country hub sells the same four packages as India (owner's list 2026-12-04). One package can have several audience-specific pages.
+const hubServices = (pages: Partial<Record<MarketServiceSlug, string[]>> = {}): MarketPlanEntry["services"] => [
+  { slug: "website-development", page: !!pages["website-development"], pageSlugs: pages["website-development"] },
+  { slug: "seo-services", page: !!pages["seo-services"], pageSlugs: pages["seo-services"] },
   { slug: "meta-ads", page: false },
   { slug: "whatsapp-automation", page: false },
 ];
@@ -48,11 +48,11 @@ export const marketPlan: MarketPlanEntry[] = [
     { slug: "website-development", page: false }, { slug: "seo-services", page: false },
     { slug: "meta-ads", page: false }, { slug: "whatsapp-automation", page: false },
   ] },
-  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
-  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
-  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
-  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
-  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, updatedAt: "2026-12-15", services: hubServices() },
+  { code: "ae", hreflang: "en-AE", openGraphLocale: "en_AE", countryName: "United Arab Emirates", kind: "hub", published: true, updatedAt: "2026-12-23", services: hubServices({ "seo-services": ["local-seo-dubai"], "website-development": ["website-design-abu-dhabi", "website-development-cost-dubai"] }) },
+  { code: "us", hreflang: "en-US", openGraphLocale: "en_US", countryName: "United States", kind: "hub", published: true, updatedAt: "2026-12-23", services: hubServices({ "seo-services": ["home-services-seo", "local-seo-for-contractors", "local-seo-for-plumbers"] }) },
+  { code: "uk", hreflang: "en-GB", openGraphLocale: "en_GB", countryName: "United Kingdom", kind: "hub", published: true, updatedAt: "2026-12-23", services: hubServices() },
+  { code: "ca", hreflang: "en-CA", openGraphLocale: "en_CA", countryName: "Canada", kind: "hub", published: true, updatedAt: "2026-12-23", services: hubServices() },
+  { code: "sg", hreflang: "en-SG", openGraphLocale: "en_SG", countryName: "Singapore", kind: "hub", published: true, updatedAt: "2026-12-23", services: hubServices() },
 ];
 
 export const marketHref = (code: string) => `/${code}`;
@@ -64,14 +64,20 @@ export const marketCurrency = (code: string): "INR" | "USD" | null => (!getMarke
 /** Published hubs: their pages render, the sitemap lists them and they share one hreflang group with "/". */
 export const publishedHubs = () => marketPlan.filter((m) => m.kind === "hub" && m.published);
 
+const pageSlugs = (service: MarketPlanEntry["services"][number]) =>
+  service.page ? (service.pageSlugs ?? [service.slug]) : [];
+
 /** Route guard for /<code>/<slug>: the service, only if its hub is published and the pair has its own page. */
 export function getMarketService(code: string | undefined, slug: string | undefined) {
+  if (!slug) return undefined;
   const hub = publishedHubs().find((m) => m.code === code);
-  const service = hub?.services.find((s) => s.slug === slug && s.page);
-  return hub && service ? { market: hub, slug: service.slug, ...marketServiceCatalog[service.slug] } : undefined;
+  const service = hub?.services.find((s) => pageSlugs(s).includes(slug));
+  if (!hub || !service) return undefined;
+  const packageKey: "website" | "seo" = service.slug === "website-development" ? "website" : "seo";
+  return { market: hub, slug, packageKey, ...marketServiceCatalog[service.slug] };
 }
 
 /** generateStaticParams for one hub's [service] route. */
 export const marketServiceParams = (code: string) =>
-  (publishedHubs().find((m) => m.code === code)?.services ?? []).filter((s) => s.page).map((s) => ({ service: s.slug }));
+  (publishedHubs().find((m) => m.code === code)?.services ?? []).flatMap(pageSlugs).map(service => ({ service }));
 

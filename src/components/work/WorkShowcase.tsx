@@ -33,17 +33,20 @@ function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: bool
 
   // Without a real picture the card is text first: what it is, who it was for, what was built.
   if (!picture) {
+    const bookingPreview = client && host === 'reelsxpress.com';
     return (
-      <article className="bento-surface lift relative flex flex-col rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card lg:p-8">
-        <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-5" /></span>
-          {label}
+      <article className={`bento-surface lift relative rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card lg:p-8 ${wide && bookingPreview ? 'min-[700px]:col-span-2 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-10' : 'flex flex-col'}`}>
+        <div className="flex flex-1 flex-col">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-5" /></span>
+            {label}
+          </div>
+          <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-text">{work.title}</Title>
+          {work.client_name && <p className="mt-1 mono-label text-label text-muted">{work.client_name}</p>}
+          {work.description && <p className="mt-3 max-w-[60ch] flex-1 body-3 text-muted">{work.description}</p>}
+          {link && <p className="rule-dash mt-6 pt-3">{link}</p>}
         </div>
-        <Title className="mt-6 font-display text-3xl font-bold leading-tight tracking-[-0.02em] text-text">{work.title}</Title>
-        {work.client_name && <p className="mt-1 mono-label text-label text-muted">{work.client_name}</p>}
-        {work.description && <p className="mt-3 max-w-[60ch] flex-1 body-3 text-muted">{work.description}</p>}
-        {client && host === 'reelsxpress.com' && <ProjectPreview />}
-        {link && <p className="rule-dash mt-6 pt-3">{link}</p>}
+        {bookingPreview && <ProjectPreview />}
       </article>
     );
   }

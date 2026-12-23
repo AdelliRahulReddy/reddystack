@@ -34,7 +34,7 @@ export default function HubLocal({ code, focus, source }: { code: string; focus?
                 <Link href={focus.link.href} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-text">{focus.link.label}</Link>
               </div>
               <p className="mt-5 border-t border-dashed border-white/[0.09] pt-4 text-xs text-muted">
-                {code === 'in' ? 'Related pages:' : 'More on this, from the main site (prices on these pages are in rupees):'}{' '}
+                Explore more{' '}
                 {focus.related.map((page, i) => (
                   <span key={page.href}>
                     {i > 0 && ' · '}

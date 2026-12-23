@@ -6,6 +6,12 @@ import {
 } from '../src/lib/seoChecks.ts';
 import { CUSTOM_INTENTS } from '../src/lib/customIntents.ts';
 
+import { getMarketService, marketServiceParams, publishedHubs } from '../src/data/MarketConfig.ts';
+import { hubCurrency, hubPrices } from '../src/content/countryHubs.ts';
+import { marketPages } from '../src/content/marketPages.ts';
+
+const servicePaths = publishedHubs().flatMap(({ code }) =>
+  marketServiceParams(code).map(({ service }) => '/' + code + '/' + service));
 const base = process.env.SEO_CHECK_BASE || 'http://localhost:3187';
 const origin = 'https://www.reddystack.com';
 const failures = [];
@@ -159,6 +165,28 @@ for (const url of urls) {
   if (['/ae', '/us', '/uk', '/ca', '/sg'].includes(path)) {
     for (const suffix of ['#webpage', '#service', '#faq', '#breadcrumb']) assert.ok(ldText.includes(`"@id":"${origin}${path}${suffix}"`), `${path}: hub schema needs ${suffix}`);
   }
+  if (servicePaths.includes(path)) {
+    const [, code, slug] = path.split('/');
+    const { packageKey } = getMarketService(code, slug);
+    const page = schemas.find(node => node['@id'] === url + '#webpage');
+    const service = schemas.find(node => node['@id'] === url + '#service');
+    assert.equal(page?.mainEntity?.['@id'], url + '#service', path);
+    assert.equal(page?.breadcrumb?.['@id'], url + '#breadcrumb', path);
+    assert.equal(service?.name, h1, path);
+    const keys = marketPages[slug].compareLanding ? ['landing', packageKey] : [packageKey];
+    const main = html.split('<main').pop().split('</main>')[0].replace(/<[^>]+>/g, '');
+    assert.equal(service.offers.length, keys.length, path);
+    for (const key of keys) {
+      const label = hubPrices[code][key];
+      const price = Number(label.replace(/[^\d.]/g, ''));
+      const offer = service.offers.find(item => item.price === price);
+      assert.equal(offer?.priceCurrency, hubCurrency[code], path);
+      if (key === 'seo') assert.equal(offer.priceSpecification?.unitText, 'MONTH', path);
+      assert.ok(main.includes(label), path + ' missing visible ' + label);
+      const choice = key === 'landing' ? 'landing-page-basic' : key;
+      assert.ok(html.includes('href="/contact?source=' + path + '&amp;service=' + choice + '"'), path + ' quote link for ' + choice);
+    }
+  }
   if (path === '/how-much-does-a-website-cost-in-india') {
     const graph = schemas.flatMap((entry) => entry['@graph'] ?? [entry]);
     const offers = graph.find((entry) => entry['@type'] === 'Service')?.offers;
@@ -236,7 +264,7 @@ for (const path of ['/blog/not-a-real-category', '/blog/meta-ads/not-a-real-guid
 // Click depth from the homepage over real server-rendered anchors. Links to pages
 // outside the sitemap (filters, redirects) are followed too before a page counts as unreachable.
 const home = `${origin}/`;
-const priority = ['/in', '/ae', '/us', '/uk', '/ca', '/sg', '/service', '/landing-page-development-for-lead-generation', '/website-development', '/seo-services', '/service/meta-ads', '/pricing', '/contact'];
+const priority = [...servicePaths, '/in', '/ae', '/us', '/uk', '/ca', '/sg', '/service', '/landing-page-development-for-lead-generation', '/website-development', '/seo-services', '/service/meta-ads', '/pricing', '/contact'];
 let paths = clickPaths(linkGraph, home);
 const extraFetched = new Set();
 for (let round = 0; urls.some((url) => !paths.has(url)) && round < 4; round++) {

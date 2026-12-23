@@ -340,3 +340,15 @@
   - No production deployment, account changes, indexing requests or real submissions. Measure the India guide from deployment, with 228 impressions and zero clicks over the earlier 28 days.
 - 2026-12-23 Released Phase 4 on the owner's word: commit d2aacf3 (already on GitHub main) deployed to reddystack.com and www. Worker version f38c0a9e-8d98-4500-9e34-0c26b27f5679 (rollback: d87b6ca3-46d9-43d4-933b-5c2188e4473b). Built in a clean checkout without .env.local, GA ID set in the shell, next-env.mjs empty, no D1 migration.
   - Before: lint, contact, 120 / 120 tests, typecheck and size pass; npm audit shows 1 moderate advisory (semver, via is-bun-module). The full browser gate was reused from 15 Dec, not rerun. Live: SEO routes (126 pages, 175 anchors), UI contracts and keyword records (90) pass; /us has the new title and FAQs with no overflow at 390. No live enquiry was sent.
+- 2026-12-23 Released the new prices only, on the owner's word: commit 390ecda (GitHub main) deployed to reddystack.com and www. Worker version 7a211e03-742c-4a5f-bc14-ee888d14bb55 (rollback: f38c0a9e-8d98-4500-9e34-0c26b27f5679). Production D1 services: seo 9999 to 12999 (sort_order 6 to 0), landing-page-basic 5999 to 7999, website 19999 to 24999, meta-ads unchanged at 14999. A price rollback needs both the Worker version and these D1 values. The hero polish is not in this release.
+
+- 2026-12-23 Local preview only. Added US home services SEO, Dubai local SEO
+  and Abu Dhabi website design pages under the existing market routes.
+  Country pricing, service and process links stay in the appropriate market.
+  Quote links carry the source path and selected service. No price changes.
+- 2026-12-23 Local preview only. Added dedicated US contractor and plumber
+  SEO pages and a Dubai website cost comparison. The Dubai page offers
+  both website and landing page quote links. Verified six service routes,
+  their sitemap entries and the selected services and currencies locally.
+  The contractor URL initially returned 404 during dev recompilation and
+  passed on repeat. No changes to prices or production.

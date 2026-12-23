@@ -34,7 +34,7 @@ export default function ProjectPreview() {
         tabIndex={0} role="region" aria-label="ReelsXpress screenshot. Scroll to explore.">
         <Image key={String(phone)} loading={phone ? 'eager' : 'lazy'} src={phone ? '/assets/img/reelsxpress-phone.webp' : '/assets/img/reelsxpress-desktop.webp'}
           width={phone ? 390 : 1280} height={phone ? 844 : 880}
-          alt={`ReelsXpress ${phone ? 'phone' : 'desktop'} booking page with event city selection`}
+          alt={`ReelsXpress ${phone ? 'phone' : 'desktop'} homepage with occasion selection and booking app previews`}
           className={phone ? 'mx-auto h-auto w-full max-w-72' : 'h-auto w-full'} />
       </div>
       <p className="mt-2 text-xs text-muted sm:hidden">Swipe sideways to switch views.</p>
