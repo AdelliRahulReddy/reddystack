@@ -22,7 +22,9 @@ async function readVisitors() {
   } catch {
     return null;
   }
-  const response = await fetch('/api/visitors', legacy ? {} : { method: 'POST', headers: { 'X-Visitor': 'first' } });
+  const response = await fetch('/api/visitors', legacy ? {} : {
+    method: 'POST', mode: 'same-origin', headers: { 'X-Visitor': 'first' }, keepalive: true,
+  });
   if (!response.ok) {
     if (!legacy) localStorage.removeItem(key);
     return null;
@@ -38,20 +40,36 @@ export default function VisitorWallLink() {
   const [position, setPosition] = useState<number | null>(null);
   useEffect(() => {
     let active = true;
-    function start() {
+    const listeners = new AbortController();
+    function start(event?: Event) {
+      if (event && !event.isTrusted) return;
       if (document.visibilityState !== 'visible') return;
-      document.removeEventListener('visibilitychange', start);
+      listeners.abort();
       const request = navigator.locks ? navigator.locks.request(key, readVisitors) : readVisitors();
       request.then(async result => {
         const value = await result;
         if (active) setPosition(value);
       }).catch(() => {});
     }
-    document.addEventListener('visibilitychange', start);
-    start();
+    // Restore known positions immediately. Count a new visitor only after input.
+    let known = false;
+    try {
+      const saved = localStorage.getItem(key);
+      known = saved === '1' || !!saved?.startsWith('number:');
+    } catch {
+      return;
+    }
+    if (known || navigator.userActivation?.hasBeenActive) {
+      document.addEventListener('visibilitychange', start, { signal: listeners.signal });
+      start();
+    } else {
+      for (const type of ['pointerdown', 'keydown', 'wheel']) {
+        window.addEventListener(type, start, { passive: true, capture: true, signal: listeners.signal });
+      }
+    }
     return () => {
       active = false;
-      document.removeEventListener('visibilitychange', start);
+      listeners.abort();
     };
   }, []);
 

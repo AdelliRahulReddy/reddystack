@@ -64,7 +64,7 @@ export default function HomeHero({
         <nav aria-label="Breadcrumb" className="text-xs text-muted"><HeroLink href="/" className="inline-flex min-h-8 items-center">Home</HeroLink> / <span aria-current="page">{countryName}</span></nav>
       </div>}
 
-      <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
+      <div className="grid gap-4 lg:flex-1 lg:grid-cols-2 lg:gap-6">
         <div className="profile-card bento-surface flex min-w-0 flex-col justify-between rounded-[26px] border border-white/[0.06] bg-surface p-4 shadow-card min-[375px]:p-5 sm:p-6 xl:p-8">
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="profile-picture relative flex-none overflow-hidden rounded-2xl">

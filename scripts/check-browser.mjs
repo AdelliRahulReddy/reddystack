@@ -52,6 +52,8 @@ try {
   run('wait', '--load', 'networkidle');
   evaluate('window.regressionErrors=[]; window.addEventListener("error", e => window.regressionErrors.push(e.message))');
   assert.ok(!evaluate('Boolean(document.getElementById("loading"))'), 'No full-screen loader over server-rendered content');
+  assert.equal(evaluate('getComputedStyle(document.querySelector(".hero-fit .site-opening")).flexGrow'), '0',
+    'The desktop switcher must not expand into the card space while HTML arrives');
   assert.deepEqual(evaluate('[...document.querySelectorAll(".opening-path")].map(a => [a.pathname, a.ariaCurrent])'),
     [['/', 'page'], ['/community', null]], 'Studio and Builders stay directly reachable from the opening');
 
