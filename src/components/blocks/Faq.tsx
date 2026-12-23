@@ -54,7 +54,7 @@ export default function Faq({
       <div className="site-wrap grid gap-6 md:gap-10 lg:gap-12 min-[900px]:grid-cols-[minmax(0,.75fr)_minmax(0,1.25fr)]">
         <div className="min-[900px]:sticky min-[900px]:top-24 min-[900px]:self-start">
           <span className="pill-label">Quick answers</span>
-          <h2 id={id} className="mt-3 max-w-[14ch] heading-2">{title}</h2>
+          <h2 id={id} tabIndex={-1} className="mt-3 max-w-[14ch] heading-2">{title}</h2>
           {intro && <p className="mt-4 max-w-[36ch] text-lead text-muted">{intro}</p>}
           {whatsappHref && items.length > 0 && (
             <div className="bento-surface mt-5 max-w-[320px] rounded-2xl border border-dashed border-white/15 bg-surface p-5 max-[899px]:hidden">

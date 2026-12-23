@@ -35,7 +35,7 @@ function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: bool
   if (!picture) {
     const bookingPreview = client && host === 'reelsxpress.com';
     return (
-      <article className={`bento-surface lift relative rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card lg:p-8 ${wide && bookingPreview ? 'min-[700px]:col-span-2 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-10' : 'flex flex-col'}`}>
+      <article id={`project-${work.id}`} tabIndex={-1} className={`bento-surface lift relative rounded-2xl border border-white/[0.09] bg-surface p-6 shadow-card lg:p-8 ${wide && bookingPreview ? 'min-[700px]:col-span-2 lg:grid lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-10' : 'flex flex-col'}`}>
         <div className="flex flex-1 flex-col">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="icon-tile"><LineIcon name={isAd(work) ? 'ads' : 'page'} className="size-5" /></span>
@@ -52,7 +52,7 @@ function WorkItem({ work, level, wide }: { work: Work; level: 3 | 4; wide?: bool
   }
 
   return (
-    <article className={wide ? 'bento-surface lift grid items-center gap-x-8 rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card min-[700px]:col-span-2 min-[700px]:grid-cols-2' : 'bento-surface lift rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card'}>
+    <article id={`project-${work.id}`} tabIndex={-1} className={wide ? 'bento-surface lift grid items-center gap-x-8 rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card min-[700px]:col-span-2 min-[700px]:grid-cols-2' : 'bento-surface lift rounded-2xl border border-white/[0.09] bg-surface p-5 shadow-card'}>
       <WorkPicture work={work} />
       <div className={wide ? 'px-2 pb-2 pt-6 min-[700px]:pt-0' : 'px-2 pb-2 pt-6'}>
         {label}

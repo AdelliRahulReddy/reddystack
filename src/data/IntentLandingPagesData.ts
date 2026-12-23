@@ -193,7 +193,7 @@ export function buildIntentServiceDetail(page: IntentLandingPage): ServiceDetail
       ...(page.areaServed === 'India' ? [{ title: 'Based in Hyderabad? Websites and SEO in Hyderabad', path: '/website-and-seo-services-hyderabad' }] : []),
       ...(relatedBlog ? [{ title: 'Guide: ' + relatedBlog.title, path: relatedBlog.path }] : []),
       ...(project ? [{ title: 'Development example: ' + project.title, path: project.path }] : []),
-    ],
+    ].filter((link, index, links) => links.findIndex(item => item.path === link.path) === index),
     faqItems: page.faqItems,
   };
 }

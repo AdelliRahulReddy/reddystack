@@ -85,10 +85,31 @@ try {
   assert.deepEqual(evaluate('window.regressionErrors'), [], 'Client-side navigation must not throw');
   console.log('Verified no-JS content, button contrast, FAQ and repeated navigation.');
 
+  // The hero SEO card opens the service page. Pricing has its own shortcut.
+  for (const [width, height] of [['1440', '900'], ['390', '844']]) {
+    run('set', 'viewport', width, height);
+    run('open', base);
+    const card = '.hero-fit a[data-hero-seo]';
+    run('wait', card);
+    const projects = evaluate(`[...document.querySelectorAll('.hero-fit a[href^="/works#project-"]')].map(a=>a.hash)`);
+    assert.ok(projects.length, 'Featured work links to specific projects');
+    assert.equal(evaluate(`document.querySelector('.hero-fit a[href^="/about/"]')?.pathname`), '/about/rahul-reddy-adelli');
+    assert.equal(evaluate(`document.querySelector('${card}').getAttribute('href')`), '/seo-services');
+    run('click', card);
+    run('wait', '--fn', 'location.pathname === "/seo-services" && !location.hash && !document.querySelector(".hero-fit") && !!document.querySelector("main h1")');
+    run('open', base + '/works');
+    for (const hash of new Set(projects)) {
+      assert.ok(evaluate(`document.getElementById(${JSON.stringify(hash.slice(1))})?.matches('article')`), `Works must include ${hash}`);
+    }
+  }
+
   // Mobile: no sideways scroll, menu is a dialog that Escape closes.
   run('set', 'viewport', '390', '844');
-  for (const path of ['/in', '/ae', '/uk', '/sg']) {
+  for (const path of ['/in', '/us', '/ae', '/uk', '/ca', '/sg']) {
     run('open', `${base}${path}`);
+    const expected = { '/in': '/seo-services', '/us': '/us/home-services-seo', '/ae': '/ae/local-seo-dubai' };
+    assert.equal(evaluate('document.querySelector(".hero-fit a[data-hero-seo]").getAttribute("href")'),
+      expected[path] ?? '/service/seo-local-seo', `${path}: My SEO destination`);
     assert.ok(evaluate('document.documentElement.scrollWidth <= innerWidth'), `Mobile ${path} must not overflow`);
   }
   run('open', base);

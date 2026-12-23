@@ -9,6 +9,11 @@ import { EnquiryTicker, RoleMorph } from '@/components/home/HeroMotion';
 import { BrandSymbol } from '@/components/site/BrandSymbol';
 import SiteOpening from '@/components/site/SiteOpening';
 
+// Native fragments move both the viewport and keyboard focus to the named section.
+function HeroLink({ href, ...props }: React.ComponentPropsWithoutRef<'a'> & { href: string }) {
+  return href.includes('#') ? <a href={href} {...props} /> : <Link prefetch={false} href={href} {...props} />;
+}
+
 type FeaturedLink = { title: string; href: string; label: string };
 
 function ScriptTitle({ text }: { text: string }) {
@@ -43,6 +48,9 @@ export default function HomeHero({
   whatsappHref: string;
 }) {
   const local = countryName && source !== '/in';
+  const seoHref = source === '/us' ? '/us/home-services-seo'
+    : source === '/ae' ? '/ae/local-seo-dubai'
+    : local ? '/service/seo-local-seo' : '/seo-services';
   const cut = heading.lastIndexOf(' ');
   const secondaryText = pricesHref.startsWith('#') ? 'See prices' : 'See work';
 
@@ -53,7 +61,7 @@ export default function HomeHero({
     >
       {source === '/' && <SiteOpening current="Studio" />}
       {countryName && <div className="intro-line mb-4 flex flex-wrap items-center justify-center gap-2 text-center lg:mb-5">
-        <nav aria-label="Breadcrumb" className="text-xs text-muted"><Link prefetch={false} href="/">Home</Link> / <span aria-current="page">{countryName}</span></nav>
+        <nav aria-label="Breadcrumb" className="text-xs text-muted"><HeroLink href="/" className="inline-flex min-h-8 items-center">Home</HeroLink> / <span aria-current="page">{countryName}</span></nav>
       </div>}
 
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">
@@ -70,11 +78,11 @@ export default function HomeHero({
             </div>
             <div className="min-w-0 flex-1 pt-0.5">
               <RoleMorph />
-              <Link prefetch={false} href="/about" className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-text sm:text-base">Rahul Reddy <span aria-hidden="true" className="text-sm">✦</span></Link>
+              <HeroLink href="/about/rahul-reddy-adelli" className="inline-flex items-center gap-1.5 py-1 text-sm font-medium text-text sm:text-base">Rahul Reddy <span aria-hidden="true" className="text-sm">✦</span></HeroLink>
               <h1 id="home-title" className="hero-heading text-balance text-text">
                 {local ? heading : <>{heading.slice(0, cut)} <span className="sm:whitespace-nowrap">{heading.slice(cut + 1)}</span></>}
               </h1>
-              {startingPrice && <Link prefetch={false} href="#prices" className="mt-1.5 inline-flex min-h-8 items-center text-xs font-medium text-white/70 hover:text-white sm:text-sm">Landing pages from {startingPrice} ↘</Link>}
+              {startingPrice && <HeroLink data-estimate-service="landing-page-basic" href="#prices" className="mt-1.5 inline-flex min-h-8 items-center text-xs font-medium text-white/70 hover:text-white sm:text-sm">Landing pages from {startingPrice} ↘</HeroLink>}
             </div>
           </div>
 
@@ -86,13 +94,13 @@ export default function HomeHero({
               <div className="min-w-0 flex-1">
                 <p className="mb-1.5 text-sm font-medium tracking-tight text-text sm:text-base">ReddyStack <span className="text-muted">Studio</span></p>
                 <div className="flex flex-wrap items-center gap-x-3">
-                  <Link prefetch={false}
+                  <HeroLink
                     href={`/contact?source=${source}`}
                     className="hero-cta inline-flex min-h-11 items-center gap-1.5 rounded-full bg-action px-4 text-sm font-semibold text-action-ink hover:bg-action-hover sm:px-5"
                   >
                     Get a quote <span aria-hidden="true">↗</span>
-                  </Link>
-                  <Link prefetch={false} href={countryName ? '#prices' : '#local-pricing'} className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white/85 hover:text-white sm:text-sm">Pricing <span aria-hidden="true">↘</span></Link>
+                  </HeroLink>
+                  <HeroLink href={countryName ? '#prices' : '#local-pricing'} className="inline-flex min-h-11 items-center gap-1 text-xs font-medium text-white/85 hover:text-white sm:text-sm">Pricing <span aria-hidden="true">↘</span></HeroLink>
                 </div>
               </div>
             </div>
@@ -105,13 +113,13 @@ export default function HomeHero({
                 { title: 'ReelsXpress', label: 'Demo', href: '/portfolio/reelsxpress' },
                 { title: 'Asli & demos', label: 'Own', href: '/works' },
               ]).map((item) => (
-                <Link prefetch={false}
+                <HeroLink
                   key={item.title + item.label}
                   href={item.href}
                   className="inline-flex min-h-8 min-w-0 max-w-full items-center gap-1 text-xs text-white/85 transition-colors hover:text-white"
                 >
                   <span className="[overflow-wrap:anywhere]">{item.title}</span><span aria-hidden="true" className="text-muted">↗</span>
-                </Link>
+                </HeroLink>
               ))}
             </div>
           </div>
@@ -126,21 +134,21 @@ export default function HomeHero({
                     <LineIcon name="bell" className="size-5" />
                   </span>
                   <div className="grid gap-1">
-                    <a href={whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp updates" className="grid size-6 place-items-center rounded-full border border-white/15 bg-surface-2 text-muted hover:text-text">
+                    <a href={whatsappHref} target="_blank" rel="noreferrer" aria-label="Chat with Rahul on WhatsApp" className="grid size-6 place-items-center rounded-full border border-white/15 bg-surface-2 text-muted hover:text-text">
                       <LineIcon name="whatsapp" className="size-3" />
                     </a>
-                    <Link prefetch={false} href={local ? "#steps" : "/process"} aria-label="How it works" className="grid size-6 place-items-center rounded-full border border-white/15 bg-surface-2 text-muted hover:text-text">
+                    <HeroLink href={local ? "#steps" : "/process"} aria-label="How it works" className="grid size-6 place-items-center rounded-full border border-white/15 bg-surface-2 text-muted hover:text-text">
                       <LineIcon name="arrowRight" className="size-3" />
-                    </Link>
+                    </HeroLink>
                   </div>
                 </div>
                 <p className="mt-2 text-xs font-semibold text-text sm:text-sm">How it works</p>
-                <Link prefetch={false}
+                <HeroLink
                   href={pricesHref}
                   className="mt-1.5 inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-full border border-white/15 bg-white/[0.04] whitespace-nowrap px-1 text-xs font-medium text-text transition-colors hover:border-white/50"
                 >
-                  {secondaryText} ↗
-                </Link>
+                  {secondaryText} {pricesHref.startsWith('#') ? '↘' : '↗'}
+                </HeroLink>
               </div>
 
               <div className="min-w-0 border-l border-white/10 pl-3 sm:pl-5">
@@ -155,9 +163,9 @@ export default function HomeHero({
           </div>
 
           <div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-5 lg:gap-6">
-            <Link prefetch={false}
-              data-estimate-service="seo"
-              href={countryName ? '#prices' : '#local-pricing'}
+            <HeroLink
+              href={seoHref}
+              data-hero-seo
               className="bento-surface lift group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-[26px] border border-white/[0.08] bg-surface p-4 shadow-card transition-colors hover:border-white/25 sm:min-h-48 sm:p-6"
             >
               <svg aria-hidden="true" viewBox="0 0 120 80" className="pointer-events-none absolute right-2 top-2 w-24 text-white/[0.07]" fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -168,14 +176,14 @@ export default function HomeHero({
               <div className="flex items-end justify-between gap-2">
                 <div>
                   <p className="text-xs text-muted">Local SEO</p>
-                  <p className="mt-0.5 text-sm font-semibold tracking-[-0.015em] text-text sm:text-lg xl:text-xl">{seoPrice ? `${seoPrice} a month` : 'See prices'}</p>
+                  <p className="mt-0.5 text-sm font-semibold tracking-[-0.015em] text-text sm:text-lg xl:text-xl">{seoPrice ? `${seoPrice} a month` : 'View SEO services'}</p>
                 </div>
                 <span aria-hidden="true" className="arrow-wake hidden sm:grid size-8 flex-none place-items-center rounded-full border border-white/15 bg-surface-2 text-xs text-text group-hover:bg-action group-hover:text-action-ink sm:size-9">→</span>
               </div>
-            </Link>
+            </HeroLink>
 
-            <Link prefetch={false}
-              href={featured?.find(item => /reels\s*xpress/i.test(item.title))?.href ?? '/works'}
+            <HeroLink
+              href={featured?.find(item => /reels\s*xpress/i.test(item.title))?.href ?? '/portfolio/reelsxpress'}
               className="bento-surface lift group relative flex min-h-44 flex-col justify-between overflow-hidden rounded-[26px] border border-white/[0.08] bg-surface p-4 shadow-card transition-colors hover:border-white/25 sm:min-h-48 sm:p-6"
             >
               <div className="work-sample relative my-auto overflow-hidden rounded-lg border border-white/15">
@@ -188,22 +196,22 @@ export default function HomeHero({
                 </div>
                 <span aria-hidden="true" className="arrow-wake hidden sm:grid size-8 flex-none place-items-center rounded-full border border-white/15 bg-surface-2 text-xs text-text group-hover:bg-action group-hover:text-action-ink sm:size-9">→</span>
               </div>
-            </Link>
+            </HeroLink>
           </div>
         </div>
       </div>
 
       {/* Full-width 7-pill action bar with icons matching aashuu.me */}
       <div className="hero-links mt-5 grid grid-cols-3 gap-2 lg:mt-6 lg:flex lg:items-center lg:gap-2.5">
-        <Link prefetch={false} href={local ? "#services" : "/service"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        <HeroLink href={local ? "#services" : "/service"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="page" className="size-3.5" /> Services
-        </Link>
-        <Link prefetch={false} href="#local-pricing" className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        </HeroLink>
+        <HeroLink href="#local-pricing" className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="chart" className="size-3.5" /> {countryName ? "Markets" : "Pricing"}
-        </Link>
-        <Link prefetch={false} href={countryName ? "#prices" : "/contact?source=/"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        </HeroLink>
+        <HeroLink href={countryName ? "#prices" : "/contact?source=/"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="form" className="size-3.5" /> {countryName ? "Estimate" : "Get a quote"}
-        </Link>
+        </HeroLink>
 
         <a
           href={email ? `mailto:${email}` : whatsappHref}
@@ -223,15 +231,15 @@ export default function HomeHero({
           </span>
         </a>
 
-        <Link prefetch={false} href="/works" className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        <HeroLink href="/works" className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="image" className="size-3.5" /> Works
-        </Link>
-        <Link prefetch={false} href={local ? "#steps" : "/process"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        </HeroLink>
+        <HeroLink href={local ? "#steps" : "/process"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="refresh" className="size-3.5" /> Process
-        </Link>
-        <Link prefetch={false} href={local ? "#home-faq" : "/faq"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
+        </HeroLink>
+        <HeroLink href={local ? "#home-faq" : "/faq"} className="flex min-h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-surface px-1 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm lg:min-h-14 lg:flex-1 xl:text-base">
           <LineIcon name="message" className="size-3.5" /> FAQ
-        </Link>
+        </HeroLink>
       </div>
     </section>
   );

@@ -88,9 +88,9 @@ export default function HomeView(props: Props) {
 
   const heroFeatured = [
     featuredProject
-      ? { title: featuredProject.client_name || featuredProject.title, label: featuredProject.work_type === 'client' ? 'Client work' : 'Demo', href: '#project-' + featuredProject.id }
+      ? { title: featuredProject.client_name || featuredProject.title, label: featuredProject.work_type === 'client' ? 'Client work' : 'Demo', href: '/works#project-' + featuredProject.id }
       : { title: 'ReelsXpress', label: 'Demo', href: '/portfolio/reelsxpress' },
-    { title: portfolioProject ? (portfolioProject.client_name || portfolioProject.title) : 'Asli & demos', label: 'Our own projects', href: '/works' },
+    { title: portfolioProject ? (portfolioProject.client_name || portfolioProject.title) : 'Asli & demos', label: 'Our own projects', href: portfolioProject ? '/works#project-' + portfolioProject.id : '/works' },
   ];
 
   return (
@@ -109,7 +109,7 @@ export default function HomeView(props: Props) {
       />
 
       {/* Four things we do — 2x2 mobile / 4-col desktop monochrome bento */}
-      <section id="services" aria-labelledby="services-title" className="section pt-0">
+      <section id="services" tabIndex={-1} aria-labelledby="services-title" className="section pt-0">
         <div className="site-wrap">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -210,7 +210,7 @@ export default function HomeView(props: Props) {
       )}
 
       {code && billItems.length > 0 && (
-        <section id="prices" aria-labelledby="prices-title" className="section">
+        <section id="prices" tabIndex={-1} aria-labelledby="prices-title" className="section">
           <div className="site-wrap">
             <div className="mb-8">
               <span id="hub-prices" className="pill-label">{country ? `Prices in ${country.currencyName}` : 'Calculator'}</span>
@@ -298,7 +298,7 @@ export default function HomeView(props: Props) {
             <p className="studio-signature mt-4 text-xl italic text-muted">Rahul Reddy</p>
           </div>
 
-          <div id="steps" className="bento-surface relative overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-8">
+          <div id="steps" tabIndex={-1} className="bento-surface relative overflow-hidden rounded-[26px] border border-white/[0.09] bg-surface p-6 shadow-card sm:p-8">
             <svg aria-hidden="true" viewBox="0 0 140 140" className="pointer-events-none absolute -right-4 -top-4 w-32 text-white/[0.04]" fill="none" stroke="currentColor" strokeWidth="1.2">
               <path d="M24 106 L58 68 L84 82 L120 32" />
               <circle cx="58" cy="68" r="4" />
