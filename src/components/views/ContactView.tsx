@@ -28,6 +28,7 @@ type Props = { choices: EnquiryChoice[]; settings: AppSettings; initialServices:
 /** Contact: the enquiry form, with WhatsApp, phone and email as direct alternatives. */
 export default function ContactView({ choices, settings, initialServices, estimate, sourcePage, initialMessage }: Props) {
   const whatsapp = buildWhatsAppLink(settings.whatsapp_number, 'Hi, I want more enquiries for my business.');
+  const emailFirst = /^\/us(?:\/|$)/.test(sourcePage);
   const phone = `+${settings.whatsapp_number}`;
 
   return (
@@ -35,7 +36,7 @@ export default function ContactView({ choices, settings, initialServices, estima
       <PageHero
         title="Tell us what you want more of"
         crumbs={[{ name: 'Home', href: '/' }, { name: 'Contact' }]}
-        intro={<>Fill the short form, email or message Rahul Reddy on WhatsApp for a written quote. An enquiry is free and does not start paid work.</>}
+        intro={emailFirst ? 'Send the form or email Rahul Reddy directly for a written quote in USD. You can leave your phone number blank. There is no charge to enquire.' : <>Fill the short form, email or message Rahul Reddy on WhatsApp for a written quote. An enquiry is free and does not start paid work.</>}
       />
       <section className="section pt-0">
         <div className="site-wrap grid grid-cols-1 gap-6 lg:gap-10 min-[1025px]:grid-cols-[minmax(0,1.35fr)_minmax(300px,.65fr)]">
@@ -52,12 +53,12 @@ export default function ContactView({ choices, settings, initialServices, estima
                   <p className="text-small text-muted">Based in Hyderabad, working with clients in India and abroad</p>
                 </div>
               </div>
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="btn mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-action px-6 mono-label text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover">
-                Chat on WhatsApp <span aria-hidden="true">↗</span>
+              <a href={emailFirst ? `mailto:${settings.email}` : whatsapp} target={emailFirst ? undefined : '_blank'} rel="noreferrer" className="btn mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-action px-6 mono-label text-xs font-semibold text-action-ink transition-colors hover:bg-action-hover">
+                {emailFirst ? 'Email Rahul' : 'Chat on WhatsApp'} <span aria-hidden="true">↗</span>
               </a>
               <p className="mt-4 grid gap-1 text-sm">
                 <TextLink href={`tel:${phone}`}>Call {formatPhone(phone)}</TextLink>
-                <TextLink href={`mailto:${settings.email}`} className="break-all">{settings.email}</TextLink>
+                {emailFirst ? <TextLink href={whatsapp}>Chat on WhatsApp</TextLink> : <TextLink href={`mailto:${settings.email}`} className="break-all">{settings.email}</TextLink>}
               </p>
             </div>
 

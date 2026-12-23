@@ -1,5 +1,6 @@
 'use client';
 
+import ProjectDetails, { projectMessage } from '@/components/contact/ProjectDetails';
 import { EnquiryTurnstile } from '@/components/contact/EnquiryTurnstile';
 
 import { useRef, useState, useSyncExternalStore } from 'react';
@@ -85,7 +86,7 @@ export default function ContactForm({ choices, initialServices, estimate, source
   const [submitError, setSubmitError] = useState('');
   const [sentRef, setSentRef] = useState<string | null>(null);
 
-  const { register, handleSubmit, reset, control, getValues, setValue, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { message: initialMessage } });
+  const { register, handleSubmit, reset, setError, control, getValues, setValue, formState: { errors } } = useForm<FormData>({ resolver: yupResolver(schema), defaultValues: { message: initialMessage } });
   const messageLength = useWatch({ control, name: 'message' })?.length ?? 0;
   const whatsapp = buildWhatsAppLink(whatsappNumber, 'Hi, I want more enquiries for my business.');
 
@@ -97,7 +98,13 @@ export default function ContactForm({ choices, initialServices, estimate, source
     }
   };
 
-  const onSubmit = async (data: FormData) => {
+  const onSubmit = async (data: FormData, event?: React.BaseSyntheticEvent) => {
+    if (!(event?.target instanceof HTMLFormElement)) return;
+    const message = projectMessage(data.message, event.target);
+    if (message.length > MESSAGE_MAX) {
+      setError('message', { message: `Shorten your message or project details by ${message.length - MESSAGE_MAX} characters.` }, { shouldFocus: true });
+      return;
+    }
     if (submitting) return;
     if (!token) {
       setSubmitError('Please complete the security check before sending.');
@@ -117,6 +124,7 @@ export default function ContactForm({ choices, initialServices, estimate, source
           challengeToken: token,
           formAction: 'enquiry_contact',
           ...data,
+          message,
           website: honeypot.current?.value || '',
           budget: budgetValue,
           services,
@@ -232,6 +240,8 @@ export default function ContactForm({ choices, initialServices, estimate, source
               </fieldset>
             )}
 
+            <ProjectDetails market={market} />
+
             <div>
               <div className="flex items-baseline justify-between gap-4">
                 <Label htmlFor="contact-message">What do you want more of?</Label>
@@ -242,7 +252,7 @@ export default function ContactForm({ choices, initialServices, estimate, source
               <Textarea
                 id="contact-message"
                 rows={5}
-                placeholder="WhatsApp chats, calls, Instagram DMs or form fills? Tell us your business and city."
+                placeholder={market === 'us' ? 'Which jobs would you like more calls or estimates for?' : market === 'ae' ? 'Which services should customers ask about or book on WhatsApp?' : 'WhatsApp chats, calls, Instagram DMs or form fills? Tell us your business and city.'}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby="contact-message-error contact-message-hint"
                 {...register('message')}

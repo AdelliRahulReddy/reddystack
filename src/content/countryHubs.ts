@@ -130,7 +130,7 @@ export const hubCopy: Record<string, HubCopy> = {
     intro: "Show customers what you do, which emirates you serve and what to send for a quote. Get a website with clear service pages, local SEO and a WhatsApp enquiry route, priced in dirhams.",
     facts: "Rahul builds from Hyderabad, India. The UAE is 90 minutes behind India. Scope, prices and review notes stay in writing.",
     localHeading: "Show where you work and make quotes easier",
-    proofIntro: "See the booking and admin workflow Rahul built for ReelsXpress, a freelance client project in India. The UAE example above is illustrative, not client work.",
+    proofIntro: "For ReelsXpress in India, Rahul built a booking site and admin tools as a freelancer. Customers choose their city before exploring booking options. A UAE service team could use the same approach to confirm coverage before a WhatsApp quote.",
     localNotes: [
       { title: "Show the emirates you serve", body: "Give customers a clear service area and travel limits before they message. Add an area page only when it has useful details, such as a genuine service boundary or a real project." },
       { title: "Keep your Maps listing and site consistent", body: "If eligible, use your real business name, hours and service information on Google Business Profile. The website and listing should send customers to the right place." },
@@ -159,7 +159,7 @@ export const hubCopy: Record<string, HubCopy> = {
     intro: "Help customers see what you do, check whether you serve their ZIP code and request an estimate. Get a business website with a clear quote flow and local SEO, priced in US dollars.",
     facts: "Rahul builds from Hyderabad, India. Send the brief by email; we agree a review window in your US time zone before work begins.",
     localHeading: "Turn a visit into an estimate request",
-    proofIntro: "ReelsXpress is a real freelance build from India. Its booking and admin tools show how a customer request can reach the team with the details they need. The US example above is not a client case study.",
+    proofIntro: "Rahul built the ReelsXpress booking site and admin tools for a freelance client in India. The site asks for the event city first. A US home service team could use a ZIP code the same way, before scheduling an estimate.",
     localNotes: [
       { title: "Make service coverage clear", body: "Show the towns or ZIP codes you actually serve. Create a dedicated area page only if you can offer details that help buyers in that area decide." },
       { title: "Show what happens after the form", body: "Tell people whether you’ll email an estimate, call to check the details or schedule an on-site visit. Do not make them guess whether the form went through." },

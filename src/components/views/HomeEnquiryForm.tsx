@@ -1,5 +1,6 @@
 'use client';
 
+import ProjectDetails, { projectMessage } from '@/components/contact/ProjectDetails';
 import { EnquiryTurnstile } from '@/components/contact/EnquiryTurnstile';
 
 import { useRef, useState } from 'react';
@@ -34,6 +35,7 @@ type Props = {
  * once email sending is configured in production). WhatsApp remains a one-tap option.
  */
 export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst = false }: Props) {
+  const projectMarket = sourcePage === '/us' || sourcePage === '/ae' ? sourcePage.slice(1) : '';
   const international = sourcePage !== '/in';
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -50,11 +52,16 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
   const [sent, setSent] = useState(false);
   const started = useRef(false);
 
-  const onSubmit = async (event: React.FormEvent) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
     if (!token) {
       setError('Please complete the security check before sending.');
+      return;
+    }
+    const brief = projectMessage(need ? `Interested in: ${need}\n${message}` : message, event.currentTarget);
+    if (brief.length > 4000) {
+      setError('Please shorten your message or business link by ' + (brief.length - 4000) + ' characters.');
       return;
     }
     setSubmitting(true);
@@ -72,7 +79,7 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
           phone: phone || undefined,
           email,
           company,
-          message: need ? `Interested in: ${need}\n${message}` : message,
+          message: brief,
           budget: 'Not specified',
           services: [],
           website: '',
@@ -156,8 +163,9 @@ export default function HomeEnquiryForm({ whatsappNumber, sourcePage, emailFirst
           })}
         </div>
       </fieldset>
+      <ProjectDetails market={projectMarket} />
       <div>
-        <label htmlFor="home-message" className={labelClass}>{need ? 'Anything else? (optional)' : 'Project details'}</label>
+        <label htmlFor="home-message" className={labelClass}>{need ? 'Anything else? (optional)' : projectMarket ? 'What would you like to achieve?' : 'Project details'}</label>
         <textarea
           id="home-message"
           rows={2}

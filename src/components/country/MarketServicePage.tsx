@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ButtonLink } from '@/components/blocks/ButtonLink';
 import Faq from '@/components/blocks/Faq';
 import PageHero from '@/components/blocks/PageHero';
+import ProjectPreview from '@/components/work/ProjectPreview';
 import { hubHref } from '@/components/site/navigation';
 import { hubPackages, hubPrices } from '@/content/countryHubs';
 import { marketPages } from '@/content/marketPages';
@@ -74,7 +75,7 @@ export function serviceRoute(code: string) {
             crumbs={crumbs.map(({ name, path: href }) => ({ name, href: path === href ? undefined : href }))}
             intro={copy.intro}
             actions={<><ButtonLink href={contact}>{action}</ButtonLink><a href="#scope" className="text-sm text-muted hover:text-text">What’s included ↓</a></>}
-            meta="Work directly with Rahul Reddy, based in Hyderabad, India. All work is delivered remotely."
+            meta={`Work remotely with Rahul Reddy in Hyderabad, India. Get a written quote in ${code === 'us' ? 'USD' : 'AED'} before you pay.`}
             aside={
               <div className={panel}>
                 <span className="pill-label">{pkg.monthly ? 'Local SEO' : pkg.title}</span>
@@ -124,12 +125,26 @@ export function serviceRoute(code: string) {
               </figure>
             </div>
           </section>
+          <section id="client-work" aria-labelledby="client-title" className="section site-wrap">
+            <div className={panel + ' grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-10'}>
+              <div>
+                <span className="pill-label">Client work · India</span>
+                <h2 id="client-title" className="heading-2 mt-4 text-balance">How ReelsXpress handles booking requests</h2>
+                <p className="mt-4 leading-relaxed text-muted">A wedding and a birthday need different coverage. Rahul built the booking site and admin tools as a freelancer. Customers can select their city and occasion, compare packages, then choose a date and venue.</p>
+                <h3 className="mt-5 border-t border-white/10 pt-5 font-semibold">How this could work for you</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{copy.application}</p>
+                <Link href="/works" className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4">Explore Rahul’s work ↗</Link>
+              </div>
+              <div className="min-w-0"><ProjectPreview /></div>
+            </div>
+          </section>
           <Faq id="service-faq" title="Before you get a quote" items={copy.questions.map(([question, answer]) => ({ question, answer }))} />
           <section className="section site-wrap" aria-labelledby="brief-title">
             <div className={panel + ' text-center'}>
               <h2 id="brief-title" className="heading-2">Tell Rahul about your business</h2>
               <p className="mx-auto my-5 max-w-prose text-muted">{copy.brief}</p>
               <ButtonLink href={contact}>{action}</ButtonLink>
+              <p className="mx-auto mt-4 max-w-prose text-sm text-muted">Your written quote covers scope, timing and payment terms. Sending a request is free. You keep ownership of your site and accounts.</p>
               <nav aria-label="Related services" className="mt-6 flex flex-wrap justify-center gap-x-6 border-t border-white/10 pt-3">
                 {related.map(({ service }) => (
                   <Link key={service} href={hub + '/' + service} className="inline-flex min-h-11 items-center text-sm text-muted underline underline-offset-4 hover:text-text">

@@ -14,6 +14,7 @@ type ServiceCopy = {
   steps: [string, string][];
   questions: [string, string][];
   brief: string;
+  application: string;
 };
 
 export const marketPages: Record<string, ServiceCopy> = {
@@ -38,6 +39,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['How do you count a qualified lead?', 'Agree on a job type and service area first. A phone tap alone cannot confirm that someone called or booked. Your call notes and estimate records help verify the outcome.'],
       ['Can we start with one trade?', 'Yes. Pick the service your team has capacity for, such as drain cleaning or AC repair. We can use that as the starting point for the first review.'],
     ],
+    application: 'For a home service team, pair a ZIP code with the trade so homeowners can see which crew covers their job.',
     brief: 'Send your website, main trade and the ZIP codes your crew covers. Rahul will reply by email with a written scope.',
   },
   'local-seo-dubai': {
@@ -61,6 +63,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['Can you guarantee a spot in the top three on Maps?', 'No. Results vary by search and location. The first review establishes a baseline for comparing visibility and relevant enquiries over time.'],
       ['What if I need a new site too?', `A business website of up to five pages costs ${hubPrices.ae.website} once. We can scope the website and monthly SEO separately.`],
     ],
+    application: 'For a Dubai cleaning company, ask for the neighbourhood and property size before opening WhatsApp. The team can then check its route and quote the job.',
     brief: 'Share your Google Maps link, website and the Dubai neighbourhoods you cover. Rahul will review the fit and send a written quote.',
   },
   'website-design-abu-dhabi': {
@@ -84,6 +87,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['What do I need to provide?', 'Start with your logo, services, photos, contact details and coverage areas. Tell Rahul if you already own a domain or need help setting one up.'],
       ['Is monthly SEO included?', `Basic SEO and Search Console setup are included at launch. Ongoing local SEO is optional at ${hubPrices.ae.seo} a month.`],
     ],
+    application: 'For an Abu Dhabi maintenance site, let visitors choose their area and describe the fault first. The team can decide which technician to send.',
     brief: 'Send your service list, preferred launch date and any existing website. Rahul will outline the pages and confirm the cost before work begins.',
   },
   'local-seo-for-contractors': {
@@ -107,6 +111,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['What if I cannot publish customer photos?', 'We can explain the job using approved details about materials, constraints and the work performed. We leave out private addresses and identifying details.'],
       ['How do I know whether the leads are useful?', 'Mark which requests become site visits, bids and signed jobs. Rahul can use that feedback alongside the monthly search report to decide which services need more attention.'],
     ],
+    application: 'For a contractor, ask for the town and project type before offering a site visit. An estimator can separate full builds from small repairs.',
     brief: 'Send your website, the towns you serve and one type of project you want more of. Rahul will reply by email with a written scope.',
   },
   'local-seo-for-plumbers': {
@@ -130,6 +135,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['Will a click on the phone number count as a booked job?', 'No. A tap shows someone tried to call. Your call records and dispatch notes tell you whether the call connected and a job was booked.'],
       ['Do you need my Google account password?', 'No. You keep ownership of your profile and add Rahul as a manager if access is needed.'],
     ],
+    application: 'For a plumbing shop, show dispatch hours alongside the service area. Give urgent callers a phone number and let routine jobs go to a request form.',
     brief: 'Share your website, Google Maps listing, dispatch hours and top plumbing services. Rahul will reply by email with a written scope.',
   },
   'website-development-cost-dubai': {
@@ -154,6 +160,7 @@ export const marketPages: Record<string, ServiceCopy> = {
       ['What should I budget for after launch?', 'Check domain and hosting renewals, any paid tools and ongoing maintenance. Share what you already own so the quote can distinguish the build fee from any recurring costs. Monthly SEO is optional.'],
       ['What about Arabic and English versions?', 'Send the page list in each language and tell Rahul who will supply the translation. Extra pages, translation and right-to-left layout work are scoped before you approve the quote.'],
     ],
+    application: 'For a Dubai service business, start with a WhatsApp request if staff confirm every slot manually. Budget for a booking system only when customers need to reserve a time online.',
     brief: 'Send the pages you need, your preferred languages and whether customers will enquire, book or pay online. Rahul will itemise the quote in AED.',
   },
 };
